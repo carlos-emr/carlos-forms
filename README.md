@@ -23,6 +23,7 @@ Each destination gets one directory. Lab presets remain under their existing lau
 ## Package contract
 
 - `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
+- `assets/geometry.json` in [bc-ar-2020](bc-ar-2020/assets/geometry.json) describes the six antenatal pages and their grouped page links. Its widgets and positions are embedded in the required Questionnaire layout. Each input key refers to one FHIR `linkId`. CARLOS supplies the components and clinical actions.
 - `assets/capabilities.json` declares required features, review scenarios and known gaps. A candidate still needs independent CARLOS verification, installation policy and clinical review.
 - `form.json` is the schema 2 compatibility projection of the Questionnaire. The new loader rebuilds it and checks for drift before rendering. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
 - `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
@@ -45,7 +46,7 @@ Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable
 | [internet-access](internet-access/) | 1.2.0 | 1 | 12 |
 | [treatment-preference](treatment-preference/) | 1.2.0 | 1 | 3 |
 | [falls-history](falls-history/) | 1.2.0 | 1 | 11 |
-| [bc-ar-2020](bc-ar-2020/) | 0.4.1 | 6 | 1144 |
+| [bc-ar-2020](bc-ar-2020/) | 0.5.0 | 6 | 1144 |
 | [risk-assessment](risk-assessment/) | 1.2.0 | 1 | 27 |
 | [satisfaction-scale](satisfaction-scale/) | 1.2.0 | 3 | 27 |
 | [home-fast](home-fast/) | 1.2.0 | 5 | 63 |
