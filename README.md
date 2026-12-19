@@ -18,6 +18,29 @@ Each destination gets one directory. Lab presets remain under their existing lau
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
 - `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
 
+## Installed candidates
+
+Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms) for qualification. The other 45 are review definitions. A package inventory alone does not establish clinical equivalence.
+
+- Keep bounded layout options and translation keys in the presentation file. Keep historical source-specific wording with the corresponding layout.
+- Falls History and Risk Assessment use the same typed JSON Logic rule to check completion on Save and Exit. CES-D packages the score button and exact per-answer integer weights. The BC package describes six screens, repeated visits, dependent answers, calculations, imports and print choices.
+- Supply behavior through data and supported shared components. A manifest cannot install JavaScript, register endpoints, execute SQL or grant permission. Every released manifest must have a corresponding approved entry in the independently controlled host catalogue.
+- Retain previous releases while records reference their exact manifest digest. Resolve historical Walk questions by verified source. Never rewrite an existing form row to change its edition.
+
+| Directory | Release | Screens | Bindings |
+|---|---|---:|---:|
+| [2minwalk](2minwalk/) | 1.1.0 | 1 | 16 |
+| [internet-access](internet-access/) | 1.1.0 | 1 | 12 |
+| [treatment-preference](treatment-preference/) | 1.1.0 | 1 | 3 |
+| [falls-history](falls-history/) | 1.1.0 | 1 | 11 |
+| [bc-ar-2020](bc-ar-2020/) | 0.3.0 | 6 | 1144 |
+| [risk-assessment](risk-assessment/) | 1.1.0 | 1 | 27 |
+| [satisfaction-scale](satisfaction-scale/) | 1.1.0 | 3 | 27 |
+| [home-fast](home-fast/) | 1.1.0 | 5 | 63 |
+| [sf36](sf36/) | 1.1.0 | 6 | 204 |
+| [caregiver-sf36](caregiver-sf36/) | 1.1.0 | 6 | 204 |
+| [cesd](cesd/) | 1.1.0 | 2 | 81 |
+
 ## Directory index
 
 Counts refer to the primary configured layout. Multiple appearances, alternative historical layouts, hidden protocol fields and dynamically generated content can make the live control count different.
@@ -32,7 +55,7 @@ Counts refer to the primary configured layout. Multiple appearances, alternative
 | BC-AR | [bc-ar](bc-ar/) | 3 | 844 | `formBCAR` |
 | BC-AR 2007 | [bc-ar-2007](bc-ar-2007/) | 3 | 930 | `formBCAR2007` |
 | BC-AR 2012 | [bc-ar-2012](bc-ar-2012/) | 3 | 959 | `formBCAR2012` |
-| BC-AR 2020 | [bc-ar-2020](bc-ar-2020/) | 5 | 543 | `formBCAR2020` |
+| BC-AR 2020 | [bc-ar-2020](bc-ar-2020/) | 6 | 1144 | `formBCAR2020` |
 | BC Birth Sum 2008 | [bc-birth-sum-2008](bc-birth-sum-2008/) | 1 | 213 | `formBCBirthSumMo2008` |
 | BC-INR | [bc-inr](bc-inr/) | 1 | 157 | `formBCINR` |
 | BC-LabourBirth | [bc-labourbirth](bc-labourbirth/) | 1 | 205 | `formBCBirthSumMo` |

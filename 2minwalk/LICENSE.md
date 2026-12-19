@@ -422,7 +422,12 @@ and carries the following notice.
     Ontario, Canada
 
 Modifications by CARLOS Contributors, 2026. Converted the native assessment
-to a declarative historical display with exit and browser print only.
-The clinical fields retain their original spelling, layout and order.
+to a declarative historical edition with Save, Save and Exit, Exit and
+browser print. Use this wording only for records with verified OSCAR 19
+build 5036 origin. The fields retain their original spelling, layout and
+order. A continued assessment appends a separate row and preserves its
+source. Both editions use the same distance format and completion check
+for the two timed walks. Comments cannot substitute for a timed walk.
+The historical edition keeps the original English prompts and units.
 This edition does not contain Rourke material. Its notice does not change
 the AGPL-3.0-only terms of the separately authored generic renderer and test harness.
