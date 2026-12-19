@@ -33,7 +33,7 @@ Each destination gets one directory. Lab presets remain under their existing lau
 
 ## Test catalogue
 
-The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/feature/native-forms-2026.08/docs/native-forms/qualification-catalog.json) contains 52 workflows from this repository. Review definitions outside the catalogue cannot access clinical records. Keep approved earlier releases in the archive for any records that reference them.
+The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/feature/native-forms-2026.08/docs/native-forms/qualification-catalog.json) contains 56 workflows from this repository. Review definitions outside the catalogue cannot access clinical records. Keep approved earlier releases in the archive for any records that reference them.
 
 - Explicit FHIR R4 item identifiers bind the screen to native storage. The required layout attachment includes the geometry, display data and rules for each release. All current Questionnaires declare semantic versioning and scope each local choice code to one item.
 - CARLOS owns all controllers, calculations and report services. A package cannot install scripts or supply an endpoint or query.
@@ -93,6 +93,10 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [bc-ar](bc-ar/) | 1.2.0 | 3 | 844 |
 | [bc-ar-2007](bc-ar-2007/) | 1.2.0 | 3 | 930 |
 | [bc-ar-2012](bc-ar-2012/) | 1.2.0 | 3 | 959 |
+| [bpmh](bpmh/) | 1.2.0 | 1 | 5 |
+| [vascular-tracker](vascular-tracker/) | 1.2.0 | 1 | 122 |
+| [rh-immune-globulin](rh-immune-globulin/) | 1.2.0 | 3 | 96 |
+| [bc-wcb](bc-wcb/) | 1.2.0 | 1 | 59 |
 
 ## Directory index
 

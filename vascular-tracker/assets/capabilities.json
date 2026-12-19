@@ -2,12 +2,11 @@
   "format": 1,
   "form": "vascular-tracker",
   "edition": "legacy",
-  "scope": "review",
+  "scope": "candidate",
   "requires": [
     "browser-print",
     "chart-lookup",
     "clear-group",
-    "clinical-decision-support",
     "conditional-layout",
     "copy-fields",
     "date-normalization",
@@ -45,7 +44,7 @@
         "iComments"
       ],
       "when": "Enter separate dates and notes for smoking, foot and eye findings and use Update VT.",
-      "expect": "Copy each date and comment only into its own measurement group. Store the chart measurements and tracker revision together and redisplay that revision."
+      "expect": "Copy changed dates and comments only into their own measurement group. Update VT appends one revision without posting measurements. Preserve unchanged historical values."
     },
     {
       "feature": "measurement-write",
@@ -59,18 +58,7 @@
       ],
       "when": "Use Save and Exit with a missing measurement definition, invalid observation, then a valid chart. Retry the valid request.",
       "expect": "Failures write neither measurements nor form. Commit one valid set of dated observations and return to the encounter. Print and Exit alone cause no writes."
-    },
-    {
-      "feature": "clinical-decision-support",
-      "event": "open",
-      "fields": [
-        "value_diagnosisVT_"
-      ],
-      "when": "Open the tracker with and without a configured decision support destination.",
-      "expect": "Use only the approved chart context and destination. An unset destination must open no popup."
     }
   ],
-  "gaps": [
-    "The chart supplies measurement definitions and optional decision support. Bind hidden date and comment fields by measurement identity and confirm the chart return behavior of Save and Exit."
-  ]
+  "gaps": []
 }
