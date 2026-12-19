@@ -72,7 +72,7 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [perimenopausal](perimenopausal/) | 1.2.0 | 1 | 208 |
 | [adfv2](adfv2/) | 1.2.0 | 1 | 62 |
 | [chart-checklist](chart-checklist/) | 1.2.0 | 1 | 325 |
-| [letterhead](letterhead/) | 1.2.0 | 1 | 13 |
+| [letterhead](letterhead/) | 1.2.1 | 1 | 13 |
 
 ## Directory index
 
