@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "id": "cost-questionnaire",
+  "backend": "legacy",
+  "adapter": "rehab-study",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formCostQuestionnaire",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [
+    {
+      "table": "rehabStudy2004",
+      "role": "study-prefill",
+      "patient": "demographic_no",
+      "selectedBy": "lowest-studyID",
+      "history": "stored-studyID"
+    }
+  ],
+  "profiles": {
+    "carlos-on": {
+      "formCostQuestionnaire": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "carlos-bc": {
+      "formCostQuestionnaire": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5036-on": {
+      "formCostQuestionnaire": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-on": {
+      "formCostQuestionnaire": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formCostQuestionnaire": "v3",
+      "rehabStudy2004": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formCostQuestionnaire",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["seenDoctorY", "tinyint(1)", true, "", null, "", null, null],
+        ["seenDoctorN", "tinyint(1)", true, "", null, "", null, null],
+        ["familyPhyVisits", "int(3)", true, "", null, "", null, null],
+        ["specialistVisits", "int(3)", true, "", null, "", null, null],
+        ["otherProviderY", "tinyint(1)", true, "", null, "", null, null],
+        ["otherProviderN", "tinyint(1)", true, "", null, "", null, null],
+        ["visitNurse", "int(3)", true, "", null, "", null, null],
+        ["homeMaker", "int(3)", true, "", null, "", null, null],
+        ["physiotherapist", "int(3)", true, "", null, "", null, null],
+        ["therapist", "int(3)", true, "", null, "", null, null],
+        ["psychologist", "int(3)", true, "", null, "", null, null],
+        ["socialWorker", "int(3)", true, "", null, "", null, null],
+        ["supportGroup", "int(3)", true, "", null, "", null, null],
+        ["mealOnWheels", "int(3)", true, "", null, "", null, null],
+        ["other", "int(3)", true, "", null, "", null, null],
+        ["paidService1", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["paidServiceHour1", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost1", "double", true, "", null, "", null, null],
+        ["paidService2", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["paidServiceHour2", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost2", "double", true, "", null, "", null, null],
+        ["paidService3", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["paidServiceHour3", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost3", "double", true, "", null, "", null, null],
+        ["plannedHospN", "tinyint(1)", true, "", null, "", null, null],
+        ["plannedHospY", "tinyint(1)", true, "", null, "", null, null],
+        ["plannedHospAdmitted", "int(3)", true, "", null, "", null, null],
+        ["plannedHospDays", "int(3)", true, "", null, "", null, null],
+        ["nursingHomeN", "tinyint(1)", true, "", null, "", null, null],
+        ["nursingHomeY", "tinyint(1)", true, "", null, "", null, null],
+        ["nursingHomeDays", "int(3)", true, "", null, "", null, null],
+        ["emergencyN", "tinyint(1)", true, "", null, "", null, null],
+        ["emergencyY", "tinyint(1)", true, "", null, "", null, null],
+        ["emergency911", "int(3)", true, "", null, "", null, null],
+        ["emergency", "int(3)", true, "", null, "", null, null],
+        ["emergencyAmbulance", "int(3)", true, "", null, "", null, null],
+        ["walkinN", "tinyint(1)", true, "", null, "", null, null],
+        ["walkinY", "tinyint(1)", true, "", null, "", null, null],
+        ["walkin", "int(3)", true, "", null, "", null, null],
+        ["itemPurchased1", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["itemCost1", "double", true, "", null, "", null, null],
+        ["itemPurchased2", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["itemCost2", "double", true, "", null, "", null, null],
+        ["itemPurchased3", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["itemCost3", "double", true, "", null, "", null, null],
+        ["employed", "tinyint(1)", true, "", null, "", null, null],
+        ["employedFullTime", "tinyint(1)", true, "", null, "", null, null],
+        ["employedPartTime", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployed", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployedFullTime", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployedPartTime", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployed", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployedAble", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployedUnable", "tinyint(1)", true, "", null, "", null, null],
+        ["disability", "tinyint(1)", true, "", null, "", null, null],
+        ["disabilityShortTerm", "tinyint(1)", true, "", null, "", null, null],
+        ["disabilityLongTerm", "tinyint(1)", true, "", null, "", null, null],
+        ["retired", "tinyint(1)", true, "", null, "", null, null],
+        ["homemakerWithOutPaid", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "rehabStudy2004",
+      "engine": "InnoDB",
+      "columns": [
+        ["studyID", "int(10)", false, "PRI", null, "", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null]
+      ]
+    },
+    "v3": {
+      "name": "formCostQuestionnaire",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["seenDoctorY", "tinyint(1)", true, "", null, "", null, null],
+        ["seenDoctorN", "tinyint(1)", true, "", null, "", null, null],
+        ["familyPhyVisits", "int(3)", true, "", null, "", null, null],
+        ["specialistVisits", "int(3)", true, "", null, "", null, null],
+        ["otherProviderY", "tinyint(1)", true, "", null, "", null, null],
+        ["otherProviderN", "tinyint(1)", true, "", null, "", null, null],
+        ["visitNurse", "int(3)", true, "", null, "", null, null],
+        ["homeMaker", "int(3)", true, "", null, "", null, null],
+        ["physiotherapist", "int(3)", true, "", null, "", null, null],
+        ["therapist", "int(3)", true, "", null, "", null, null],
+        ["psychologist", "int(3)", true, "", null, "", null, null],
+        ["socialWorker", "int(3)", true, "", null, "", null, null],
+        ["supportGroup", "int(3)", true, "", null, "", null, null],
+        ["mealOnWheels", "int(3)", true, "", null, "", null, null],
+        ["other", "int(3)", true, "", null, "", null, null],
+        ["paidService1", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["paidServiceHour1", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost1", "double", true, "", null, "", null, null],
+        ["paidService2", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["paidServiceHour2", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost2", "double", true, "", null, "", null, null],
+        ["paidService3", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["paidServiceHour3", "int(5)", true, "", null, "", null, null],
+        ["paidServiceCost3", "double", true, "", null, "", null, null],
+        ["plannedHospN", "tinyint(1)", true, "", null, "", null, null],
+        ["plannedHospY", "tinyint(1)", true, "", null, "", null, null],
+        ["plannedHospAdmitted", "int(3)", true, "", null, "", null, null],
+        ["plannedHospDays", "int(3)", true, "", null, "", null, null],
+        ["nursingHomeN", "tinyint(1)", true, "", null, "", null, null],
+        ["nursingHomeY", "tinyint(1)", true, "", null, "", null, null],
+        ["nursingHomeDays", "int(3)", true, "", null, "", null, null],
+        ["emergencyN", "tinyint(1)", true, "", null, "", null, null],
+        ["emergencyY", "tinyint(1)", true, "", null, "", null, null],
+        ["emergency911", "int(3)", true, "", null, "", null, null],
+        ["emergency", "int(3)", true, "", null, "", null, null],
+        ["emergencyAmbulance", "int(3)", true, "", null, "", null, null],
+        ["walkinN", "tinyint(1)", true, "", null, "", null, null],
+        ["walkinY", "tinyint(1)", true, "", null, "", null, null],
+        ["walkin", "int(3)", true, "", null, "", null, null],
+        ["itemPurchased1", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["itemCost1", "double", true, "", null, "", null, null],
+        ["itemPurchased2", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["itemCost2", "double", true, "", null, "", null, null],
+        ["itemPurchased3", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["itemCost3", "double", true, "", null, "", null, null],
+        ["employed", "tinyint(1)", true, "", null, "", null, null],
+        ["employedFullTime", "tinyint(1)", true, "", null, "", null, null],
+        ["employedPartTime", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployed", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployedFullTime", "tinyint(1)", true, "", null, "", null, null],
+        ["selfEmployedPartTime", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployed", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployedAble", "tinyint(1)", true, "", null, "", null, null],
+        ["unemployedUnable", "tinyint(1)", true, "", null, "", null, null],
+        ["disability", "tinyint(1)", true, "", null, "", null, null],
+        ["disabilityShortTerm", "tinyint(1)", true, "", null, "", null, null],
+        ["disabilityLongTerm", "tinyint(1)", true, "", null, "", null, null],
+        ["retired", "tinyint(1)", true, "", null, "", null, null],
+        ["homemakerWithOutPaid", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formCostQuestionnaire": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 65,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 7,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formCostQuestionnaire": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 65,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 7,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formCostQuestionnaire": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 65,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 7,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

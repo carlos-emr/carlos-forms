@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "id": "immunallergies",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formImmunAllergy",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formImmunAllergy": "v1"
+    },
+    "carlos-bc": {
+      "formImmunAllergy": "v1"
+    },
+    "oscar19-5036-on": {
+      "formImmunAllergy": "v2"
+    },
+    "oscar19-5040-on": {
+      "formImmunAllergy": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formImmunAllergy": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formImmunAllergy",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", "0", "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["c_surname", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["c_givenName", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["dateAdmin", "date", true, "", null, "", null, null],
+        ["tradeName", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manufacturer", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["lot", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["expiDate", "date", true, "", null, "", null, null],
+        ["doseAdminSC", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminIM", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminml", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminTxtml", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["locLtDel", "tinyint(1)", true, "", null, "", null, null],
+        ["locRtDel", "tinyint(1)", true, "", null, "", null, null],
+        ["locLtDelOUQ", "tinyint(1)", true, "", null, "", null, null],
+        ["locRtDelOUQ", "tinyint(1)", true, "", null, "", null, null],
+        ["locOther", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrStay20", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrExpectLoc", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrFU", "tinyint(1)", true, "", null, "", null, null],
+        ["disChNoComp", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "formImmunAllergy",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", "0", "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["c_surname", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["c_givenName", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["dateAdmin", "date", true, "", null, "", null, null],
+        ["tradeName", "varchar(50)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manufacturer", "varchar(50)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["lot", "varchar(50)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["expiDate", "date", true, "", null, "", null, null],
+        ["doseAdminSC", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminIM", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminml", "tinyint(1)", true, "", null, "", null, null],
+        ["doseAdminTxtml", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["locLtDel", "tinyint(1)", true, "", null, "", null, null],
+        ["locRtDel", "tinyint(1)", true, "", null, "", null, null],
+        ["locLtDelOUQ", "tinyint(1)", true, "", null, "", null, null],
+        ["locRtDelOUQ", "tinyint(1)", true, "", null, "", null, null],
+        ["locOther", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrStay20", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrExpectLoc", "tinyint(1)", true, "", null, "", null, null],
+        ["InstrFU", "tinyint(1)", true, "", null, "", null, null],
+        ["disChNoComp", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formImmunAllergy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 25,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 6,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formImmunAllergy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 25,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 6,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formImmunAllergy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 25,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 6,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

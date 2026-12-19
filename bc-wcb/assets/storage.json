@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "id": "bc-wcb",
+  "backend": "legacy",
+  "adapter": "billing-wcb",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "wcb",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "wcb": null
+    },
+    "carlos-bc": {
+      "wcb": "v1"
+    },
+    "oscar19-5036-on": {
+      "wcb": null
+    },
+    "oscar19-5040-on": {
+      "wcb": null
+    },
+    "oscar19-5040-bc": {
+      "wcb": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "wcb",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["billing_no", "int(10) unsigned", false, "MUL", "0", "", null, null],
+        ["demographic_no", "int(10) unsigned", false, "MUL", "0", "", null, null],
+        ["provider_no", "varchar(6)", false, "MUL", "''", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formCreated", "datetime", false, "", "'0000-00-00 00:00:00'", "", null, null],
+        ["formEdited", "datetime", false, "", "'0000-00-00 00:00:00'", "", null, null],
+        ["w_reporttype", "char(1)", false, "", "''", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["bill_amount", "varchar(10)", true, "", "'0.00'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_fname", "varchar(12)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_lname", "varchar(18)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_mname", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_gender", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_dob", "date", false, "", "'0000-00-00'", "", null, null],
+        ["w_address", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_city", "varchar(20)", false, "", "''", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_postal", "varchar(6)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_area", "char(3)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_phone", "varchar(7)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_phn", "varchar(12)", false, "", "''", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_empname", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_emparea", "char(3)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_empphone", "varchar(7)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_wcbno", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_opaddress", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_opcity", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_rphysician", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_duration", "tinyint(1)", true, "", null, "", null, null],
+        ["w_problem", "varchar(160)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_servicedate", "date", false, "", "'0000-00-00'", "", null, null],
+        ["w_diagnosis", "varchar(120)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_icd9", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_bp", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_side", "char(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_noi", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_work", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_workdate", "date", true, "", null, "", null, null],
+        ["w_clinicinfo", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_capability", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_capreason", "varchar(240)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_estimate", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_rehab", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_rehabtype", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_wcbadvisor", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_ftreatment", "varchar(25)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_estimatedate", "date", true, "", null, "", null, null],
+        ["w_tofollow", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_payeeno", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_pracno", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_doi", "date", false, "", "'0000-00-00'", "", null, null],
+        ["status", "char(1)", false, "", "'O'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_feeitem", "varchar(5)", false, "", "'00000'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_extrafeeitem", "varchar(5)", false, "", "'00000'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["w_servicelocation", "char(1)", true, "", "'O'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formNeeded", "int(1)", true, "", "1", "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "wcb",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["billing_no", "int(10) unsigned", false, "MUL", "0", "", null, null],
+        ["demographic_no", "int(10) unsigned", false, "MUL", "0", "", null, null],
+        ["provider_no", "int(10) unsigned", false, "MUL", "0", "", null, null],
+        ["formCreated", "datetime", false, "", "'2000-01-01 00:00:00'", "", null, null],
+        ["formEdited", "datetime", false, "", "'2000-01-01 00:00:00'", "", null, null],
+        ["w_reporttype", "char(1)", false, "", "''", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["bill_amount", "varchar(10)", true, "", "'0.00'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_fname", "varchar(12)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_lname", "varchar(18)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_mname", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_gender", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_dob", "date", false, "", "'2000-01-01'", "", null, null],
+        ["w_address", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_city", "varchar(20)", false, "", "''", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_postal", "varchar(6)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_area", "char(3)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_phone", "varchar(7)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_phn", "varchar(12)", false, "", "''", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_empname", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_emparea", "char(3)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_empphone", "varchar(7)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_wcbno", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_opaddress", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_opcity", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_rphysician", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_duration", "tinyint(1)", true, "", null, "", null, null],
+        ["w_problem", "varchar(160)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_servicedate", "date", false, "", "'2000-01-01'", "", null, null],
+        ["w_diagnosis", "varchar(120)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_icd9", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_bp", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_side", "char(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_noi", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_work", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_workdate", "date", true, "", null, "", null, null],
+        ["w_clinicinfo", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_capability", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_capreason", "varchar(240)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_estimate", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_rehab", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_rehabtype", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_wcbadvisor", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_ftreatment", "varchar(25)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_estimatedate", "date", true, "", null, "", null, null],
+        ["w_tofollow", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_payeeno", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_pracno", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_doi", "date", false, "", "'2000-01-01'", "", null, null],
+        ["status", "char(1)", false, "", "'O'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_feeitem", "varchar(5)", false, "", "'00000'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_extrafeeitem", "varchar(5)", false, "", "'00000'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["w_servicelocation", "char(1)", true, "", "'O'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["formNeeded", "int(1)", true, "", "1", "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "wcb": {
+          "sourcePresent": false,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "wcb": {
+          "sourcePresent": false,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "wcb": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 54,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 47,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

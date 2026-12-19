@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "home-fast",
+  "backend": "legacy",
+  "adapter": "rehab-study",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formHomeFalls",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [
+    {
+      "table": "rehabStudy2004",
+      "role": "study-prefill",
+      "patient": "demographic_no",
+      "selectedBy": "lowest-studyID",
+      "history": "stored-studyID"
+    }
+  ],
+  "profiles": {
+    "carlos-on": {
+      "formHomeFalls": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "carlos-bc": {
+      "formHomeFalls": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5036-on": {
+      "formHomeFalls": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-on": {
+      "formHomeFalls": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formHomeFalls": "v3",
+      "rehabStudy2004": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formHomeFalls",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["floor1Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor1N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor2Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor2N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor3Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor3N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4NA", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5Y", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5N", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5NA", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6Y", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6N", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6NA", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting7Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting7N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting8Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting8N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom13Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom13N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom14Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom14N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom15Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom15N", "tinyint(1)", true, "", null, "", null, null],
+        ["storage16Y", "tinyint(1)", true, "", null, "", null, null],
+        ["storage16N", "tinyint(1)", true, "", null, "", null, null],
+        ["storage17Y", "tinyint(1)", true, "", null, "", null, null],
+        ["storage17N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway22Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway22N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23NA", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility24Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility24N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25NA", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "rehabStudy2004",
+      "engine": "InnoDB",
+      "columns": [
+        ["studyID", "int(10)", false, "PRI", null, "", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null]
+      ]
+    },
+    "v3": {
+      "name": "formHomeFalls",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["floor1Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor1N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor2Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor2N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor3Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor3N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4Y", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4N", "tinyint(1)", true, "", null, "", null, null],
+        ["floor4NA", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5Y", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5N", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture5NA", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6Y", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6N", "tinyint(1)", true, "", null, "", null, null],
+        ["furniture6NA", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting7Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting7N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting8Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting8N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9Y", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9N", "tinyint(1)", true, "", null, "", null, null],
+        ["lighting9NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom10NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom11NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom12NA", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom13Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom13N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom14Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom14N", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom15Y", "tinyint(1)", true, "", null, "", null, null],
+        ["bathroom15N", "tinyint(1)", true, "", null, "", null, null],
+        ["storage16Y", "tinyint(1)", true, "", null, "", null, null],
+        ["storage16N", "tinyint(1)", true, "", null, "", null, null],
+        ["storage17Y", "tinyint(1)", true, "", null, "", null, null],
+        ["storage17N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway18NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway19NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway20NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21N", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway21NA", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway22Y", "tinyint(1)", true, "", null, "", null, null],
+        ["stairway22N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility23NA", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility24Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility24N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25Y", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25N", "tinyint(1)", true, "", null, "", null, null],
+        ["mobility25NA", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formHomeFalls": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 69,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 1,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formHomeFalls": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 69,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 1,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formHomeFalls": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 69,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 1,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

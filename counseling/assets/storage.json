@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "id": "counseling",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formCounseling",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formCounseling": "v1"
+    },
+    "carlos-bc": {
+      "formCounseling": "v1"
+    },
+    "oscar19-5036-on": {
+      "formCounseling": "v2"
+    },
+    "oscar19-5040-on": {
+      "formCounseling": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formCounseling": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formCounseling",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["doc_name", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["cl_name", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["cl_address1", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["cl_address2", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["cl_phone", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["cl_fax", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["billingreferral_no", "int(10)", true, "", null, "", null, null],
+        ["t_name", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["t_name2", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["t_address1", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["t_address2", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["t_phone", "varchar(16)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["t_fax", "varchar(16)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["p_name", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["p_address1", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["p_address2", "varchar(170)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["p_phone", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["p_birthdate", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["p_healthcard", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["comments", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["consultTime", "date", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "formCounseling",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["doc_name", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["cl_name", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["cl_address1", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["cl_address2", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["cl_phone", "varchar(16)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["cl_fax", "varchar(16)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["billingreferral_no", "int(10)", true, "", null, "", null, null],
+        ["t_name", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["t_name2", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["t_address1", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["t_address2", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["t_phone", "varchar(16)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["t_fax", "varchar(16)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["p_name", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["p_address1", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["p_address2", "varchar(170)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["p_phone", "varchar(16)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["p_birthdate", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["p_healthcard", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["comments", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["consultTime", "date", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formCounseling": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 26,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 19,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formCounseling": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 26,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 19,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formCounseling": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 26,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 19,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,899 @@
+{
+  "schema": 2,
+  "id": "risk-assessment",
+  "edition": "legacy",
+  "locale": "en",
+  "profile": "simple",
+  "license": "LicenseRef-Clinical-Instrument-Review",
+  "title": "Self Administered Questions Used in Self-Report Risk Index",
+  "fields": {
+    "healthEx": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-healthEx"
+    },
+    "healthVG": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-healthEx"
+    },
+    "healthG": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-healthEx"
+    },
+    "healthF": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-healthEx"
+    },
+    "healthP": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-healthEx"
+    },
+    "stayInHospNo": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-stayInHospNo"
+    },
+    "stayInHosp1": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-stayInHospNo"
+    },
+    "stayInHosp2Or3": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-stayInHospNo"
+    },
+    "stayInHospMore3": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-stayInHospNo"
+    },
+    "visitPhyNo": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-visitPhyNo"
+    },
+    "visitPhy1": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-visitPhyNo"
+    },
+    "visitPhy2Or3": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-visitPhyNo"
+    },
+    "visitPhyMore3": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-visitPhyNo"
+    },
+    "diabetesY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-diabetesY"
+    },
+    "diabetesN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-diabetesY"
+    },
+    "heartDiseaseY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-heartDiseaseY"
+    },
+    "heartDiseaseN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-heartDiseaseY"
+    },
+    "anginaPectorisY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-anginaPectorisY"
+    },
+    "anginaPectorisN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-anginaPectorisY"
+    },
+    "myocardialInfarctionY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-myocardialInfarctionY"
+    },
+    "myocardialInfarctionN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-myocardialInfarctionY"
+    },
+    "anyHeartAttackY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-anyHeartAttackY"
+    },
+    "anyHeartAttackN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-anyHeartAttackY"
+    },
+    "sex": {
+      "type": "text",
+      "page": 1,
+      "size": 10,
+      "maxlength": 1,
+      "readOnly": true
+    },
+    "relativeTakeCareY": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-relativeTakeCareY"
+    },
+    "relativeTakeCareN": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-relativeTakeCareY"
+    },
+    "dob": {
+      "type": "text",
+      "page": 1,
+      "size": 10,
+      "readOnly": true
+    }
+  },
+  "actions": [
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
+  ],
+  "pages": [
+    {
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "block",
+          "styles": [
+            "assessment"
+          ],
+          "items": [
+            {
+              "kind": "grid",
+              "percent": 100,
+              "items": [
+                {
+                  "kind": "row",
+                  "styles": [
+                    "heading"
+                  ],
+                  "items": [
+                    {
+                      "kind": "heading",
+                      "align": "left",
+                      "items": [
+                        {
+                          "kind": "span",
+                          "items": [
+                            "Self-Administered Questionnaire"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "grid",
+              "items": [
+                {
+                  "kind": "row",
+                  "items": [
+                    {
+                      "kind": "cell",
+                      "items": [
+                        {
+                          "kind": "grid",
+                          "percent": 100,
+                          "items": [
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "items": [
+                                    "1."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "In general, would you say your health is"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "healthEx"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Excellent"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "healthVG"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Very good"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "healthG"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Good"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "healthF"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Fair"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "healthP"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Poor"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "items": [
+                                    "2."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "How many times in the last month have you stayed in the hospital? "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "stayInHospNo"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Not at all"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "stayInHosp1"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "One time"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "stayInHosp2Or3"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Two or three times"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "stayInHospMore3"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "More than three times"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "items": [
+                                    "3."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "How many times in the last month have you visited a physician? "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "visitPhyNo"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Not at all"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "visitPhy1"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "One time"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "visitPhy2Or3"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Two or three times"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "visitPhyMore3"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "More than three times"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "items": [
+                                    "4."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Do you have diabetes?"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "diabetesY"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Yes"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "diabetesN"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "No"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "items": [
+                                    "5."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Have you ever been told you have any of the following heart problems?"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "colspan": 2,
+                                  "items": [
+                                    {
+                                      "kind": "grid",
+                                      "items": [
+                                        {
+                                          "kind": "row",
+                                          "items": [
+                                            {
+                                              "kind": "cell",
+                                              "percent": 30,
+                                              "items": [
+                                                "Coronary heart disease"
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "percent": 20,
+                                              "items": [
+                                                "Angina pectoris"
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "percent": 25,
+                                              "items": [
+                                                "Myocardial infarction"
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "percent": 25,
+                                              "items": [
+                                                "Any other heart attack"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "row",
+                                          "items": [
+                                            {
+                                              "kind": "cell",
+                                              "align": "left",
+                                              "items": [
+                                                {
+                                                  "kind": "field",
+                                                  "key": "heartDiseaseY"
+                                                },
+                                                " Yes ",
+                                                {
+                                                  "kind": "break"
+                                                },
+                                                {
+                                                  "kind": "field",
+                                                  "key": "heartDiseaseN"
+                                                },
+                                                " No "
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "align": "left",
+                                              "items": [
+                                                {
+                                                  "kind": "field",
+                                                  "key": "anginaPectorisY"
+                                                },
+                                                " Yes",
+                                                {
+                                                  "kind": "break"
+                                                },
+                                                {
+                                                  "kind": "field",
+                                                  "key": "anginaPectorisN"
+                                                },
+                                                " No "
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "align": "left",
+                                              "items": [
+                                                {
+                                                  "kind": "field",
+                                                  "key": "myocardialInfarctionY"
+                                                },
+                                                " Yes",
+                                                {
+                                                  "kind": "break"
+                                                },
+                                                {
+                                                  "kind": "field",
+                                                  "key": "myocardialInfarctionN"
+                                                },
+                                                " No "
+                                              ]
+                                            },
+                                            {
+                                              "kind": "cell",
+                                              "align": "left",
+                                              "items": [
+                                                {
+                                                  "kind": "field",
+                                                  "key": "anyHeartAttackY"
+                                                },
+                                                " Yes",
+                                                {
+                                                  "kind": "break"
+                                                },
+                                                {
+                                                  "kind": "field",
+                                                  "key": "anyHeartAttackN"
+                                                },
+                                                " No "
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "styles": [
+                                    "top"
+                                  ],
+                                  "items": [
+                                    "6."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Sex: ",
+                                    {
+                                      "kind": "field",
+                                      "key": "sex"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5
+                                },
+                                {
+                                  "kind": "cell"
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "styles": [
+                                    "top"
+                                  ],
+                                  "items": [
+                                    "7."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Does a relative take care of you? "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "relativeTakeCareY"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Yes"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "relativeTakeCareN"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "No"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "styles": [
+                                    "top"
+                                  ],
+                                  "items": [
+                                    "8."
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "items": [
+                                    "Date of birth: ",
+                                    {
+                                      "kind": "field",
+                                      "key": "dob"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "minimumChecks": 9,
+        "minimumTexts": 0
+      }
+    }
+  ]
+}

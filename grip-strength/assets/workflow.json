@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "form": "grip-strength",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [],
+  "pages": [
+    "Page 1"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": false,
+  "ranges": [],
+  "calculations": [
+    {
+      "output": "domAvg",
+      "operation": "mean",
+      "inputs": [
+        "dom1",
+        "dom2",
+        "dom3"
+      ],
+      "trigger": "change"
+    },
+    {
+      "output": "nonDomAvg",
+      "operation": "mean",
+      "inputs": [
+        "nonDom1",
+        "nonDom2",
+        "nonDom3"
+      ],
+      "trigger": "change"
+    }
+  ],
+  "corrections": [],
+  "pendingHostCapabilities": [
+    "calculation",
+    "action-specific-completion",
+    "average-precision"
+  ]
+}

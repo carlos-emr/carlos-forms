@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "id": "bc-ar-2020",
+  "backend": "legacy",
+  "adapter": "page-value-service",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formBCAR2020",
+    "primaryKey": "id",
+    "patient": "demographic_no"
+  },
+  "related": [
+    {
+      "table": "formBCAR2020Data",
+      "role": "short-values",
+      "ownerKey": "form_id",
+      "coordinates": [
+        "page_no",
+        "field"
+      ],
+      "value": "val"
+    },
+    {
+      "table": "formBCAR2020Text",
+      "role": "long-values",
+      "ownerKey": "form_id",
+      "coordinates": [
+        "page_no",
+        "field"
+      ],
+      "value": "val"
+    }
+  ],
+  "profiles": {
+    "carlos-on": {
+      "formBCAR2020": null,
+      "formBCAR2020Data": null,
+      "formBCAR2020Text": null
+    },
+    "carlos-bc": {
+      "formBCAR2020": "v1",
+      "formBCAR2020Data": "v2",
+      "formBCAR2020Text": "v3"
+    },
+    "oscar19-5036-on": {
+      "formBCAR2020": "v4",
+      "formBCAR2020Data": "v5",
+      "formBCAR2020Text": "v6"
+    },
+    "oscar19-5040-on": {
+      "formBCAR2020": "v4",
+      "formBCAR2020Data": "v5",
+      "formBCAR2020Text": "v6"
+    },
+    "oscar19-5040-bc": {
+      "formBCAR2020": "v4",
+      "formBCAR2020Data": "v5",
+      "formBCAR2020Text": "v6"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formBCAR2020",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    },
+    "v2": {
+      "name": "formBCAR2020Data",
+      "engine": "InnoDB",
+      "columns": [
+        ["form_id", "int(10)", false, "PRI", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["page_no", "int(1)", false, "PRI", null, "", null, null],
+        ["field", "varchar(255)", false, "PRI", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["val", "varchar(255)", false, "", "''", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["field_edited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    },
+    "v3": {
+      "name": "formBCAR2020Text",
+      "engine": "InnoDB",
+      "columns": [
+        ["form_id", "int(10)", false, "PRI", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["page_no", "int(1)", false, "PRI", null, "", null, null],
+        ["field", "varchar(255)", false, "PRI", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["val", "text", false, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["field_edited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    },
+    "v4": {
+      "name": "formBCAR2020",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    },
+    "v5": {
+      "name": "formBCAR2020Data",
+      "engine": "InnoDB",
+      "columns": [
+        ["form_id", "int(10)", false, "MUL", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["page_no", "int(1)", false, "", null, "", null, null],
+        ["field", "varchar(255)", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["val", "varchar(255)", false, "", "''", "", "utf8mb3", "utf8mb3_general_ci"],
+        ["field_edited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    },
+    "v6": {
+      "name": "formBCAR2020Text",
+      "engine": "InnoDB",
+      "columns": [
+        ["form_id", "int(10)", false, "MUL", null, "", null, null],
+        ["provider_no", "varchar(6)", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["page_no", "int(1)", false, "", null, "", null, null],
+        ["field", "varchar(255)", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["val", "text", false, "", null, "", "utf8mb3", "utf8mb3_general_ci"],
+        ["field_edited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formBCAR2020": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        },
+        "formBCAR2020Data": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        },
+        "formBCAR2020Text": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formBCAR2020": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        },
+        "formBCAR2020Data": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        },
+        "formBCAR2020Text": {
+          "sourcePresent": true,
+          "targetPresent": false,
+          "importClass": "unmapped"
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formBCAR2020": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "unmapped",
+          "sharedColumns": 5,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 1,
+          "smallerTextCapacity": []
+        },
+        "formBCAR2020Data": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "unmapped",
+          "sharedColumns": 6,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 5,
+          "smallerTextCapacity": []
+        },
+        "formBCAR2020Text": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "unmapped",
+          "sharedColumns": 6,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 5,
+          "smallerTextCapacity": []
+        }
+      }
+    }
+  }
+}

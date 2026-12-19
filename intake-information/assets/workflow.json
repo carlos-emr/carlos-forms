@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "form": "intake-information",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [
+    "birthDate",
+    "sex",
+    "phone"
+  ],
+  "pages": [
+    "Page 1",
+    "Page 2",
+    "Page 3",
+    "Page 4",
+    "Page 5"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": true,
+  "ranges": [
+    {
+      "minimum": 0,
+      "maximum": 5,
+      "fields": [
+        "nbpplInHousehold"
+      ],
+      "confirmation": "Are you sure that there are more than 5 people living in your household?"
+    },
+    {
+      "minimum": 0,
+      "maximum": 50,
+      "fields": [
+        "ActPaidWk",
+        "ActUnpaidWk",
+        "ActVolunteering",
+        "ActCaregiving"
+      ],
+      "confirmation": "Are you sure that you work more than 50 hours for any of the listed activity?"
+    }
+  ],
+  "calculations": [],
+  "corrections": [
+    "Use seven possible question groups plus one separate health text on the third page."
+  ],
+  "pendingHostCapabilities": [
+    "range-validation",
+    "native-navigation",
+    "action-specific-completion",
+    "immutable-demographic-copy"
+  ]
+}

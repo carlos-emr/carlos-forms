@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "id": "mental-health-form1",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formMentalHealthForm1",
+    "primaryKey": "id",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formMentalHealthForm1": "v1"
+    },
+    "carlos-bc": {
+      "formMentalHealthForm1": "v1"
+    },
+    "oscar19-5036-on": {
+      "formMentalHealthForm1": "v2"
+    },
+    "oscar19-5040-on": {
+      "formMentalHealthForm1": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formMentalHealthForm1": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formMentalHealthForm1",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "bigint(11)", false, "", "0", "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["physicianName", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["physicianAddress", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["telephoneNumber", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["faxNumber", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["onDate", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["clientName", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["clientAddress", "varchar(250)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["threatened", "tinyint(1)", true, "", "0", "", null, null],
+        ["attempted", "tinyint(1)", true, "", "0", "", null, null],
+        ["behaved", "tinyint(1)", true, "", "0", "", null, null],
+        ["caused", "tinyint(1)", true, "", "0", "", null, null],
+        ["shown", "tinyint(1)", true, "", "0", "", null, null],
+        ["observation", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["facts", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["harmHimself", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthers", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairment", "tinyint(1)", true, "", "0", "", null, null],
+        ["observation2", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["facts2", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["harmHimselfB", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthersB", "tinyint(1)", true, "", "0", "", null, null],
+        ["deteriorationB", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairmentB", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmHimselfB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthersB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["deteriorationB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairmentB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["observationB", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["factsB", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["todayDate", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["todayTime", "varchar(8)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["signature", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["datetimeOfDetention", "varchar(50)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["signature1", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["datetimeOfDelivered", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["signature2", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"]
+      ]
+    },
+    "v2": {
+      "name": "formMentalHealthForm1",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "bigint(11)", false, "", "0", "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["physicianName", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["physicianAddress", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["telephoneNumber", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["faxNumber", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["onDate", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["clientName", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["clientAddress", "varchar(250)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["threatened", "tinyint(1)", true, "", "0", "", null, null],
+        ["attempted", "tinyint(1)", true, "", "0", "", null, null],
+        ["behaved", "tinyint(1)", true, "", "0", "", null, null],
+        ["caused", "tinyint(1)", true, "", "0", "", null, null],
+        ["shown", "tinyint(1)", true, "", "0", "", null, null],
+        ["observation", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["facts", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["harmHimself", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthers", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairment", "tinyint(1)", true, "", "0", "", null, null],
+        ["observation2", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["facts2", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["harmHimselfB", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthersB", "tinyint(1)", true, "", "0", "", null, null],
+        ["deteriorationB", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairmentB", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmHimselfB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["harmOthersB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["deteriorationB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["impairmentB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["observationB", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["factsB", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["todayDate", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["todayTime", "varchar(8)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["signature", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["datetimeOfDetention", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["signature1", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["datetimeOfDelivered", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["signature2", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMentalHealthForm1": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 40,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 20,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMentalHealthForm1": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 40,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 20,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formMentalHealthForm1": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 40,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 20,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

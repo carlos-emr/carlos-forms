@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "mental-health-form42",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formMentalHealthForm42",
+    "primaryKey": "id",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formMentalHealthForm42": "v1"
+    },
+    "carlos-bc": {
+      "formMentalHealthForm42": "v1"
+    },
+    "oscar19-5036-on": {
+      "formMentalHealthForm42": "v2"
+    },
+    "oscar19-5040-on": {
+      "formMentalHealthForm42": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formMentalHealthForm42": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formMentalHealthForm42",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "bigint(11)", false, "", "0", "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["name", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["homeAddress", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["physician", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["dateOfExamination", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["chkThreatenedA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkBehavedA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkCompetenceA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkDeteriorationB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkDeteriorationB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["dateOfSign", "varchar(10)", true, "", "'0'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["signPhysician", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["name2", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["homeAddress2", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["nameOfMinisterHealth", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["chkHarmYourself2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnother2", "tinyint(1)", true, "", "0", "", null, null],
+        ["dateOfOrder", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["dateOfSign2", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["signPhysician2", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"]
+      ]
+    },
+    "v2": {
+      "name": "formMentalHealthForm42",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "bigint(11)", false, "", "0", "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["name", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["homeAddress", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["physician", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["dateOfExamination", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["chkThreatenedA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkBehavedA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkCompetenceA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentA", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkDeteriorationB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentB", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmYourselfB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnotherB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkDeteriorationB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkImpairmentB2", "tinyint(1)", true, "", "0", "", null, null],
+        ["dateOfSign", "varchar(10)", true, "", "'0'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["signPhysician", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["name2", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["homeAddress2", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["nameOfMinisterHealth", "varchar(255)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["chkHarmYourself2", "tinyint(1)", true, "", "0", "", null, null],
+        ["chkHarmAnother2", "tinyint(1)", true, "", "0", "", null, null],
+        ["dateOfOrder", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["dateOfSign2", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["signPhysician2", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMentalHealthForm42": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 32,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 12,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMentalHealthForm42": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 32,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 12,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formMentalHealthForm42": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 32,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 12,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

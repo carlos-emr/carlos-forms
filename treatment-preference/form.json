@@ -1,0 +1,185 @@
+{
+  "schema": 2,
+  "id": "treatment-preference",
+  "edition": "legacy",
+  "locale": "en",
+  "profile": "simple",
+  "license": "LicenseRef-Clinical-Instrument-Review",
+  "title": "Treatment Preference",
+  "fields": {
+    "treatmentGr": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-treatmentGr"
+    },
+    "controlGr": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-treatmentGr"
+    },
+    "eitherGr": {
+      "type": "checkbox",
+      "page": 1,
+      "group": "choice-treatmentGr"
+    }
+  },
+  "actions": [
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
+  ],
+  "pages": [
+    {
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "block",
+          "styles": [
+            "assessment"
+          ],
+          "items": [
+            {
+              "kind": "grid",
+              "percent": 100,
+              "items": [
+                {
+                  "kind": "row",
+                  "items": [
+                    {
+                      "kind": "heading",
+                      "styles": [
+                        "subject"
+                      ],
+                      "items": [
+                        "Treatment Preference"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "grid",
+              "percent": 100,
+              "items": [
+                {
+                  "kind": "row",
+                  "items": [
+                    {
+                      "kind": "cell",
+                      "colspan": 2,
+                      "styles": [
+                        "top"
+                      ],
+                      "items": [
+                        {
+                          "kind": "grid",
+                          "percent": 100,
+                          "items": [
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5,
+                                  "styles": [
+                                    "top"
+                                  ]
+                                },
+                                {
+                                  "kind": "cell",
+                                  "styles": [
+                                    "top"
+                                  ],
+                                  "items": [
+                                    "You will be randomly assigned to a treatment group or a control group. ",
+                                    {
+                                      "kind": "break"
+                                    },
+                                    " We are interested in your preference which will in no way influence which group you are ultimately assigned by chance "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row"
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5
+                                },
+                                {
+                                  "kind": "cell",
+                                  "percent": 95,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "treatmentGr"
+                                    },
+                                    " I would prefer to be assigned to the treatment group "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5
+                                },
+                                {
+                                  "kind": "cell",
+                                  "percent": 95,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "controlGr"
+                                    },
+                                    " I would prefer to be assigned to the control group "
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "row",
+                              "items": [
+                                {
+                                  "kind": "cell",
+                                  "align": "right",
+                                  "percent": 5
+                                },
+                                {
+                                  "kind": "cell",
+                                  "percent": 95,
+                                  "items": [
+                                    {
+                                      "kind": "field",
+                                      "key": "eitherGr"
+                                    },
+                                    " I have no preference for either group "
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

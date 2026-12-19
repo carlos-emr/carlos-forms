@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "mmse",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formMMSE",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formMMSE": "v1"
+    },
+    "carlos-bc": {
+      "formMMSE": "v1"
+    },
+    "oscar19-5036-on": {
+      "formMMSE": "v2"
+    },
+    "oscar19-5040-on": {
+      "formMMSE": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formMMSE": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formMMSE",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", true, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["pName", "varchar(102)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["age", "varchar(32)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["sex", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formDate", "date", true, "", null, "", null, null],
+        ["diagnosis", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["meds", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["o_date", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["o_place", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["r_objects", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["a_serial", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["re_name", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_name", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_repeat", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_follow", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_read", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_write", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["l_copy", "char(1)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["total", "char(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["lc_alert", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_drowsy", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_stupor", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_coma", "tinyint(1)", true, "", null, "", null, null],
+        ["i_dementia", "tinyint(1)", true, "", null, "", null, null],
+        ["i_depression", "tinyint(1)", true, "", null, "", null, null],
+        ["i_normal", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "formMMSE",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", true, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["pName", "varchar(50)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["age", "char(3)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["sex", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["formDate", "date", true, "", null, "", null, null],
+        ["diagnosis", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["meds", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["o_date", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["o_place", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["r_objects", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["a_serial", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["re_name", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_name", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_repeat", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_follow", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_read", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_write", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["l_copy", "char(1)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["total", "char(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["lc_alert", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_drowsy", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_stupor", "tinyint(1)", true, "", null, "", null, null],
+        ["lc_coma", "tinyint(1)", true, "", null, "", null, null],
+        ["i_dementia", "tinyint(1)", true, "", null, "", null, null],
+        ["i_depression", "tinyint(1)", true, "", null, "", null, null],
+        ["i_normal", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMMSE": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 30,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 17,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formMMSE": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 30,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 17,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formMMSE": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 30,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 17,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

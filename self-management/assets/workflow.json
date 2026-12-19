@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "form": "self-management",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [
+    "birthDate",
+    "sex",
+    "phone"
+  ],
+  "pages": [
+    "Page 1",
+    "Page 2",
+    "Page 3",
+    "Page 4",
+    "Page 5",
+    "Page 6"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": true,
+  "ranges": [
+    {
+      "minimum": 0,
+      "maximum": 4,
+      "fields": [
+        "ex1",
+        "ex2",
+        "ex3",
+        "ex4",
+        "ex5",
+        "ex6"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 180,
+      "fields": [
+        "exTime1"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 900,
+      "fields": [
+        "exTime2To6"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 5,
+      "fields": [
+        "cog1",
+        "cog2",
+        "cog3",
+        "cog4",
+        "cog5",
+        "cog6",
+        "communicate1",
+        "communicate2",
+        "communicate3"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "output": "exTime1",
+      "operation": "mappedSum",
+      "inputs": [
+        "ex1"
+      ],
+      "trigger": "change",
+      "values": [
+        0,
+        15,
+        45,
+        120,
+        180
+      ]
+    },
+    {
+      "output": "exTime2To6",
+      "operation": "mappedSum",
+      "inputs": [
+        "ex2",
+        "ex3",
+        "ex4",
+        "ex5",
+        "ex6"
+      ],
+      "trigger": "change",
+      "values": [
+        0,
+        15,
+        45,
+        120,
+        180
+      ]
+    },
+    {
+      "output": "cogScore",
+      "operation": "mean",
+      "inputs": [
+        "cog1",
+        "cog2",
+        "cog3",
+        "cog4",
+        "cog5",
+        "cog6"
+      ],
+      "trigger": "change",
+      "divisor": 6,
+      "digits": 2,
+      "maximumMissing": 2,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "mentalStressScore",
+      "operation": "bands",
+      "inputs": [
+        "mentalStressTimes"
+      ],
+      "trigger": "change",
+      "minimums": [
+        0,
+        1,
+        8
+      ],
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "output": "tangibleHelpScore",
+      "operation": "countChecked",
+      "inputs": [
+        "tangibleHelpHouseY",
+        "tangibleHelpYardY",
+        "tangibleHelpHomeY",
+        "tangibleHelpMealY",
+        "tangibleHelpHygieneY",
+        "tangibleHelpErrandsY",
+        "tangibleHelpTransportY"
+      ],
+      "trigger": "change"
+    },
+    {
+      "output": "emotionalSupportScore",
+      "operation": "countChecked",
+      "inputs": [
+        "emotionalSupportY"
+      ],
+      "trigger": "click"
+    },
+    {
+      "output": "healthEducationScore",
+      "operation": "bands",
+      "inputs": [
+        "healthEducationHours"
+      ],
+      "trigger": "change",
+      "whenChecked": "healthEducationY",
+      "minimums": [
+        0,
+        1,
+        6,
+        11
+      ],
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "otherwise": 1
+    },
+    {
+      "output": "exercisePrgmScore",
+      "operation": "bands",
+      "inputs": [
+        "exercisePrgmHours"
+      ],
+      "trigger": "change",
+      "whenChecked": "exercisePrgmY",
+      "minimums": [
+        0,
+        1,
+        19,
+        48
+      ],
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "otherwise": 1
+    },
+    {
+      "output": "communicateScore",
+      "operation": "mean",
+      "inputs": [
+        "communicate1",
+        "communicate2",
+        "communicate3"
+      ],
+      "trigger": "change",
+      "divisor": 3,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    }
+  ],
+  "corrections": [],
+  "pendingHostCapabilities": [
+    "calculation",
+    "range-validation",
+    "native-navigation",
+    "action-specific-completion",
+    "missing-score-marker-capacity"
+  ]
+}

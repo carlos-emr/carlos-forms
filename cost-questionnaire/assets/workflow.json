@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "form": "cost-questionnaire",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [
+    "birthDate",
+    "sex",
+    "phone"
+  ],
+  "pages": [
+    "Page 1",
+    "Page 2",
+    "Page 3"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": true,
+  "ranges": [
+    {
+      "minimum": 0,
+      "maximum": 9999,
+      "fields": [
+        "paidServiceCost1",
+        "paidServiceCost2",
+        "paidServiceCost3"
+      ],
+      "trigger": "forward"
+    }
+  ],
+  "calculations": [
+    {
+      "output": "paidServiceCost1",
+      "operation": "round",
+      "inputs": [
+        "paidServiceCost1"
+      ],
+      "trigger": "change",
+      "digits": 0
+    },
+    {
+      "output": "paidServiceCost2",
+      "operation": "round",
+      "inputs": [
+        "paidServiceCost2"
+      ],
+      "trigger": "change",
+      "digits": 0
+    },
+    {
+      "output": "paidServiceCost3",
+      "operation": "round",
+      "inputs": [
+        "paidServiceCost3"
+      ],
+      "trigger": "change",
+      "digits": 0
+    }
+  ],
+  "corrections": [
+    "Count both planned hospital alternatives on final review as on forward navigation."
+  ],
+  "pendingHostCapabilities": [
+    "calculation",
+    "range-validation",
+    "native-navigation",
+    "action-specific-completion"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "id": "alpha",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formAlpha",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formAlpha": "v1"
+    },
+    "carlos-bc": {
+      "formAlpha": "v1"
+    },
+    "oscar19-5036-on": {
+      "formAlpha": "v2"
+    },
+    "oscar19-5040-on": {
+      "formAlpha": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formAlpha": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formAlpha",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", "0", "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["pName", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["socialSupport", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["lifeEvents", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["coupleRelationship", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["prenatalCare", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["prenatalEducation", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["feelingsRePregnancy", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["relationshipParents", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["selfEsteem", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["psychHistory", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["depression", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["alcoholDrugAbuse", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["abuse", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["womanAbuse", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["childAbuse", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["childDiscipline", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["provCounselling", "tinyint(1)", true, "", null, "", null, null],
+        ["homecare", "tinyint(1)", true, "", null, "", null, null],
+        ["assaultedWomen", "tinyint(1)", true, "", null, "", null, null],
+        ["addAppts", "tinyint(1)", true, "", null, "", null, null],
+        ["parentingClasses", "tinyint(1)", true, "", null, "", null, null],
+        ["legalAdvice", "tinyint(1)", true, "", null, "", null, null],
+        ["postpartumAppts", "tinyint(1)", true, "", null, "", null, null],
+        ["addictPrograms", "tinyint(1)", true, "", null, "", null, null],
+        ["cas", "tinyint(1)", true, "", null, "", null, null],
+        ["babyVisits", "tinyint(1)", true, "", null, "", null, null],
+        ["quitSmoking", "tinyint(1)", true, "", null, "", null, null],
+        ["other1", "tinyint(1)", true, "", null, "", null, null],
+        ["other1Name", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["publicHealth", "tinyint(1)", true, "", null, "", null, null],
+        ["socialWorker", "tinyint(1)", true, "", null, "", null, null],
+        ["other2", "tinyint(1)", true, "", null, "", null, null],
+        ["other2Name", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["prenatalEdu", "tinyint(1)", true, "", null, "", null, null],
+        ["psych", "tinyint(1)", true, "", null, "", null, null],
+        ["other3", "tinyint(1)", true, "", null, "", null, null],
+        ["other3Name", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["nutritionist", "tinyint(1)", true, "", null, "", null, null],
+        ["therapist", "tinyint(1)", true, "", null, "", null, null],
+        ["other4", "tinyint(1)", true, "", null, "", null, null],
+        ["other4Name", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["resources", "tinyint(1)", true, "", null, "", null, null],
+        ["comments", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"]
+      ]
+    },
+    "v2": {
+      "name": "formAlpha",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", "0", "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["pName", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["socialSupport", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["lifeEvents", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["coupleRelationship", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["prenatalCare", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["prenatalEducation", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["feelingsRePregnancy", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["relationshipParents", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["selfEsteem", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["psychHistory", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["depression", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["alcoholDrugAbuse", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["abuse", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["womanAbuse", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["childAbuse", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["childDiscipline", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["provCounselling", "tinyint(1)", true, "", null, "", null, null],
+        ["homecare", "tinyint(1)", true, "", null, "", null, null],
+        ["assaultedWomen", "tinyint(1)", true, "", null, "", null, null],
+        ["addAppts", "tinyint(1)", true, "", null, "", null, null],
+        ["parentingClasses", "tinyint(1)", true, "", null, "", null, null],
+        ["legalAdvice", "tinyint(1)", true, "", null, "", null, null],
+        ["postpartumAppts", "tinyint(1)", true, "", null, "", null, null],
+        ["addictPrograms", "tinyint(1)", true, "", null, "", null, null],
+        ["cas", "tinyint(1)", true, "", null, "", null, null],
+        ["babyVisits", "tinyint(1)", true, "", null, "", null, null],
+        ["quitSmoking", "tinyint(1)", true, "", null, "", null, null],
+        ["other1", "tinyint(1)", true, "", null, "", null, null],
+        ["other1Name", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["publicHealth", "tinyint(1)", true, "", null, "", null, null],
+        ["socialWorker", "tinyint(1)", true, "", null, "", null, null],
+        ["other2", "tinyint(1)", true, "", null, "", null, null],
+        ["other2Name", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["prenatalEdu", "tinyint(1)", true, "", null, "", null, null],
+        ["psych", "tinyint(1)", true, "", null, "", null, null],
+        ["other3", "tinyint(1)", true, "", null, "", null, null],
+        ["other3Name", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["nutritionist", "tinyint(1)", true, "", null, "", null, null],
+        ["therapist", "tinyint(1)", true, "", null, "", null, null],
+        ["other4", "tinyint(1)", true, "", null, "", null, null],
+        ["other4Name", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["resources", "tinyint(1)", true, "", null, "", null, null],
+        ["comments", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formAlpha": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 48,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 21,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formAlpha": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 48,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 21,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formAlpha": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 48,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 21,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

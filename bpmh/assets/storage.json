@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "bpmh",
+  "backend": "legacy",
+  "adapter": "medication-history",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formBPMH",
+    "primaryKey": "id",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formBPMH": "v1"
+    },
+    "carlos-bc": {
+      "formBPMH": "v1"
+    },
+    "oscar19-5036-on": {
+      "formBPMH": null
+    },
+    "oscar19-5040-on": {
+      "formBPMH": null
+    },
+    "oscar19-5040-bc": {
+      "formBPMH": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formBPMH",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", false, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "date", true, "", null, "", null, null],
+        ["familyDrName", "varchar(55)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["familyDrPhone", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["familyDrFax", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["note", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["allergies", "blob", true, "", null, "", null, null],
+        ["drugs", "mediumblob", true, "", null, "", null, null],
+        ["otc_reviewed", "tinyint(1)", true, "", null, "", null, null]
+      ]
+    },
+    "v2": {
+      "name": "formBPMH",
+      "engine": "InnoDB",
+      "columns": [
+        ["id", "int(11)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", false, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "date", true, "", null, "", null, null],
+        ["familyDrName", "varchar(55)", true, "", null, "", "utf8mb4", "utf8mb4_uca1400_ai_ci"],
+        ["familyDrPhone", "varchar(15)", true, "", null, "", "utf8mb4", "utf8mb4_uca1400_ai_ci"],
+        ["familyDrFax", "varchar(15)", true, "", null, "", "utf8mb4", "utf8mb4_uca1400_ai_ci"],
+        ["note", "varchar(255)", true, "", null, "", "utf8mb4", "utf8mb4_uca1400_ai_ci"],
+        ["allergies", "blob", true, "", null, "", null, null],
+        ["drugs", "blob", true, "", null, "", null, null]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formBPMH": {
+          "sourcePresent": false,
+          "targetPresent": true,
+          "importClass": "copy",
+          "held": [
+            "otc_reviewed"
+          ]
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formBPMH": {
+          "sourcePresent": false,
+          "targetPresent": true,
+          "importClass": "copy",
+          "held": [
+            "otc_reviewed"
+          ]
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formBPMH": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "held": [
+            "otc_reviewed"
+          ],
+          "sharedColumns": 11,
+          "sourceOnly": [],
+          "targetOnly": [
+            "otc_reviewed"
+          ],
+          "changedMetadata": 5,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

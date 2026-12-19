@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "id": "lab-req",
+  "backend": "legacy",
+  "adapter": "native-row",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formLabReq",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [],
+  "profiles": {
+    "carlos-on": {
+      "formLabReq": "v1"
+    },
+    "carlos-bc": {
+      "formLabReq": "v1"
+    },
+    "oscar19-5036-on": {
+      "formLabReq": "v2"
+    },
+    "oscar19-5040-on": {
+      "formLabReq": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formLabReq": null
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formLabReq",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", true, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["provName", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["reqProvName", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["clinicAddress", "varchar(30)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["clinicCity", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["clinicPC", "varchar(7)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["practitionerNo", "varchar(14)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["ohip", "tinyint(1)", true, "", null, "", null, null],
+        ["thirdParty", "tinyint(1)", true, "", null, "", null, null],
+        ["wcb", "tinyint(1)", true, "", null, "", null, null],
+        ["aci", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["healthNumber", "varchar(10)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["version", "char(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["birthDate", "date", true, "", null, "", null, null],
+        ["paymentProgram", "varchar(4)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["province", "varchar(15)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["orn", "varchar(12)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["phoneNumber", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["patientName", "varchar(40)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["sex", "varchar(6)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["patientAddress", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["patientCity", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["patientPC", "varchar(7)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["b_glucose", "tinyint(1)", true, "", null, "", null, null],
+        ["b_creatine", "tinyint(1)", true, "", null, "", null, null],
+        ["b_uricAcid", "tinyint(1)", true, "", null, "", null, null],
+        ["b_sodium", "tinyint(1)", true, "", null, "", null, null],
+        ["b_potassium", "tinyint(1)", true, "", null, "", null, null],
+        ["b_chloride", "tinyint(1)", true, "", null, "", null, null],
+        ["b_ast", "tinyint(1)", true, "", null, "", null, null],
+        ["b_alkPhosphate", "tinyint(1)", true, "", null, "", null, null],
+        ["b_bilirubin", "tinyint(1)", true, "", null, "", null, null],
+        ["b_cholesterol", "tinyint(1)", true, "", null, "", null, null],
+        ["b_triglyceride", "tinyint(1)", true, "", null, "", null, null],
+        ["b_urinalysis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_acuteHepatitis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_chronicHepatitis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_immune", "tinyint(1)", true, "", null, "", null, null],
+        ["v_hepA", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["v_hepB", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["h_bloodFilmExam", "tinyint(1)", true, "", null, "", null, null],
+        ["h_hemoglobin", "tinyint(1)", true, "", null, "", null, null],
+        ["h_wcbCount", "tinyint(1)", true, "", null, "", null, null],
+        ["h_hematocrit", "tinyint(1)", true, "", null, "", null, null],
+        ["h_prothrombTime", "tinyint(1)", true, "", null, "", null, null],
+        ["h_otherC", "tinyint(1)", true, "", null, "", null, null],
+        ["h_other", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["i_pregnancyTest", "tinyint(1)", true, "", null, "", null, null],
+        ["i_heterophile", "tinyint(1)", true, "", null, "", null, null],
+        ["i_rubella", "tinyint(1)", true, "", null, "", null, null],
+        ["i_prenatal", "tinyint(1)", true, "", null, "", null, null],
+        ["i_repeatPrenatal", "tinyint(1)", true, "", null, "", null, null],
+        ["i_prenatalHepatitisB", "tinyint(1)", true, "", null, "", null, null],
+        ["i_vdrl", "tinyint(1)", true, "", null, "", null, null],
+        ["i_otherC", "tinyint(1)", true, "", null, "", null, null],
+        ["i_other", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["m_cervicalVaginal", "tinyint(1)", true, "", null, "", null, null],
+        ["m_sputum", "tinyint(1)", true, "", null, "", null, null],
+        ["m_throat", "tinyint(1)", true, "", null, "", null, null],
+        ["m_urine", "tinyint(1)", true, "", null, "", null, null],
+        ["m_stoolCulture", "tinyint(1)", true, "", null, "", null, null],
+        ["m_otherSwabs", "tinyint(1)", true, "", null, "", null, null],
+        ["m_other", "varchar(20)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["otherTest", "mediumtext", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["formDate", "date", true, "", null, "", null, null],
+        ["signature", "varchar(60)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"]
+      ]
+    },
+    "v2": {
+      "name": "formLabReq",
+      "engine": "MyISAM",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", true, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["provName", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["reqProvName", "varchar(60)", true, "", "''", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["clinicAddress", "varchar(30)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["clinicCity", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["clinicPC", "varchar(7)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["practitionerNo", "varchar(14)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["ohip", "tinyint(1)", true, "", null, "", null, null],
+        ["thirdParty", "tinyint(1)", true, "", null, "", null, null],
+        ["wcb", "tinyint(1)", true, "", null, "", null, null],
+        ["aci", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["healthNumber", "varchar(10)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["version", "char(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["birthDate", "date", true, "", null, "", null, null],
+        ["paymentProgram", "varchar(4)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["province", "varchar(15)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["orn", "varchar(12)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["phoneNumber", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["patientName", "varchar(40)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["sex", "varchar(6)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["patientAddress", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["patientCity", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["patientPC", "varchar(7)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["b_glucose", "tinyint(1)", true, "", null, "", null, null],
+        ["b_creatine", "tinyint(1)", true, "", null, "", null, null],
+        ["b_uricAcid", "tinyint(1)", true, "", null, "", null, null],
+        ["b_sodium", "tinyint(1)", true, "", null, "", null, null],
+        ["b_potassium", "tinyint(1)", true, "", null, "", null, null],
+        ["b_chloride", "tinyint(1)", true, "", null, "", null, null],
+        ["b_ast", "tinyint(1)", true, "", null, "", null, null],
+        ["b_alkPhosphate", "tinyint(1)", true, "", null, "", null, null],
+        ["b_bilirubin", "tinyint(1)", true, "", null, "", null, null],
+        ["b_cholesterol", "tinyint(1)", true, "", null, "", null, null],
+        ["b_triglyceride", "tinyint(1)", true, "", null, "", null, null],
+        ["b_urinalysis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_acuteHepatitis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_chronicHepatitis", "tinyint(1)", true, "", null, "", null, null],
+        ["v_immune", "tinyint(1)", true, "", null, "", null, null],
+        ["v_hepA", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["v_hepB", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["h_bloodFilmExam", "tinyint(1)", true, "", null, "", null, null],
+        ["h_hemoglobin", "tinyint(1)", true, "", null, "", null, null],
+        ["h_wcbCount", "tinyint(1)", true, "", null, "", null, null],
+        ["h_hematocrit", "tinyint(1)", true, "", null, "", null, null],
+        ["h_prothrombTime", "tinyint(1)", true, "", null, "", null, null],
+        ["h_otherC", "tinyint(1)", true, "", null, "", null, null],
+        ["h_other", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["i_pregnancyTest", "tinyint(1)", true, "", null, "", null, null],
+        ["i_heterophile", "tinyint(1)", true, "", null, "", null, null],
+        ["i_rubella", "tinyint(1)", true, "", null, "", null, null],
+        ["i_prenatal", "tinyint(1)", true, "", null, "", null, null],
+        ["i_repeatPrenatal", "tinyint(1)", true, "", null, "", null, null],
+        ["i_prenatalHepatitisB", "tinyint(1)", true, "", null, "", null, null],
+        ["i_vdrl", "tinyint(1)", true, "", null, "", null, null],
+        ["i_otherC", "tinyint(1)", true, "", null, "", null, null],
+        ["i_other", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["m_cervicalVaginal", "tinyint(1)", true, "", null, "", null, null],
+        ["m_sputum", "tinyint(1)", true, "", null, "", null, null],
+        ["m_throat", "tinyint(1)", true, "", null, "", null, null],
+        ["m_urine", "tinyint(1)", true, "", null, "", null, null],
+        ["m_stoolCulture", "tinyint(1)", true, "", null, "", null, null],
+        ["m_otherSwabs", "tinyint(1)", true, "", null, "", null, null],
+        ["m_other", "varchar(20)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["otherTest", "text", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["formDate", "date", true, "", null, "", null, null],
+        ["signature", "varchar(60)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formLabReq": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 70,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 25,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formLabReq": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 70,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 25,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formLabReq": {
+          "sourcePresent": false,
+          "targetPresent": true,
+          "importClass": "copy"
+        }
+      }
+    }
+  }
+}

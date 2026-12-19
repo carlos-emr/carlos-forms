@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "form": "caregiver",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [],
+  "pages": [
+    "Page 1",
+    "Page 2",
+    "Page 3"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": true,
+  "ranges": [
+    {
+      "minimum": 0,
+      "maximum": 9999,
+      "fields": [
+        "dobYear"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 12,
+      "fields": [
+        "dobMonth"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 31,
+      "fields": [
+        "dobDay"
+      ]
+    },
+    {
+      "minimum": 0,
+      "maximum": 100,
+      "fields": [
+        "SRBScore"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "output": "score1",
+      "operation": "countChecked",
+      "inputs": [
+        "Q1Y",
+        "Q2Y",
+        "Q3Y",
+        "Q4Y",
+        "Q5Y",
+        "Q6Y",
+        "Q7Y",
+        "Q8Y",
+        "Q9Y",
+        "Q10Y",
+        "Q11Y",
+        "Q12Y",
+        "Q13Y"
+      ],
+      "trigger": "change"
+    }
+  ],
+  "corrections": [],
+  "pendingHostCapabilities": [
+    "calculation",
+    "range-validation",
+    "native-navigation",
+    "action-specific-completion"
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "id": "self-efficacy",
+  "backend": "legacy",
+  "adapter": "rehab-study",
+  "purpose": "storage-inventory",
+  "authorizesWrites": false,
+  "parent": {
+    "table": "formSelfEfficacy",
+    "primaryKey": "ID",
+    "patient": "demographic_no"
+  },
+  "related": [
+    {
+      "table": "rehabStudy2004",
+      "role": "study-prefill",
+      "patient": "demographic_no",
+      "selectedBy": "lowest-studyID",
+      "history": "stored-studyID"
+    }
+  ],
+  "profiles": {
+    "carlos-on": {
+      "formSelfEfficacy": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "carlos-bc": {
+      "formSelfEfficacy": "v1",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5036-on": {
+      "formSelfEfficacy": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-on": {
+      "formSelfEfficacy": "v3",
+      "rehabStudy2004": "v2"
+    },
+    "oscar19-5040-bc": {
+      "formSelfEfficacy": "v3",
+      "rehabStudy2004": "v2"
+    }
+  },
+  "columnKeys": [
+    "name",
+    "type",
+    "nullable",
+    "key",
+    "default",
+    "extra",
+    "charset",
+    "collation"
+  ],
+  "variants": {
+    "v1": {
+      "name": "formSelfEfficacy",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb4", "utf8mb4_general_ci"],
+        ["ex1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["ex2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["ex3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["exerScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["disease1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["diseaseScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["help1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["help2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["help3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["help4", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["helpScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["communicateWithPhy1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["communicateWithPhy2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["communicateWithPhy3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["commScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageDisease1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageDisease2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageDisease3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageDisease4", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageDisease5", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manDiseaseScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["doChore1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["doChore2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["doChore3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["choresScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["social1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["social2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["socialScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["shortBreath1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["breathScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageSymptoms1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageSymptoms2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageSymptoms3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageSymptoms4", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manageSymptoms5", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manSymScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress1", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress2", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress3", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress4", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress5", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["controlDepress6", "varchar(2)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"],
+        ["manDprScore", "varchar(5)", true, "", null, "", "utf8mb4", "utf8mb4_general_ci"]
+      ]
+    },
+    "v2": {
+      "name": "rehabStudy2004",
+      "engine": "InnoDB",
+      "columns": [
+        ["studyID", "int(10)", false, "PRI", null, "", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null]
+      ]
+    },
+    "v3": {
+      "name": "formSelfEfficacy",
+      "engine": "InnoDB",
+      "columns": [
+        ["ID", "int(10)", false, "PRI", null, "auto_increment", null, null],
+        ["demographic_no", "int(10)", false, "", null, "", null, null],
+        ["provider_no", "int(10)", true, "", null, "", null, null],
+        ["formCreated", "date", true, "", null, "", null, null],
+        ["formEdited", "timestamp", false, "", "current_timestamp()", "on update current_timestamp()", null, null],
+        ["studyID", "varchar(20)", false, "", "'N/A'", "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["ex1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["ex2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["ex3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["exerScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["disease1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["diseaseScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["help1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["help2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["help3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["help4", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["helpScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["communicateWithPhy1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["communicateWithPhy2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["communicateWithPhy3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["commScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageDisease1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageDisease2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageDisease3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageDisease4", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageDisease5", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manDiseaseScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["doChore1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["doChore2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["doChore3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["choresScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["social1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["social2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["socialScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["shortBreath1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["breathScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageSymptoms1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageSymptoms2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageSymptoms3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageSymptoms4", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manageSymptoms5", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manSymScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress1", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress2", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress3", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress4", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress5", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["controlDepress6", "varchar(2)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"],
+        ["manDprScore", "varchar(5)", true, "", null, "", "utf8mb3", "utf8mb3_uca1400_ai_ci"]
+      ]
+    }
+  },
+  "comparison": {
+    "oscar19-5036-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formSelfEfficacy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 49,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 44,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-on": {
+      "target": "carlos-on",
+      "importProfile": "o19map-10+e353d126",
+      "tables": {
+        "formSelfEfficacy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 49,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 44,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    },
+    "oscar19-5040-bc": {
+      "target": "carlos-bc",
+      "importProfile": "o19map-10+2c2c1e91",
+      "tables": {
+        "formSelfEfficacy": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 49,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 44,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        },
+        "rehabStudy2004": {
+          "sourcePresent": true,
+          "targetPresent": true,
+          "importClass": "copy",
+          "sharedColumns": 2,
+          "sourceOnly": [],
+          "targetOnly": [],
+          "changedMetadata": 0,
+          "smallerTextCapacity": [],
+          "sourceOutsideCopyList": [],
+          "copyListOutsideSource": [],
+          "copyListOutsideTarget": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "schema": 2,
+  "id": "invoice",
+  "edition": "legacy",
+  "locale": "en",
+  "profile": "simple",
+  "license": "LicenseRef-Clinical-Instrument-Review",
+  "title": "Invoice",
+  "fields": {
+    "patientName": {
+      "page": 1,
+      "type": "text",
+      "size": 60,
+      "maxlength": 80
+    },
+    "c_address": {
+      "page": 1,
+      "type": "text",
+      "size": 60,
+      "maxlength": 80
+    },
+    "c_address2": {
+      "page": 1,
+      "type": "text",
+      "size": 60,
+      "maxlength": 80
+    },
+    "c_phone": {
+      "page": 1,
+      "type": "text",
+      "size": 60,
+      "maxlength": 60
+    },
+    "dateOfBirth": {
+      "page": 1,
+      "type": "text",
+      "size": 10,
+      "maxlength": 10
+    },
+    "patientSex": {
+      "page": 1,
+      "type": "text",
+      "size": 1,
+      "maxlength": 6
+    },
+    "c_phn": {
+      "page": 1,
+      "type": "text",
+      "size": 20,
+      "maxlength": 20
+    },
+    "date_invoice": {
+      "page": 1,
+      "type": "text",
+      "size": 8,
+      "maxlength": 10,
+      "readOnly": true
+    },
+    "invoiceTo": {
+      "page": 1,
+      "type": "text",
+      "size": 50,
+      "maxlength": 80
+    },
+    "invoiceRef": {
+      "page": 1,
+      "type": "text",
+      "size": 50,
+      "maxlength": 80
+    },
+    "date_service": {
+      "page": 1,
+      "type": "text",
+      "size": 8,
+      "maxlength": 10,
+      "readOnly": true
+    },
+    "serviceType": {
+      "page": 1,
+      "type": "text",
+      "size": 50,
+      "maxlength": 80
+    },
+    "amountBilled": {
+      "page": 1,
+      "type": "text",
+      "size": 10,
+      "maxlength": 10
+    },
+    "comments": {
+      "page": 1,
+      "type": "textarea",
+      "rows": 12,
+      "cols": 100
+    },
+    "signature": {
+      "page": 1,
+      "type": "text",
+      "size": 50,
+      "maxlength": 60
+    },
+    "date_signature": {
+      "page": 1,
+      "type": "text",
+      "size": 8,
+      "maxlength": 10,
+      "readOnly": true
+    }
+  },
+  "pages": [
+    {
+      "label": "Personal Invoice",
+      "items": [
+        {
+          "kind": "grid",
+          "items": [
+            {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "cell",
+                  "items": [],
+                  "align": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "grid",
+          "items": [
+            {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "cell",
+                  "items": [
+                    {
+                      "kind": "grid",
+                      "items": [
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": []
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "grid",
+                                  "items": [
+                                    {
+                                      "kind": "row",
+                                      "items": [
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            "Patient name:"
+                                          ],
+                                          "styles": [
+                                            "nowrap"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "key": "patientName"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "row",
+                                      "items": [
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            "Address:"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "key": "c_address"
+                                            },
+                                            {
+                                              "kind": "field",
+                                              "key": "c_address2"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "row",
+                                      "items": [
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            "Phone:"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "key": "c_phone"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "row",
+                                      "items": [
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            "DOB:"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "key": "dateOfBirth"
+                                            },
+                                            {
+                                              "kind": "field",
+                                              "key": "patientSex"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "row",
+                                      "items": [
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            "Health Number:"
+                                          ],
+                                          "styles": [
+                                            "nowrap"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "cell",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "key": "c_phn"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "grid",
+                      "items": [
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "heading",
+                              "items": [
+                                "INVOICE"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "grid",
+                      "items": [
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Date:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "date_invoice"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "To:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "invoiceTo"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Ref.:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "invoiceRef"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Service date:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "date_service"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Service type:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "serviceType"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Amount billed: $"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "amountBilled"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Comments:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "comments"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Dr."
+                              ],
+                              "align": "right"
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "signature"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "row",
+                          "items": [
+                            {
+                              "kind": "cell",
+                              "items": [
+                                "Date:"
+                              ],
+                              "styles": [
+                                "nowrap"
+                              ]
+                            },
+                            {
+                              "kind": "cell",
+                              "items": [
+                                {
+                                  "kind": "field",
+                                  "key": "date_signature"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "grid",
+          "items": [
+            {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "cell",
+                  "items": [],
+                  "align": "left"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "exit"
+  ]
+}

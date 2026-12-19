@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "form": "self-efficacy",
+  "edition": "legacy",
+  "sourceRevision": "d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c",
+  "studyId": {
+    "onNew": "lowest-enrolment-id",
+    "empty": "N/A",
+    "onReopen": "stored"
+  },
+  "demographicPrefill": [
+    "birthDate",
+    "sex",
+    "phone"
+  ],
+  "pages": [
+    "Page 1",
+    "Page 2",
+    "Page 3",
+    "Page 4",
+    "Page 5",
+    "Page 6",
+    "Page 7",
+    "Page 8"
+  ],
+  "completionActions": [
+    "saveExit"
+  ],
+  "forwardNavigationPrompts": true,
+  "ranges": [
+    {
+      "minimum": 1,
+      "maximum": 10,
+      "fields": [
+        "ex1",
+        "ex2",
+        "ex3",
+        "disease1",
+        "help1",
+        "help2",
+        "help3",
+        "help4",
+        "communicateWithPhy1",
+        "communicateWithPhy2",
+        "communicateWithPhy3",
+        "manageDisease1",
+        "manageDisease2",
+        "manageDisease3",
+        "manageDisease4",
+        "manageDisease5",
+        "doChore1",
+        "doChore2",
+        "doChore3",
+        "social1",
+        "social2",
+        "shortBreath1",
+        "manageSymptoms1",
+        "manageSymptoms2",
+        "manageSymptoms3",
+        "manageSymptoms4",
+        "manageSymptoms5",
+        "controlDepress1",
+        "controlDepress2",
+        "controlDepress3",
+        "controlDepress4",
+        "controlDepress5",
+        "controlDepress6"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "output": "exerScore",
+      "operation": "mean",
+      "inputs": [
+        "ex1",
+        "ex2",
+        "ex3"
+      ],
+      "trigger": "change",
+      "divisor": 3,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "diseaseScore",
+      "operation": "mean",
+      "inputs": [
+        "disease1"
+      ],
+      "trigger": "change",
+      "divisor": 1,
+      "digits": 2,
+      "maximumMissing": 0,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "helpScore",
+      "operation": "mean",
+      "inputs": [
+        "help1",
+        "help2",
+        "help3",
+        "help4"
+      ],
+      "trigger": "change",
+      "divisor": 4,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "commScore",
+      "operation": "mean",
+      "inputs": [
+        "communicateWithPhy1",
+        "communicateWithPhy2",
+        "communicateWithPhy3"
+      ],
+      "trigger": "change",
+      "divisor": 3,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "manDiseaseScore",
+      "operation": "mean",
+      "inputs": [
+        "manageDisease1",
+        "manageDisease2",
+        "manageDisease3",
+        "manageDisease4",
+        "manageDisease5"
+      ],
+      "trigger": "change",
+      "divisor": 5,
+      "digits": 2,
+      "maximumMissing": 2,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "choresScore",
+      "operation": "mean",
+      "inputs": [
+        "doChore1",
+        "doChore2",
+        "doChore3"
+      ],
+      "trigger": "change",
+      "divisor": 3,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "socialScore",
+      "operation": "mean",
+      "inputs": [
+        "social1",
+        "social2"
+      ],
+      "trigger": "change",
+      "divisor": 2,
+      "digits": 2,
+      "maximumMissing": 1,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "breathScore",
+      "operation": "mean",
+      "inputs": [
+        "shortBreath1"
+      ],
+      "trigger": "change",
+      "divisor": 1,
+      "digits": 2,
+      "maximumMissing": 0,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "manSymScore",
+      "operation": "mean",
+      "inputs": [
+        "manageSymptoms1",
+        "manageSymptoms2",
+        "manageSymptoms3",
+        "manageSymptoms4",
+        "manageSymptoms5"
+      ],
+      "trigger": "change",
+      "divisor": 5,
+      "digits": 2,
+      "maximumMissing": 2,
+      "sourceMissingMarker": "missing"
+    },
+    {
+      "output": "manDprScore",
+      "operation": "mean",
+      "inputs": [
+        "controlDepress1",
+        "controlDepress2",
+        "controlDepress3",
+        "controlDepress4",
+        "controlDepress5",
+        "controlDepress6"
+      ],
+      "trigger": "change",
+      "divisor": 6,
+      "digits": 2,
+      "maximumMissing": 2,
+      "sourceMissingMarker": "missing"
+    }
+  ],
+  "corrections": [],
+  "pendingHostCapabilities": [
+    "calculation",
+    "range-validation",
+    "native-navigation",
+    "action-specific-completion",
+    "missing-score-marker-capacity"
+  ]
+}
