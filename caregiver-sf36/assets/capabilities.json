@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "form": "caregiver-sf36",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-page",
+    "page-completion",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "variant-storage",
+      "event": "reopen",
+      "fields": [
+        "Q1Ex",
+        "Q1P",
+        "Q3jYesLot",
+        "Q3jNo"
+      ],
+      "when": "Save opposing health ratings on the patient and caregiver versions for the same chart. Reopen the caregiver version.",
+      "expect": "Read the caregiver table and wording. Preserve the caregiver Q3j selection under its own column without changing the patient record."
+    },
+    {
+      "feature": "page-completion",
+      "event": "navigate",
+      "fields": [
+        "Q4dAll",
+        "Q4dCmt"
+      ],
+      "when": "Fill only the Q4d comment while all other responses on that page are complete. Advance, then return and choose a response.",
+      "expect": "Prompt for the missing choice. The comment remains editable and cannot be counted as a choice."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "Q12aNotAns",
+        "Q12aSome",
+        "Q12aCmt"
+      ],
+      "when": "Choose the decline option, enter a comment and print the last caregiver page.",
+      "expect": "Show the declined state and comment. No severity option may appear selected with it."
+    }
+  ],
+  "gaps": []
+}

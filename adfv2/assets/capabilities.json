@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "form": "adfv2",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "date-normalization",
+    "demographic-prefill",
+    "exclusive-choice",
+    "explicit-defaults",
+    "repeating-rows"
+  ],
+  "checks": [
+    {
+      "feature": "explicit-defaults",
+      "event": "open",
+      "fields": [
+        "sigDate",
+        "sigName",
+        "signature"
+      ],
+      "when": "Open a new assessment, then a signed assessment from a different day.",
+      "expect": "Only the new assessment starts with the current signature date. Reopening preserves the original signer and date."
+    },
+    {
+      "feature": "exclusive-choice",
+      "event": "change",
+      "fields": [
+        "capTreatDecY",
+        "capTreatDecN",
+        "poaSdm",
+        "advDirective"
+      ],
+      "when": "Select Yes, select No, then deselect No.",
+      "expect": "Only one capacity answer is selected at a time. Both may be clear. Decision-maker and directive text survive."
+    },
+    {
+      "feature": "date-normalization",
+      "event": "save",
+      "fields": [
+        "sigDate",
+        "influDate",
+        "pneuDate"
+      ],
+      "when": "Try a valid leap day and an impossible day in each date box on both save paths.",
+      "expect": "Accept valid year-first dates. Identify invalid input before appending. A successful save adds one revision in the original window."
+    },
+    {
+      "feature": "repeating-rows",
+      "event": "reopen",
+      "fields": [
+        "highRiskProb1",
+        "investPlanCare1",
+        "highRiskProb4",
+        "investPlanCare4",
+        "phyBPlying",
+        "phyBPStanding"
+      ],
+      "when": "Save different examples in the first and fourth risk rows and both blood pressure positions.",
+      "expect": "Reopening and printing preserve each problem, plan and blood pressure position."
+    }
+  ],
+  "gaps": [
+    "The only wired checkbox group is treatment capacity. Legacy master and slave helpers have no callers on this page.",
+    "Bind the read-only patient heading separately from the writable assessment and retain year-first signature date semantics."
+  ]
+}

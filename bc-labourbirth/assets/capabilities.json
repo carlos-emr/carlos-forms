@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "form": "bc-labourbirth",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "elapsed-time",
+    "provider-signature",
+    "shared-grid",
+    "template-print",
+    "time-entry"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "save",
+      "fields": [
+        "pg1_motherID",
+        "c_newBornID",
+        "singleton",
+        "twinA",
+        "twinB",
+        "tripletA",
+        "tripletB",
+        "tripletC"
+      ],
+      "when": "Save the second twin and reopen the maternal record.",
+      "expect": "Keep the mother, newborn reference and twin designation under the original BCBrithSumMo spelling."
+    },
+    {
+      "feature": "elapsed-time",
+      "event": "calculate",
+      "fields": [
+        "birTimeDate1",
+        "birTimeHour1",
+        "birTimeDate4",
+        "birTimeHour4",
+        "birDurRupHour"
+      ],
+      "when": "Calculate rupture to delivery from 23:40 on the last day of the month to 01:15 the next morning.",
+      "expect": "Display one hour and 35 minutes in the combined duration and preserve both dated times."
+    },
+    {
+      "feature": "elapsed-time",
+      "event": "calculate",
+      "fields": [
+        "birTimeDate2",
+        "birTimeHour2",
+        "birTimeDate3",
+        "birTimeHour3",
+        "birTimeDate4",
+        "birTimeHour4",
+        "birTimeDate5",
+        "birTimeHour5",
+        "birDurHour2",
+        "birDurMin2"
+      ],
+      "when": "Calculate the second labour interval, then try it with the end before the start.",
+      "expect": "Use the third and fourth timestamps. Flag a reversed interval without overwriting a recorded duration."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "birApgar1",
+        "birApgar5",
+        "birApgar10",
+        "delEstBld1",
+        "delEstBld2",
+        "delEstBld3",
+        "delOxySign"
+      ],
+      "when": "Print three distinct APGAR scores and a selected blood loss range.",
+      "expect": "Keep each score, the blood loss mark and the recorded signature in its original position."
+    }
+  ],
+  "gaps": [
+    "Replace unguarded clock arithmetic with validated date and time intervals. Preserve the combined rupture duration without storing its temporary minute control."
+  ]
+}

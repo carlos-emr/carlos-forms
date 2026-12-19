@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "form": "bc-birth-sum-2008",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "dependent-fields",
+    "elapsed-time",
+    "provider-signature",
+    "shared-grid",
+    "template-print",
+    "time-entry"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "c_newBornID",
+        "twinB",
+        "AnalgesiaOpioids",
+        "AnalgesiaOther",
+        "AnalgesiaOthertext",
+        "LabourEpidural",
+        "CSEpidural"
+      ],
+      "when": "Reopen the second twin with multiple analgesia choices and distinct labour and caesarean techniques.",
+      "expect": "Retain the newborn link and each independent technique and associated text."
+    },
+    {
+      "feature": "time-entry",
+      "event": "change",
+      "fields": [
+        "delCesSect",
+        "delDecisionDate",
+        "delDecisionHrs",
+        "delDecisionCM",
+        "delDecisionMaternalPosition"
+      ],
+      "when": "Enter an impossible caesarean decision time.",
+      "expect": "Flag the invalid clock value and preserve the decision date, dilation and position."
+    },
+    {
+      "feature": "elapsed-time",
+      "event": "calculate",
+      "fields": [
+        "admisDateTime",
+        "birTimeDate5",
+        "birTimeHour5",
+        "dischargeDateTime",
+        "conLos",
+        "ppLos"
+      ],
+      "when": "Calculate total and postpartum stays across midnight and retry with an absent discharge time.",
+      "expect": "Use admission for total stay and the fifth recorded timestamp for postpartum stay. Never substitute zero for an unknown interval."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "delCordClampedLate",
+        "delCordGassesYes",
+        "delEstBldMedication",
+        "delEstBldBloodProducts"
+      ],
+      "when": "Print cord observations with two blood loss interventions.",
+      "expect": "Show each observation and intervention separately on the 2008 report."
+    }
+  ],
+  "gaps": [
+    "Verify display precision for length of stay and invalid interval handling. Retain the 2008 labour and caesarean analgesia fields separately."
+  ]
+}

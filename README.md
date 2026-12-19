@@ -6,13 +6,25 @@ This repository contains data for native CARLOS forms. It contains no eForms, ex
 
 ## Rights and identity
 
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+[CARLOS form definitions and source](https://github.com/carlos-emr/carlos-forms)
+
+The [GNU Affero General Public License, version 3 only](LICENSE) applies to
+original CARLOS contributions to the form definitions and documentation.
+Inherited software and third-party clinical content retain their own terms.
+
 Each directory carries its own source and rights notice. Retain inherited software attribution and confirm the conditions of use for each clinical instrument. There is no blanket licence for the clinical content. The generic CARLOS renderer is separately licensed. [Rourke editions](https://github.com/carlos-emr/carlos-forms-rourke) are maintained independently.
 
 Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
 
 ## Package contract
 
-- `form.json` describes one schema 2 layout and the controls it can display. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
+- `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
+- `assets/capabilities.json` declares required features, review scenarios and known gaps. A candidate still needs independent CARLOS verification, installation policy and clinical review.
+- `form.json` is the schema 2 compatibility projection of the Questionnaire. The new loader rebuilds it and checks for drift before rendering. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
 - `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
 - `assets/storage.json` inventories candidate column and relation mappings for five database profiles. A null variant indicates an absent table. An inventory cannot authorize SQL or prove import safety.
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
@@ -29,17 +41,17 @@ Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [2minwalk](2minwalk/) | 1.1.0 | 1 | 16 |
-| [internet-access](internet-access/) | 1.1.0 | 1 | 12 |
-| [treatment-preference](treatment-preference/) | 1.1.0 | 1 | 3 |
-| [falls-history](falls-history/) | 1.1.0 | 1 | 11 |
-| [bc-ar-2020](bc-ar-2020/) | 0.3.0 | 6 | 1144 |
-| [risk-assessment](risk-assessment/) | 1.1.0 | 1 | 27 |
-| [satisfaction-scale](satisfaction-scale/) | 1.1.0 | 3 | 27 |
-| [home-fast](home-fast/) | 1.1.0 | 5 | 63 |
-| [sf36](sf36/) | 1.1.0 | 6 | 204 |
-| [caregiver-sf36](caregiver-sf36/) | 1.1.0 | 6 | 204 |
-| [cesd](cesd/) | 1.1.0 | 2 | 81 |
+| [2minwalk](2minwalk/) | 1.2.0 | 1 | 16 |
+| [internet-access](internet-access/) | 1.2.0 | 1 | 12 |
+| [treatment-preference](treatment-preference/) | 1.2.0 | 1 | 3 |
+| [falls-history](falls-history/) | 1.2.0 | 1 | 11 |
+| [bc-ar-2020](bc-ar-2020/) | 0.4.0 | 6 | 1144 |
+| [risk-assessment](risk-assessment/) | 1.2.0 | 1 | 27 |
+| [satisfaction-scale](satisfaction-scale/) | 1.2.0 | 3 | 27 |
+| [home-fast](home-fast/) | 1.2.0 | 5 | 63 |
+| [sf36](sf36/) | 1.2.0 | 6 | 204 |
+| [caregiver-sf36](caregiver-sf36/) | 1.2.0 | 6 | 204 |
+| [cesd](cesd/) | 1.2.0 | 2 | 81 |
 
 ## Directory index
 

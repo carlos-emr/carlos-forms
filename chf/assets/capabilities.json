@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "form": "chf",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "clinical-threshold",
+    "copy-fields",
+    "date-normalization",
+    "demographic-prefill",
+    "derived-score",
+    "exclusive-choice",
+    "focus-order",
+    "historical-defaults",
+    "numeric-precision",
+    "range-validation",
+    "repeating-rows",
+    "unit-conversion"
+  ],
+  "checks": [
+    {
+      "feature": "unit-conversion",
+      "event": "change",
+      "fields": [
+        "weight1",
+        "weight2",
+        "weight3"
+      ],
+      "when": "Enter 100 pounds beside the second visit. Then try a malformed or out-of-range imperial value.",
+      "expect": "Display 45.4 kilograms for visit two. Warn on invalid input and retain the prior metric value. Keep imperial helpers out of storage and print."
+    },
+    {
+      "feature": "derived-score",
+      "event": "change",
+      "fields": [
+        "fatigue2",
+        "SOBOE2",
+        "SOBresting2",
+        "NYHAI2",
+        "NYHAII2",
+        "NYHAIII2",
+        "NYHAIV2",
+        "NYHAI1"
+      ],
+      "when": "Toggle fatigue, exertional and resting symptoms on visit two, then clear the symptoms.",
+      "expect": "Apply the highest selected symptom category within that visit, with one class at a time. Retain other visits and do not recalculate on initial display."
+    },
+    {
+      "feature": "clinical-threshold",
+      "event": "calculate",
+      "fields": [
+        "creat2",
+        "eGFR2",
+        "eGFR1",
+        "eGFR3"
+      ],
+      "when": "Change the second creatinine with different demographic inputs and try clearing it.",
+      "expect": "Preserve historical results on load. Permit automated results only for a reviewed equation and eligible inputs. Never mutate demographic sex or silently treat blank as a numeric value."
+    },
+    {
+      "feature": "copy-fields",
+      "event": "change",
+      "fields": [
+        "ACE2",
+        "ACEtargetY2",
+        "ACEtargetN2",
+        "bb2",
+        "bbtargetY2",
+        "bbtargetN2"
+      ],
+      "when": "Choose a reviewed dose, then a placeholder and a conflicted beta blocker choice.",
+      "expect": "Copy the reviewed display value and set one target flag. Clear the transient selector. A placeholder or unapproved dose leaves the stored drug unchanged."
+    },
+    {
+      "feature": "historical-defaults",
+      "event": "save",
+      "fields": [
+        "ervisits1",
+        "ervisits2",
+        "ervisits3",
+        "challange1",
+        "challange2",
+        "challange3"
+      ],
+      "when": "Enter distinct visit counts and challenges in all three columns.",
+      "expect": "Save each value under the verified native spelling. Reopen and print all three visits with no cross-column substitution."
+    }
+  ],
+  "gaps": [
+    "The original renal function helper assigns female sex in its condition and estimates age by year. Clinical review must define the equation, eligibility, units and handling of missing values.",
+    "All three beta blocker pickers have conflicting carvedilol label and value text. Block these choices until the dose and target status are confirmed.",
+    "Verify both corrected emergency visit names and all three challenge aliases against imported rows."
+  ]
+}

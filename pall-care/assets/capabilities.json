@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "form": "pall-care",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "contextual-help",
+    "date-normalization",
+    "demographic-prefill",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "visit-grid",
+      "event": "save",
+      "fields": [
+        "date1",
+        "date2",
+        "date3",
+        "date4",
+        "giBowels2",
+        "pain4",
+        "respDyspnea4",
+        "signature2",
+        "signature4"
+      ],
+      "when": "Leave the third visit blank, edit one symptom in the second and sign a separate fourth visit.",
+      "expect": "Retain all four visit columns. Each date, symptom and signature stays under its original index on reopen."
+    },
+    {
+      "feature": "contextual-help",
+      "event": "lookup",
+      "fields": [
+        "pain4",
+        "giBowels2",
+        "respDyspnea4"
+      ],
+      "when": "Open pain, gastrointestinal and respiratory references from the symptom headings.",
+      "expect": "Resolve each authorized reference through the configured resource service without submitting or losing an edit. Show an explicit notice if unavailable."
+    },
+    {
+      "feature": "date-normalization",
+      "event": "print",
+      "fields": [
+        "date1",
+        "date2",
+        "date3",
+        "date4",
+        "signature4"
+      ],
+      "when": "Attempt to print with an invalid final date and then correct it.",
+      "expect": "Validate all four dates before printing. Print the fourth signature in its own column without a save."
+    }
+  ],
+  "gaps": [
+    "The source has four independent symptom columns and seven contextual help destinations. Bind those references through a reviewed host service."
+  ]
+}

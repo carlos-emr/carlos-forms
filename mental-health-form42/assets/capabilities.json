@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "form": "mental-health-form42",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "edition-layout",
+    "provider-signature",
+    "repeat-groups",
+    "save-and-print",
+    "template-print"
+  ],
+  "checks": [
+    {
+      "feature": "repeat-groups",
+      "event": "save",
+      "fields": [
+        "name",
+        "homeAddress",
+        "physician",
+        "name2",
+        "homeAddress2",
+        "nameOfMinisterHealth",
+        "signPhysician",
+        "signPhysician2"
+      ],
+      "when": "Use different recipients, addresses and signatures for the examination and order blocks and edit only the second signature.",
+      "expect": "Only the second signature changes. Preserve both recipients and the physician and minister fields independently."
+    },
+    {
+      "feature": "date-normalization",
+      "event": "save",
+      "fields": [
+        "dateOfExamination",
+        "dateOfSign",
+        "dateOfOrder",
+        "dateOfSign2"
+      ],
+      "when": "Test an impossible nonempty date in each of the four fields, one at a time.",
+      "expect": "Identify the affected date, refuse the write and preserve the other three fields. Keep original text on an untouched historical record."
+    },
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "chkHarmYourselfA",
+        "chkHarmYourselfB",
+        "chkHarmYourselfB2",
+        "chkHarmYourself2",
+        "chkDeteriorationB",
+        "chkDeteriorationB2"
+      ],
+      "when": "Select a different combination of risks in each group and clear one repeated mark.",
+      "expect": "Clear only the selected occurrence. Retain independent selections across all four groups."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "dateOfExamination",
+        "chkCompetenceA",
+        "chkDeteriorationB2",
+        "signPhysician",
+        "dateOfOrder",
+        "signPhysician2"
+      ],
+      "when": "Print a record with populated fields in both notice sections after changing only the order date.",
+      "expect": "Produce both ordered sheets for one saved revision. Verify the later risk group, each signer and the changed date in the correct positions."
+    }
+  ],
+  "gaps": [
+    "The single on-screen definition needs two ordered output mappings. The repeated recipients and signatures are independent fields, unlike the shared referral demographics.",
+    "Verify all four date rules, branch marks and both signature positions against the authorized edition."
+  ]
+}

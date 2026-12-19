@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "form": "position-hazard",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "choice-group",
+    "demographic-prefill",
+    "shared-grid",
+    "template-print"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "save",
+      "fields": [
+        "NewHire",
+        "ProcedureChange",
+        "Asbestos",
+        "Silica",
+        "ExtremeCold",
+        "OtherHumanBiohazard",
+        "OtherAnimalBiohazard",
+        "OtherBiohazard"
+      ],
+      "when": "Select two reasons and enter distinct exposure marks and text for each biological section.",
+      "expect": "Keep independent reason checkboxes, single-character marks and biological descriptions in their respective columns."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "staffName",
+        "staffPosition",
+        "staffDept",
+        "staffFaculty",
+        "ChemicalNames",
+        "ChemicalHowItsUsed",
+        "AdditionalNotes",
+        "FormCompletedBy"
+      ],
+      "when": "Edit the chemical details, open the dedicated PDF, return and save.",
+      "expect": "Render the current answers in the authorized PDF without adding a version. Preserve the original form action and save once in the same window."
+    }
+  ],
+  "gaps": [
+    "The existing PDF action serializes the current form into a query string. Provide a protected report request that keeps staff and clinical answers out of the address. Verify long descriptions and special characters."
+  ]
+}

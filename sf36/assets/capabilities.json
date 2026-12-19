@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "form": "sf36",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-page",
+    "page-completion",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "variant-storage",
+      "event": "save",
+      "fields": [
+        "Q3jYesLot",
+        "Q3jYesLittle",
+        "Q3jNo"
+      ],
+      "when": "Choose the first limitation option for Q3j in the patient form and reopen it.",
+      "expect": "Bind the correctly spelled column. The corresponding caregiver version remains unchanged."
+    },
+    {
+      "feature": "page-completion",
+      "event": "navigate",
+      "fields": [
+        "Q4dCmt",
+        "Q4dAll",
+        "Q9aCmt",
+        "Q9aSome"
+      ],
+      "when": "Enter a comment and choice for Q4d and a second comment for Q9a, then revisit both screens.",
+      "expect": "The comment fields never participate in the exclusive groups. Preserve both comments independently."
+    },
+    {
+      "feature": "exclusive-choice",
+      "event": "print",
+      "fields": [
+        "Q12aNotAns",
+        "Q12aMuch",
+        "Q12aCmt"
+      ],
+      "when": "Change a severity answer to declined on the last page and print it.",
+      "expect": "Show the declined state and the retained comment. Clear the superseded severity selection."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "form": "letterhead",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "date-picker",
+    "demographic-prefill",
+    "provider-prefill",
+    "provider-signature",
+    "referral-lookup"
+  ],
+  "checks": [
+    {
+      "feature": "referral-lookup",
+      "event": "lookup",
+      "fields": [
+        "t_name",
+        "t_address1",
+        "t_phone",
+        "t_fax"
+      ],
+      "when": "Open a new letter with and without a referring doctor, then select another recipient.",
+      "expect": "Use the chart referral when available. A new selection updates the linked referral ID, recipient, address, phone and fax together."
+    },
+    {
+      "feature": "provider-signature",
+      "event": "reopen",
+      "fields": [
+        "consultTime",
+        "comments",
+        "t_name"
+      ],
+      "when": "Save a letter starting with blank lines and containing long wrapped paragraphs. Reopen and save again under another provider.",
+      "expect": "Preserve exact body text, recipient, consultation time and original signature identity without accumulating line breaks."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "comments",
+        "t_address1",
+        "consultTime"
+      ],
+      "when": "Print and return to editing.",
+      "expect": "Preserve line breaks and contact details on the page and in the editor. Printing alone must not save the letter."
+    }
+  ],
+  "gaps": [
+    "The visible destination fields omit the hidden billing referral number. Bind it to the selected specialist and verify fallback behavior for missing referral details."
+  ]
+}

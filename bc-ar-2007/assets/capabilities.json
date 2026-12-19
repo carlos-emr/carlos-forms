@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "form": "bc-ar-2007",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "age-at-date",
+    "bmi",
+    "chart-graph",
+    "choice-group",
+    "clinical-threshold",
+    "date-arithmetic",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "exclusive-choice",
+    "gestational-age",
+    "mirrored-fields",
+    "missing-value-policy",
+    "multi-page",
+    "print-selection",
+    "range-validation",
+    "repeating-rows",
+    "shared-grid",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "unsaved-navigation",
+    "variant-storage",
+    "visit-grid",
+    "weighted-sum"
+  ],
+  "checks": [
+    {
+      "feature": "age-at-date",
+      "event": "calculate",
+      "fields": [
+        "pg1_dateOfBirth",
+        "pg1_ageAtEDD",
+        "c_EDD",
+        "pg1_eddByUsGestWks",
+        "pg1_eddByUsGestDays"
+      ],
+      "when": "Compare age at delivery on the day before the birthday and on the birthday.",
+      "expect": "Only the birthday advances the year count. Retain the recorded ultrasound weeks and days."
+    },
+    {
+      "feature": "mirrored-fields",
+      "event": "reopen",
+      "fields": [
+        "ar2_urineCS",
+        "ar2_urineCStxt",
+        "ar2_topVbac",
+        "pg2_fm1"
+      ],
+      "when": "Reopen culture text containing quotes and edit the first fetal movement flag.",
+      "expect": "Keep the full culture value and VBAC flag and write the intended pg2_FM1 column."
+    },
+    {
+      "feature": "weighted-sum",
+      "event": "calculate",
+      "fields": [
+        "ar2_EPDS3",
+        "ar2_EPDS3_4",
+        "ar2_EPDSscore"
+      ],
+      "when": "Change EPDS item three from the first to the fourth option in a completed screen.",
+      "expect": "The stored answer changes from 3 to 0. The total drops by three and the correct reversed option reopens."
+    },
+    {
+      "feature": "clinical-threshold",
+      "event": "calculate",
+      "fields": [
+        "ar2_tweakT",
+        "ar2_tweakW",
+        "ar2_tweakE",
+        "ar2_tweakA",
+        "ar2_tweakK",
+        "pg1_tweakScore",
+        "pg1_tweakScore_2"
+      ],
+      "when": "Raise tolerance from two to three with four other negative responses.",
+      "expect": "The TWEAK total rises by two and both displays of the score agree after saving."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "ar2_EPDSscore",
+        "pg1_tweakScore_2",
+        "ar2_riskPPHemo"
+      ],
+      "when": "Compare screening, risk, paired antenatal and full reports with individual page reports.",
+      "expect": "Use the 2007 backgrounds in the requested sequence and render both screening totals."
+    }
+  ],
+  "gaps": [
+    "Map pg2_fm to pg2_FM fields and ar2_topVbac to ar2_topVBAC. Preserve culture text beyond the 17-character input limit in the 255-character column.",
+    "The reviewed OSCAR 19 BC 5040 schema lacks formBCAR2007."
+  ]
+}

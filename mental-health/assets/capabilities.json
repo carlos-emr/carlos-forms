@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "form": "mental-health",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "catalogue-slots",
+    "date-normalization",
+    "demographic-prefill",
+    "mirrored-fields",
+    "multi-page",
+    "print-selection",
+    "provider-prefill",
+    "resume-stage",
+    "roster-warning",
+    "tab-navigation",
+    "unsaved-navigation"
+  ],
+  "checks": [
+    {
+      "feature": "roster-warning",
+      "event": "open",
+      "fields": [
+        "c_pName",
+        "c_birthDate",
+        "c_referredBy",
+        "c_referralDate"
+      ],
+      "when": "Start one referral for a rostered patient and one for a patient with another roster status.",
+      "expect": "Check the additional mental health access rule, prefill the selected patient and referring provider, and show the roster warning only in the second case."
+    },
+    {
+      "feature": "catalogue-slots",
+      "event": "change",
+      "fields": [
+        "r_rps1",
+        "r_rps2",
+        "r_rps3",
+        "r_rpsOther"
+      ],
+      "when": "Choose a referral catalogue entry with the first and third positions populated. Then enter a nonnumeric catalogue number and request print.",
+      "expect": "Fill only the second position. Preserve the free text. Reject the invalid code with focus on the affected slot before printing or saving."
+    },
+    {
+      "feature": "mirrored-fields",
+      "event": "navigate",
+      "fields": [
+        "c_address",
+        "c_address_2",
+        "c_address_3",
+        "r_refComments",
+        "a_assComments",
+        "o_outComments"
+      ],
+      "when": "Save an address change in assessment and edit only the outcome narrative on the next revision.",
+      "expect": "All three displayed addresses share one stored value. Each stage retains its own comments. Saving leaves any open encounter note intact."
+    },
+    {
+      "feature": "resume-stage",
+      "event": "reopen",
+      "fields": [
+        "a_formDate",
+        "a_specialist",
+        "o_formDate",
+        "o_specialist",
+        "o_numVisits"
+      ],
+      "when": "Reopen each saved stage, including imported last-page names with a trailing slash.",
+      "expect": "Restore the recorded stage through the approved three-page mapping. Do not replace a saved date or specialist with a new-record default."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "r_refComments",
+        "a_assComments",
+        "o_outComments"
+      ],
+      "when": "Preview each stage with a different unsaved comment, cancel the preview and then use Save and Exit.",
+      "expect": "Each preview shows only its own stage and submitted changes without a write. Save and Exit returns to the save route and appends once."
+    }
+  ],
+  "gaps": [
+    "The 81 displayed controls include 14 suffixed mirrors of seven shared database fields. The hidden c_lastVisited value also needs a typed binding.",
+    "Model the specific access rule, roster warning and thirteen stage-specific code lists with their three ordered slots and independent other text.",
+    "Preserve all three preview routes and the distinct no-write preview and save actions."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "form": "bc-newborn",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "mirrored-fields",
+    "multi-page",
+    "provider-signature",
+    "shared-grid",
+    "tab-navigation",
+    "template-print",
+    "time-entry",
+    "unsaved-navigation",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "time-entry",
+      "event": "save",
+      "fields": [
+        "c_motherName",
+        "c_motherAge",
+        "pg1_routProVitIM",
+        "pg1_routProVitPO",
+        "pg1_routProVitTime",
+        "pg1_routProVitSig"
+      ],
+      "when": "Record the prophylaxis route, time and signature and open the next page.",
+      "expect": "Keep maternal identity and route with the original time and signatory."
+    },
+    {
+      "feature": "mirrored-fields",
+      "event": "navigate",
+      "fields": [
+        "ar2_13Abnormal1",
+        "ar2_13Comment1",
+        "ar2_13Abnormal1_2",
+        "ar2_13Comment1_2"
+      ],
+      "when": "Enter an abnormal examination finding and comment on page two and revisit it on page three.",
+      "expect": "The two displays refer to one finding and one comment. No blank copy replaces either answer."
+    },
+    {
+      "feature": "variant-storage",
+      "event": "reopen",
+      "fields": [
+        "ar2_10List1",
+        "ar2_12Signature",
+        "ar2_13Comment1"
+      ],
+      "when": "Import a long problem description, signature and exam comment at the target capacity boundary.",
+      "expect": "Compare the complete strings and stop transfer visibly if any source value would be truncated."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "ar2_16Midwife_2",
+        "ar2_16MidwifeWhen_2",
+        "pg2_Signature",
+        "pg3_Signature"
+      ],
+      "when": "Change the midwife referral time on page three and print each page.",
+      "expect": "Preserve the shared referral and independent page signatures in the selected print positions."
+    }
+  ],
+  "gaps": [
+    "Compare all 152 potentially narrower text columns in the BC 5040 transfer. Reconcile repeated examination and referral controls to one column per original name."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "form": "2minwalk",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "edition-layout",
+    "exclusive-choice",
+    "historical-provenance",
+    "numeric-precision",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "Q3Unable",
+        "Q3From11To13s",
+        "Q3From13To16s"
+      ],
+      "when": "Open a Walk record verified as OSCAR 19 build 5036, then a CARLOS record.",
+      "expect": "Choose the edition by verified origin, including the OSCAR five-stand instruction. Carry the original edition into a continuation."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "distance",
+        "Q2time1",
+        "Q2time2",
+        "Q2Cmt"
+      ],
+      "when": "Leave the second trial blank, add a comment and use each save action.",
+      "expect": "The comment cannot satisfy the missing trial. Cancelling the completion prompt preserves the draft and creates no revision."
+    },
+    {
+      "feature": "numeric-precision",
+      "event": "change",
+      "fields": [
+        "distance"
+      ],
+      "when": "Enter 12.34 metres and then 12.3.",
+      "expect": "Reject the extra decimal place without rounding the entry. Accept one fractional digit."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "Q1FullTandem10",
+        "Q1SemiTandem10",
+        "Q2Cmt"
+      ],
+      "when": "Save a single stance and a comment containing both kinds of quotes, then print the historical version.",
+      "expect": "Print the full comment and selected stance. The unused alternative remains blank."
+    }
+  ],
+  "gaps": [
+    "Verify the origin of mixed OSCAR and CARLOS rows before assigning any default historical wording."
+  ]
+}

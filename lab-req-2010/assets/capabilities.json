@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "form": "lab-req-2010",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "conditional-layout",
+    "date-normalization",
+    "demographic-prefill",
+    "lab-presets",
+    "program-context",
+    "provider-prefill",
+    "repeating-rows",
+    "save-and-print",
+    "template-print",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "lab-presets",
+      "event": "open",
+      "fields": [
+        "b_glucose",
+        "b_hba1c",
+        "o_otherTests9"
+      ],
+      "when": "Launch the base order and all 27 preset routes, then revisit a saved order through a different alias.",
+      "expect": "Load only the selected new-order defaults. Retain all saved flags and additional tests on revisit."
+    },
+    {
+      "feature": "program-context",
+      "event": "change",
+      "fields": [
+        "letterhead",
+        "oprn"
+      ],
+      "when": "Switch from clinic to an approved provider and active program, then try a disabled program.",
+      "expect": "Update visible and submitted address data together. Refuse unavailable letterhead without silently changing the ordering practitioner."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "letterhead",
+        "psa_total",
+        "psa_free",
+        "psa_insured",
+        "psa_uninsured",
+        "b_timeCollected1",
+        "b_timeLastDose1",
+        "b_timeNextDose1",
+        "o_specimenCollectionDate"
+      ],
+      "when": "Choose PSA tests and coverage, enter specimen and dose times, then print.",
+      "expect": "Use the saved 2010 order and correct letterhead on the 2010 template. Keep PSA coverage and specimen timing distinct."
+    }
+  ],
+  "gaps": [
+    "The provider and program letterhead switch updates visible text and hidden address data. Validate each source and the program configuration before substitution."
+  ]
+}

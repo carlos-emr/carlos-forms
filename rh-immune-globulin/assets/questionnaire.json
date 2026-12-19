@@ -1,0 +1,569 @@
+{
+  "resourceType": "Questionnaire",
+  "implicitRules": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+  "language": "en",
+  "extension": [
+    {
+      "url": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout",
+      "valueAttachment": {
+        "contentType": "application/json",
+        "data": "eyJmb3JtYXQiOjEsInRlbXBsYXRlIjp7InNjaGVtYSI6MiwiaWQiOiJyaC1pbW11bmUtZ2xvYnVsaW4iLCJlZGl0aW9uIjoibGVnYWN5IiwicHJvZmlsZSI6InNpbXBsZSIsImxpY2Vuc2UiOiJMaWNlbnNlUmVmLUNsaW5pY2FsLUluc3RydW1lbnQtUmV2aWV3IiwiZmllbGRzIjp7InN0YXRlIjp7InBhZ2UiOjEsInR5cGUiOiJzZWxlY3QiLCJlbXB0eU9wdGlvbiI6MH0sImRhdGVPZlJlZmVycmFsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6OX0sImVkZCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjl9LCJtb3RoZXJTdXJuYW1lIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIm1vdGhlckZpcnN0bmFtZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJkb2IiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjo5fSwibW90aGVySElOIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIm1vdGhlclZDIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6M30sIm1vdGhlckFkZHJlc3MiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwibW90aGVyQ2l0eSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJtb3RoZXJQcm92aW5jZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJtb3RoZXJQb3N0YWxDb2RlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIm1vdGhlckFCTyI6eyJwYWdlIjoxLCJ0eXBlIjoic2VsZWN0In0sIm1vdGhlclJIdHlwZSI6eyJwYWdlIjoxLCJ0eXBlIjoic2VsZWN0In0sIm1vdGhlckFudGlib2RpZXMiOnsicGFnZSI6MSwidHlwZSI6InNlbGVjdCJ9LCJob3NwaXRhbEZvckRlbGl2ZXJ5Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sInJlZlBoeVN1cm5hbWUiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwicmVmUGh5Rmlyc3RuYW1lIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sInJlZlBoeUFkZHJlc3MiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoyMH0sInJlZlBoeUNpdHkiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwicmVmUGh5UHJvdmluY2UiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwicmVmUGh5UG9zdGFsQ29kZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJyZWZQaHlQaG9uZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJyZWZQaHlGYXgiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZmFtUGh5U3VybmFtZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJmYW1QaHlGaXJzdG5hbWUiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZmFtUGh5QWRkcmVzcyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjIwfSwiZmFtUGh5Q2l0eSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJmYW1QaHlQcm92aW5jZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJmYW1QaHlQb3N0YWxDb2RlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sImZhbVBoeVBob25lIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sImZhbVBoeUZheCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJvYnNIaXNHIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6Mn0sIm9ic0hpc1AiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoyfSwib2JzSGlzVCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjJ9LCJvYnNIaXNBIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6Mn0sIm9ic0hpc0wiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoyfSwib2JzSGlzVHViTW9sUHJlZ1llcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwib2JzSGlzVHViTW9sUHJlZ05vIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJvYnNIaXNNaXNBYm9ydGlvblllcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwib2JzSGlzTWlzQWJvcnRpb25ObyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwib2JzSGlzUmVjZWl2ZUFudGlEWWVzIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJvYnNIaXNSZWNlaXZlQW50aURObyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwicG1IaXNCbENsRGlzb3JkZXJzWWVzIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJwbUhpc0JsQ2xEaXNvcmRlcnNObyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwicG1IaXNCbENsRGlzb3JkZXJzQ29tbWVudCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJwbUhpc0JsUGxUcmFuc2Z1c1llcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwicG1IaXNCbFBsVHJhbnNmdXNObyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwicG1IaXNCbFBsVHJhbnNmdXNDb21tZW50Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sImFsbFJlYWN0aW9uc1llcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiYWxsUmVhY3Rpb25zTm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImFsbFJlYWN0aW9uc0NvbW1lbnQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZmF0aGVyQUJPIjp7InBhZ2UiOjEsInR5cGUiOiJzZWxlY3QifSwiZmF0aGVyUkh0eXBlIjp7InBhZ2UiOjEsInR5cGUiOiJzZWxlY3QifSwiY3VyUHJlZ0R1ZURhdGVDaGFuZ2VZZXMiOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdEdWVEYXRlQ2hhbmdlTm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdEdWVEYXRlQ2hhbmdlQ29tbWVudCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJjdXJQcmVnUHJvY2VkdXJlc1llcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiY3VyUHJlZ1Byb2NlZHVyZXNObyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiY3VyUHJlZ1Byb2NlZHVyZXNDb21tZW50Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sImN1clByZWdCbGVlZGluZ1llcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiY3VyUHJlZ0JsZWVkaW5nTm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdCbGVlZGluZ0NvbW1lbnQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiY3VyUHJlZ0JsZWVkaW5nQ29udFllcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiY3VyUHJlZ0JsZWVkaW5nQ29udE5vIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJjdXJQcmVnVHJhdW1hWWVzIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJjdXJQcmVnVHJhdW1hTm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdBbnRpRFllcyI6eyJwYWdlIjoxLCJ0eXBlIjoiY2hlY2tib3gifSwiY3VyUHJlZ0FudGlETm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdBbnRpRENvbW1lbnQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiY3VyUHJlZ0FudGlEUmVhY3Rpb25ZZXMiOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdBbnRpRFJlYWN0aW9uTm8iOnsicGFnZSI6MSwidHlwZSI6ImNoZWNrYm94In0sImN1clByZWdCbG9vZERyYXduWWVzIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJjdXJQcmVnQmxvb2REcmF3bk5vIjp7InBhZ2UiOjEsInR5cGUiOiJjaGVja2JveCJ9LCJjb21tZW50cyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2l2ZW4iOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9naXZlbiJ9LCJnaXZlbl8yIjp7InBhZ2UiOjIsInR5cGUiOiJyYWRpbyIsImdyb3VwIjoicDJfZ2l2ZW4ifSwicHJldkRhdGUiOnsicGFnZSI6MiwidHlwZSI6InRleHQiLCJzaXplIjo5fSwicHJvdmlkZXJOYW1lIjp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In0sInByb3ZpZGVyIjp7InBhZ2UiOjIsInR5cGUiOiJzZWxlY3QiLCJlbXB0eU9wdGlvbiI6MH0sImxvY2F0aW9uIjp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In0sInJvdXRlIjp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In0sImxvdCI6eyJwYWdlIjoyLCJ0eXBlIjoidGV4dCJ9LCJwcm9kdWN0Ijp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In0sIm1hbnVmYWN0dXJlIjp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In0sImRvc2FnZSI6eyJwYWdlIjoyLCJ0eXBlIjoidGV4dCIsInNpemUiOjl9LCJyZWFzb25fY2hlY2siOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzIiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzMiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzQiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzUiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzYiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzciOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzgiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uX2NoZWNrXzkiOnsicGFnZSI6MiwidHlwZSI6InJhZGlvIiwiZ3JvdXAiOiJwMl9yZWFzb25fY2hlY2sifSwicmVhc29uT3RoZXJUZXh0Ijp7InBhZ2UiOjIsInR5cGUiOiJ0ZXh0In19LCJwYWdlcyI6W3siaXRlbXMiOlt7ImtpbmQiOiJibG9jayIsIml0ZW1zIjpbIlJoIEltbXVuZSBHbG9idWxpbiBJbmplY3Rpb24gUmVwb3J0aW5nIEZvcm0iXX0seyJraW5kIjoiYmxvY2siLCJpdGVtcyI6WyJDdXJyZW50IFByZWduYW5jeSIseyJraW5kIjoic3BhbiIsIml0ZW1zIjpbIkVERDoiXX0seyJraW5kIjoic3BhbiIsIml0ZW1zIjpbIkN1cnJlbnQgU3RhdGU6Il19LHsia2luZCI6InNwYW4iLCJpdGVtcyI6WyJXZWVrczoiXX0seyJraW5kIjoic3BhbiIsIml0ZW1zIjpbIk5vIEN1cnJlbnQgUHJlZ25hbmN5Il19LHsia2luZCI6ImJyZWFrIn0sIkNoYW5nZSBTdGF0ZToiLHsia2luZCI6ImZpZWxkIiwia2V5Ijoic3RhdGUifSwiTW90aGVyJ3MgSW5mb3JtYXRpb24iLCJEYXRlIG9mIFJlZmVycmFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJkYXRlT2ZSZWZlcnJhbCJ9LCJFREQ6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImVkZCJ9LHsia2luZCI6ImJyZWFrIn0sIkxhc3QgTmFtZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoibW90aGVyU3VybmFtZSJ9LCJGaXJzdCBOYW1lOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtb3RoZXJGaXJzdG5hbWUifSx7ImtpbmQiOiJicmVhayJ9LCJEYXRlIG9mIEJpcnRoOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJkb2IifSx7ImtpbmQiOiJicmVhayJ9LCJIZWFsdGggQ2FyZCAjOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtb3RoZXJISU4ifSwiVkM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Im1vdGhlclZDIn0seyJraW5kIjoiYnJlYWsifSwiQWRkcmVzczoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoibW90aGVyQWRkcmVzcyJ9LCJDaXR5OiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtb3RoZXJDaXR5In0seyJraW5kIjoiYnJlYWsifSwiUHJvdmluY2U6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Im1vdGhlclByb3ZpbmNlIn0sIlBvc3RhbCBDb2RlOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtb3RoZXJQb3N0YWxDb2RlIn0seyJraW5kIjoiYnJlYWsifSwiQUJPOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtb3RoZXJBQk8ifSwiUmggdHlwZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoibW90aGVyUkh0eXBlIn0sIkFudGlib2RpZXMgRGV0ZWN0ZWQ6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Im1vdGhlckFudGlib2RpZXMifSx7ImtpbmQiOiJicmVhayJ9LCJIb3NwaXRhbCBmb3IgRGVsaXZlcnk6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Imhvc3BpdGFsRm9yRGVsaXZlcnkifSwiUGh5c2ljaWFuIChPQikgLyBNaWR3aWZlIiwiTGFzdCBOYW1lOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZWZQaHlTdXJuYW1lIn0sIkZpcnN0IE5hbWU6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlZlBoeUZpcnN0bmFtZSJ9LHsia2luZCI6ImJyZWFrIn0sIkFkZHJlc3M6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlZlBoeUFkZHJlc3MifSwiQ2l0eToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoicmVmUGh5Q2l0eSJ9LHsia2luZCI6ImJyZWFrIn0sIlByb3ZpbmNlOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZWZQaHlQcm92aW5jZSJ9LCJQb3N0YWwgQ29kZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoicmVmUGh5UG9zdGFsQ29kZSJ9LHsia2luZCI6ImJyZWFrIn0sIlRlbGVwaG9uZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoicmVmUGh5UGhvbmUifSwiRmF4OiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZWZQaHlGYXgifSx7ImtpbmQiOiJicmVhayJ9LCJGYW1pbHkgRG9jdG9yIiwiTGFzdCBOYW1lOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJmYW1QaHlTdXJuYW1lIn0sIkZpcnN0IE5hbWU6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImZhbVBoeUZpcnN0bmFtZSJ9LHsia2luZCI6ImJyZWFrIn0sIkFkZHJlc3M6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImZhbVBoeUFkZHJlc3MifSwiQ2l0eToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZmFtUGh5Q2l0eSJ9LHsia2luZCI6ImJyZWFrIn0sIlByb3ZpbmNlOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJmYW1QaHlQcm92aW5jZSJ9LCJQb3N0YWwgQ29kZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZmFtUGh5UG9zdGFsQ29kZSJ9LHsia2luZCI6ImJyZWFrIn0sIlRlbGVwaG9uZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZmFtUGh5UGhvbmUifSwiRmF4OiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJmYW1QaHlGYXgifSx7ImtpbmQiOiJicmVhayJ9LCJPYnN0ZXRyaWNhbCBIaXN0b3J5IiwiRyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJvYnNIaXNHIn0sIlAiLHsia2luZCI6ImZpZWxkIiwia2V5Ijoib2JzSGlzUCJ9LCJUIix7ImtpbmQiOiJmaWVsZCIsImtleSI6Im9ic0hpc1QifSwiQSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJvYnNIaXNBIn0sIkwiLHsia2luZCI6ImZpZWxkIiwia2V5Ijoib2JzSGlzTCJ9LHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJvYnNIaXNUdWJNb2xQcmVnWWVzIn0sIlllcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJvYnNIaXNUdWJNb2xQcmVnTm8ifSwiTm8iLCJBbnkgcHJldmlvdXMgdHViYWwgb3IgbW9sYXIgcHJlZ25hbmN5PyIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6Im9ic0hpc01pc0Fib3J0aW9uWWVzIn0sIlllcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJvYnNIaXNNaXNBYm9ydGlvbk5vIn0sIk5vIiwiQW55IHByZXZpb3VzIG1pc2NhcnJpYWdlLCBwcmVnbmFuY3kgbG9zcywgb3IgdGhlcmFwZXV0aWMgYWJvcnRpb25zPyIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6Im9ic0hpc1JlY2VpdmVBbnRpRFllcyJ9LCJZZXMiLHsia2luZCI6ImZpZWxkIiwia2V5Ijoib2JzSGlzUmVjZWl2ZUFudGlETm8ifSwiTm8iLCJEaWQgeW91IHJlY2VpdmUgQW50aS1EIGR1cmluZyBlYWNoIG9mIHRoZXNlIHByZWduYW5jaWVzIG9yIGZvbGxvd2luZyB0aGUgcHJlZ25hbmN5IGxvc3M/Iix7ImtpbmQiOiJicmVhayJ9LCJQYXN0IE1lZGljYWwgSGlzdG9yeSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJwbUhpc0JsQ2xEaXNvcmRlcnNZZXMifSwiWWVzIix7ImtpbmQiOiJmaWVsZCIsImtleSI6InBtSGlzQmxDbERpc29yZGVyc05vIn0sIk5vIiwiRG8geW91IGhhdmUgYW55IGJsZWVkaW5nIG9yIGNsb3R0aW5nIGRpc29yZGVycz8iLCJJZiB5ZXMsIGRlc2NyaWJlIix7ImtpbmQiOiJmaWVsZCIsImtleSI6InBtSGlzQmxDbERpc29yZGVyc0NvbW1lbnQifSx7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoicG1IaXNCbFBsVHJhbnNmdXNZZXMifSwiWWVzIix7ImtpbmQiOiJmaWVsZCIsImtleSI6InBtSGlzQmxQbFRyYW5zZnVzTm8ifSwiTm8iLCJIYXZlIHlvdSBoYWQgYW55IGJsb29kIG9yIHBsYXRlbGV0IHRyYW5zZnVzaW9ucz8iLCJJZiB5ZXMsIHdoZW4iLHsia2luZCI6ImZpZWxkIiwia2V5IjoicG1IaXNCbFBsVHJhbnNmdXNDb21tZW50In0sIkFsbGVyZ2llcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJhbGxSZWFjdGlvbnNZZXMifSwiWWVzIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImFsbFJlYWN0aW9uc05vIn0sIk5vIiwiQW55IGFkdmVyc2UgcmVhY3Rpb25zIHRvIHByZXZpb3VzIGltbXVuZSBnbG9idWxpbiBvciBvdGhlciBibG9vZCBwcm9kdWN0cz8iLCJJZiB5ZXMsIGRlc2NyaWJlIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImFsbFJlYWN0aW9uc0NvbW1lbnQifSx7ImtpbmQiOiJicmVhayJ9LCJDdXJyZW50IFByZWduYW5jeSIsIkZhdGhlcidzIEFCTzoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZmF0aGVyQUJPIn0sIkZhdGhlcidzIFJoIHR5cGU6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImZhdGhlclJIdHlwZSJ9LHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnRHVlRGF0ZUNoYW5nZVllcyJ9LCJZZXMiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0R1ZURhdGVDaGFuZ2VObyJ9LCJObyIsIkhhcyB5b3VyIGR1ZSBkYXRlIGNoYW5nZWQgZHVyaW5nIHRoaXMgcHJlZ25hbmN5PyIsIkNvbW1lbnQiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0R1ZURhdGVDaGFuZ2VDb21tZW50In0seyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdQcm9jZWR1cmVzWWVzIn0sIlllcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnUHJvY2VkdXJlc05vIn0sIk5vIiwiQW55IHByb2NlZHVyZXMgZHVyaW5nIHRoaXMgcHJlZ25hbmN5IHN1Y2ggYXMgYW1uaW9jZW50ZXNpcywgY2hvcmlvbmljIHZpbGxvdXMgc2FtcGxpbmcsIGNvcmRvY2VudGVzaXMsIG9yIGV4dGVybmFsIGNlcGhhbGljIHZlcnNpb24/IiwiSWYgeWVzLCB3aGVuIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdQcm9jZWR1cmVzQ29tbWVudCJ9LHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnQmxlZWRpbmdZZXMifSwiWWVzIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdCbGVlZGluZ05vIn0sIk5vIiwiQW55IGJsZWVkaW5nIG9yIHRocmVhdGVuZWQgbWlzY2FycmlhZ2UgZHVyaW5nIHRoaXMgcHJlZ25hbmN5PyIseyJraW5kIjoiYnJlYWsifSwiSWYgeWVzLCB3aGVuIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdCbGVlZGluZ0NvbW1lbnQifSx7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0JsZWVkaW5nQ29udFllcyJ9LCJZZXMiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0JsZWVkaW5nQ29udE5vIn0sIk5vIiwiSGFzIHRoZSBibGVlZGluZyBjb250aW51ZWQ/Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ1RyYXVtYVllcyJ9LCJZZXMiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ1RyYXVtYU5vIn0sIk5vIiwiQW55IGFiZG9taW5hbCB0cmF1bWEsIHNlcmlvdXMgZmFsbCBvciBjYXIgYWNjaWRlbnQ/Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0FudGlEWWVzIn0sIlllcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnQW50aURObyJ9LCJObyIsIkhhdmUgeW91IHJlY2VpdmVkIGFueSBBbnRpLUQgZHVyaW5nIHRoaXMgcHJlZ25hbmN5PyIsIklmIHllcywgd2hlbiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnQW50aURDb21tZW50In0seyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdBbnRpRFJlYWN0aW9uWWVzIn0sIlllcyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJjdXJQcmVnQW50aURSZWFjdGlvbk5vIn0sIk5vIiwiQW55IGFkdmVyc2UgcmVhY3Rpb24/Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiY3VyUHJlZ0Jsb29kRHJhd25ZZXMifSwiWWVzIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImN1clByZWdCbG9vZERyYXduTm8ifSwiTm8iLCJCbG9vZCBzYW1wbGUgZHJhd24/IiwiQ29tbWVudHMiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiY29tbWVudHMifV19XX0seyJpdGVtcyI6WyJSaCBJbmplY3Rpb24iLHsia2luZCI6ImJsb2NrIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpdmVuIn0sIkdpdmVuIix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiZ2l2ZW5fMiJ9LCJSZWZ1c2VkIix7ImtpbmQiOiJicmVhayJ9XX0seyJraW5kIjoiYmxvY2siLCJpdGVtcyI6WyJEYXRlIix7ImtpbmQiOiJmaWVsZCIsImtleSI6InByZXZEYXRlIn0seyJraW5kIjoiYnJlYWsifSwiUHJvdmlkZXIiLHsia2luZCI6ImZpZWxkIiwia2V5IjoicHJvdmlkZXJOYW1lIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJwcm92aWRlciJ9XX0sIkluamVjdGlvbiBEZXRhaWxzIiwiSG9zcGl0YWwgLyBDbGluaWMiLHsia2luZCI6ImZpZWxkIiwia2V5IjoibG9jYXRpb24ifSx7ImtpbmQiOiJicmVhayJ9LCJSb3V0ZSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJyb3V0ZSJ9LHsia2luZCI6ImJyZWFrIn0sIkxvdCBObyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJsb3QifSx7ImtpbmQiOiJicmVhayJ9LCJQcm9kdWN0Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6InByb2R1Y3QifSx7ImtpbmQiOiJicmVhayJ9LCJNYW51ZmFjdHVyZSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJtYW51ZmFjdHVyZSJ9LHsia2luZCI6ImJyZWFrIn0sIkRvc2FnZSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJkb3NhZ2UifSx7ImtpbmQiOiJzbWFsbCIsIml0ZW1zIjpbIm1jZyJdfSwiUmVhc29uIGZvciBpbmplY3Rpb24gKHBsZWFzZSBjaGVjaykiLHsia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZWFzb25fY2hlY2sifSwiQW50ZXBhcnR1bSJdfSx7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVhc29uX2NoZWNrXzIifSwiQW1uaW9jZW50ZXNpcyJdfSx7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVhc29uX2NoZWNrXzMifSwiRWN0b3BpYyBwcmVnbmFuY3kiXX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlYXNvbl9jaGVja180In0sIkFudGVuYXRhbCBibGVlZGluZyAodGhyZWF0ZW5lZCBhYm9ydGlvbikiXX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlYXNvbl9jaGVja181In0sIlNwb250YW5lb3VzIGFib3J0aW9uIl19LHsia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZWFzb25fY2hlY2tfNiJ9LCJUaGVyYXBldXRpYyBhYm9ydGlvbiJdfSx7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVhc29uX2NoZWNrXzcifSwiUGxhdGVsZXQgdHJhbnNmdXNpb24iXX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlYXNvbl9jaGVja184In0sIlBvc3RwYXJ0dW0iXX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlYXNvbl9jaGVja185In0sIk90aGVyIix7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlYXNvbk90aGVyVGV4dCJ9XX1dfSx7Iml0ZW1zIjpbeyJraW5kIjoiYmxvY2siLCJpdGVtcyI6WyJUaGUgcmVjb3JkZWQgaW5qZWN0aW9ucyBjb3VsZCBub3QgYmUgcmVhZCwgc28gbm9uZSBhcmUgbGlzdGVkIGhlcmUuIFJlbG9hZCB0aGUgZm9ybTsgaWYgdGhpcyBrZWVwcyBoYXBwZW5pbmcsIGNvbnRhY3Qgc3VwcG9ydC4iXX0sIkluamVjdGlvbiAjIERhdGU6IFdlZWtzOiIsIlJlZnVzZWQiLCJHaXZlbiBCeTogTG9jYXRpb246IExvdCAjOiBQcm9kdWN0ICM6IERvc2FnZToiLHsia2luZCI6ImJyZWFrIn0sIlJlYXNvbjoiXX1dLCJhY3Rpb25zIjpbImV4aXQiXX19"
+      }
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+      "valueCanonical": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout"
+    }
+  ],
+  "url": "https://carlos-emr.github.io/native-forms/Questionnaire/rh-immune-globulin",
+  "version": "0.2.0",
+  "title": "Rh Immune Globulin",
+  "status": "draft",
+  "experimental": true,
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "item": [
+    {
+      "linkId": "page-1",
+      "text": "Rh Immune Globulin Injection Reporting Form · 1",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "state",
+          "type": "string"
+        },
+        {
+          "linkId": "dateOfReferral",
+          "type": "string"
+        },
+        {
+          "linkId": "edd",
+          "type": "string"
+        },
+        {
+          "linkId": "motherSurname",
+          "type": "string"
+        },
+        {
+          "linkId": "motherFirstname",
+          "type": "string"
+        },
+        {
+          "linkId": "dob",
+          "type": "string"
+        },
+        {
+          "linkId": "motherHIN",
+          "type": "string"
+        },
+        {
+          "linkId": "motherVC",
+          "type": "string"
+        },
+        {
+          "linkId": "motherAddress",
+          "type": "string"
+        },
+        {
+          "linkId": "motherCity",
+          "type": "string"
+        },
+        {
+          "linkId": "motherProvince",
+          "type": "string"
+        },
+        {
+          "linkId": "motherPostalCode",
+          "type": "string"
+        },
+        {
+          "linkId": "motherABO",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Not Set",
+                "display": "Not Set"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "A",
+                "display": "A"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "B",
+                "display": "B"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "o",
+                "display": "O"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "AB",
+                "display": "AB"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "motherRHtype",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Not Set",
+                "display": "Not Set"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "display": "Neg"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "P",
+                "display": "Pos"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "motherAntibodies",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Not Set",
+                "display": "Not Set"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "Y",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "hospitalForDelivery",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhySurname",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyFirstname",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyAddress",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyCity",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyProvince",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyPostalCode",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyPhone",
+          "type": "string"
+        },
+        {
+          "linkId": "refPhyFax",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhySurname",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyFirstname",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyAddress",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyCity",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyProvince",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyPostalCode",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyPhone",
+          "type": "string"
+        },
+        {
+          "linkId": "famPhyFax",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisG",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisP",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisT",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisA",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisL",
+          "type": "string"
+        },
+        {
+          "linkId": "obsHisTubMolPregYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "obsHisTubMolPregNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "obsHisMisAbortionYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "obsHisMisAbortionNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "obsHisReceiveAntiDYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "obsHisReceiveAntiDNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "pmHisBlClDisordersYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "pmHisBlClDisordersNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "pmHisBlClDisordersComment",
+          "type": "string"
+        },
+        {
+          "linkId": "pmHisBlPlTransfusYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "pmHisBlPlTransfusNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "pmHisBlPlTransfusComment",
+          "type": "string"
+        },
+        {
+          "linkId": "allReactionsYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "allReactionsNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "allReactionsComment",
+          "type": "string"
+        },
+        {
+          "linkId": "fatherABO",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Not Set",
+                "display": "Not Set"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "A",
+                "display": "A"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "B",
+                "display": "B"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "o",
+                "display": "O"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "AB",
+                "display": "AB"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "U",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "fatherRHtype",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Not Set",
+                "display": "Not Set"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "display": "Neg"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "P",
+                "display": "Pos"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "curPregDueDateChangeYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregDueDateChangeNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregDueDateChangeComment",
+          "type": "string"
+        },
+        {
+          "linkId": "curPregProceduresYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregProceduresNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregProceduresComment",
+          "type": "string"
+        },
+        {
+          "linkId": "curPregBleedingYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregBleedingNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregBleedingComment",
+          "type": "string"
+        },
+        {
+          "linkId": "curPregBleedingContYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregBleedingContNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregTraumaYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregTraumaNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregAntiDYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregAntiDNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregAntiDComment",
+          "type": "string"
+        },
+        {
+          "linkId": "curPregAntiDReactionYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregAntiDReactionNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregBloodDrawnYes",
+          "type": "boolean"
+        },
+        {
+          "linkId": "curPregBloodDrawnNo",
+          "type": "boolean"
+        },
+        {
+          "linkId": "comments",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "linkId": "page-2",
+      "text": "Add Rh Injection · 2",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "given",
+          "type": "boolean"
+        },
+        {
+          "linkId": "given_2",
+          "type": "boolean"
+        },
+        {
+          "linkId": "prevDate",
+          "type": "string"
+        },
+        {
+          "linkId": "providerName",
+          "type": "string"
+        },
+        {
+          "linkId": "provider",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "-1",
+                "display": "Other"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "location",
+          "type": "string"
+        },
+        {
+          "linkId": "route",
+          "type": "string"
+        },
+        {
+          "linkId": "lot",
+          "type": "string"
+        },
+        {
+          "linkId": "product",
+          "type": "string"
+        },
+        {
+          "linkId": "manufacture",
+          "type": "string"
+        },
+        {
+          "linkId": "dosage",
+          "type": "string"
+        },
+        {
+          "linkId": "reason_check",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_2",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_3",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_4",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_5",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_6",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_7",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_8",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reason_check_9",
+          "type": "boolean"
+        },
+        {
+          "linkId": "reasonOtherText",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "linkId": "page-3",
+      "text": "Rh Immune Globulin · 3",
+      "type": "display"
+    }
+  ]
+}

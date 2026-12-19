@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "form": "mmse",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "choice-group",
+    "demographic-prefill",
+    "helper-images",
+    "historical-defaults",
+    "static-fields"
+  ],
+  "checks": [
+    {
+      "feature": "helper-images",
+      "event": "open",
+      "fields": [
+        "l_copy"
+      ],
+      "when": "Open the copy task and verify that its reference image loads. Repeat with a missing asset.",
+      "expect": "Display the reviewed visual aid beside the matching task and include it in print. Signal a missing image before relying on the task."
+    },
+    {
+      "feature": "historical-defaults",
+      "event": "reopen",
+      "fields": [
+        "diagnosis",
+        "meds",
+        "o_date",
+        "r_objects",
+        "l_copy",
+        "total"
+      ],
+      "when": "Reopen a record with a missing item and a manually entered total. Edit the copy score.",
+      "expect": "Keep the manual total, empty answer, diagnosis and medications unchanged unless explicitly edited."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "lc_alert",
+        "lc_drowsy",
+        "i_dementia",
+        "i_depression",
+        "i_normal",
+        "total"
+      ],
+      "when": "Print an example with distinct interpretation and consciousness selections.",
+      "expect": "Show the checked states and the entered total without implying a new diagnosis or automatically rescoring."
+    }
+  ],
+  "gaps": [
+    "The original copy task references a bitmap. Its visual asset is missing from the package. Confirm rights and supply a verified compatible image before promotion."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "form": "lab-req-2007",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "date-normalization",
+    "demographic-prefill",
+    "lab-presets",
+    "provider-prefill",
+    "repeating-rows",
+    "save-and-print",
+    "template-print",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "lab-presets",
+      "event": "open",
+      "fields": [
+        "b_glucose",
+        "b_glucose_random",
+        "b_glucose_fasting",
+        "b_hba1c",
+        "o_otherTests10"
+      ],
+      "when": "Open the base request and all 28 named presets. Save a modified selection and revisit via another alias.",
+      "expect": "Initial tests match each approved preset. A saved order retains its edited tests and tenth additional test."
+    },
+    {
+      "feature": "repeating-rows",
+      "event": "save",
+      "fields": [
+        "b_nameDrug1",
+        "b_nameDrug2",
+        "b_timeCollected1",
+        "b_timeCollected2",
+        "b_timeLastDose1",
+        "b_timeLastDose2",
+        "b_timeNextDose1",
+        "b_timeNextDose2",
+        "o_specimenCollectionDate"
+      ],
+      "when": "Record different collection, previous-dose and next-dose times for two medicines.",
+      "expect": "Reopen with each time under the correct medicine and the original specimen date."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "b_dateSigned",
+        "copy2clinician",
+        "copyLname",
+        "m_specimenCollectionTime"
+      ],
+      "when": "Print a new order with the client reference enabled, then repeat on a separate order with it disabled.",
+      "expect": "Generate the 2007 PDF from the saved ID, preserve clinician copy and collection time and include the saved reference only when configured."
+    }
+  ],
+  "gaps": [
+    "Check the 2007 session draft and return paths, the optional client reference generated from a saved ID and all 28 new-order presets."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "form": "health-passport",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "contextual-help",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "historical-defaults",
+    "immunization-read",
+    "multi-page",
+    "prescription-read",
+    "provider-prefill",
+    "repeating-rows",
+    "tab-navigation",
+    "template-print",
+    "unsaved-navigation"
+  ],
+  "checks": [
+    {
+      "feature": "prescription-read",
+      "event": "open",
+      "fields": [
+        "pg1_medName14",
+        "pg2_medName1",
+        "pg2_medName14",
+        "pg2_dose14",
+        "pg2_howOften14",
+        "pg2_reason14"
+      ],
+      "when": "Open a new two-page passport with 28 prescriptions including a custom drug name.",
+      "expect": "Map entries 14, 15 and 28 to the correct rows. Use the custom name when a brand is absent. Retain dose, frequency and editable reason independently."
+    },
+    {
+      "feature": "immunization-read",
+      "event": "import",
+      "fields": [
+        "pg1_fluDate7",
+        "pg2_fluDate1",
+        "pg1_otherVac",
+        "pg2_otherVac1",
+        "pg2_otherVac5",
+        "pg2_other5Date7"
+      ],
+      "when": "Load retired and current vaccine codes, eight influenza entries and an additional vaccine already listed on page one. Repeat with an unavailable source.",
+      "expect": "Use the current alias mapping, continue influenza dates onto page two and avoid a repeated vaccine. Distinguish a failed lookup from no vaccines."
+    },
+    {
+      "feature": "historical-defaults",
+      "event": "reopen",
+      "fields": [
+        "pg2_medName1",
+        "pg2_fluDate1",
+        "pg2_otherVac1",
+        "pg2_reason14",
+        "pg2_other5Date7"
+      ],
+      "when": "Reopen a saved passport with the first three source indicators blank but content in later rows.",
+      "expect": "Preserve the saved snapshot across navigation. Never infer a new passport from a few blank fields or overwrite it with current chart data."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "pg1_medName14",
+        "pg2_medName14",
+        "pg2_other5Date7"
+      ],
+      "when": "Print both pages from the second page and then save a change.",
+      "expect": "Include both medication sections and the final vaccine date. Restore the original save destination and preserve page-one edits."
+    }
+  ],
+  "gaps": [
+    "The source repopulates page two when three fields are blank. Explicitly separate initial chart population from historical retrieval.",
+    "Provide alias-aware prevention reads, prescription ordering and visible unavailable-source handling. Preserve help formerly shown on pointer hover with keyboard access."
+  ]
+}

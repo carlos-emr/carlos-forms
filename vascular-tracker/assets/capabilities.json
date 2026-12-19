@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "form": "vascular-tracker",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "chart-lookup",
+    "clear-group",
+    "clinical-decision-support",
+    "conditional-layout",
+    "copy-fields",
+    "date-normalization",
+    "dependent-fields",
+    "lab-results",
+    "measurement-read",
+    "measurement-write",
+    "prescription-read",
+    "range-validation"
+  ],
+  "checks": [
+    {
+      "feature": "conditional-layout",
+      "event": "change",
+      "fields": [
+        "value_DMValue_",
+        "value_PVDValue_",
+        "value_HbA1Value_",
+        "value_DiaCValue_",
+        "value_FTExValue_",
+        "value_iDiaValue_"
+      ],
+      "when": "Toggle diabetes and peripheral vascular disease independently, then clear both.",
+      "expect": "Show the foot exam for either condition. Eye exam, HbA1c and diabetes counselling depend on diabetes. Preserve earlier observations while controls are inactive."
+    },
+    {
+      "feature": "copy-fields",
+      "event": "save",
+      "fields": [
+        "SmkDate",
+        "SmkComments",
+        "FTDate",
+        "FTComments",
+        "iDate",
+        "iComments"
+      ],
+      "when": "Enter separate dates and notes for smoking, foot and eye findings and use Update VT.",
+      "expect": "Copy each date and comment only into its own measurement group. Store the chart measurements and tracker revision together and redisplay that revision."
+    },
+    {
+      "feature": "measurement-write",
+      "event": "save",
+      "fields": [
+        "value_BPValue_",
+        "value_HbA1Value_",
+        "value_HbA1Date_",
+        "value_assessment_",
+        "value_plan_"
+      ],
+      "when": "Use Save and Exit with a missing measurement definition, invalid observation, then a valid chart. Retry the valid request.",
+      "expect": "Failures write neither measurements nor form. Commit one valid set of dated observations and return to the encounter. Print and Exit alone cause no writes."
+    },
+    {
+      "feature": "clinical-decision-support",
+      "event": "open",
+      "fields": [
+        "value_diagnosisVT_"
+      ],
+      "when": "Open the tracker with and without a configured decision support destination.",
+      "expect": "Use only the approved chart context and destination. An unset destination must open no popup."
+    }
+  ],
+  "gaps": [
+    "The chart supplies measurement definitions and optional decision support. Bind hidden date and comment fields by measurement identity and confirm the chart return behavior of Save and Exit."
+  ]
+}

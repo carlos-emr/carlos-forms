@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "form": "annual",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "age-display",
+    "browser-print",
+    "choice-group",
+    "conditional-layout",
+    "date-normalization",
+    "demographic-prefill",
+    "historical-provenance"
+  ],
+  "checks": [
+    {
+      "feature": "conditional-layout",
+      "event": "open",
+      "fields": [
+        "pName",
+        "age",
+        "formDate",
+        "lmp",
+        "pName_2",
+        "age_2",
+        "formDate_2"
+      ],
+      "when": "Open each examination branch as a new form.",
+      "expect": "Display one matching examination. Both branch-specific controls resolve to their native columns. Validate the last menstrual period only where present."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "occupational",
+        "occupational_2",
+        "assessment",
+        "assessment_2",
+        "plan",
+        "plan_2",
+        "signature",
+        "signature_2"
+      ],
+      "when": "Reopen a saved examination after a demographic change.",
+      "expect": "Recover the original branch from verified evidence. Preserve all off-branch values on a later edit. Surface ambiguity before writing."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "formDate",
+        "formDate_2",
+        "lmp"
+      ],
+      "when": "Print an examination with an invalid active date, then correct it and print again.",
+      "expect": "Identify the active date blocking print. Print only the selected examination after correction without appending."
+    }
+  ],
+  "gaps": [
+    "The dispatcher chooses a branch from live demographics. Historical records need a verified branch when demographics have changed or are unspecified.",
+    "Resolve generated page-two suffixes to the real names shared by both variants. They are separate layouts, not sequential pages."
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "resourceType": "Questionnaire",
+  "implicitRules": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+  "language": "en",
+  "extension": [
+    {
+      "url": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout",
+      "valueAttachment": {
+        "contentType": "application/json",
+        "data": "eyJmb3JtYXQiOjEsInRlbXBsYXRlIjp7InNjaGVtYSI6MiwiaWQiOiJzZWxmLWFzc2Vzc21lbnQiLCJlZGl0aW9uIjoibGVnYWN5IiwicHJvZmlsZSI6InNpbXBsZSIsImxpY2Vuc2UiOiJMaWNlbnNlUmVmLUNsaW5pY2FsLUluc3RydW1lbnQtUmV2aWV3IiwiZmllbGRzIjp7Im5hbWUiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwic2V4Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sInBfYmlydGhkYXRlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sImZhY3VsdHkiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiQWNhZGVtaWNZZWFyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBURlQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiSm9iIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6MjV9LCJIb3VycyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjI1fSwiUmVzaWRlbmNlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkNhbXB1cyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJIb21lIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlJvb21tYXRlcyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjV9LCJMaXZpbmdTaXR1YXRpb25PdGhlciI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjEwMH0sIkRlcHJlc3Npb24iOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiaGVscGxlc3NuZXNzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkFESEQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiT2JzZXNzaW9ucyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJCaXBvbGFyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkFueGlldHkiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRXN0ZWVtIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlJlbGF0aW9uc2hpcCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJFYXRpbmciOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiU2V4dWFsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlN1aWNpZGFsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBzeWNob3NpcyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJNYW5pYSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJHcmllZiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJTdWJzdGFuY2UiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiVHJhdW1hRW1vdGlvbmFsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlRyYXVtYVBoeXNpY2FsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlRyYXVtYVNleHVhbCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJBY2FkZW1pYyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJSZWFzb25zT3RoZXIiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoxMDB9LCJIb3NwaXRhbGl6YXRpb25zIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSIsImNvbHMiOjExMX0sIlN1cmdlcnkiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIiwiY29scyI6MTExfSwiTWVkaWNhbGlsbG5lc3NlcyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEiLCJjb2xzIjoxMTF9LCJDdXJyZW50TWVkaWNhdGlvbnMiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiQ3VycmVudE1lZGljYXRpb25zTGlzdCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEiLCJjb2xzIjoxMTF9LCJwc3ljaGlhdHJpY01lZGljYXRpb25zIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sInBzeWNoaWF0cmljTWVkaWNhdGlvbnNMaXN0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSIsImNvbHMiOjExMX0sIkhvc3BpdGFsaXphdGlvbnNPdGhlciI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEiLCJjb2xzIjoxMTF9LCJQYXN0U3Vic3RhbmNlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RBbGNvaG9sIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RQcmVzY3JpYmVkRHJ1Z3MiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiUGFzdENvdW50ZXJNZWRpY2F0aW9ucyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJQYXN0U3RyZWV0RHJ1Z3MiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiUGFzdFRvYmFjY28iOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiUGFzdFBTWUNISUFUUklDVHJhdW1hRW1vdGlvbmFsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RQU1lDSElBVFJJQ1RyYXVtYVBoeXNpY2FsIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RQU1lDSElBVFJJQ1RyYXVtYVNleHVhbCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJQYXN0TGVnYWwiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiUGFzdEdhbWJsaW5nIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RSZWFjdGlvbnNNZWRpY2F0aW9uIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RSZWFjdGlvbnNNZWRpY2F0aW9uTGlzdCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEiLCJjb2xzIjoxMTF9LCJQYXN0U3VpY2lkZUF0dGVtcHRzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlBhc3RTdWljaWRlTWFueSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEiLCJjb2xzIjoxMTF9LCJQYXN0U3VpY2lkZVdoZW4iOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIiwiY29scyI6MTExfSwiUGFzdEN1dHRpbmciOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwicHRzZCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJQYXN0UEFTVFBTWUNISUFUUklDT3RoZXIiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIiwiY29scyI6MTExfSwiQWdlc01vdGhlciI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjV9LCJBZ2VzRmF0aGVyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6NX0sIkFnZXNTaWJsaW5ncyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjMwfSwiQWdlc090aGVycyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjEwMH0sIkFkb3B0ZWQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRmFtaWx5RGVwcmVzc2lvbiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlBbnhpZXR5Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkZhbWlseVN1YnN0YW5jZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlBbGNvaG9sIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkZhbWlseURydWdzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSIsImNvbHMiOjExMX0sIkZhbWlseUVtb3Rpb25hbCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlQaHlzaWNhbCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlTZXh1YWwiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRmFtaWx5U3VpY2lkZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlFYXRpbmciOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRmFtaWx5Qmlwb2xhciI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlQc3ljaG9zaXMiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRmFtaWx5U2NoaXpvcGhyZW5pYSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJGYW1pbHlBREhEIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkZhbWlseVBzeWNoaWF0cmljT3RoZXIiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIiwiY29scyI6MTExfSwiU21va2VyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlNtb2tlUXR5Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6MTAwfSwiU3RyZWV0RHJ1Z3MiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiRHJpbmtBbGNvaG9sIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIkRyaW5rQWxjb2hvbE1hbnkiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoxMDB9LCJEcmlua0FsY29ob2xXZWVrbHkiOnsicGFnZSI6MSwidHlwZSI6InRleHQiLCJzaXplIjoxMDB9LCJFeGVyY2lzZSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJNZWFscyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJJblJlbGF0aW9uc2hpcCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJBY2FkZW1pY1BlcmZvcm1hbmNlIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlNleHVhbE9yaWVudGF0aW9uIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sIlJlbGlnaW91c0FmZmlsaWF0aW9uIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6MTAwfSwiR2VuZXJhbE90aGVyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSIsImNvbHMiOjExMX19LCJwYWdlcyI6W3siaXRlbXMiOlt7ImtpbmQiOiJncmlkIiwiaXRlbXMiOlt7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbeyJraW5kIjoicGFyYWdyYXBoIiwiaXRlbXMiOlt7ImtpbmQiOiJib2xkIiwiaXRlbXMiOlsiSUQiXX1dfV19XSwiY29sc3BhbiI6Mn1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbIk5hbWU6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Im5hbWUifV19LHsia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbIlNleDoiLHsia2luZCI6ImZpZWxkIiwia2V5Ijoic2V4In1dfSx7ImtpbmQiOiJwYXJhZ3JhcGgiLCJpdGVtcyI6WyJET0I6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6InBfYmlydGhkYXRlIn1dfV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbIkZhY3VsdHk6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImZhY3VsdHkifV19LHsia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbIkFjYWRlbWljIFllYXI6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkFjYWRlbWljWWVhciJ9XX0seyJraW5kIjoicGFyYWdyYXBoIiwiaXRlbXMiOlsiUGFydC10aW1lIG9yIEZ1bGwtdGltZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUFRGVCJ9XX0seyJraW5kIjoicGFyYWdyYXBoIiwiaXRlbXMiOlsiRG8geW91IGhhdmUgYSBqb2I6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkpvYiJ9XX0seyJraW5kIjoicGFyYWdyYXBoIiwiaXRlbXMiOlsiQXZlcmFnZSBob3VycyBvZiBXb3JrL1dlZWs6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkhvdXJzIn1dfV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOltdLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkxpdmluZyBTaXR1YXRpb246Iix7ImtpbmQiOiJicmVhayJ9LCJSZXNpZGVuY2U6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlJlc2lkZW5jZSJ9LHsia2luZCI6ImJyZWFrIn0sIk9mZiBDYW1wdXM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkNhbXB1cyJ9LHsia2luZCI6ImJyZWFrIn0sIkF0IEhvbWU6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkhvbWUifSx7ImtpbmQiOiJicmVhayJ9LCJOdW1iZXIgb2YgUm9vbW1hdGVzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJSb29tbWF0ZXMifSx7ImtpbmQiOiJicmVhayJ9LCJPdGhlcjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiTGl2aW5nU2l0dWF0aW9uT3RoZXIifV0sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbIlBsZWFzZSBjaGVjayB0aGUgYm94ZXMgdGhhdCBiZXN0IGRlc2NyaWJlIHRoZSByZWFzb25zIHlvdSBoYXZlIGNvbWUgdG8gY291bnNlbGxpbmc6Il19XX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJwYXJhZ3JhcGgiLCJpdGVtcyI6WyJQbGVhc2UgY29tcGxldGUgdG8geW91ciBjb21mb3J0IGxldmVsOiJdfV19XSwiY29sc3BhbiI6Mn1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6WyJEZXByZXNzaW9uL1NlbGYtRXN0ZWVtOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJEZXByZXNzaW9uIn0seyJraW5kIjoiYnJlYWsifSwiRmVlbGluZ3Mgb2YgaGVscGxlc3NuZXNzL2hvcGVsZXNzbmVzczoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiaGVscGxlc3NuZXNzIn0seyJraW5kIjoiYnJlYWsifSwiQURIRDoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQURIRCJ9LHsia2luZCI6ImJyZWFrIn0sIk9ic2Vzc2lvbnMvQ29tcHVsc2lvbnM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6Ik9ic2Vzc2lvbnMifSx7ImtpbmQiOiJicmVhayJ9LCJCaXBvbGFyIE1vb2QgRGlzb3JkZXIvTWFuaWMgRGVwcmVzc2l2ZSBJbGxuZXNzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJCaXBvbGFyIn0seyJraW5kIjoiYnJlYWsifSwiQW54aWV0eToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQW54aWV0eSJ9LHsia2luZCI6ImJyZWFrIn0sIlNlbGYtRXN0ZWVtOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJFc3RlZW0ifSx7ImtpbmQiOiJicmVhayJ9LCJSZWxhdGlvbnNoaXAgRGlmZmljdWx0aWVzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJSZWxhdGlvbnNoaXAifSx7ImtpbmQiOiJicmVhayJ9LCJFYXRpbmcgUHJvYmxlbXM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkVhdGluZyJ9LHsia2luZCI6ImJyZWFrIn0sIlNleHVhbCBJc3N1ZXM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlNleHVhbCJ9LHsia2luZCI6ImJyZWFrIn0sIlN1aWNpZGFsIFRob3VnaHRzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJTdWljaWRhbCJ9LHsia2luZCI6ImJyZWFrIn0sIlBzeWNob3NpcywgaGVhcmluZyB2b2ljZXMsIGhhbGx1Y2luYXRpb25zOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQc3ljaG9zaXMifSx7ImtpbmQiOiJicmVhayJ9LCJNYW5pYToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiTWFuaWEifSx7ImtpbmQiOiJicmVhayJ9LCJHcmllZjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiR3JpZWYifSx7ImtpbmQiOiJicmVhayJ9LCJTdWJzdGFuY2UgQWJ1c2U6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlN1YnN0YW5jZSJ9LHsia2luZCI6ImJyZWFrIn0sIlRyYXVtYToiLHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiRW1vdGlvbmFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJUcmF1bWFFbW90aW9uYWwifV19LHsia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbIlBoeXNpY2FsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJUcmF1bWFQaHlzaWNhbCJ9XX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiU2V4dWFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJUcmF1bWFTZXh1YWwifV19LCJBY2FkZW1pYyBEaWZmaWN1bHRpZXM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkFjYWRlbWljIn0seyJraW5kIjoiYnJlYWsifSwiT3RoZXIgcGxlYXNlIGV4cGxhaW46Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiUmVhc29uc090aGVyIn1dLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlt7ImtpbmQiOiJwYXJhZ3JhcGgiLCJpdGVtcyI6W3sia2luZCI6ImJvbGQiLCJpdGVtcyI6WyJQQVNUIE1FRElDQUwgSElTVE9SWSJdfV19XX1dLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkhvc3BpdGFsaXphdGlvbnM6Iix7ImtpbmQiOiJicmVhayJ9LCJXaGVuIChEYXRlIFlZWVktTU0tREQpIGFuZCB3aHk6Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiSG9zcGl0YWxpemF0aW9ucyJ9LHsia2luZCI6ImJyZWFrIn0sIlN1cmdlcnk6Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiU3VyZ2VyeSJ9LHsia2luZCI6ImJyZWFrIn0sIk1lZGljYWwgaWxsbmVzc2VzOiIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6Ik1lZGljYWxpbGxuZXNzZXMifSx7ImtpbmQiOiJicmVhayJ9LCJBcmUgeW91IGN1cnJlbnRseSB0YWtpbmcgbWVkaWNhdGlvbjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQ3VycmVudE1lZGljYXRpb25zIn0seyJraW5kIjoiYnJlYWsifSwiUGxlYXNlIGxpc3Q6Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiQ3VycmVudE1lZGljYXRpb25zTGlzdCJ9LHsia2luZCI6ImJyZWFrIn0sIkhhdmUgeW91IHByZXZpb3VzbHkgdGFrZW4gcHN5Y2hpYXRyaWMgbWVkaWNhdGlvbj8iLHsia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hpYXRyaWNNZWRpY2F0aW9ucyJ9LHsia2luZCI6ImJyZWFrIn0sIlBsZWFzZSBsaXN0OiIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoaWF0cmljTWVkaWNhdGlvbnNMaXN0In0seyJraW5kIjoiYnJlYWsifSwiUGxlYXNlIGVudGVyIGFkZGl0aW9uYWwgaW5mb3JtYXRpb246Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiSG9zcGl0YWxpemF0aW9uc090aGVyIn0seyJraW5kIjoiYnJlYWsifV0sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIlBBU1QgUFNZQ0hJQVRSSUMgSElTVE9SWSJdfV19XX1dLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIlN1YnN0YW5jZSBBYnVzZToiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdFN1YnN0YW5jZSJ9LHsia2luZCI6ImJyZWFrIn0sIkFsY29ob2w6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlBhc3RBbGNvaG9sIn0seyJraW5kIjoiYnJlYWsifSwiUHJlc2NyaWJlZCBEcnVnczoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdFByZXNjcmliZWREcnVncyJ9LHsia2luZCI6ImJyZWFrIn0sIk92ZXIgdGhlIENvdW50ZXIgTWVkaWNhdGlvbnM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlBhc3RDb3VudGVyTWVkaWNhdGlvbnMifSx7ImtpbmQiOiJicmVhayJ9LCJTdHJlZXQgRHJ1Z3M6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlBhc3RTdHJlZXREcnVncyJ9LHsia2luZCI6ImJyZWFrIn0sIlRvYmFjY286Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlBhc3RUb2JhY2NvIn0seyJraW5kIjoiYnJlYWsifSwiVHJhdW1hOiIseyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiRW1vdGlvbmFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0UFNZQ0hJQVRSSUNUcmF1bWFFbW90aW9uYWwifV19LHsia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbIlBoeXNpY2FsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0UFNZQ0hJQVRSSUNUcmF1bWFQaHlzaWNhbCJ9XX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiU2V4dWFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0UFNZQ0hJQVRSSUNUcmF1bWFTZXh1YWwifV19LCJMZWdhbCBQcm9ibGVtczoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdExlZ2FsIn0seyJraW5kIjoiYnJlYWsifSwiR2FtYmxpbmcgQWRkaWN0aW9uOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0R2FtYmxpbmcifSx7ImtpbmQiOiJicmVhayJ9LCJBbGxlcmdpZXMvUmVhY3Rpb25zIHRvIFBzeWNoaWF0cmljIE1lZGljYXRpb25zOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0UmVhY3Rpb25zTWVkaWNhdGlvbiJ9LHsia2luZCI6ImJyZWFrIn0sIk1lZGljYXRpb24gTmFtZToiLHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0UmVhY3Rpb25zTWVkaWNhdGlvbkxpc3QifSx7ImtpbmQiOiJicmVhayJ9LCJTdWljaWRlIEF0dGVtcHRzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0U3VpY2lkZUF0dGVtcHRzIn0seyJraW5kIjoiYnJlYWsifSwiSG93IE1hbnk/Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdFN1aWNpZGVNYW55In0seyJraW5kIjoiYnJlYWsifSwiV2hlbj8iLHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJQYXN0U3VpY2lkZVdoZW4ifSx7ImtpbmQiOiJicmVhayJ9LCJTZWxmLUhhcm0vQ3V0dGluZzoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdEN1dHRpbmcifSx7ImtpbmQiOiJicmVhayJ9LCJQb3N0IHRyYXVtYXRpYyBzdHJlc3MgZGlzb3JkZXI/OiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJwdHNkIn0seyJraW5kIjoiYnJlYWsifSwiUGxlYXNlIGVudGVyIGFkZGl0aW9uYWwgaW5mb3JtYXRpb246Iix7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImZpZWxkIiwia2V5IjoiUGFzdFBBU1RQU1lDSElBVFJJQ090aGVyIn0seyJraW5kIjoiYnJlYWsifV0sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIkltbWVkaWF0ZSBGYW1pbHkgTWVtYmVycyJdfV19XX1dLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkFnZXM6IE1vdGhlcjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQWdlc01vdGhlciJ9LHsia2luZCI6ImJyZWFrIn0sIkZhdGhlcjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQWdlc0ZhdGhlciJ9LHsia2luZCI6ImJyZWFrIn0sIlNpYmxpbmdzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJBZ2VzU2libGluZ3MifSx7ImtpbmQiOiJicmVhayJ9LCJPdGhlcnM6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkFnZXNPdGhlcnMifSx7ImtpbmQiOiJicmVhayJ9LCJBcmUgWW91IEFkb3B0ZWQ/OiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJBZG9wdGVkIn0seyJraW5kIjoiYnJlYWsifV0sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJidWxsZXQiLCJpdGVtcyI6W3sia2luZCI6InBhcmFncmFwaCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIkZhbWlseSBQc3ljaGlhdHJpYyBIaXN0b3J5IChjaGVjayBhbGwgdGhhdCBhcHBseSB0byB5b3VyIGltbWVkaWF0ZSBmYW1pbHkpIl19XX1dfV0sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiRGVwcmVzc2lvbjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiRmFtaWx5RGVwcmVzc2lvbiJ9LHsia2luZCI6ImJyZWFrIn0sIkFueGlldHk6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkZhbWlseUFueGlldHkifSx7ImtpbmQiOiJicmVhayJ9LCJTdWJzdGFuY2UgQWJ1c2U6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkZhbWlseVN1YnN0YW5jZSJ9LHsia2luZCI6ImJyZWFrIn0sIkFsY29ob2w6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkZhbWlseUFsY29ob2wifSx7ImtpbmQiOiJicmVhayJ9LCJEcnVncyBTcGVjaWZ5OiIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6IkZhbWlseURydWdzIn0seyJraW5kIjoiYnJlYWsifSwiVHJhdW1hOiIseyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiRW1vdGlvbmFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlFbW90aW9uYWwifV19LHsia2luZCI6ImJ1bGxldCIsIml0ZW1zIjpbIlBoeXNpY2FsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlQaHlzaWNhbCJ9XX0seyJraW5kIjoiYnVsbGV0IiwiaXRlbXMiOlsiU2V4dWFsOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlTZXh1YWwifV19LCJTdWljaWRlOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlTdWljaWRlIn0seyJraW5kIjoiYnJlYWsifSwiRWF0aW5nIERpc29yZGVyOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlFYXRpbmcifSx7ImtpbmQiOiJicmVhayJ9LCJCaXBvbGFyIERpc29yZGVyOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlCaXBvbGFyIn0seyJraW5kIjoiYnJlYWsifSwiUHN5Y2hvc2lzOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlQc3ljaG9zaXMifSx7ImtpbmQiOiJicmVhayJ9LCJTY2hpem9waHJlbmlhOiIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJGYW1pbHlTY2hpem9waHJlbmlhIn0seyJraW5kIjoiYnJlYWsifSwiQURIRDoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiRmFtaWx5QURIRCJ9LHsia2luZCI6ImJyZWFrIn0sIlBsZWFzZSBlbnRlciBhZGRpdGlvbmFsIGluZm9ybWF0aW9uOiIseyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJmaWVsZCIsImtleSI6IkZhbWlseVBzeWNoaWF0cmljT3RoZXIifSx7ImtpbmQiOiJicmVhayJ9XSwiY29sc3BhbiI6Mn1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W10sImNvbHNwYW4iOjJ9XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiQXJlIHlvdSBhIHNtb2tlciBhdCBwcmVzZW50PyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJTbW9rZXIifSx7ImtpbmQiOiJicmVhayJ9LCJIb3cgbXVjaCBkbyB5b3Ugc21va2U/Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlNtb2tlUXR5In0seyJraW5kIjoiYnJlYWsifSwiRG8geW91IHVzZSBzdHJlZXQgZHJ1Z3Mgb2YgYW55IGtpbmQ6Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IlN0cmVldERydWdzIn0seyJraW5kIjoiYnJlYWsifSwiRG8geW91IGRyaW5rIGFsY29ob2w/Iix7ImtpbmQiOiJmaWVsZCIsImtleSI6IkRyaW5rQWxjb2hvbCJ9LHsia2luZCI6ImJyZWFrIn0sIk9uIGF2ZXJhZ2UsIGhvdyBtYW55IGRyaW5rcyBkbyB5byBoYXZlIHBlciBvY2Nhc2lvbj8iLHsia2luZCI6ImZpZWxkIiwia2V5IjoiRHJpbmtBbGNvaG9sTWFueSJ9LHsia2luZCI6ImJyZWFrIn0sIk9uIGF2ZXJhZ2UsIGhvdyBtYW55IGRyaW5rcyBkbyB5byBoYXZlIHBlciB3ZWVrPyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJEcmlua0FsY29ob2xXZWVrbHkifSx7ImtpbmQiOiJicmVhayJ9LCJEbyB5b3UgZXhlcmNpc2Ugd2Vla2x5PyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJFeGVyY2lzZSJ9LHsia2luZCI6ImJyZWFrIn0sIkRvIHlvdSBlYXQgMyBtZWFscyBhIGRheT8iLHsia2luZCI6ImZpZWxkIiwia2V5IjoiTWVhbHMifSx7ImtpbmQiOiJicmVhayJ9LCJBcmUgeW91IGluIGEgcmVsYXRpb25zaGlwPyIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJJblJlbGF0aW9uc2hpcCJ9LHsia2luZCI6ImJyZWFrIn0sIklzIHlvdXIgYWNhZGVtaWMgcGVyZm9ybWFuY2Ugb2theT8iLHsia2luZCI6ImZpZWxkIiwia2V5IjoiQWNhZGVtaWNQZXJmb3JtYW5jZSJ9LHsia2luZCI6ImJyZWFrIn0sIlNleHVhbCBPcmllbnRhdGlvbjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiU2V4dWFsT3JpZW50YXRpb24ifSx7ImtpbmQiOiJicmVhayJ9LHsia2luZCI6ImJyZWFrIn0sIlJlbGlnaW91cyBBZmZpbGlhdGlvbjoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiUmVsaWdpb3VzQWZmaWxpYXRpb24ifSx7ImtpbmQiOiJicmVhayJ9LCJQbGVhc2UgZW50ZXIgYWRkaXRpb25hbCBpbmZvcm1hdGlvbjoiLHsia2luZCI6ImJyZWFrIn0seyJraW5kIjoiZmllbGQiLCJrZXkiOiJHZW5lcmFsT3RoZXIifSx7ImtpbmQiOiJicmVhayJ9XSwiY29sc3BhbiI6Mn1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImJyZWFrIn0seyJraW5kIjoiYnJlYWsifV0sImNvbHNwYW4iOjJ9XX1dLCJhbGlnbiI6ImNlbnRlciJ9XX1dLCJhY3Rpb25zIjpbImV4aXQiXX19"
+      }
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+      "valueCanonical": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout"
+    }
+  ],
+  "url": "https://carlos-emr.github.io/native-forms/Questionnaire/self-assessment",
+  "version": "0.2.0",
+  "title": "Self Assessment",
+  "status": "draft",
+  "experimental": true,
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "item": [
+    {
+      "linkId": "page-1",
+      "text": "Self-Assessment Intake - v1",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "name",
+          "type": "string",
+          "readOnly": true
+        },
+        {
+          "linkId": "sex",
+          "type": "string",
+          "readOnly": true
+        },
+        {
+          "linkId": "p_birthdate",
+          "type": "string",
+          "readOnly": true
+        },
+        {
+          "linkId": "faculty",
+          "type": "string"
+        },
+        {
+          "linkId": "AcademicYear",
+          "type": "string"
+        },
+        {
+          "linkId": "PTFT",
+          "type": "string"
+        },
+        {
+          "linkId": "Job",
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "linkId": "Hours",
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "linkId": "Residence",
+          "type": "string"
+        },
+        {
+          "linkId": "Campus",
+          "type": "string"
+        },
+        {
+          "linkId": "Home",
+          "type": "string"
+        },
+        {
+          "linkId": "Roommates",
+          "type": "string",
+          "maxLength": 50
+        },
+        {
+          "linkId": "LivingSituationOther",
+          "type": "string",
+          "maxLength": 250
+        },
+        {
+          "linkId": "Depression",
+          "type": "string"
+        },
+        {
+          "linkId": "helplessness",
+          "type": "string"
+        },
+        {
+          "linkId": "ADHD",
+          "type": "string"
+        },
+        {
+          "linkId": "Obsessions",
+          "type": "string"
+        },
+        {
+          "linkId": "Bipolar",
+          "type": "string"
+        },
+        {
+          "linkId": "Anxiety",
+          "type": "string"
+        },
+        {
+          "linkId": "Esteem",
+          "type": "string"
+        },
+        {
+          "linkId": "Relationship",
+          "type": "string"
+        },
+        {
+          "linkId": "Eating",
+          "type": "string"
+        },
+        {
+          "linkId": "Sexual",
+          "type": "string"
+        },
+        {
+          "linkId": "Suicidal",
+          "type": "string"
+        },
+        {
+          "linkId": "Psychosis",
+          "type": "string"
+        },
+        {
+          "linkId": "Mania",
+          "type": "string"
+        },
+        {
+          "linkId": "Grief",
+          "type": "string"
+        },
+        {
+          "linkId": "Substance",
+          "type": "string"
+        },
+        {
+          "linkId": "TraumaEmotional",
+          "type": "string"
+        },
+        {
+          "linkId": "TraumaPhysical",
+          "type": "string"
+        },
+        {
+          "linkId": "TraumaSexual",
+          "type": "string"
+        },
+        {
+          "linkId": "Academic",
+          "type": "string"
+        },
+        {
+          "linkId": "ReasonsOther",
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "linkId": "Hospitalizations",
+          "type": "text"
+        },
+        {
+          "linkId": "Surgery",
+          "type": "text"
+        },
+        {
+          "linkId": "Medicalillnesses",
+          "type": "text"
+        },
+        {
+          "linkId": "CurrentMedications",
+          "type": "string"
+        },
+        {
+          "linkId": "CurrentMedicationsList",
+          "type": "text"
+        },
+        {
+          "linkId": "psychiatricMedications",
+          "type": "string"
+        },
+        {
+          "linkId": "psychiatricMedicationsList",
+          "type": "text"
+        },
+        {
+          "linkId": "HospitalizationsOther",
+          "type": "text"
+        },
+        {
+          "linkId": "PastSubstance",
+          "type": "string"
+        },
+        {
+          "linkId": "PastAlcohol",
+          "type": "string"
+        },
+        {
+          "linkId": "PastPrescribedDrugs",
+          "type": "string"
+        },
+        {
+          "linkId": "PastCounterMedications",
+          "type": "string"
+        },
+        {
+          "linkId": "PastStreetDrugs",
+          "type": "string"
+        },
+        {
+          "linkId": "PastTobacco",
+          "type": "string"
+        },
+        {
+          "linkId": "PastPSYCHIATRICTraumaEmotional",
+          "type": "string"
+        },
+        {
+          "linkId": "PastPSYCHIATRICTraumaPhysical",
+          "type": "string"
+        },
+        {
+          "linkId": "PastPSYCHIATRICTraumaSexual",
+          "type": "string"
+        },
+        {
+          "linkId": "PastLegal",
+          "type": "string"
+        },
+        {
+          "linkId": "PastGambling",
+          "type": "string"
+        },
+        {
+          "linkId": "PastReactionsMedication",
+          "type": "string"
+        },
+        {
+          "linkId": "PastReactionsMedicationList",
+          "type": "text"
+        },
+        {
+          "linkId": "PastSuicideAttempts",
+          "type": "string"
+        },
+        {
+          "linkId": "PastSuicideMany",
+          "type": "text"
+        },
+        {
+          "linkId": "PastSuicideWhen",
+          "type": "text"
+        },
+        {
+          "linkId": "PastCutting",
+          "type": "string"
+        },
+        {
+          "linkId": "ptsd",
+          "type": "string"
+        },
+        {
+          "linkId": "PastPASTPSYCHIATRICOther",
+          "type": "text"
+        },
+        {
+          "linkId": "AgesMother",
+          "type": "string",
+          "maxLength": 50
+        },
+        {
+          "linkId": "AgesFather",
+          "type": "string",
+          "maxLength": 50
+        },
+        {
+          "linkId": "AgesSiblings",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "linkId": "AgesOthers",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "linkId": "Adopted",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyDepression",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyAnxiety",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilySubstance",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyAlcohol",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyDrugs",
+          "type": "text"
+        },
+        {
+          "linkId": "FamilyEmotional",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyPhysical",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilySexual",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilySuicide",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyEating",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyBipolar",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyPsychosis",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilySchizophrenia",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyADHD",
+          "type": "string"
+        },
+        {
+          "linkId": "FamilyPsychiatricOther",
+          "type": "text"
+        },
+        {
+          "linkId": "Smoker",
+          "type": "string"
+        },
+        {
+          "linkId": "SmokeQty",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "linkId": "StreetDrugs",
+          "type": "string"
+        },
+        {
+          "linkId": "DrinkAlcohol",
+          "type": "string"
+        },
+        {
+          "linkId": "DrinkAlcoholMany",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "linkId": "DrinkAlcoholWeekly",
+          "type": "string",
+          "maxLength": 150
+        },
+        {
+          "linkId": "Exercise",
+          "type": "string"
+        },
+        {
+          "linkId": "Meals",
+          "type": "string"
+        },
+        {
+          "linkId": "InRelationship",
+          "type": "string"
+        },
+        {
+          "linkId": "AcademicPerformance",
+          "type": "string"
+        },
+        {
+          "linkId": "SexualOrientation",
+          "type": "string"
+        },
+        {
+          "linkId": "ReligiousAffiliation",
+          "type": "string",
+          "maxLength": 150
+        },
+        {
+          "linkId": "GeneralOther",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

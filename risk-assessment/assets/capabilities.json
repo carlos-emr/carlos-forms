@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "form": "risk-assessment",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "shared-grid",
+    "static-fields",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "change",
+      "fields": [
+        "stayInHospNo",
+        "stayInHospMore3",
+        "visitPhyNo",
+        "visitPhyMore3"
+      ],
+      "when": "Set zero hospital stays and the highest physician visit band. Clear only the hospital response.",
+      "expect": "Distinguish zero stays from no answer and preserve the physician visit band."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "healthEx",
+        "healthP",
+        "relativeTakeCareY",
+        "relativeTakeCareN"
+      ],
+      "when": "Leave the relationship question blank with the other eight groups complete. Compare the two save actions.",
+      "expect": "Only Save and Exit requests acknowledgement of the missing relationship answer."
+    },
+    {
+      "feature": "demographic-prefill",
+      "event": "reopen",
+      "fields": [
+        "sex",
+        "dob",
+        "heartDiseaseY",
+        "anginaPectorisN",
+        "myocardialInfarctionN",
+        "anyHeartAttackY"
+      ],
+      "when": "Continue a record after a chart update and change only the angina response.",
+      "expect": "Read the original sex and date of birth from the stored record. Keep the other cardiac responses independent."
+    }
+  ],
+  "gaps": []
+}

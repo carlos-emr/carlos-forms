@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "form": "bc-inr",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "historical-defaults",
+    "lab-results",
+    "repeating-rows"
+  ],
+  "checks": [
+    {
+      "feature": "lab-results",
+      "event": "import",
+      "fields": [
+        "date1",
+        "inr1",
+        "date2",
+        "inr2"
+      ],
+      "when": "Reopen a saved sheet with a later final INR, a preliminary result and a result routed to another chart.",
+      "expect": "Offer only the later final result for this patient in a vacant row. No clinical write occurs on opening."
+    },
+    {
+      "feature": "date-shortcut",
+      "event": "change",
+      "fields": [
+        "date20",
+        "repeat20"
+      ],
+      "when": "Double-click the last visit date, then set the repeat date with the calendar.",
+      "expect": "Show the local calendar day in the original day-first format and keep both dates distinct."
+    },
+    {
+      "feature": "repeating-rows",
+      "event": "reopen",
+      "fields": [
+        "date20",
+        "inr20",
+        "wason20",
+        "changeto20",
+        "repeat20",
+        "notified20",
+        "bill20"
+      ],
+      "when": "Save the twentieth row and reopen when a further result is available.",
+      "expect": "Preserve old and revised doses, notification, repeat date and billing text. Flag capacity without overwriting an earlier result or submitting a bill."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "inr20",
+        "notified20"
+      ],
+      "when": "Print the full sheet.",
+      "expect": "Include the last result and notification state without appending a revision."
+    }
+  ],
+  "gaps": [
+    "The form displays 20 rows but the previous date lookup also examines date21. Define handling for an occupied final row, duplicate observations and multiple results on one date."
+  ]
+}

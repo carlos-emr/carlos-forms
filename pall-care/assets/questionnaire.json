@@ -1,0 +1,391 @@
+{
+  "resourceType": "Questionnaire",
+  "implicitRules": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+  "language": "en",
+  "extension": [
+    {
+      "url": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout",
+      "valueAttachment": {
+        "contentType": "application/json",
+        "data": "eyJmb3JtYXQiOjEsInRlbXBsYXRlIjp7InNjaGVtYSI6MiwiaWQiOiJwYWxsLWNhcmUiLCJlZGl0aW9uIjoibGVnYWN5IiwicHJvZmlsZSI6InNpbXBsZSIsImxpY2Vuc2UiOiJMaWNlbnNlUmVmLUNsaW5pY2FsLUluc3RydW1lbnQtUmV2aWV3IiwiZmllbGRzIjp7ImRpYWdub3NpcyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCIsInNpemUiOjQwfSwiZGF0ZTEiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZGF0ZTIiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZGF0ZTMiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwiZGF0ZTQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwicGFpbjEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInBhaW4yIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwYWluMyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwicGFpbjQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpQm93ZWxzMSI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2lCb3dlbHMyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJnaUJvd2VsczMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpQm93ZWxzNCI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2lOYXVzZWExIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJnaU5hdXNlYTIiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpTmF1c2VhMyI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2lOYXVzZWE0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJnaUR5c3BoYWdpYTEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpRHlzcGhhZ2lhMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2lEeXNwaGFnaWEzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJnaUR5c3BoYWdpYTQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpSGljY3VwczEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpSGljY3VwczIiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpSGljY3VwczMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpSGljY3VwczQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpTW91dGgxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJnaU1vdXRoMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ2lNb3V0aDMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImdpTW91dGg0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJndTEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sImd1MiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwiZ3UzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJndTQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInNraW5VbGNlcnMxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJza2luVWxjZXJzMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwic2tpblVsY2VyczMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInNraW5VbGNlcnM0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJza2luUHJ1cml0aXMxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJza2luUHJ1cml0aXMyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJza2luUHJ1cml0aXMzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJza2luUHJ1cml0aXM0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFnaXRhdGlvbjEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInBzeWNoQWdpdGF0aW9uMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwicHN5Y2hBZ2l0YXRpb24zIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFnaXRhdGlvbjQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInBzeWNoQW5vcmV4aWExIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFub3JleGlhMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwicHN5Y2hBbm9yZXhpYTMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInBzeWNoQW5vcmV4aWE0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFueGlldHkxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFueGlldHkyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFueGlldHkzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEFueGlldHk0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaERlcHJlc3Npb24xIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaERlcHJlc3Npb24yIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaERlcHJlc3Npb24zIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaERlcHJlc3Npb240Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEZhdGlndWUxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEZhdGlndWUyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEZhdGlndWUzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaEZhdGlndWU0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaFNvbW5vbGVuY2UxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaFNvbW5vbGVuY2UyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaFNvbW5vbGVuY2UzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJwc3ljaFNvbW5vbGVuY2U0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwQ291Z2gxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwQ291Z2gyIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwQ291Z2gzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwQ291Z2g0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwRHlzcG5lYTEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BEeXNwbmVhMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwicmVzcER5c3BuZWEzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwRHlzcG5lYTQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BGZXZlcjEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BGZXZlcjIiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BGZXZlcjMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BGZXZlcjQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BDYXJlZ2l2ZXIxIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJyZXNwQ2FyZWdpdmVyMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwicmVzcENhcmVnaXZlcjMiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInJlc3BDYXJlZ2l2ZXI0Ijp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJvdGhlcjEiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sIm90aGVyMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dGFyZWEifSwib3RoZXIzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0YXJlYSJ9LCJvdGhlcjQiOnsicGFnZSI6MSwidHlwZSI6InRleHRhcmVhIn0sInNpZ25hdHVyZTEiOnsicGFnZSI6MSwidHlwZSI6InRleHQifSwic2lnbmF0dXJlMiI6eyJwYWdlIjoxLCJ0eXBlIjoidGV4dCJ9LCJzaWduYXR1cmUzIjp7InBhZ2UiOjEsInR5cGUiOiJ0ZXh0In0sInNpZ25hdHVyZTQiOnsicGFnZSI6MSwidHlwZSI6InRleHQifX0sInBhZ2VzIjpbeyJpdGVtcyI6W3sia2luZCI6ImdyaWQiLCJpdGVtcyI6W3sia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbXSwiYWxpZ24iOiJsZWZ0In1dfV19LHsia2luZCI6ImdyaWQiLCJpdGVtcyI6W3sia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIlBhbGxpYXRpdmUgQ2FyZSIseyJraW5kIjoiYnJlYWsifSwiUGF0aWVudCBDYXJlIEZsb3dzaGVldCJdLCJjb2xzcGFuIjoyfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbXSwiY29sc3BhbiI6Mn1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6WyJQYXRpZW50IE5hbWU6Il0sImFsaWduIjoiY2VudGVyIn0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkRpYWdub3NpczoiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZGlhZ25vc2lzIn0seyJraW5kIjoiYnJlYWsifSx7ImtpbmQiOiJicmVhayJ9XSwiYWxpZ24iOiJjZW50ZXIifV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZ3JpZCIsIml0ZW1zIjpbeyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJib2xkIiwiaXRlbXMiOlsiREFURSJdfV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6WyIoeXl5eS9tbS9kZCkiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZGF0ZTEifV0sImFsaWduIjoicmlnaHQifSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiKHl5eXkvbW0vZGQpIix7ImtpbmQiOiJmaWVsZCIsImtleSI6ImRhdGUyIn1dLCJhbGlnbiI6InJpZ2h0In0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIih5eXl5L21tL2RkKSIseyJraW5kIjoiZmllbGQiLCJrZXkiOiJkYXRlMyJ9XSwiYWxpZ24iOiJyaWdodCJ9LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6WyIoeXl5eS9tbS9kZCkiLHsia2luZCI6ImZpZWxkIiwia2V5IjoiZGF0ZTQifV0sImFsaWduIjoicmlnaHQifV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIlBBSU4iXX1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBhaW4xIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBhaW4yIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBhaW4zIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBhaW40In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIkdJOiJdfSx7ImtpbmQiOiJicmVhayJ9LCJCb3dlbHMiLHsia2luZCI6ImJyZWFrIn0sIi1kaWFycmhlYSAtY29uc3RpcGF0aW9uIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lCb3dlbHMxIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpQm93ZWxzMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJnaUJvd2VsczMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lCb3dlbHM0In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIk5hdXNlYSAmIFZvbWl0aW5nIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lOYXVzZWExIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpTmF1c2VhMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJnaU5hdXNlYTMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lOYXVzZWE0In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkR5c3BoYWdpYSJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpRHlzcGhhZ2lhMSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJnaUR5c3BoYWdpYTIifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lEeXNwaGFnaWEzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpRHlzcGhhZ2lhNCJ9XX1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6WyJIaWNjdXBzIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lIaWNjdXBzMSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJnaUhpY2N1cHMyIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpSGljY3VwczMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ2lIaWNjdXBzNCJ9XX1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6WyJNb3V0aCBwcm9ibGVtcyJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpTW91dGgxIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpTW91dGgyIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpTW91dGgzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6ImdpTW91dGg0In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiYm9sZCIsIml0ZW1zIjpbIkdVOiJdfSx7ImtpbmQiOiJicmVhayJ9LCJSZXRlbnRpb24iLHsia2luZCI6ImJyZWFrIn0sIkluY29udGluZW5jZSJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6Imd1MSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJndTIifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoiZ3UzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6Imd1NCJ9XX1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImJvbGQiLCJpdGVtcyI6WyJTS0lOOiJdfSx7ImtpbmQiOiJicmVhayJ9LCJVbGNlcnMiXX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJza2luVWxjZXJzMSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJza2luVWxjZXJzMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJza2luVWxjZXJzMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJza2luVWxjZXJzNCJ9XX1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6WyJQcnVyaXRpcyJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InNraW5QcnVyaXRpczEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5Ijoic2tpblBydXJpdGlzMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJza2luUHJ1cml0aXMzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InNraW5QcnVyaXRpczQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJib2xkIiwiaXRlbXMiOlsiUFNZQ0g6Il19LHsia2luZCI6ImJyZWFrIn0sIkFnaXRhdGlvbiIseyJraW5kIjoiYnJlYWsifSwiTXlvY2xvbnVzIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBZ2l0YXRpb24xIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoQWdpdGF0aW9uMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJwc3ljaEFnaXRhdGlvbjMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBZ2l0YXRpb240In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkFub3JleGlhIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBbm9yZXhpYTEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBbm9yZXhpYTIifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBbm9yZXhpYTMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBbm9yZXhpYTQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiQW54aWV0eSJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoQW54aWV0eTEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hBbnhpZXR5MiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJwc3ljaEFueGlldHkzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoQW54aWV0eTQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiRGVwcmVzc2lvbiJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoRGVwcmVzc2lvbjEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hEZXByZXNzaW9uMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJwc3ljaERlcHJlc3Npb24zIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoRGVwcmVzc2lvbjQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiRmF0aWd1ZSJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoRmF0aWd1ZTEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hGYXRpZ3VlMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJwc3ljaEZhdGlndWUzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoRmF0aWd1ZTQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiU29tbm9sZW5jZSJdfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoU29tbm9sZW5jZTEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicHN5Y2hTb21ub2xlbmNlMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJwc3ljaFNvbW5vbGVuY2UzIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InBzeWNoU29tbm9sZW5jZTQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJib2xkIiwiaXRlbXMiOlsiUkVTUDoiXX0seyJraW5kIjoiYnJlYWsifSwiQ291Z2giXX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ291Z2gxIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlc3BDb3VnaDIifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVzcENvdWdoMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ291Z2g0In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkR5c3BuZWEiXX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwRHlzcG5lYTEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVzcER5c3BuZWEyIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlc3BEeXNwbmVhMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwRHlzcG5lYTQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiRmV2ZXIiXX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwRmV2ZXIxIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InJlc3BGZXZlcjIifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5IjoicmVzcEZldmVyMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwRmV2ZXI0In1dfV19LHsia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbIkNhcmVnaXZlciBjb3BpbmciXX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ2FyZWdpdmVyMSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ2FyZWdpdmVyMiJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ2FyZWdpdmVyMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJyZXNwQ2FyZWdpdmVyNCJ9XX1dfSx7ImtpbmQiOiJyb3ciLCJpdGVtcyI6W3sia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImJvbGQiLCJpdGVtcyI6WyJPdGhlciBJc3N1ZXMgLyBGVSBQbGFuIl19XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJvdGhlcjEifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5Ijoib3RoZXIyIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6Im90aGVyMyJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJvdGhlcjQifV19XX0seyJraW5kIjoicm93IiwiaXRlbXMiOlt7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlsiU2lnbmF0dXJlIl19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5Ijoic2lnbmF0dXJlMSJ9XX0seyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbeyJraW5kIjoiZmllbGQiLCJrZXkiOiJzaWduYXR1cmUyIn1dfSx7ImtpbmQiOiJjZWxsIiwiaXRlbXMiOlt7ImtpbmQiOiJmaWVsZCIsImtleSI6InNpZ25hdHVyZTMifV19LHsia2luZCI6ImNlbGwiLCJpdGVtcyI6W3sia2luZCI6ImZpZWxkIiwia2V5Ijoic2lnbmF0dXJlNCJ9XX1dfV19XSwiY29sc3BhbiI6Mn1dfV19LHsia2luZCI6ImdyaWQiLCJpdGVtcyI6W3sia2luZCI6InJvdyIsIml0ZW1zIjpbeyJraW5kIjoiY2VsbCIsIml0ZW1zIjpbXSwiYWxpZ24iOiJsZWZ0In1dfV19XX1dLCJhY3Rpb25zIjpbImV4aXQiXX19"
+      }
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-rendering-criticalExtension",
+      "valueCanonical": "https://carlos-emr.github.io/native-forms/StructureDefinition/native-layout"
+    }
+  ],
+  "url": "https://carlos-emr.github.io/native-forms/Questionnaire/pall-care",
+  "version": "0.2.0",
+  "title": "Pall. Care",
+  "status": "draft",
+  "experimental": true,
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "item": [
+    {
+      "linkId": "page-1",
+      "text": "Palliative Care",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "diagnosis",
+          "type": "string"
+        },
+        {
+          "linkId": "date1",
+          "type": "string"
+        },
+        {
+          "linkId": "date2",
+          "type": "string"
+        },
+        {
+          "linkId": "date3",
+          "type": "string"
+        },
+        {
+          "linkId": "date4",
+          "type": "string"
+        },
+        {
+          "linkId": "pain1",
+          "type": "text"
+        },
+        {
+          "linkId": "pain2",
+          "type": "text"
+        },
+        {
+          "linkId": "pain3",
+          "type": "text"
+        },
+        {
+          "linkId": "pain4",
+          "type": "text"
+        },
+        {
+          "linkId": "giBowels1",
+          "type": "text"
+        },
+        {
+          "linkId": "giBowels2",
+          "type": "text"
+        },
+        {
+          "linkId": "giBowels3",
+          "type": "text"
+        },
+        {
+          "linkId": "giBowels4",
+          "type": "text"
+        },
+        {
+          "linkId": "giNausea1",
+          "type": "text"
+        },
+        {
+          "linkId": "giNausea2",
+          "type": "text"
+        },
+        {
+          "linkId": "giNausea3",
+          "type": "text"
+        },
+        {
+          "linkId": "giNausea4",
+          "type": "text"
+        },
+        {
+          "linkId": "giDysphagia1",
+          "type": "text"
+        },
+        {
+          "linkId": "giDysphagia2",
+          "type": "text"
+        },
+        {
+          "linkId": "giDysphagia3",
+          "type": "text"
+        },
+        {
+          "linkId": "giDysphagia4",
+          "type": "text"
+        },
+        {
+          "linkId": "giHiccups1",
+          "type": "text"
+        },
+        {
+          "linkId": "giHiccups2",
+          "type": "text"
+        },
+        {
+          "linkId": "giHiccups3",
+          "type": "text"
+        },
+        {
+          "linkId": "giHiccups4",
+          "type": "text"
+        },
+        {
+          "linkId": "giMouth1",
+          "type": "text"
+        },
+        {
+          "linkId": "giMouth2",
+          "type": "text"
+        },
+        {
+          "linkId": "giMouth3",
+          "type": "text"
+        },
+        {
+          "linkId": "giMouth4",
+          "type": "text"
+        },
+        {
+          "linkId": "gu1",
+          "type": "text"
+        },
+        {
+          "linkId": "gu2",
+          "type": "text"
+        },
+        {
+          "linkId": "gu3",
+          "type": "text"
+        },
+        {
+          "linkId": "gu4",
+          "type": "text"
+        },
+        {
+          "linkId": "skinUlcers1",
+          "type": "text"
+        },
+        {
+          "linkId": "skinUlcers2",
+          "type": "text"
+        },
+        {
+          "linkId": "skinUlcers3",
+          "type": "text"
+        },
+        {
+          "linkId": "skinUlcers4",
+          "type": "text"
+        },
+        {
+          "linkId": "skinPruritis1",
+          "type": "text"
+        },
+        {
+          "linkId": "skinPruritis2",
+          "type": "text"
+        },
+        {
+          "linkId": "skinPruritis3",
+          "type": "text"
+        },
+        {
+          "linkId": "skinPruritis4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAgitation1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAgitation2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAgitation3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAgitation4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnorexia1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnorexia2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnorexia3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnorexia4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnxiety1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnxiety2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnxiety3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychAnxiety4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychDepression1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychDepression2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychDepression3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychDepression4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychFatigue1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychFatigue2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychFatigue3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychFatigue4",
+          "type": "text"
+        },
+        {
+          "linkId": "psychSomnolence1",
+          "type": "text"
+        },
+        {
+          "linkId": "psychSomnolence2",
+          "type": "text"
+        },
+        {
+          "linkId": "psychSomnolence3",
+          "type": "text"
+        },
+        {
+          "linkId": "psychSomnolence4",
+          "type": "text"
+        },
+        {
+          "linkId": "respCough1",
+          "type": "text"
+        },
+        {
+          "linkId": "respCough2",
+          "type": "text"
+        },
+        {
+          "linkId": "respCough3",
+          "type": "text"
+        },
+        {
+          "linkId": "respCough4",
+          "type": "text"
+        },
+        {
+          "linkId": "respDyspnea1",
+          "type": "text"
+        },
+        {
+          "linkId": "respDyspnea2",
+          "type": "text"
+        },
+        {
+          "linkId": "respDyspnea3",
+          "type": "text"
+        },
+        {
+          "linkId": "respDyspnea4",
+          "type": "text"
+        },
+        {
+          "linkId": "respFever1",
+          "type": "text"
+        },
+        {
+          "linkId": "respFever2",
+          "type": "text"
+        },
+        {
+          "linkId": "respFever3",
+          "type": "text"
+        },
+        {
+          "linkId": "respFever4",
+          "type": "text"
+        },
+        {
+          "linkId": "respCaregiver1",
+          "type": "text"
+        },
+        {
+          "linkId": "respCaregiver2",
+          "type": "text"
+        },
+        {
+          "linkId": "respCaregiver3",
+          "type": "text"
+        },
+        {
+          "linkId": "respCaregiver4",
+          "type": "text"
+        },
+        {
+          "linkId": "other1",
+          "type": "text"
+        },
+        {
+          "linkId": "other2",
+          "type": "text"
+        },
+        {
+          "linkId": "other3",
+          "type": "text"
+        },
+        {
+          "linkId": "other4",
+          "type": "text"
+        },
+        {
+          "linkId": "signature1",
+          "type": "string"
+        },
+        {
+          "linkId": "signature2",
+          "type": "string"
+        },
+        {
+          "linkId": "signature3",
+          "type": "string"
+        },
+        {
+          "linkId": "signature4",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

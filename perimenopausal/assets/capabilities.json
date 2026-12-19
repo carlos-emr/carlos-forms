@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "form": "perimenopausal",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "age-display",
+    "browser-print",
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "repeating-rows",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "orf_emYes",
+        "orf_emNo",
+        "phrtYes",
+        "phrtNo",
+        "hrtYes",
+        "hrtNo",
+        "whenHrt",
+        "reasonDiscontinued"
+      ],
+      "when": "Reopen a blank risk pair and separate previous and current therapy responses.",
+      "expect": "Keep blanks, distinct paired responses and multiline discontinuation text. Preserve conflicting imported flags until explicitly reviewed."
+    },
+    {
+      "feature": "date-normalization",
+      "event": "save",
+      "fields": [
+        "date1",
+        "date4",
+        "date5",
+        "date8",
+        "pneumovaxDate"
+      ],
+      "when": "Enter distinct dates in both halves of the maintenance sheet. Try an impossible day in the eighth slot and in the separate vaccine date.",
+      "expect": "Reject invalid dates in either location. Preserve all eight header dates and the independent vaccine date."
+    },
+    {
+      "feature": "visit-grid",
+      "event": "print",
+      "fields": [
+        "weight1",
+        "weight4",
+        "height4",
+        "mammography4",
+        "other3",
+        "other31",
+        "other34"
+      ],
+      "when": "Edit the fourth weight and add an extra row with different first and fourth entries.",
+      "expect": "Keep the two sets of four columns aligned. Preserve the row label, earlier measurements and spacing in print."
+    }
+  ],
+  "gaps": [
+    "The two four-column blocks have separate date headers. Do not reduce eight date slots to one series of four or link them automatically."
+  ]
+}

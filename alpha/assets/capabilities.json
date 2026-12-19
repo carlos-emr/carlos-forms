@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "form": "alpha",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "browser-print",
+    "choice-group",
+    "demographic-prefill",
+    "repeating-rows"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "change",
+      "fields": [
+        "provCounselling",
+        "homecare",
+        "legalAdvice",
+        "other1",
+        "other1Name",
+        "other4",
+        "other4Name"
+      ],
+      "when": "Select several follow-up services and enter two different additional referrals. Clear only the first referral flag.",
+      "expect": "The other services and the text in both referral rows survive the toggle and reopen."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "socialSupport",
+        "psychHistory",
+        "alcoholDrugAbuse",
+        "comments",
+        "resources"
+      ],
+      "when": "Enter quoted multiline text in several assessment sections and print before saving.",
+      "expect": "Print the visible assessment and referral selections without a write. Reopening after Save preserves line breaks and punctuation under the correct headings."
+    }
+  ],
+  "gaps": [
+    "Verify multiline wrapping and print pagination with populated referral rows. The package needs a working save and browser print contract."
+  ]
+}

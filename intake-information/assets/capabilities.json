@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "form": "intake-information",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-page",
+    "multi-select",
+    "numeric-precision",
+    "page-completion",
+    "range-validation",
+    "sequential-pages",
+    "shared-grid",
+    "static-fields",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "static-fields",
+      "event": "reopen",
+      "fields": [
+        "sex",
+        "dob",
+        "phone",
+        "contact"
+      ],
+      "when": "Open a saved intake after changing the chart phone. Edit the contact response.",
+      "expect": "Retain the saved demographic snapshot and allow the independent contact entry to change."
+    },
+    {
+      "feature": "range-validation",
+      "event": "navigate",
+      "fields": [
+        "nbpplInHousehold",
+        "ActPaidWk",
+        "ActCaregiving"
+      ],
+      "when": "Enter six people and 51 caregiving hours on their respective screens. Decline each warning and then confirm it.",
+      "expect": "Prompt above five people and 50 hours. Declining returns to the field without losing entries. Confirmation permits the exceptional response."
+    },
+    {
+      "feature": "multi-select",
+      "event": "change",
+      "fields": [
+        "helpRelationshipSpouse",
+        "helpRelationshipChildren",
+        "incomeDoNotKnow",
+        "incomeRefusedToAns"
+      ],
+      "when": "Select two helpers and change income from unknown to declined.",
+      "expect": "Retain both helpers. The two income options are mutually exclusive."
+    },
+    {
+      "feature": "page-completion",
+      "event": "save",
+      "fields": [
+        "anyHealthPb",
+        "heartAttackRefused",
+        "heartAttackDoNotKnow"
+      ],
+      "when": "Fill the separate health text and seven response groups on screen three. Complete the final review.",
+      "expect": "Apply the same group counts on Next and Save and Exit. Preserve declined and unknown diagnoses as distinct values."
+    }
+  ],
+  "gaps": [
+    "Implement field-specific range confirmations and consistent third-screen completion. Verify all three locked chart copies on historical continuation."
+  ]
+}

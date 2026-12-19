@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "form": "caregiver",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "count-checked",
+    "exclusive-choice",
+    "helper-images",
+    "multi-page",
+    "numeric-precision",
+    "page-completion",
+    "range-validation",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "range-validation",
+      "event": "navigate",
+      "fields": [
+        "dobDay",
+        "dobMonth",
+        "dobYear",
+        "spouseY",
+        "otherY",
+        "otherRelation"
+      ],
+      "when": "Enter month 13, advance and correct it to 12. Select Other and add a relationship.",
+      "expect": "Stop at the invalid month and retain the separate relationship text after correction and navigation."
+    },
+    {
+      "feature": "count-checked",
+      "event": "change",
+      "fields": [
+        "Q1Y",
+        "Q1N",
+        "Q13Y",
+        "Q13N",
+        "score1",
+        "SRBScore"
+      ],
+      "when": "Answer all 13 items with seven Yes responses. Change the last Yes to No and revisit the first answer.",
+      "expect": "The count drops from seven to six. The independent SRB result remains unchanged."
+    },
+    {
+      "feature": "helper-images",
+      "event": "save",
+      "fields": [
+        "score1",
+        "SRBScore"
+      ],
+      "when": "On the final screen inspect the scale, enter 101, then correct to 100 and save.",
+      "expect": "Keep the visual scale with its own entry. Enforce the 0–100 SRB range and save it independently of the count."
+    }
+  ],
+  "gaps": [
+    "Implement change-driven counts and range validation before mounting. Verify both sides of each Yes and No pair trigger a recount."
+  ]
+}

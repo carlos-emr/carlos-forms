@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "form": "annual-v2",
+  "edition": "legacy",
+  "scope": "review",
+  "requires": [
+    "age-display",
+    "browser-print",
+    "choice-group",
+    "conditional-layout",
+    "consultation-launch",
+    "date-normalization",
+    "demographic-prefill",
+    "historical-provenance"
+  ],
+  "checks": [
+    {
+      "feature": "conditional-layout",
+      "event": "change",
+      "fields": [
+        "breastLeftN",
+        "breastLeftAbN",
+        "breastRightN",
+        "breastRightAbN",
+        "toDoPAPs",
+        "toDoMammogram",
+        "toDoProstateCancer"
+      ],
+      "when": "Enter different left and right findings, then set a follow-up task in each of the two variants.",
+      "expect": "Retain laterality and variant-specific tasks. Use the V2 table even if a V1 assessment exists."
+    },
+    {
+      "feature": "consultation-launch",
+      "event": "navigate",
+      "fields": [
+        "impressionPlan",
+        "impressionPlan_2"
+      ],
+      "when": "Open Consult from each variant with an edited plan and close the consultation window.",
+      "expect": "Open the authorized consultation for the same patient, preserving the unsaved plan without creating a form revision."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "immunizationFlu",
+        "immunizationFlu_2",
+        "toDoImmunization",
+        "toDoImmunization_2",
+        "signature",
+        "signature_2"
+      ],
+      "when": "Reopen each saved V2 branch after a chart demographic change.",
+      "expect": "Retain the saved branch, checklist, task text and signature. Checking a form box must not create an immunization record."
+    }
+  ],
+  "gaps": [
+    "Supply a reviewed branch mapping for suffixed field keys and a host-owned consultation action with the correct chart context. Confirm the historical branch independently of the live demographic selector."
+  ]
+}
