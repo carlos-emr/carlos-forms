@@ -18,7 +18,7 @@ LicenseRef-Clinical-Instrument-Review
 
 The clinical wording, instruments, marks and artwork retain their original rights. This extracted data grants no independent permission to use those instruments. Check the conditions set by the applicable rights holders before deployment. CARLOS software retains its original notices.
 
-## Sources
+## Sources\n\nThe bundled copying exercise is a lossless PNG conversion of the original [MMSEpentagons.bmp](https://github.com/carlos-emr/carlos/blob/d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c/src/main/webapp/form/graphics/MMSEpentagons.bmp). All rights to the original clinical artwork are reserved.
 
 Static layout and control names were extracted from the following CARLOS sources. Dynamic logic is excluded.
 
