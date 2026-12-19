@@ -45,7 +45,7 @@ Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable
 | [internet-access](internet-access/) | 1.2.0 | 1 | 12 |
 | [treatment-preference](treatment-preference/) | 1.2.0 | 1 | 3 |
 | [falls-history](falls-history/) | 1.2.0 | 1 | 11 |
-| [bc-ar-2020](bc-ar-2020/) | 0.4.0 | 6 | 1144 |
+| [bc-ar-2020](bc-ar-2020/) | 0.4.1 | 6 | 1144 |
 | [risk-assessment](risk-assessment/) | 1.2.0 | 1 | 27 |
 | [satisfaction-scale](satisfaction-scale/) | 1.2.0 | 3 | 27 |
 | [home-fast](home-fast/) | 1.2.0 | 5 | 63 |
