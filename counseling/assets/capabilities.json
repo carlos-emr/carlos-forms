@@ -2,7 +2,7 @@
   "format": 1,
   "form": "counseling",
   "edition": "legacy",
-  "scope": "review",
+  "scope": "candidate",
   "requires": [
     "clinic-prefill",
     "date-normalization",
@@ -17,7 +17,7 @@
       "feature": "demographic-prefill",
       "event": "open",
       "fields": [
-        "formCreated",
+        "visitCreated",
         "p_name",
         "p_address1",
         "p_address2",
@@ -32,7 +32,7 @@
       "feature": "historical-defaults",
       "event": "reopen",
       "fields": [
-        "formCreated",
+        "visitCreated",
         "p_name",
         "p_address1",
         "p_address2",
@@ -48,7 +48,7 @@
       "feature": "save-and-print",
       "event": "print",
       "fields": [
-        "formCreated",
+        "visitCreated",
         "p_address1",
         "p_address2",
         "comments"
@@ -57,8 +57,5 @@
       "expect": "Use the counseling template with the same clinic header and saved revision. Preserve line breaks and report any overflow explicitly. Do not create a second revision on retry."
     }
   ],
-  "gaps": [
-    "The legacy JSP fills the six patient fields from the current demographic even on reopen. The typed reader must distinguish saved snapshots from new-record defaults.",
-    "Bind the clinic header and provider metadata separately. Preserve hidden referral, consultation and recipient columns not represented by the eight controls."
-  ]
+  "gaps": []
 }
