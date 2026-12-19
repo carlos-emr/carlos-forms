@@ -33,7 +33,7 @@ Each destination gets one directory. Lab presets remain under their existing lau
 
 ## Installed candidates
 
-Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms) for qualification. The other 45 are review definitions. A package inventory alone does not establish clinical equivalence.
+Eighteen rehabilitation assessments and BC-AR 2020 are connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms) for qualification. The other 37 are review definitions. A package inventory alone does not establish clinical equivalence.
 
 - Keep bounded layout options and translation keys in the presentation file. Keep historical source-specific wording with the corresponding layout.
 - Falls History and Risk Assessment use the same typed JSON Logic rule to check completion on Save and Exit. CES-D packages the score button and exact per-answer integer weights. The BC package describes six screens, repeated visits, dependent answers, calculations, imports and print choices.
