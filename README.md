@@ -31,28 +31,41 @@ Each destination gets one directory. Lab presets remain under their existing lau
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
 - `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
 
-## Installed candidates
+## Test catalogue
 
-Eighteen rehabilitation assessments and BC-AR 2020 are connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms) for qualification. The other 37 are review definitions. A package inventory alone does not establish clinical equivalence.
+The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/feature/native-forms-2026.08/docs/native-forms/qualification-catalog.json) contains 25 workflows from this repository. Review definitions outside the catalogue cannot access clinical records. Keep approved earlier releases in the archive for any records that reference them.
 
-- Keep bounded layout options and translation keys in the presentation file. Keep historical source-specific wording with the corresponding layout.
-- Falls History and Risk Assessment use the same typed JSON Logic rule to check completion on Save and Exit. CES-D packages the score button and exact per-answer integer weights. The BC package describes six screens, repeated visits, dependent answers, calculations, imports and print choices.
-- Supply behavior through data and supported shared components. A manifest cannot install JavaScript, register endpoints, execute SQL or grant permission. Every released manifest must have a corresponding approved entry in the independently controlled host catalogue.
-- Retain previous releases while records reference their exact manifest digest. Resolve historical Walk questions by verified source. Never rewrite an existing form row to change its edition.
+- Explicit FHIR R4 item identifiers bind the screen to native storage. The required layout attachment includes the geometry, display data and rules for each release. All current Questionnaires declare semantic versioning and scope each local choice code to one item.
+- CARLOS owns all controllers, calculations and report services. A package cannot install scripts or supply an endpoint or query.
+- An installed package remains subject to the rights for its clinical content. A release in this catalogue is available for synthetic qualification only.
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [2minwalk](2minwalk/) | 1.2.0 | 1 | 16 |
-| [internet-access](internet-access/) | 1.2.0 | 1 | 12 |
-| [treatment-preference](treatment-preference/) | 1.2.0 | 1 | 3 |
-| [falls-history](falls-history/) | 1.2.0 | 1 | 11 |
+| [2minwalk](2minwalk/) | 1.2.1 | 1 | 16 |
+| [internet-access](internet-access/) | 1.2.1 | 1 | 12 |
+| [treatment-preference](treatment-preference/) | 1.2.1 | 1 | 3 |
+| [falls-history](falls-history/) | 1.2.1 | 1 | 11 |
 | [bc-ar-2020](bc-ar-2020/) | 0.5.0 | 6 | 1144 |
-| [risk-assessment](risk-assessment/) | 1.2.0 | 1 | 27 |
-| [satisfaction-scale](satisfaction-scale/) | 1.2.0 | 3 | 27 |
-| [home-fast](home-fast/) | 1.2.0 | 5 | 63 |
-| [sf36](sf36/) | 1.2.0 | 6 | 204 |
-| [caregiver-sf36](caregiver-sf36/) | 1.2.0 | 6 | 204 |
-| [cesd](cesd/) | 1.2.0 | 2 | 81 |
+| [risk-assessment](risk-assessment/) | 1.2.1 | 1 | 27 |
+| [satisfaction-scale](satisfaction-scale/) | 1.2.1 | 3 | 27 |
+| [home-fast](home-fast/) | 1.2.1 | 5 | 63 |
+| [sf36](sf36/) | 1.2.1 | 6 | 204 |
+| [caregiver-sf36](caregiver-sf36/) | 1.2.1 | 6 | 204 |
+| [cesd](cesd/) | 1.2.1 | 2 | 81 |
+| [caregiver](caregiver/) | 1.2.1 | 3 | 47 |
+| [cost-questionnaire](cost-questionnaire/) | 1.2.1 | 3 | 59 |
+| [fdi-disability](fdi-disability/) | 1.2.1 | 6 | 160 |
+| [fdi-function](fdi-function/) | 1.2.1 | 9 | 200 |
+| [grip-strength](grip-strength/) | 1.2.1 | 1 | 8 |
+| [intake-information](intake-information/) | 1.2.1 | 5 | 150 |
+| [self-efficacy](self-efficacy/) | 1.2.1 | 8 | 43 |
+| [self-management](self-management/) | 1.2.1 | 6 | 49 |
+| [mental-health-form1](mental-health-form1/) | 1.2.1 | 1 | 34 |
+| [mental-health-form14](mental-health-form14/) | 1.2.1 | 1 | 8 |
+| [mental-health-form42](mental-health-form42/) | 1.2.1 | 1 | 28 |
+| [counseling](counseling/) | 1.2.1 | 1 | 8 |
+| [position-hazard](position-hazard/) | 1.2.1 | 1 | 91 |
+| [self-assessment](self-assessment/) | 1.2.0 | 1 | 93 |
 
 ## Directory index
 
