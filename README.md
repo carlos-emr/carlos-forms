@@ -20,6 +20,19 @@ Each directory carries its own source and rights notice. Retain inherited softwa
 
 Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
 
+## Wording corrections in 1.2.2
+
+Question 5 of the patient form asks about emotional problems on new records.
+Older CARLOS screens sometimes repeated the physical health question. OSCAR
+19 Stable 2026 asked about emotional problems. When the original version
+cannot be established, use the `unmarked` history layout. It explains
+both possibilities without changing an answer. A record tied to an earlier
+release still needs that exact release. The caregiver introduction also
+restores the word “well” where a styling change had inserted CSS class names.
+The caregiver form corrects spelling in its headings and response labels.
+The CES-D instructions remove a repeated phrase. The response codes and
+storage mappings are unchanged.
+
 ## Package contract
 
 - `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
@@ -49,9 +62,9 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [risk-assessment](risk-assessment/) | 1.2.1 | 1 | 27 |
 | [satisfaction-scale](satisfaction-scale/) | 1.2.1 | 3 | 27 |
 | [home-fast](home-fast/) | 1.2.1 | 5 | 63 |
-| [sf36](sf36/) | 1.2.1 | 6 | 204 |
-| [caregiver-sf36](caregiver-sf36/) | 1.2.1 | 6 | 204 |
-| [cesd](cesd/) | 1.2.1 | 2 | 81 |
+| [sf36](sf36/) | 1.2.2 | 6 | 204 |
+| [caregiver-sf36](caregiver-sf36/) | 1.2.2 | 6 | 204 |
+| [cesd](cesd/) | 1.2.2 | 2 | 81 |
 | [caregiver](caregiver/) | 1.2.1 | 3 | 47 |
 | [cost-questionnaire](cost-questionnaire/) | 1.2.1 | 3 | 59 |
 | [fdi-disability](fdi-disability/) | 1.2.1 | 6 | 160 |
