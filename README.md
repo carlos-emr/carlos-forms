@@ -100,6 +100,18 @@ The caregiver form corrects spelling in its headings and response labels.
 The CES-D instructions remove a repeated phrase. The response codes and
 storage mappings are unchanged.
 
+## CARLOS specification v1
+
+Every current FHIR R4 Questionnaire, including each alternate layout, declares
+`https://carlos-emr.github.io/native-forms/StructureDefinition/native-questionnaire|1.0.0`
+as its sole `meta.profile` entry. The server supports this exact profile.
+`Questionnaire.version` identifies the individual package release and matches
+`manifest.json`. A package release of 2.x still uses specification v1.
+
+This release changes metadata only. Preserve the previous complete package
+and its trusted manifest digest for earlier visits. Never add a profile
+to an archived resource in place. Retain each original ledger reference.
+
 ## Package contract
 
 - `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
@@ -121,62 +133,62 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [2minwalk](2minwalk/) | 1.2.2 | 1 | 16 |
-| [internet-access](internet-access/) | 1.2.2 | 1 | 12 |
-| [treatment-preference](treatment-preference/) | 1.2.1 | 1 | 3 |
-| [falls-history](falls-history/) | 1.2.1 | 1 | 11 |
-| [bc-ar-2020](bc-ar-2020/) | 0.5.0 | 6 | 1144 |
-| [risk-assessment](risk-assessment/) | 1.2.2 | 1 | 27 |
-| [satisfaction-scale](satisfaction-scale/) | 1.2.1 | 3 | 27 |
-| [home-fast](home-fast/) | 1.2.2 | 5 | 63 |
-| [sf36](sf36/) | 1.2.2 | 6 | 204 |
-| [caregiver-sf36](caregiver-sf36/) | 1.2.2 | 6 | 204 |
-| [cesd](cesd/) | 1.2.2 | 2 | 81 |
-| [caregiver](caregiver/) | 1.2.1 | 3 | 47 |
-| [cost-questionnaire](cost-questionnaire/) | 1.2.1 | 3 | 59 |
-| [fdi-disability](fdi-disability/) | 1.2.1 | 6 | 160 |
-| [fdi-function](fdi-function/) | 1.2.1 | 9 | 200 |
-| [grip-strength](grip-strength/) | 1.2.1 | 1 | 8 |
-| [intake-information](intake-information/) | 1.2.1 | 5 | 150 |
-| [self-efficacy](self-efficacy/) | 1.2.1 | 8 | 43 |
-| [self-management](self-management/) | 1.2.1 | 6 | 49 |
-| [mental-health-form1](mental-health-form1/) | 1.2.1 | 1 | 34 |
-| [mental-health-form14](mental-health-form14/) | 1.2.1 | 1 | 8 |
-| [mental-health-form42](mental-health-form42/) | 1.2.1 | 1 | 28 |
-| [counseling](counseling/) | 1.2.1 | 1 | 8 |
-| [position-hazard](position-hazard/) | 1.2.1 | 1 | 91 |
-| [self-assessment](self-assessment/) | 1.2.0 | 1 | 93 |
-| [alpha](alpha/) | 1.2.0 | 1 | 42 |
-| [immunallergies](immunallergies/) | 1.2.0 | 1 | 18 |
-| [mmse](mmse/) | 1.2.1 | 1 | 21 |
-| [perimenopausal](perimenopausal/) | 1.2.0 | 1 | 208 |
-| [adfv2](adfv2/) | 1.2.0 | 1 | 62 |
-| [chart-checklist](chart-checklist/) | 1.2.0 | 1 | 325 |
-| [letterhead](letterhead/) | 1.2.1 | 1 | 13 |
-| [bc-labourbirth](bc-labourbirth/) | 1.2.0 | 1 | 205 |
-| [bc-birth-sum-2008](bc-birth-sum-2008/) | 1.2.0 | 1 | 213 |
-| [bc-newborn](bc-newborn/) | 1.2.3 | 3 | 456 |
-| [bc-newborn-2008](bc-newborn-2008/) | 1.2.5 | 3 | 516 |
-| [pall-care](pall-care/) | 1.2.1 | 1 | 89 |
-| [bc-inr](bc-inr/) | 1.2.0 | 1 | 157 |
-| [mental-health](mental-health/) | 1.2.0 | 3 | 81 |
-| [annual](annual/) | 1.2.0 | 2 | 184 |
-| [annual-v2](annual-v2/) | 1.2.0 | 2 | 367 |
-| [lab-req](lab-req/) | 0.3.0 | 1 | 48 |
-| [lab-req-2007](lab-req-2007/) | 0.3.0 | 1 | 94 |
-| [lab-req-2010](lab-req-2010/) | 0.3.0 | 1 | 96 |
-| [growth-charts](growth-charts/) | 1.2.0 | 1 | 256 |
-| [growth-0-36m](growth-0-36m/) | 1.2.0 | 1 | 126 |
-| [health-passport](health-passport/) | 1.2.0 | 2 | 259 |
-| [invoice](invoice/) | 1.2.0 | 1 | 16 |
-| [chf](chf/) | 0.3.0 | 1 | 181 |
-| [bc-ar](bc-ar/) | 1.2.0 | 3 | 844 |
-| [bc-ar-2007](bc-ar-2007/) | 1.2.0 | 3 | 930 |
-| [bc-ar-2012](bc-ar-2012/) | 1.2.0 | 3 | 959 |
-| [bpmh](bpmh/) | 1.2.0 | 1 | 5 |
-| [vascular-tracker](vascular-tracker/) | 1.2.0 | 1 | 122 |
-| [rh-immune-globulin](rh-immune-globulin/) | 1.2.0 | 3 | 96 |
-| [bc-wcb](bc-wcb/) | 1.2.0 | 1 | 59 |
+| [2minwalk](2minwalk/) | 1.2.3 | 1 | 16 |
+| [internet-access](internet-access/) | 1.2.3 | 1 | 12 |
+| [treatment-preference](treatment-preference/) | 1.2.2 | 1 | 3 |
+| [falls-history](falls-history/) | 1.2.2 | 1 | 11 |
+| [bc-ar-2020](bc-ar-2020/) | 0.5.1 | 6 | 1144 |
+| [risk-assessment](risk-assessment/) | 1.2.3 | 1 | 27 |
+| [satisfaction-scale](satisfaction-scale/) | 1.2.2 | 3 | 27 |
+| [home-fast](home-fast/) | 1.2.3 | 5 | 63 |
+| [sf36](sf36/) | 1.2.3 | 6 | 204 |
+| [caregiver-sf36](caregiver-sf36/) | 1.2.3 | 6 | 204 |
+| [cesd](cesd/) | 1.2.3 | 2 | 81 |
+| [caregiver](caregiver/) | 1.2.2 | 3 | 47 |
+| [cost-questionnaire](cost-questionnaire/) | 1.2.2 | 3 | 59 |
+| [fdi-disability](fdi-disability/) | 1.2.2 | 6 | 160 |
+| [fdi-function](fdi-function/) | 1.2.2 | 9 | 200 |
+| [grip-strength](grip-strength/) | 1.2.2 | 1 | 8 |
+| [intake-information](intake-information/) | 1.2.2 | 5 | 150 |
+| [self-efficacy](self-efficacy/) | 1.2.2 | 8 | 43 |
+| [self-management](self-management/) | 1.2.2 | 6 | 49 |
+| [mental-health-form1](mental-health-form1/) | 1.2.2 | 1 | 34 |
+| [mental-health-form14](mental-health-form14/) | 1.2.2 | 1 | 8 |
+| [mental-health-form42](mental-health-form42/) | 1.2.2 | 1 | 28 |
+| [counseling](counseling/) | 1.2.2 | 1 | 8 |
+| [position-hazard](position-hazard/) | 1.2.2 | 1 | 91 |
+| [self-assessment](self-assessment/) | 1.2.1 | 1 | 93 |
+| [alpha](alpha/) | 1.2.1 | 1 | 42 |
+| [immunallergies](immunallergies/) | 1.2.1 | 1 | 18 |
+| [mmse](mmse/) | 1.2.2 | 1 | 21 |
+| [perimenopausal](perimenopausal/) | 1.2.1 | 1 | 208 |
+| [adfv2](adfv2/) | 1.2.1 | 1 | 62 |
+| [chart-checklist](chart-checklist/) | 1.2.1 | 1 | 325 |
+| [letterhead](letterhead/) | 1.2.2 | 1 | 13 |
+| [bc-labourbirth](bc-labourbirth/) | 1.2.1 | 1 | 205 |
+| [bc-birth-sum-2008](bc-birth-sum-2008/) | 1.2.1 | 1 | 213 |
+| [bc-newborn](bc-newborn/) | 1.2.4 | 3 | 456 |
+| [bc-newborn-2008](bc-newborn-2008/) | 1.2.6 | 3 | 516 |
+| [pall-care](pall-care/) | 1.2.2 | 1 | 89 |
+| [bc-inr](bc-inr/) | 1.2.1 | 1 | 157 |
+| [mental-health](mental-health/) | 1.2.1 | 3 | 81 |
+| [annual](annual/) | 1.2.1 | 2 | 184 |
+| [annual-v2](annual-v2/) | 1.2.1 | 2 | 367 |
+| [lab-req](lab-req/) | 0.3.1 | 1 | 48 |
+| [lab-req-2007](lab-req-2007/) | 0.3.1 | 1 | 94 |
+| [lab-req-2010](lab-req-2010/) | 0.3.1 | 1 | 96 |
+| [growth-charts](growth-charts/) | 1.2.1 | 1 | 256 |
+| [growth-0-36m](growth-0-36m/) | 1.2.1 | 1 | 126 |
+| [health-passport](health-passport/) | 1.2.1 | 2 | 259 |
+| [invoice](invoice/) | 1.2.1 | 1 | 16 |
+| [chf](chf/) | 0.3.1 | 1 | 181 |
+| [bc-ar](bc-ar/) | 1.2.1 | 3 | 844 |
+| [bc-ar-2007](bc-ar-2007/) | 1.2.1 | 3 | 930 |
+| [bc-ar-2012](bc-ar-2012/) | 1.2.1 | 3 | 959 |
+| [bpmh](bpmh/) | 1.2.1 | 1 | 5 |
+| [vascular-tracker](vascular-tracker/) | 1.2.1 | 1 | 122 |
+| [rh-immune-globulin](rh-immune-globulin/) | 1.2.1 | 3 | 96 |
+| [bc-wcb](bc-wcb/) | 1.2.1 | 1 | 59 |
 
 ## Directory index
 
