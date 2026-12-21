@@ -20,6 +20,15 @@ Each directory carries its own source and rights notice. Retain inherited softwa
 
 Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
 
+## BC Newborn 1.2.2 and BC Newborn 2008 1.2.4
+
+Both editions distinguish gestational age by examination from the
+age recorded in the antenatal history. The original edition corrects the
+spelling of “describe” and “umbilical”. The 2008 edition restores the section
+number for Routine Procedures. All 972 field identifiers and their storage
+bindings are unchanged. Keep each earlier package intact for records that
+refer to its manifest.
+
 ## BC Newborn 2008 transfer note in 1.2.3
 
 Page 1 shows “if applicable” in one pair of parentheses. This English
@@ -111,8 +120,8 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [letterhead](letterhead/) | 1.2.1 | 1 | 13 |
 | [bc-labourbirth](bc-labourbirth/) | 1.2.0 | 1 | 205 |
 | [bc-birth-sum-2008](bc-birth-sum-2008/) | 1.2.0 | 1 | 213 |
-| [bc-newborn](bc-newborn/) | 1.2.1 | 3 | 456 |
-| [bc-newborn-2008](bc-newborn-2008/) | 1.2.3 | 3 | 516 |
+| [bc-newborn](bc-newborn/) | 1.2.2 | 3 | 456 |
+| [bc-newborn-2008](bc-newborn-2008/) | 1.2.4 | 3 | 516 |
 | [pall-care](pall-care/) | 1.2.1 | 1 | 89 |
 | [bc-inr](bc-inr/) | 1.2.0 | 1 | 157 |
 | [mental-health](mental-health/) | 1.2.0 | 3 | 81 |
