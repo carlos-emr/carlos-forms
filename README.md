@@ -20,6 +20,24 @@ Each directory carries its own source and rights notice. Retain inherited softwa
 
 Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
 
+## BC Newborn 1.2.3 and BC Newborn 2008 1.2.5
+
+The 2008 form follows OSCAR 19 Stable 2026 build 5040 and the printed
+2008 edition. Its Apgar heart rate captions read “< 100” and “≥ 100”.
+“Resp. Effort” follows the printed wording. Score 1 for respiratory effort
+reads “Weak Cry Hypoventilation” and score 2 for response to stimulus reads
+“Active Withdrawal”. Section 3 reads “Transition to One Hour of Age”.
+The time prompt reads “Time to HR ≥100”. The first two signatures are
+labelled RM/RN and the third remains MD.
+
+The earlier edition follows its own printed wording for “MEC. BELOW CORDS”.
+It retains “ABOVE 100” and “TIME TO HR > 100”.
+
+Keep each earlier package intact for records linked to its manifest.
+Records without a recorded version use the current labels. Those labels
+cannot establish the wording seen by the original author. Preserve the
+recorded scores, times, signatures and all other answers as entered.
+
 ## BC Newborn 1.2.2 and BC Newborn 2008 1.2.4
 
 Both editions distinguish gestational age by examination from the
@@ -120,8 +138,8 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [letterhead](letterhead/) | 1.2.1 | 1 | 13 |
 | [bc-labourbirth](bc-labourbirth/) | 1.2.0 | 1 | 205 |
 | [bc-birth-sum-2008](bc-birth-sum-2008/) | 1.2.0 | 1 | 213 |
-| [bc-newborn](bc-newborn/) | 1.2.2 | 3 | 456 |
-| [bc-newborn-2008](bc-newborn-2008/) | 1.2.4 | 3 | 516 |
+| [bc-newborn](bc-newborn/) | 1.2.3 | 3 | 456 |
+| [bc-newborn-2008](bc-newborn-2008/) | 1.2.5 | 3 | 516 |
 | [pall-care](pall-care/) | 1.2.1 | 1 | 89 |
 | [bc-inr](bc-inr/) | 1.2.0 | 1 | 157 |
 | [mental-health](mental-health/) | 1.2.0 | 3 | 81 |
