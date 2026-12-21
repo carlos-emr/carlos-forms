@@ -20,6 +20,23 @@ Each directory carries its own source and rights notice. Retain inherited softwa
 
 Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
 
+## Study instructions and registration prompts
+
+CARLOS uses the OSCAR 19 Stable 2026 instructions for new 2 Minute Walk,
+HOME FAST and Risk Assessment records in 1.2.2. The Walk instructions
+distinguish chair stands and arm use. HOME FAST includes the night lighting
+criteria. Risk Assessment restores the 12-month recall period.
+
+Keep each previous package available. A marked visit uses its recorded
+edition, including earlier Risk Assessment visits that asked about one
+month. The unmarked variants describe the saved observation without
+assuming a time period, test technique or environmental condition.
+Dates and answers alone cannot establish which question was asked.
+
+Internet Access 1.2.2 restores the punctuation before the location box.
+MMSE 1.2.1 restores the separate instructions to name and then repeat the
+three objects. The saved fields, response values and sequence are unchanged.
+
 ## BC Newborn 1.2.3 and BC Newborn 2008 1.2.5
 
 The 2008 form follows OSCAR 19 Stable 2026 build 5040 and the printed
@@ -104,14 +121,14 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [2minwalk](2minwalk/) | 1.2.1 | 1 | 16 |
-| [internet-access](internet-access/) | 1.2.1 | 1 | 12 |
+| [2minwalk](2minwalk/) | 1.2.2 | 1 | 16 |
+| [internet-access](internet-access/) | 1.2.2 | 1 | 12 |
 | [treatment-preference](treatment-preference/) | 1.2.1 | 1 | 3 |
 | [falls-history](falls-history/) | 1.2.1 | 1 | 11 |
 | [bc-ar-2020](bc-ar-2020/) | 0.5.0 | 6 | 1144 |
-| [risk-assessment](risk-assessment/) | 1.2.1 | 1 | 27 |
+| [risk-assessment](risk-assessment/) | 1.2.2 | 1 | 27 |
 | [satisfaction-scale](satisfaction-scale/) | 1.2.1 | 3 | 27 |
-| [home-fast](home-fast/) | 1.2.1 | 5 | 63 |
+| [home-fast](home-fast/) | 1.2.2 | 5 | 63 |
 | [sf36](sf36/) | 1.2.2 | 6 | 204 |
 | [caregiver-sf36](caregiver-sf36/) | 1.2.2 | 6 | 204 |
 | [cesd](cesd/) | 1.2.2 | 2 | 81 |
@@ -131,7 +148,7 @@ The [CARLOS qualification catalogue](https://github.com/carlos-emr/carlos/blob/f
 | [self-assessment](self-assessment/) | 1.2.0 | 1 | 93 |
 | [alpha](alpha/) | 1.2.0 | 1 | 42 |
 | [immunallergies](immunallergies/) | 1.2.0 | 1 | 18 |
-| [mmse](mmse/) | 1.2.0 | 1 | 21 |
+| [mmse](mmse/) | 1.2.1 | 1 | 21 |
 | [perimenopausal](perimenopausal/) | 1.2.0 | 1 | 208 |
 | [adfv2](adfv2/) | 1.2.0 | 1 | 62 |
 | [chart-checklist](chart-checklist/) | 1.2.0 | 1 | 325 |

@@ -9,7 +9,9 @@
     "choice-group",
     "completion-prompt",
     "demographic-prefill",
+    "edition-layout",
     "exclusive-choice",
+    "historical-provenance",
     "shared-grid",
     "static-fields",
     "study-enrolment"
@@ -52,6 +54,34 @@
       ],
       "when": "Continue a record after a chart update and change only the angina response.",
       "expect": "Read the original sex and date of birth from the stored record. Keep the other cardiac responses independent."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "stayInHospNo",
+        "stayInHosp1",
+        "stayInHosp2Or3",
+        "stayInHospMore3",
+        "visitPhyNo",
+        "visitPhy1",
+        "visitPhy2Or3",
+        "visitPhyMore3",
+        "diabetesY",
+        "diabetesN",
+        "heartDiseaseY",
+        "heartDiseaseN",
+        "anginaPectorisY",
+        "anginaPectorisN",
+        "myocardialInfarctionY",
+        "myocardialInfarctionN",
+        "anyHeartAttackY",
+        "anyHeartAttackN",
+        "relativeTakeCareY",
+        "relativeTakeCareN"
+      ],
+      "when": "Open a new form, a record without a verified edition, its continuation and an archived revision. Review screen, accessible names and print.",
+      "expect": "Use the original 12-month questions for new forms. Explain uncertain wording on questions 2, 3, 4, 5 and 7 for records without a verified edition and their continuations. Keep the verified wording and responses of archived records."
     }
   ],
   "gaps": []

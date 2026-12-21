@@ -9,7 +9,9 @@
     "choice-group",
     "completion-prompt",
     "demographic-prefill",
+    "edition-layout",
     "exclusive-choice",
+    "historical-provenance",
     "multi-page",
     "page-completion",
     "repeat-groups",
@@ -50,6 +52,17 @@
       ],
       "when": "Mark N/A on eligible stairway and mobility items. Reopen and print their respective pages.",
       "expect": "Retain the selected marks in history and print. No alternative is marked in those groups."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "lighting9Y",
+        "lighting9N",
+        "lighting9NA"
+      ],
+      "when": "Open and print a new visit, an unmarked visit, a continuation and an archived revision. Compare instructions, answers and control labels.",
+      "expect": "Use the full home definition and ask whether outdoor routes are well lit. Identify uncertain scope and lighting criteria for visits without a verified edition. Preserve all lighting answers and the prior wording of verified editions."
     }
   ],
   "gaps": []
