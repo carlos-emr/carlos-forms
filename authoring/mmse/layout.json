@@ -1,0 +1,932 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#fff8dc",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "textarea", "set": {"height": "75px", "width": "95%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "4px 1px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "none"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": ".bold", "set": {"font-style": "italic", "font-weight": "bold"}},
+    {"select": ".cell-center", "set": {"text-align": "center"}},
+    {"select": ".cell-center-2", "set": {"width": "12%", "text-align": "center", "vertical-align": "top"}},
+    {"select": ".bold-2", "set": {"font-size": "12pt", "font-weight": "bold"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "pName": {"control": "readout"},
+    "age": {"control": "readout"},
+    "sex": {"control": "readout"},
+    "formDate": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
+    "o_date": {"size": 1},
+    "o_place": {"size": 1},
+    "r_objects": {"size": 1},
+    "a_serial": {"size": 1},
+    "re_name": {"size": 1},
+    "l_name": {"size": 1},
+    "l_repeat": {"size": 1},
+    "l_follow": {"size": 1},
+    "l_read": {"size": 1},
+    "l_write": {"size": 1},
+    "l_copy": {"size": 1},
+    "total": {"size": 1},
+    "lc_alert": {"control": "checkbox"},
+    "lc_drowsy": {"control": "checkbox"},
+    "lc_stupor": {"control": "checkbox"},
+    "lc_coma": {"control": "checkbox"},
+    "i_dementia": {"control": "checkbox"},
+    "i_depression": {"control": "checkbox"},
+    "i_normal": {"control": "checkbox"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Mini-Mental State Examination",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["Mini-Mental State Examination"],
+                      "style": {"font-size": "12pt", "font-weight": "bold", "text-align": "center"}
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "80%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Name: ", {"kind": "field", "item": "pName"}]},
+                                    {"kind": "element", "tag": "td", "items": ["Age: ", {"kind": "field", "item": "age"}]},
+                                    {"kind": "element", "tag": "td", "items": ["Sex: ", {"kind": "field", "item": "sex"}]},
+                                    {"kind": "element", "tag": "td", "items": ["Date: ", {"kind": "field", "item": "formDate"}]}
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"margin-left": "auto", "margin-right": "auto", "text-align": "start"}
+                        }
+                      ],
+                      "classes": ["cell-center"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "b", "items": ["Diagnosis"]}],
+                      "classes": ["cell-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "b", "items": ["Medications"]}],
+                      "classes": ["cell-center"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "diagnosis"}], "classes": ["cell-center"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "meds"}], "classes": ["cell-center"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "100%", "colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "2", "cellpadding": "5"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "50%"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"border": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": ["Score"], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Max"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "100%"},
+                                                      "items": ["Orientation"],
+                                                      "classes": ["bold-2"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "o_date"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["5"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Name: year, season, month, date, day",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "element", "tag": "i", "items": ["(\"What is the year...?\")"]}
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "o_place"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["5"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Name: country, province, city, hospital, floor",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "element", "tag": "i", "items": ["(\"Where are we? What country...?\")"]}
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Registration"], "classes": ["bold-2"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "r_objects"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["3"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Ask patient to repeat all 3.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Ask patient to repeat all 3.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Score 1 pt. for each right answer at first try.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "(Repeat up to 6 times until all are learned)"
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Attention and Calculation"],
+                                                      "classes": ["bold-2"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "a_serial"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["5"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Serial 7s",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Score 1 pt. for each right answer. Stop at 5.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "OR",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Spell \"WORLD\" backwards.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Score 1 pt. for each right answer, until first error."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["RECALL:"], "classes": ["bold-2"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "re_name"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["3"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Recall 3 objects",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Score 1 pt. for each right answer."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Language Tests"], "classes": ["bold-2"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_name"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["2"], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Name: PENCIL, WATCH"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_repeat"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Repeat: ", {"kind": "element", "tag": "i", "items": ["\"NO IFS AND OR BUTS\""]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_follow"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["3"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "3-stage command",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "i",
+                                                          "items": [
+                                                            "\"Take the paper in your right hand;",
+                                                            {"kind": "element", "tag": "br"},
+                                                            "fold it in half; and put it on the floor."
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_read"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Close your eyes"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_write"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Write a sentence"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "l_copy"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["Copy design"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "total"}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["30"]}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["TOTAL"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        "Level of consciousness",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "table",
+                                                          "attributes": {"width": "100%"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "tbody",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"width": "25%"},
+                                                                      "items": ["Alert"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"width": "25%"},
+                                                                      "items": ["Drowsy"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"width": "25%"},
+                                                                      "items": ["Stupor"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"width": "25%"},
+                                                                      "items": ["Coma"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "lc_alert"}]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "lc_drowsy"}]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "lc_stupor"}]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "lc_coma"}]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "style": {"font-size": "10pt", "font-weight": "normal"}
+                                                        }
+                                                      ],
+                                                      "classes": ["bold-2"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "u",
+                                                          "items": [{"kind": "element", "tag": "i", "items": ["Interpretation"]}]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "table",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "tbody",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "i_dementia"}]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"width": "25%"},
+                                                                      "items": ["0 - 14"]
+                                                                    },
+                                                                    {"kind": "element", "tag": "td", "items": ["Dementia"]}
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "i_depression"}]
+                                                                    },
+                                                                    {"kind": "element", "tag": "td", "items": ["15 - 23"]},
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["Depression, cognitive loss"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "i_normal"}]
+                                                                    },
+                                                                    {"kind": "element", "tag": "td", "items": ["24 - 30"]},
+                                                                    {"kind": "element", "tag": "td", "items": ["Normal"]}
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [
+                                                            "INSTRUCTIONS",
+                                                            {"kind": "element", "tag": "br"},
+                                                            "FOR ADMINISTRATION OF",
+                                                            {"kind": "element", "tag": "br"},
+                                                            "THE MINI - MENTAL STATE"
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell-center"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Orientation:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "1. Ask for the date, then ask specifically for omitted parts (season, etc)",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "2. Ask in turn, ",
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "i",
+                                                          "items": ["\"Can you tell me the name of this hospital etc?\""]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Registration"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Ask the patient if you may test his/her memory. The first repetition determines the score. Repeat up to 6 times until all are learned. If after 6 trials they aren't learned, recall cannot be tested."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Attention and Calculation"],
+                                                          "classes": ["bold"]
+                                                        },
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Begin with 100 and count backwards by 7. Stop after 5 subtractions. Or spell \"WORLD\" backwards. Score is the number of letters in correct order."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Recall:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Ask for the previous three words committed to memory."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Language:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "element", "tag": "i", "items": ["Naming:"]},
+                                                        " Show a watch and pencil - name them.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "element", "tag": "i", "items": ["Repetition:"]},
+                                                        " Repeat the sentence after you - one trial."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["3-Stage command"],
+                                                          "classes": ["bold"]
+                                                        },
+                                                        {"kind": "element", "tag": "br"},
+                                                        "1 point for each part right."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Reading:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Letters must be large enough. Read it and then do it. 1 point only if he/she closes eyes."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Writing:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Spontaneous. It must have a subject and a verb and be sensible. Correct grammar and punctuation are not necessary."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "span", "items": ["Copying:"], "classes": ["bold"]},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Intersecting pentagons with 1\" sides are copied. All ten angles must be present and 2 must intersect to score 1 point. Ignore any tremor or notation."
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "element", "tag": "br"},
+                                                        "(J. Psychiat. Res., 1975; 12:189-198)"
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "image",
+                                                          "asset": "assets/MMSEpentagons.png",
+                                                          "alt": "Copying exercise",
+                                                          "style": {"height": "126px", "width": "40%", "vertical-align": "top"}
+                                                        }
+                                                      ],
+                                                      "classes": ["cell-center"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "style": {"vertical-align": "top"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"font-family": "Arial, Verdana, Tahoma, Helvetica, sans-serif", "font-size": "10pt"}
+        }
+      ]
+    }
+  ]
+}

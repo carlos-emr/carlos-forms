@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "clientDOB", "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}},
+    {"item": "clientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}}
+}

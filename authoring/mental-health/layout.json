@@ -1,0 +1,1594 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "font-family": "Verdana, Helvetica, sans-serif",
+      "font-size": "x-small",
+      "margin-bottom": "1rem"
+    }
+  },
+  "styles": [
+    {"select": "div", "set": {"margin-left": "auto", "text-align": "right"}},
+    {"select": "small", "set": {"font-size": "smaller"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {"select": "th", "set": {"font-size": "small", "font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "0.278125em",
+        "padding": "8px 3px",
+        "width": "940px",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {
+      "select": ".record-link",
+      "set": {
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "font-family": "inherit",
+        "font-size": "12pt",
+        "font-style": "inherit",
+        "font-weight": "inherit",
+        "line-height": "inherit",
+        "text-align": "inherit",
+        "white-space": "inherit"
+      }
+    },
+    {"select": "input[type=text].entry", "set": {"box-sizing": "border-box"}},
+    {"select": ".larger", "set": {"font-size": "larger"}},
+    {"select": ".outlined", "set": {"border": "2px solid #999999"}},
+    {"select": ".table", "set": {"border-color": "#999999"}},
+    {"select": ".cell-right", "set": {"text-align": "right"}},
+    {"select": ".choice-list", "set": {"border-color": "#999999", "font-size": "8pt"}},
+    {"select": ".choice-block", "set": {"border-color": "#999999"}},
+    {"select": ".cell-left", "set": {"text-align": "left"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "navigation": {"style": "custom", "show": "one"},
+  "actions": {"placement": "none", "items": []},
+  "controls": {
+    "c_pName": {"size": 40},
+    "c_sex": {"size": 40},
+    "c_address": {"size": 40},
+    "c_homePhone": {"size": 40},
+    "c_birthDate": {"size": 40, "date": {"order": "year-first", "separator": "/"}},
+    "c_referralDate": {"size": 40, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "c_referredBy": {"size": 40},
+    "r_rps1": {"size": 2},
+    "r_rps2": {"size": 2},
+    "r_rps3": {"size": 2},
+    "r_rpi1": {"size": 2},
+    "r_rpi2": {"size": 2},
+    "r_rpi3": {"size": 2},
+    "r_rmpi1": {"size": 2},
+    "r_rmpi2": {"size": 2},
+    "r_rmpi3": {"size": 2},
+    "r_ir1": {"size": 2},
+    "r_ir2": {"size": 2},
+    "r_ir3": {"size": 2},
+    "r_arm1": {"size": 2},
+    "r_arm2": {"size": 2},
+    "r_arm3": {"size": 2},
+    "a_formDate": {"size": 40, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "a_specialist": {"size": 40},
+    "a_aps1": {"size": 2},
+    "a_aps2": {"size": 2},
+    "a_aps3": {"size": 2},
+    "a_api1": {"size": 2},
+    "a_api2": {"size": 2},
+    "a_api3": {"size": 2},
+    "a_ampi1": {"size": 2},
+    "a_ampi2": {"size": 2},
+    "a_ampi3": {"size": 2},
+    "a_tp1": {"size": 2},
+    "a_tp2": {"size": 2},
+    "a_tp3": {"size": 2},
+    "o_formDate": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "o_sp1": {"size": 2},
+    "o_sp2": {"size": 2},
+    "o_sp3": {"size": 2},
+    "o_pe1": {"size": 2},
+    "o_pe2": {"size": 2},
+    "o_pe3": {"size": 2},
+    "o_d1": {"size": 2},
+    "o_d2": {"size": 2},
+    "o_d3": {"size": 2},
+    "o_pns1": {"size": 2},
+    "o_pns2": {"size": 2},
+    "o_pns3": {"size": 2}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Mental Health Referral · 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "print", "classes": ["button"]},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {"kind": "element", "tag": "span", "items": ["Referral  |  "]},
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-2"}},
+                  "label": "Assessment",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
+                "  |  ",
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-3"}},
+                  "label": "Outcome",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"cellpadding": "1", "cellspacing": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [
+                        {"kind": "element", "tag": "span", "items": ["MENTAL HEALTH REFERRAL"], "classes": ["larger"]},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "0", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"width": "50%", "rowspan": "5"}, "items": [" "]},
+                                    {"kind": "element", "tag": "td", "items": ["Name:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_pName", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Sex:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_sex", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Address:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_address", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Home Phone:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_homePhone", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Birth Date ", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_birthDate", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Referral Date", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_referralDate", "classes": ["entry"]}]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["Referred By:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "c_referredBy", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["outlined"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "1", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Psychiatric Symptoms:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "r_rps1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "r_rps2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "r_rps3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "r_rpsOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Psychosocial Issues:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "r_rpi1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "r_rpi2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "r_rpi3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "r_rpiOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Med/Phy Issues:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "r_rmpi1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "r_rmpi2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "r_rmpi3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "r_rmpiOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Interventions Requested:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "r_ir1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "r_ir2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "r_ir3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "r_irOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Advice Regarding Management:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "r_arm1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "r_arm2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "r_arm3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "r_armOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"rowspan": "2", "valign": "top"},
+                                      "items": [
+                                        "Comments:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "r_refComments", "style": {"height": "230px"}}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"width": "940px", "background-color": "#e0eee0"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save"},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
+            {"kind": "button", "command": "exit"},
+            {"kind": "button", "command": "print"},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {"kind": "element", "tag": "span", "items": ["Referral  |  "]},
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-2"}}, "label": "Assessment", "appearance": "link"},
+                "  |  ",
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-3"}}, "label": "Outcome", "appearance": "link"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "label": "Mental Health Assessment and Intervention Plan · 2",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "print", "classes": ["button"]},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-1"}},
+                  "label": "Referral",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
+                {"kind": "element", "tag": "span", "items": ["  |  Assessment  |  "]},
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-3"}},
+                  "label": "Outcome",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"cellpadding": "1", "cellspacing": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "items": ["MENTAL HEALTH ASSESSMENT and INTERVENTION PLAN"],
+                          "classes": ["larger"]
+                        },
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "0", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"width": "50%", "rowspan": "5"}, "items": [" "]},
+                                    {"kind": "element", "tag": "td", "items": ["Name:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_pName", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Sex:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_sex", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Address:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_address", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Home Phone:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_homePhone", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Birth Date ", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_birthDate", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Referral Date ", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_referralDate", "classes": ["entry"]}]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["Referred By:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_referredBy", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Assessment Date", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "a_formDate", "classes": ["entry"]}]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["HSO Specialist:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "a_specialist", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["outlined"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "1", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Psychiatric Symptoms:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "a_aps1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "a_aps2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "a_aps3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "a_apsOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Psychosocial Issues:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "a_api1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "a_api2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "a_api3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "a_apiOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Med/Phy Issues:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "a_ampi1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "a_ampi2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "a_ampi3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "a_ampiOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Treatment Plan:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "a_tp1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "a_tp2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "a_tp3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "a_tpOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2", "rowspan": "2", "valign": "top"},
+                                      "items": [
+                                        "Assessment Comments:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "a_assComments", "style": {"height": "250px"}}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"width": "940px", "background-color": "aliceblue"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save"},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
+            {"kind": "button", "command": "exit"},
+            {"kind": "button", "command": "print"},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-1"}}, "label": "Referral", "appearance": "link"},
+                {"kind": "element", "tag": "span", "items": ["  |  Assessment  |  "]},
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-3"}}, "label": "Outcome", "appearance": "link"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "label": "Mental Health Outcome · 3",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "print", "classes": ["button"]},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-1"}},
+                  "label": "Referral",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
+                "  |  ",
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-2"}},
+                  "label": "Assessment",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
+                {"kind": "element", "tag": "span", "items": ["  |  Outcome"]}
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"cellpadding": "1", "cellspacing": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [
+                        {"kind": "element", "tag": "span", "items": ["MENTAL HEALTH OUTCOME"], "classes": ["larger"]},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "0", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"width": "50%", "rowspan": "5"}, "items": [" "]},
+                                    {"kind": "element", "tag": "td", "items": ["Name:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_pName", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Sex:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_sex", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Address:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_address", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Home Phone:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_homePhone", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Birth Date ", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_birthDate", "classes": ["entry"]}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Referral Date", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_referralDate"}],
+                                      "classes": ["cell-left"]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["Referred By:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "mirror", "item": "c_referredBy"}],
+                                      "classes": ["cell-left"]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["Number of Visits:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "o_numVisits"}],
+                                      "classes": ["cell-left"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Termination Date", {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]}, ":"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "o_formDate"}],
+                                      "classes": ["cell-left"]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": ["HSO Specialist:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "o_specialist"}],
+                                      "classes": ["cell-left"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["outlined"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "1", "cellpadding": "2", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Services Provided:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "  1. ",
+                                        {"kind": "field", "item": "o_sp1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "o_sp2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "o_sp3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "o_spOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Problems Encountered:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "o_pe1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "o_pe2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "o_pe3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "o_peOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Disposition:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "      1. ",
+                                        {"kind": "field", "item": "o_d1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "o_d2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "o_d3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "o_dOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Patient Not Seen:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        "  1. ",
+                                        {"kind": "field", "item": "o_pns1", "classes": ["entry"]},
+                                        "   2. ",
+                                        {"kind": "field", "item": "o_pns2", "classes": ["entry"]},
+                                        "   3. ",
+                                        {"kind": "field", "item": "o_pns3", "classes": ["entry"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        " ",
+                                        {"kind": "field", "item": "o_pnsOther"}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "br"}],
+                                      "classes": ["choice-block"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4", "valign": "top"},
+                                      "items": [
+                                        "Assessment Comments:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "o_outComments", "style": {"height": "200px"}}
+                                      ],
+                                      "classes": ["choice-list"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"width": "940px", "background-color": "cornsilk"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "button", "command": "save"},
+            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
+            {"kind": "button", "command": "exit"},
+            {"kind": "button", "command": "print"},
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-1"}}, "label": "Referral", "appearance": "link"},
+                "  |  ",
+                {"kind": "button", "command": {"name": "page", "with": {"page": "page-2"}}, "label": "Assessment", "appearance": "link"},
+                {"kind": "element", "tag": "span", "items": ["  |  Outcome"]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

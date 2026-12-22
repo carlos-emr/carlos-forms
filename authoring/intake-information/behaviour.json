@@ -1,0 +1,448 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "dob", "value": {"fact": "patient.birthDate"}},
+    {"item": "sex", "value": {"fact": "patient.sex"}},
+    {"item": "phone", "value": {"fact": "patient.phone"}}
+  ],
+  "choices": [
+    {
+      "members": ["accommodationHouse", "accommodationApt", "accommodationSen", "accommodationNur", "accommodationLTC"],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "maritalStMarried",
+        "maritalStWidowed",
+        "maritalStLivingTogether",
+        "maritalStRemarried",
+        "maritalStSeparated",
+        "maritalStNeverMarried",
+        "maritalStDivorced"
+      ],
+      "relation": "exclusive"
+    },
+    {"members": ["helpY", "helpNoNeed", "helpN"], "relation": "exclusive"},
+    {
+      "members": [
+        "eduNoSchool",
+        "eduSomeCommunity",
+        "eduSomeElementary",
+        "eduCompletedCommunity",
+        "eduCompletedElementary",
+        "eduSomeUni",
+        "eduSomeSec",
+        "eduCompletedUni",
+        "eduCompletedSec"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "incomeBelow10",
+        "income40To50",
+        "income10To20",
+        "incomeOver50",
+        "income20To30",
+        "incomeDoNotKnow",
+        "income30To40",
+        "incomeRefusedToAns"
+      ],
+      "relation": "exclusive"
+    },
+    {"members": ["financialDifficult", "financialEnough", "financialComfortable"], "relation": "exclusive"},
+    {"members": ["smkY", "smkN"], "relation": "exclusive"},
+    {"members": ["didSmkY", "didSmkN"], "relation": "exclusive"},
+    {"members": ["alcoholY", "alcoholN"], "relation": "exclusive"},
+    {"members": ["more12DrinksY", "more12DrinksN"], "relation": "exclusive"},
+    {"members": ["heartAttackY", "heartAttackRefused", "heartAttackN", "heartAttackDoNotKnow"], "relation": "exclusive"},
+    {"members": ["anginaY", "anginaRefused", "anginaN", "anginaDoNotKnow"], "relation": "exclusive"},
+    {"members": ["heartFailureY", "heartFailureRefused", "heartFailureN", "heartFailureDoNotKnow"], "relation": "exclusive"},
+    {"members": ["highBPY", "highBPRefused", "highBPN", "highBPDoNotKnow"], "relation": "exclusive"},
+    {
+      "members": ["otherHeartDiseaseY", "otherHeartDiseaseRefused", "otherHeartDiseaseN", "otherHeartDiseaseDoNotKnow"],
+      "relation": "exclusive"
+    },
+    {"members": ["diabetesY", "diabetesRefused", "diabetesN", "diabetesDoNotKnow"], "relation": "exclusive"},
+    {"members": ["arthritisY", "arthritisRefused", "arthritisN", "arthritisDoNotKnow"], "relation": "exclusive"},
+    {"members": ["strokeY", "strokeRefused", "strokeN", "strokeDoNotKnow"], "relation": "exclusive"},
+    {"members": ["cancerY", "cancerRefused", "cancerN", "cancerDoNotKnow"], "relation": "exclusive"},
+    {"members": ["brokenHipY", "brokenHipRefused", "brokenHipN", "brokenHipDoNotKnow"], "relation": "exclusive"},
+    {"members": ["parkinsonY", "parkinsonRefused", "parkinsonN", "parkinsonDoNotKnow"], "relation": "exclusive"},
+    {"members": ["lungDiseaseY", "lungDiseaseRefused", "lungDiseaseN", "lungDiseaseDoNotKnow"], "relation": "exclusive"},
+    {"members": ["hearingPbY", "hearingPbRefused", "hearingPbN", "hearingPbDoNotKnow"], "relation": "exclusive"},
+    {"members": ["visionPbY", "visionPbRefused", "visionPbN", "visionPbDoNotKnow"], "relation": "exclusive"},
+    {"members": ["osteoporosisY", "osteoporosisRefused", "osteoporosisN", "osteoporosisDoNotKnow"], "relation": "exclusive"},
+    {"members": ["fibromyalgiaY", "fibromyalgiaRefused", "fibromyalgiaN", "fibromyalgiaDoNotKnow"], "relation": "exclusive"},
+    {
+      "members": ["multiplesclerosisY", "multiplesclerosisRefused", "multiplesclerosisN", "multiplesclerosisDoNotKnow"],
+      "relation": "exclusive"
+    },
+    {"members": ["asthmaY", "asthmaRefused", "asthmaN", "asthmaDoNotKnow"], "relation": "exclusive"},
+    {"members": ["backpainY", "backpainRefused", "backpainN", "backpainDoNotKnow"], "relation": "exclusive"},
+    {"members": ["weightY", "weightRefused", "weightN", "weightDoNotKnow"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "accommodationHouse",
+                    "accommodationApt",
+                    "accommodationSen",
+                    "accommodationNur",
+                    "accommodationLTC",
+                    "maritalStMarried",
+                    "maritalStWidowed",
+                    "maritalStLivingTogether",
+                    "maritalStRemarried",
+                    "maritalStSeparated",
+                    "maritalStNeverMarried",
+                    "maritalStDivorced",
+                    "helpY",
+                    "helpNoNeed",
+                    "helpN",
+                    "helpRelationshipSpouse",
+                    "helpRelationshipChildren",
+                    "helpRelationshipSibling",
+                    "helpRelationshipGChildren",
+                    "helpRelationshipFriend",
+                    "otherSupportFriends",
+                    "otherSupportChildren",
+                    "otherSupportSiblings",
+                    "otherSupportGChildren",
+                    "otherSupportNeighbour"
+                  ]
+                }
+              },
+              5
+            ]
+          },
+          {
+            "ge": [
+              {
+                "add": [
+                  {"count": {"items": ["sex", "phone", "contact", "ethnoCulturalGr"]}},
+                  {"count": {"items": ["dob"]}},
+                  {"count": {"items": ["nbpplInHousehold"]}}
+                ]
+              },
+              1
+            ]
+          },
+          {"and": [{"answered": {"item": "nbpplInHousehold"}}]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["sex", "accommodationHouse"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "eduNoSchool",
+                    "eduSomeCommunity",
+                    "eduSomeElementary",
+                    "eduCompletedCommunity",
+                    "eduCompletedElementary",
+                    "eduSomeUni",
+                    "eduSomeSec",
+                    "eduCompletedUni",
+                    "eduCompletedSec",
+                    "incomeBelow10",
+                    "income40To50",
+                    "income10To20",
+                    "incomeOver50",
+                    "income20To30",
+                    "incomeDoNotKnow",
+                    "income30To40",
+                    "incomeRefusedToAns",
+                    "financialDifficult",
+                    "financialEnough",
+                    "financialComfortable"
+                  ]
+                }
+              },
+              3
+            ]
+          },
+          {"ge": [{"count": {"items": ["ActPaidWk", "ActUnpaidWk", "ActVolunteering", "ActCaregiving"]}}, 4]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["ActPaidWk", "eduNoSchool"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "smkY",
+                    "smkN",
+                    "didSmkY",
+                    "didSmkN",
+                    "alcoholY",
+                    "alcoholN",
+                    "more12DrinksY",
+                    "more12DrinksN",
+                    "heartAttackY",
+                    "heartAttackRefused",
+                    "heartAttackN",
+                    "heartAttackDoNotKnow",
+                    "anginaY",
+                    "anginaRefused",
+                    "anginaN",
+                    "anginaDoNotKnow",
+                    "heartFailureY",
+                    "heartFailureRefused",
+                    "heartFailureN",
+                    "heartFailureDoNotKnow"
+                  ]
+                }
+              },
+              7
+            ]
+          },
+          {
+            "ge": [
+              {
+                "add": [
+                  {"count": {"items": ["anyHealthPb", "howLongSmk", "didHowLongSmk"]}},
+                  {"count": {"items": ["nbCigarettes", "didNbCigarettes"]}}
+                ]
+              },
+              1
+            ]
+          },
+          {"and": [{"answered": {"item": "anyHealthPb"}}]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["anyHealthPb", "smkY"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-4-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "highBPY",
+                "highBPRefused",
+                "highBPN",
+                "highBPDoNotKnow",
+                "otherHeartDiseaseY",
+                "otherHeartDiseaseRefused",
+                "otherHeartDiseaseN",
+                "otherHeartDiseaseDoNotKnow",
+                "diabetesY",
+                "diabetesRefused",
+                "diabetesN",
+                "diabetesDoNotKnow",
+                "arthritisY",
+                "arthritisRefused",
+                "arthritisN",
+                "arthritisDoNotKnow",
+                "strokeY",
+                "strokeRefused",
+                "strokeN",
+                "strokeDoNotKnow",
+                "cancerY",
+                "cancerRefused",
+                "cancerN",
+                "cancerDoNotKnow",
+                "brokenHipY",
+                "brokenHipRefused",
+                "brokenHipN",
+                "brokenHipDoNotKnow",
+                "parkinsonY",
+                "parkinsonRefused",
+                "parkinsonN",
+                "parkinsonDoNotKnow",
+                "lungDiseaseY",
+                "lungDiseaseRefused",
+                "lungDiseaseN",
+                "lungDiseaseDoNotKnow"
+              ]
+            }
+          },
+          9
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["highBPY"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-5-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "hearingPbY",
+                    "hearingPbRefused",
+                    "hearingPbN",
+                    "hearingPbDoNotKnow",
+                    "visionPbY",
+                    "visionPbRefused",
+                    "visionPbN",
+                    "visionPbDoNotKnow",
+                    "osteoporosisY",
+                    "osteoporosisRefused",
+                    "osteoporosisN",
+                    "osteoporosisDoNotKnow",
+                    "fibromyalgiaY",
+                    "fibromyalgiaRefused",
+                    "fibromyalgiaN",
+                    "fibromyalgiaDoNotKnow",
+                    "multiplesclerosisY",
+                    "multiplesclerosisRefused",
+                    "multiplesclerosisN",
+                    "multiplesclerosisDoNotKnow",
+                    "asthmaY",
+                    "asthmaRefused",
+                    "asthmaN",
+                    "asthmaDoNotKnow",
+                    "backpainY",
+                    "backpainRefused",
+                    "backpainN",
+                    "backpainDoNotKnow",
+                    "weightY",
+                    "weightRefused",
+                    "weightN",
+                    "weightDoNotKnow"
+                  ]
+                }
+              },
+              8
+            ]
+          },
+          {"ge": [{"count": {"items": ["weight", "height"]}}, 2]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["weight", "hearingPbY"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "nbpplInHousehold-low",
+      "valid": {"or": [{"missing": {"item": "nbpplInHousehold"}}, {"ge": [{"item": "nbpplInHousehold"}, 0]}]},
+      "items": ["nbpplInHousehold"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 5."
+    },
+    {
+      "id": "nbpplInHousehold-high",
+      "valid": {"or": [{"missing": {"item": "nbpplInHousehold"}}, {"le": [{"item": "nbpplInHousehold"}, 5]}]},
+      "items": ["nbpplInHousehold"],
+      "severity": "confirm",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Are you sure that there are more than 5 people living in your household?"
+    },
+    {
+      "id": "ActPaidWk-low",
+      "valid": {"or": [{"missing": {"item": "ActPaidWk"}}, {"ge": [{"item": "ActPaidWk"}, 0]}]},
+      "items": ["ActPaidWk"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 50."
+    },
+    {
+      "id": "ActPaidWk-high",
+      "valid": {"or": [{"missing": {"item": "ActPaidWk"}}, {"le": [{"item": "ActPaidWk"}, 50]}]},
+      "items": ["ActPaidWk"],
+      "severity": "confirm",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Are you sure that you work more than 50 hours for any of the listed activity?"
+    },
+    {
+      "id": "ActUnpaidWk-low",
+      "valid": {"or": [{"missing": {"item": "ActUnpaidWk"}}, {"ge": [{"item": "ActUnpaidWk"}, 0]}]},
+      "items": ["ActUnpaidWk"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 50."
+    },
+    {
+      "id": "ActUnpaidWk-high",
+      "valid": {"or": [{"missing": {"item": "ActUnpaidWk"}}, {"le": [{"item": "ActUnpaidWk"}, 50]}]},
+      "items": ["ActUnpaidWk"],
+      "severity": "confirm",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Are you sure that you work more than 50 hours for any of the listed activity?"
+    },
+    {
+      "id": "ActVolunteering-low",
+      "valid": {"or": [{"missing": {"item": "ActVolunteering"}}, {"ge": [{"item": "ActVolunteering"}, 0]}]},
+      "items": ["ActVolunteering"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 50."
+    },
+    {
+      "id": "ActVolunteering-high",
+      "valid": {"or": [{"missing": {"item": "ActVolunteering"}}, {"le": [{"item": "ActVolunteering"}, 50]}]},
+      "items": ["ActVolunteering"],
+      "severity": "confirm",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Are you sure that you work more than 50 hours for any of the listed activity?"
+    },
+    {
+      "id": "ActCaregiving-low",
+      "valid": {"or": [{"missing": {"item": "ActCaregiving"}}, {"ge": [{"item": "ActCaregiving"}, 0]}]},
+      "items": ["ActCaregiving"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 50."
+    },
+    {
+      "id": "ActCaregiving-high",
+      "valid": {"or": [{"missing": {"item": "ActCaregiving"}}, {"le": [{"item": "ActCaregiving"}, 50]}]},
+      "items": ["ActCaregiving"],
+      "severity": "confirm",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Are you sure that you work more than 50 hours for any of the listed activity?"
+    }
+  ]
+}

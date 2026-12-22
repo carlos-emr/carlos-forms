@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {"item": "c_city", "value": {"fact": "patient.city"}},
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+    {"item": "c_phn", "value": {"fact": "patient.hin"}},
+    {"item": "c_phone", "value": {"fact": "patient.phone"}},
+    {"item": "c_postal", "value": {"fact": "patient.postal"}},
+    {"item": "c_province", "value": {"upper": {"fact": "patient.province"}}},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+    {"item": "pg1_contrMethod", "value": "nothing"},
+    {"item": "pg1_dateOfBirth", "value": {"fact": "patient.birthDate"}},
+    {"item": "pg1_famPhy", "value": {"fact": "patient.familyDoctor.name"}},
+    {"item": "pg1_formDate", "value": {"fact": "today"}},
+    {"item": "pg1_moName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "pg2_formDate", "value": {"fact": "today"}},
+    {"item": "pg3_formDate", "value": {"fact": "today"}}
+  ],
+  "commands": {
+    "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
+    "printRisk": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "risk", "save": "never"}]},
+    "instruction": {"readOnly": true, "steps": [{"do": "alert", "message": "Double click shaded fields for drop down or calculation."}]},
+    "choosePractitioner": {
+      "arguments": {"target": "item"},
+      "steps": [
+        {"do": "invoke", "operation": "practitioners", "as": "found"},
+        {
+          "do": "choose",
+          "title": "Provider List",
+          "from": {"var": "found"},
+          "label": {"concat": [{"var": "row", "field": "firstName"}, " ", {"var": "row", "field": "lastName"}]},
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "target"},
+              "value": {"concat": [{"var": "chosen", "field": "firstName"}, " ", {"var": "chosen", "field": "lastName"}]}
+            }
+          ]
+        }
+      ]
+    },
+    "printPage2": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page2", "save": "never"}]},
+    "hint2": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "alert",
+          "message": "The height and weight MUST be in metric for the BMI to calculate when you double click in the shaded cell. If putting in weight or height in Standard measurement, double click each cell to convert to metric. Then, double click in the BMI cell to calculate. Do not put any text in the height or weight cells (kg.) or it will not calculate the BMI."
+        }
+      ]
+    },
+    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]},
+    "setToday": {"arguments": {"date": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"fact": "today"}}]}]}
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["pg2_date1"], "command": {"name": "setToday", "with": {"date": "pg2_date1"}}},
+    {"on": "doubleClick", "items": ["pg2_date2"], "command": {"name": "setToday", "with": {"date": "pg2_date2"}}},
+    {"on": "doubleClick", "items": ["pg2_date3"], "command": {"name": "setToday", "with": {"date": "pg2_date3"}}},
+    {"on": "doubleClick", "items": ["pg2_date4"], "command": {"name": "setToday", "with": {"date": "pg2_date4"}}},
+    {"on": "doubleClick", "items": ["pg2_date5"], "command": {"name": "setToday", "with": {"date": "pg2_date5"}}},
+    {"on": "doubleClick", "items": ["pg2_date6"], "command": {"name": "setToday", "with": {"date": "pg2_date6"}}},
+    {"on": "doubleClick", "items": ["pg2_date7"], "command": {"name": "setToday", "with": {"date": "pg2_date7"}}},
+    {"on": "doubleClick", "items": ["pg2_date8"], "command": {"name": "setToday", "with": {"date": "pg2_date8"}}},
+    {"on": "doubleClick", "items": ["pg2_date9"], "command": {"name": "setToday", "with": {"date": "pg2_date9"}}},
+    {"on": "doubleClick", "items": ["pg2_date10"], "command": {"name": "setToday", "with": {"date": "pg2_date10"}}},
+    {"on": "doubleClick", "items": ["pg2_date11"], "command": {"name": "setToday", "with": {"date": "pg2_date11"}}},
+    {"on": "doubleClick", "items": ["pg2_date12"], "command": {"name": "setToday", "with": {"date": "pg2_date12"}}},
+    {"on": "doubleClick", "items": ["pg2_date13"], "command": {"name": "setToday", "with": {"date": "pg2_date13"}}},
+    {"on": "doubleClick", "items": ["pg2_date14"], "command": {"name": "setToday", "with": {"date": "pg2_date14"}}},
+    {"on": "doubleClick", "items": ["pg2_date15"], "command": {"name": "setToday", "with": {"date": "pg2_date15"}}},
+    {"on": "doubleClick", "items": ["pg2_date16"], "command": {"name": "setToday", "with": {"date": "pg2_date16"}}},
+    {"on": "doubleClick", "items": ["pg2_date17"], "command": {"name": "setToday", "with": {"date": "pg2_date17"}}},
+    {"on": "doubleClick", "items": ["pg3_date1"], "command": {"name": "setToday", "with": {"date": "pg3_date1"}}},
+    {"on": "doubleClick", "items": ["pg3_date2"], "command": {"name": "setToday", "with": {"date": "pg3_date2"}}},
+    {"on": "doubleClick", "items": ["pg3_date3"], "command": {"name": "setToday", "with": {"date": "pg3_date3"}}},
+    {"on": "doubleClick", "items": ["pg3_date4"], "command": {"name": "setToday", "with": {"date": "pg3_date4"}}},
+    {"on": "doubleClick", "items": ["pg3_date5"], "command": {"name": "setToday", "with": {"date": "pg3_date5"}}},
+    {"on": "doubleClick", "items": ["pg3_date6"], "command": {"name": "setToday", "with": {"date": "pg3_date6"}}},
+    {"on": "doubleClick", "items": ["pg3_date7"], "command": {"name": "setToday", "with": {"date": "pg3_date7"}}},
+    {"on": "doubleClick", "items": ["pg3_date8"], "command": {"name": "setToday", "with": {"date": "pg3_date8"}}},
+    {"on": "doubleClick", "items": ["pg3_date9"], "command": {"name": "setToday", "with": {"date": "pg3_date9"}}},
+    {"on": "doubleClick", "items": ["pg3_date10"], "command": {"name": "setToday", "with": {"date": "pg3_date10"}}},
+    {"on": "doubleClick", "items": ["pg3_date11"], "command": {"name": "setToday", "with": {"date": "pg3_date11"}}},
+    {"on": "doubleClick", "items": ["pg3_date12"], "command": {"name": "setToday", "with": {"date": "pg3_date12"}}},
+    {"on": "doubleClick", "items": ["pg3_date13"], "command": {"name": "setToday", "with": {"date": "pg3_date13"}}},
+    {"on": "doubleClick", "items": ["pg3_date14"], "command": {"name": "setToday", "with": {"date": "pg3_date14"}}},
+    {"on": "doubleClick", "items": ["pg3_date15"], "command": {"name": "setToday", "with": {"date": "pg3_date15"}}},
+    {"on": "doubleClick", "items": ["pg3_date16"], "command": {"name": "setToday", "with": {"date": "pg3_date16"}}},
+    {"on": "doubleClick", "items": ["pg3_date17"], "command": {"name": "setToday", "with": {"date": "pg3_date17"}}}
+  ],
+  "operations": {
+    "practitioners": {
+      "operation": "directory.provider@1",
+      "input": {"active": true},
+      "load": "demand",
+      "unavailable": "The list of practitioners is not available. Type the name."
+    }
+  }
+}

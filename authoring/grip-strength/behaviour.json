@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "calculations": [
+    {"item": "domAvg", "value": {"round": [{"mean": {"items": ["dom1", "dom2", "dom3"]}}, 2]}, "mode": "automatic", "override": "locked"},
+    {
+      "item": "nonDomAvg",
+      "value": {"round": [{"mean": {"items": ["nonDom1", "nonDom2", "nonDom3"]}}, 2]},
+      "mode": "automatic",
+      "override": "locked"
+    }
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {"ge": [{"count": {"items": ["dom1", "nonDom1", "dom2", "nonDom2", "dom3", "nonDom3", "domAvg", "nonDomAvg"]}}, 8]},
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["dom1"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ]
+}

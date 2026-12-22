@@ -1,0 +1,542 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "#111111",
+      "display": "table",
+      "height": "95vh",
+      "width": "740px",
+      "border-collapse": "separate",
+      "border-spacing": "0",
+      "font-family": "Arial, sans-serif",
+      "font-size": "13.3333px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit", "vertical-align": "top"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "li", "set": {"list-style-position": "inside"}},
+    {"select": "table", "set": {"width": "740px", "border-spacing": "0"}},
+    {"select": "td", "set": {"padding-bottom": "0", "padding-left": "0", "padding-right": "0"}},
+    {"select": "th", "set": {"padding": "0", "text-align": "center"}},
+    {"select": ".actions-wide", "set": {"gap": "4.46px", "margin": "49px 3px 4px", "width": "740px", "align-items": "center"}},
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".legacy", "set": {"font-size": "12pt", "min-width": "0"}},
+    {"select": ".assessment", "set": {"color": "black"}},
+    {"select": ".top", "set": {"padding-top": "0", "vertical-align": "top"}},
+    {"select": ".top-2", "set": {"padding-top": "0", "text-align": "right", "vertical-align": "top"}},
+    {"select": ".top-3", "set": {"padding-top": "0", "text-align": "left", "vertical-align": "top"}},
+    {"select": ".cell-left", "set": {"padding-top": "0", "text-align": "left"}},
+    {"select": ".cell-right", "set": {"width": "5%", "padding-top": "0", "text-align": "right"}},
+    {"select": ".has-text", "set": {"width": "40%", "box-sizing": "border-box", "text-align": "left"}},
+    {"select": ".has-text-2", "set": {"width": "55%", "box-sizing": "border-box", "text-align": "left"}},
+    {"select": ".cell-left-2", "set": {"width": "5%", "padding-top": "0", "text-align": "left"}},
+    {"select": ".cell-left-3", "set": {"width": "55%", "padding-top": "0", "text-align": "left"}},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "print"},
+    {
+      "select": ".actions-wide",
+      "set": {
+        "color": "black",
+        "display": "table-cell",
+        "padding": "3px",
+        "box-sizing": "border-box",
+        "font-size": "12pt",
+        "vertical-align": "top"
+      },
+      "media": "screen"
+    },
+    {"select": ".button", "set": {"margin-left": "4.46px"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {"select": ".legacy", "set": {"display": "contents"}, "media": "screen"},
+    {"select": ".assessment", "set": {"display": "table-row-group"}, "media": "screen"},
+    {"select": ".top", "set": {"display": "flex", "height": "85%", "width": "100%", "align-items": "safe center"}, "media": "screen"},
+    {"select": ".subject", "set": {"height": "19px"}, "media": "print"},
+    {"select": ".subject", "set": {"height": "auto"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "style": {"width": "auto"}},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-wide"]
+  },
+  "controls": {
+    "distance": {
+      "size": 10,
+      "number": {"integerDigits": 4, "fractionDigits": 1},
+      "label": {"text": "form-2MinWalk.stable.section.walk.distance-unitMeter"}
+    },
+    "Q1tried": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.triedButUnable"}},
+    "Q1FullTandem3To9": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.fullTandem3To9Secs"}},
+    "Q1SideBySide10": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.sideBySide10Secs"}},
+    "Q1FullTandem10": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.fullTandem10Secs"}},
+    "Q1SemiTandem10": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.semiTandem10Secs"}},
+    "Q1Cmt": {"size": 80, "label": {"text": "form-2MinWalk.balance.comments"}},
+    "Q2time1": {"size": 10},
+    "Q2time2": {"size": 10},
+    "Q2Cmt": {"size": 80, "label": {"text": "form-2MinWalk.stable.comments.name"}},
+    "Q3Unable": {"control": "checkbox", "label": {"text": "form-2MinWalk.unmarked.unableToStand.name"}},
+    "Q3From11To13s": {"control": "checkbox"},
+    "Q3LessThan16s": {"control": "checkbox"},
+    "Q3LessThan11s": {"control": "checkbox"},
+    "Q3From13To16s": {"control": "checkbox"},
+    "Q3Cmt": {"size": 80, "label": {"text": "form-2MinWalk.stable.comments.name"}}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "2 Minute Walk Test and Lower Extremity Function Test",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tr",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "th",
+                  "attributes": {"scope": "col"},
+                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.heading"}}],
+                  "classes": ["subject"]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "tr",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "td",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "th",
+                              "attributes": {"scope": "col", "colspan": "5"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.section.walk"}}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "li"}], "classes": ["top-2"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [
+                                "\"Please walk as quickly and as safely as possible for 2 minutes. I will let you know when the time is up.\""
+                              ],
+                              "classes": ["top-3"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "li"}], "classes": ["top-2"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": ["Assessor should time and measure the distance the respondent walks"],
+                              "classes": ["top-3"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-left"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [
+                                {"kind": "text", "text": {"text": "form-2MinWalk.distance"}},
+                                ": ",
+                                {"kind": "field", "item": "distance"},
+                                " ",
+                                {"kind": "text", "text": {"text": "form-2MinWalk.stable.unitMeter"}}
+                              ],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "th",
+                              "attributes": {"scope": "col", "colspan": "5"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.section.lowerExtremityFunctionTest"}}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "th", "attributes": {"scope": "col"}, "items": ["1."]},
+                            {
+                              "kind": "element",
+                              "tag": "th",
+                              "attributes": {"scope": "col", "colspan": "4"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.balance"}}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q1tried", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.triedButUnable"}}],
+                              "classes": ["has-text"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q1FullTandem3To9", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.fullTandem3To9Secs"}}],
+                              "classes": ["has-text-2"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q1SideBySide10", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.sideBySide10Secs"}}],
+                              "classes": ["has-text"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q1FullTandem10", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.fullTandem10Secs"}}],
+                              "classes": ["has-text-2"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q1SemiTandem10", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.semiTandem10Secs"}}],
+                              "classes": ["has-text"]
+                            },
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-2"]},
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-3"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.comments"}}, " ", {"kind": "field", "item": "Q1Cmt"}],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "th", "attributes": {"scope": "col"}, "items": ["2."]},
+                            {
+                              "kind": "element",
+                              "tag": "th",
+                              "attributes": {"scope": "col", "colspan": "4"},
+                              "items": ["Measured Walk (May use walking aids)"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [
+                                {"kind": "element", "tag": "li", "items": ["Measure 8 feet (But allow 10 feet in which they can walk)"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.unmarked.walkPrompt"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.unmarked.beginTiming"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.recordSeconds"}}]
+                                },
+                                {"kind": "element", "tag": "li", "items": ["Repeat walk"]},
+                                {"kind": "element", "tag": "br"},
+                                "* Should begin with feet together and end when both feet past the end of the ruler"
+                              ],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2"},
+                              "items": ["Time 1:", {"kind": "field", "item": "Q2time1"}],
+                              "classes": ["cell-left"]
+                            },
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-3"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2"},
+                              "items": ["Time 2:", {"kind": "field", "item": "Q2time2"}],
+                              "classes": ["cell-left"]
+                            },
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-3"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.comments"}}, " ", {"kind": "field", "item": "Q2Cmt"}],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "th", "attributes": {"scope": "col"}, "items": ["3."]},
+                            {"kind": "element", "tag": "th", "attributes": {"scope": "col", "colspan": "4"}, "items": ["Chair Stands"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": ["Armless at front and straight backed chair 18\" high and 16\" deep"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.unmarked.standPrompt"}}]
+                                },
+                                {"kind": "element", "tag": "li", "items": ["If they are not able to stand unaided, code \"Can't stand\""]},
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [{"kind": "text", "text": {"text": "form-2MinWalk.unmarked.recordUnsafe"}}]
+                                }
+                              ],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q3Unable", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.unmarked.unableToStand"}}],
+                              "classes": ["has-text"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q3From11To13s", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {"kind": "element", "tag": "td", "items": ["(11.2 - 13.6 seconds)"], "classes": ["has-text-2"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q3LessThan16s", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {"kind": "element", "tag": "td", "items": ["(Greater than or equal to 16.7 seconds)"], "classes": ["has-text"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q3LessThan11s", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {"kind": "element", "tag": "td", "items": ["(Less than or equal to 11.1 seconds)"], "classes": ["has-text-2"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "field", "item": "Q3From13To16s", "classes": ["entry-shaded"]}],
+                              "classes": ["cell-right"]
+                            },
+                            {"kind": "element", "tag": "td", "items": ["(13.7 - 16.6 seconds)"], "classes": ["has-text"]},
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-2"]},
+                            {"kind": "element", "tag": "td", "classes": ["cell-left-3"]}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "4"},
+                              "items": [{"kind": "text", "text": {"text": "form-2MinWalk.stable.comments"}}, " ", {"kind": "field", "item": "Q3Cmt"}],
+                              "classes": ["cell-left"]
+                            }
+                          ]
+                        }
+                      ],
+                      "style": {"height": "620px"}
+                    }
+                  ],
+                  "classes": ["top"]
+                }
+              ]
+            }
+          ],
+          "classes": ["assessment"]
+        }
+      ],
+      "classes": ["legacy"]
+    }
+  ]
+}

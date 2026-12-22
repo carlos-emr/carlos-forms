@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "pg1_formDate", "value": {"fact": "today"}},
+    {"item": "pg1_patientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "pg1_phn", "value": {"fact": "patient.hin"}},
+    {"item": "pg1_phone", "value": {"concat": [{"fact": "patient.phone"}, "  ", {"fact": "patient.phoneWork"}]}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]}}
+}

@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "prefill": [{"item": "dob", "value": {"fact": "patient.birthDate"}}, {"item": "sex", "value": {"fact": "patient.sex"}}],
+  "choices": [
+    {"members": ["healthEx", "healthVG", "healthG", "healthF", "healthP"], "relation": "exclusive"},
+    {"members": ["stayInHospNo", "stayInHosp1", "stayInHosp2Or3", "stayInHospMore3"], "relation": "exclusive"},
+    {"members": ["visitPhyNo", "visitPhy1", "visitPhy2Or3", "visitPhyMore3"], "relation": "exclusive"},
+    {"members": ["diabetesY", "diabetesN"], "relation": "exclusive"},
+    {"members": ["heartDiseaseY", "heartDiseaseN"], "relation": "exclusive"},
+    {"members": ["anginaPectorisY", "anginaPectorisN"], "relation": "exclusive"},
+    {"members": ["myocardialInfarctionY", "myocardialInfarctionN"], "relation": "exclusive"},
+    {"members": ["anyHeartAttackY", "anyHeartAttackN"], "relation": "exclusive"},
+    {"members": ["relativeTakeCareY", "relativeTakeCareN"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "healthEx",
+                "healthVG",
+                "healthG",
+                "healthF",
+                "healthP",
+                "stayInHospNo",
+                "stayInHosp1",
+                "stayInHosp2Or3",
+                "stayInHospMore3",
+                "visitPhyNo",
+                "visitPhy1",
+                "visitPhy2Or3",
+                "visitPhyMore3",
+                "diabetesY",
+                "diabetesN",
+                "heartDiseaseY",
+                "heartDiseaseN",
+                "anginaPectorisY",
+                "anginaPectorisN",
+                "myocardialInfarctionY",
+                "myocardialInfarctionN",
+                "anyHeartAttackY",
+                "anyHeartAttackN",
+                "relativeTakeCareY",
+                "relativeTakeCareN"
+              ]
+            }
+          },
+          9
+        ]
+      },
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["sex", "healthEx"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ]
+}

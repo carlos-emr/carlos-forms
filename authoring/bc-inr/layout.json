@@ -1,0 +1,1356 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#bbccff",
+      "box-sizing": "border-box",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px",
+      "padding-bottom": "6lh"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {
+      "select": ".date-tool",
+      "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
+    },
+    {"select": "input[type=text].calculated", "set": {"background-color": "#ccccff"}},
+    {"select": "input[type=text].entry-wide", "set": {"width": "100%"}},
+    {"select": ".row-center", "set": {"text-align": "center"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "c_givenName": {"size": 12},
+    "c_surname": {"size": 12},
+    "c_phone1": {"size": 20},
+    "c_phone2": {"size": 20},
+    "c_phone3": {"size": 20},
+    "indication": {"size": 20},
+    "targetINR1": {"control": "checkbox"},
+    "targetINR2": {"control": "checkbox"},
+    "targetINR3": {"control": "checkbox"},
+    "targetINROther": {"size": 6},
+    "duration1": {"control": "checkbox"},
+    "duration2": {"control": "checkbox"},
+    "duration3": {"control": "checkbox"},
+    "durationOther": {"size": 10},
+    "dateStart": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "coumadin": {"size": 20},
+    "anticoagulant": {"size": 20},
+    "date1": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr1": {"size": 6},
+    "wason1": {"size": 10},
+    "changeto1": {"size": 10},
+    "repeat1": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified1": {"control": "checkbox"},
+    "bill1": {"size": 10},
+    "date2": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr2": {"size": 6},
+    "wason2": {"size": 10},
+    "changeto2": {"size": 10},
+    "repeat2": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified2": {"control": "checkbox"},
+    "bill2": {"size": 10},
+    "date3": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr3": {"size": 6},
+    "wason3": {"size": 10},
+    "changeto3": {"size": 10},
+    "repeat3": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified3": {"control": "checkbox"},
+    "bill3": {"size": 10},
+    "date4": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr4": {"size": 6},
+    "wason4": {"size": 10},
+    "changeto4": {"size": 10},
+    "repeat4": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified4": {"control": "checkbox"},
+    "bill4": {"size": 10},
+    "date5": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr5": {"size": 6},
+    "wason5": {"size": 10},
+    "changeto5": {"size": 10},
+    "repeat5": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified5": {"control": "checkbox"},
+    "bill5": {"size": 10},
+    "date6": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr6": {"size": 6},
+    "wason6": {"size": 10},
+    "changeto6": {"size": 10},
+    "repeat6": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified6": {"control": "checkbox"},
+    "bill6": {"size": 10},
+    "date7": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr7": {"size": 6},
+    "wason7": {"size": 10},
+    "changeto7": {"size": 10},
+    "repeat7": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified7": {"control": "checkbox"},
+    "bill7": {"size": 10},
+    "date8": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr8": {"size": 6},
+    "wason8": {"size": 10},
+    "changeto8": {"size": 10},
+    "repeat8": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified8": {"control": "checkbox"},
+    "bill8": {"size": 10},
+    "date9": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr9": {"size": 6},
+    "wason9": {"size": 10},
+    "changeto9": {"size": 10},
+    "repeat9": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified9": {"control": "checkbox"},
+    "bill9": {"size": 10},
+    "date10": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr10": {"size": 6},
+    "wason10": {"size": 10},
+    "changeto10": {"size": 10},
+    "repeat10": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified10": {"control": "checkbox"},
+    "bill10": {"size": 10},
+    "date11": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr11": {"size": 6},
+    "wason11": {"size": 10},
+    "changeto11": {"size": 10},
+    "repeat11": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified11": {"control": "checkbox"},
+    "bill11": {"size": 10},
+    "date12": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr12": {"size": 6},
+    "wason12": {"size": 10},
+    "changeto12": {"size": 10},
+    "repeat12": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified12": {"control": "checkbox"},
+    "bill12": {"size": 10},
+    "date13": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr13": {"size": 6},
+    "wason13": {"size": 10},
+    "changeto13": {"size": 10},
+    "repeat13": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified13": {"control": "checkbox"},
+    "bill13": {"size": 10},
+    "date14": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr14": {"size": 6},
+    "wason14": {"size": 10},
+    "changeto14": {"size": 10},
+    "repeat14": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified14": {"control": "checkbox"},
+    "bill14": {"size": 10},
+    "date15": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr15": {"size": 6},
+    "wason15": {"size": 10},
+    "changeto15": {"size": 10},
+    "repeat15": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified15": {"control": "checkbox"},
+    "bill15": {"size": 10},
+    "date16": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr16": {"size": 6},
+    "wason16": {"size": 10},
+    "changeto16": {"size": 10},
+    "repeat16": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified16": {"control": "checkbox"},
+    "bill16": {"size": 10},
+    "date17": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr17": {"size": 6},
+    "wason17": {"size": 10},
+    "changeto17": {"size": 10},
+    "repeat17": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified17": {"control": "checkbox"},
+    "bill17": {"size": 10},
+    "date18": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr18": {"size": 6},
+    "wason18": {"size": 10},
+    "changeto18": {"size": 10},
+    "repeat18": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified18": {"control": "checkbox"},
+    "bill18": {"size": 10},
+    "date19": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr19": {"size": 6},
+    "wason19": {"size": 10},
+    "changeto19": {"size": 10},
+    "repeat19": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified19": {"control": "checkbox"},
+    "bill19": {"size": 10},
+    "date20": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "inr20": {"size": 6},
+    "wason20": {"size": 10},
+    "changeto20": {"size": 10},
+    "repeat20": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "notified20": {"control": "checkbox"},
+    "bill20": {"size": 10}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "INR",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "50%", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "element", "tag": "span", "items": ["INR RECORD"], "style": {"font-size": "24px"}}]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "1"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "Given Name: ",
+                                        {"kind": "field", "item": "c_givenName"},
+                                        " Surname: ",
+                                        {"kind": "field", "item": "c_surname"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Phone #1: ",
+                                        {"kind": "field", "item": "c_phone1"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Phone #2: ",
+                                        {"kind": "field", "item": "c_phone2"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Phone #3: ",
+                                        {"kind": "field", "item": "c_phone3"},
+                                        {"kind": "element", "tag": "br"},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "element", "tag": "span", "items": ["Indication:"], "style": {"font-size": "18px"}}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "indication"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Target INR Range:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "targetINR1"},
+                                        " 2.0-3.0    ",
+                                        {"kind": "field", "item": "targetINR2"},
+                                        " 2.5-3.5    ",
+                                        {"kind": "field", "item": "targetINR3"},
+                                        " Other ",
+                                        {"kind": "field", "item": "targetINROther"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Duration: ",
+                                        {"kind": "field", "item": "duration1"},
+                                        " 3 mos    ",
+                                        {"kind": "field", "item": "duration2"},
+                                        " lifelong    ",
+                                        {"kind": "field", "item": "duration3"},
+                                        " Other ",
+                                        {"kind": "field", "item": "durationOther"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Date Started: ",
+                                        {"kind": "field", "item": "dateStart"},
+                                        " ",
+                                        {
+                                          "kind": "icon",
+                                          "icon": "calendar",
+                                          "calendar": "dateStart",
+                                          "label": "Set Date Started:",
+                                          "classes": ["date-tool"]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Coumadin Strength on Hand: ",
+                                        {"kind": "field", "item": "coumadin"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Other Anticoagulant: ",
+                                        {"kind": "field", "item": "anticoagulant"},
+                                        {"kind": "element", "tag": "br"},
+                                        "Tablet Strengths:",
+                                        {"kind": "element", "tag": "br"},
+                                        "1-pink   2-lavender   2.5-green   3-tan   4-blue  ",
+                                        {"kind": "element", "tag": "br"},
+                                        "5-peach   6-teal   7-yellow   10-white"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "2"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "attributes": {"valign": "top", "colspan": "2"},
+                                      "items": ["Dosage Adjustments for Warfarin Maintenance Target INR 2.0-3.0"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "th", "attributes": {"width": "20%"}, "items": ["INR"]},
+                                    {"kind": "element", "tag": "th", "items": ["Dosage Adjustment"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  < 1.5"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Increase weekly dose by 20% and give one time top-up additional amount equal to 20% of weekly dose"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  1.5 - 1.9"]},
+                                    {"kind": "element", "tag": "td", "items": ["Increase weekly dose by 10%"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  2.0 - 3.0"]},
+                                    {"kind": "element", "tag": "td", "items": ["No change"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  3.1 - 3.9"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "No change - recheck in one week.",
+                                        {"kind": "element", "tag": "br"},
+                                        "If persistent, decrease weekly dose by 10-20%"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  4.0 - 5.0"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["Omit 1 dose; decrease weekly dose by 10-20% and recheck in 2-5 days"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  > 5.0"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "See",
+                                        {"kind": "element", "tag": "br"},
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "attributes": {"role": "button", "tabindex": "0"},
+                                          "items": [
+                                            " http://www.healthservices.gov.bc.ca/msp/",
+                                            {"kind": "element", "tag": "br"},
+                                            "protoguides/gps/overanticoag.pdf"
+                                          ],
+                                          "style": {"color": "#0000ee", "cursor": "pointer", "text-decoration": "underline"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        "Note: * Changes in warfarin dosage may take several days to affect INR. Hence, frequent dosage adjustment is not recommended."
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "10pt"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "80%", "border": "1", "cellspacing": "0", "cellpadding": "1"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "th", "items": ["Date"]},
+                        {"kind": "element", "tag": "th", "items": ["INR"]},
+                        {"kind": "element", "tag": "th", "items": ["Was On"]},
+                        {"kind": "element", "tag": "th", "items": ["Change To"]},
+                        {"kind": "element", "tag": "th", "items": ["Repeat"]},
+                        {"kind": "element", "tag": "th", "items": ["Notified"]},
+                        {"kind": "element", "tag": "th", "items": ["Bill"]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date1",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date1", "label": "Set Row 1 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr1", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason1", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto1", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat1"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat1",
+                              "label": "Set Row 1 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified1"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill1", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date2",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date2", "label": "Set Row 2 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr2", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason2", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto2", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat2"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat2",
+                              "label": "Set Row 2 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified2"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill2", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date3",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date3", "label": "Set Row 3 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr3", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason3", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto3", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat3"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat3",
+                              "label": "Set Row 3 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified3"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill3", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date4",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date4", "label": "Set Row 4 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr4", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason4", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto4", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat4"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat4",
+                              "label": "Set Row 4 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified4"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill4", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date5",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date5", "label": "Set Row 5 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr5", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason5", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto5", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat5"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat5",
+                              "label": "Set Row 5 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified5"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill5", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date6",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date6", "label": "Set Row 6 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr6", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason6", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto6", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat6"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat6",
+                              "label": "Set Row 6 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified6"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill6", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date7",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date7", "label": "Set Row 7 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr7", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason7", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto7", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat7"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat7",
+                              "label": "Set Row 7 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified7"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill7", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date8",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date8", "label": "Set Row 8 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr8", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason8", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto8", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat8"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat8",
+                              "label": "Set Row 8 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified8"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill8", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date9",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date9", "label": "Set Row 9 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr9", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason9", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto9", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat9"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat9",
+                              "label": "Set Row 9 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified9"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill9", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date10",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date10", "label": "Set Row 10 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr10", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason10", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto10", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat10"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat10",
+                              "label": "Set Row 10 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified10"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill10", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date11",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date11", "label": "Set Row 11 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr11", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason11", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto11", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat11"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat11",
+                              "label": "Set Row 11 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified11"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill11", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date12",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date12", "label": "Set Row 12 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr12", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason12", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto12", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat12"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat12",
+                              "label": "Set Row 12 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified12"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill12", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date13",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date13", "label": "Set Row 13 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr13", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason13", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto13", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat13"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat13",
+                              "label": "Set Row 13 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified13"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill13", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date14",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date14", "label": "Set Row 14 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr14", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason14", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto14", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat14"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat14",
+                              "label": "Set Row 14 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified14"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill14", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date15",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date15", "label": "Set Row 15 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr15", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason15", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto15", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat15"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat15",
+                              "label": "Set Row 15 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified15"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill15", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date16",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date16", "label": "Set Row 16 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr16", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason16", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto16", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat16"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat16",
+                              "label": "Set Row 16 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified16"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill16", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date17",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date17", "label": "Set Row 17 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr17", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason17", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto17", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat17"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat17",
+                              "label": "Set Row 17 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified17"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill17", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date18",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date18", "label": "Set Row 18 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr18", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason18", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto18", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat18"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat18",
+                              "label": "Set Row 18 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified18"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill18", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date19",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date19", "label": "Set Row 19 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr19", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason19", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto19", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat19"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat19",
+                              "label": "Set Row 19 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified19"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill19", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "field",
+                              "item": "date20",
+                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
+                              "classes": ["calculated"]
+                            },
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date20", "label": "Set Row 20 Date", "classes": ["date-tool"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr20", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "wason20", "classes": ["entry-wide"]}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "changeto20", "classes": ["entry-wide"]}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "repeat20"},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "repeat20",
+                              "label": "Set Row 20 Repeat",
+                              "classes": ["date-tool"]
+                            }
+                          ]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified20"}]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill20", "classes": ["entry-wide"]}]}
+                      ],
+                      "classes": ["row-center"]
+                    }
+                  ]
+                }
+              ],
+              "style": {
+                "font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif",
+                "font-size": "10pt",
+                "margin-left": "auto",
+                "margin-right": "auto",
+                "text-align": "start"
+              }
+            }
+          ],
+          "style": {"text-align": "center"}
+        }
+      ]
+    }
+  ]
+}

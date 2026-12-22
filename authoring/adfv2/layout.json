@@ -1,0 +1,789 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#c4e9f6",
+      "font-family": "Arial, sans-serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0", "font-family": "Arial, Verdana, Tahoma, Helvetica, sans-serif"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": "input[type=text].entry-wide", "set": {"width": "100%"}},
+    {"select": ".cell-right", "set": {"text-align": "right"}},
+    {"select": ".row-right", "set": {"text-align": "right"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]},
+      {
+        "kind": "button",
+        "command": "openPlanner",
+        "label": "Planner",
+        "style": {
+          "border": "0",
+          "color": "#0000ee",
+          "cursor": "pointer",
+          "padding": "0",
+          "background-color": "transparent",
+          "font-family": "inherit",
+          "font-size": "inherit",
+          "margin-left": "auto",
+          "text-decoration": "underline"
+        }
+      }
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "c_patientname": {"control": "readout"},
+    "sendFacility": {"size": 60},
+    "poaSdm": {"size": 60},
+    "capTreatDecY": {"control": "radio"},
+    "capTreatDecN": {"control": "radio"},
+    "advDirective": {"size": 100},
+    "actProblem": {"rows": 3, "cols": 80},
+    "inactProblem": {"rows": 3, "cols": 80},
+    "courseOverYear": {"rows": 3, "cols": 80},
+    "medications": {"rows": 3, "cols": 80},
+    "allergy": {"size": 100},
+    "diet": {"size": 100},
+    "influDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "pneuDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "mantDateRes": {"size": 30},
+    "immuOthers": {"size": 30},
+    "pertLabInvest": {"rows": 2, "cols": 80},
+    "communication": {"size": 80},
+    "appetDysphWeight": {"size": 80},
+    "sleepEnergy": {"size": 80},
+    "depreSymptom": {"size": 80},
+    "problemBehav": {"size": 80},
+    "funcStatus": {"size": 80},
+    "fallFracture": {"size": 80},
+    "pain": {"size": 80},
+    "continence": {"size": 80},
+    "sysSkin": {"size": 80},
+    "socialSupp": {"size": 80},
+    "sysOther": {"size": 80},
+    "phyWeight": {"size": 10},
+    "phyHeight": {"size": 10},
+    "phyBPlying": {"size": 10},
+    "phyBPStanding": {"size": 10},
+    "phyGenAppear": {"size": 80},
+    "phyEyes": {"size": 30},
+    "phyEars": {"size": 30},
+    "phyOralHygeine": {"size": 30},
+    "phyBreast": {"size": 30},
+    "phyCardHeartSound": {"size": 20},
+    "phyPeriPulse": {"size": 20},
+    "phyOther": {"size": 20},
+    "phyRespiratory": {"size": 80},
+    "phyNeurological": {"size": 20},
+    "phyReflexes": {"size": 20},
+    "phyBabinski": {"size": 20},
+    "phyPower": {"size": 20},
+    "phyTone": {"size": 20},
+    "phyPowerOther": {"size": 20},
+    "phyMMSE": {"size": 20},
+    "phyComment": {"size": 60},
+    "phySkin": {"size": 80},
+    "phyAbdomen": {"size": 60},
+    "highRiskProb1": {"size": 60},
+    "investPlanCare1": {"size": 60},
+    "highRiskProb2": {"size": 60},
+    "investPlanCare2": {"size": 60},
+    "highRiskProb3": {"size": 60},
+    "investPlanCare3": {"size": 60},
+    "highRiskProb4": {"size": 60},
+    "investPlanCare4": {"size": 60},
+    "sigDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "signature": {"size": 50},
+    "sigName": {"size": 50}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "MEDICAL HISTORY AND ADMISSION EXAMINATION",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0", "width": "100%"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [
+                        "MEDICAL HISTORY AND ADMISSION EXAMINATION Ver. 2 (",
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "items": [{"kind": "field", "item": "c_patientname"}, " "],
+                          "style": {"color": "blue"}
+                        },
+                        ")"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["SENDING FACILITY:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "30%"},
+                      "items": [{"kind": "field", "item": "sendFacility", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["POA/SDM:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "30%"},
+                      "items": [{"kind": "field", "item": "poaSdm", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [
+                        "CAPABLE for TREATMENT DECISIONS:     ",
+                        {"kind": "field", "item": "capTreatDecY"},
+                        " YES     ",
+                        {"kind": "field", "item": "capTreatDecN"},
+                        " NO"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["ADVANCE DIRECTIVES:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "3"},
+                      "items": [{"kind": "field", "item": "advDirective", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["ACTIVE PROBLEMS: ", {"kind": "field", "item": "actProblem"}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["PAST/INACTIVE PROBLEMS: ", {"kind": "field", "item": "inactProblem"}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["COURSE OVER THE YEAR: ", {"kind": "field", "item": "courseOverYear"}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["MEDICATIONS: ", {"kind": "field", "item": "medications"}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": ["ALLERGIES: ", {"kind": "field", "item": "allergy", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["DIET: ", {"kind": "field", "item": "diet", "classes": ["entry-wide"]}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "IMMUNIZATIONS: INFLUENZA date: ",
+                        {"kind": "field", "item": "influDate"},
+                        " PNEUMOCOCCAL date: ",
+                        {"kind": "field", "item": "pneuDate"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "MANTOUX date and response: ",
+                        {"kind": "field", "item": "mantDateRes"},
+                        " OTHERS: ",
+                        {"kind": "field", "item": "immuOthers"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": ["PERTINENT LABS / INVESTIGATIONS: ", {"kind": "field", "item": "pertLabInvest"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "th", "attributes": {"colspan": "2"}, "items": ["TARGETTED REVIEW OF SYSTEMS"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "attributes": {"width": "22%"}, "items": ["Communication:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "communication", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "items": [" Appetite/Dysphagia/Weight Loss:"],
+                          "style": {"font-size": "13px", "line-height": "normal"}
+                        }
+                      ],
+                      "style": {"line-height": "0"}
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "appetDysphWeight", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Sleep / Energy:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "sleepEnergy", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Depressive Symptoms:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "depreSymptom", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Problem Behaviours:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "problemBehav", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Functional Status:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "funcStatus", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Falls/Fractures:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "fallFracture", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Pain:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pain", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Continence:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "continence", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Skin:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "sysSkin", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Social/Supports:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "socialSupp", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Other:"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "sysOther", "classes": ["entry-wide"]}]}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "th", "attributes": {"colspan": "8"}, "items": ["TARGETTED PHYSICAL EXAMINATION:"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "attributes": {"width": "10%"}, "items": ["Weight (kg):"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "15%"},
+                      "items": [{"kind": "field", "item": "phyWeight", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "10%"}, "items": ["Height:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "15%"},
+                      "items": [{"kind": "field", "item": "phyHeight", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "10%"}, "items": ["BP:lying"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "15%"},
+                      "items": [{"kind": "field", "item": "phyBPlying", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "10%"}, "items": ["BP:Standing"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "15%"},
+                      "items": [{"kind": "field", "item": "phyBPStanding", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["General Appearance:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "7"},
+                      "items": [{"kind": "field", "item": "phyGenAppear", "classes": ["entry-wide"]}]
+                    }
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Eyes:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "3"},
+                      "items": [{"kind": "field", "item": "phyEyes", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Ears:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "3"},
+                      "items": [{"kind": "field", "item": "phyEars", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Oral hygeine:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "3"},
+                      "items": [{"kind": "field", "item": "phyOralHygeine", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Breast:"], "classes": ["cell-right"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "3"},
+                      "items": [{"kind": "field", "item": "phyBreast", "classes": ["entry-wide"]}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["Cardiac: heart sounds:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "18%"},
+                      "items": [{"kind": "field", "item": "phyCardHeartSound", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["Peripheral pulses / edema"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "18%"},
+                      "items": [{"kind": "field", "item": "phyPeriPulse", "classes": ["entry-wide"]}]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "10%"}, "items": ["Other"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyOther", "classes": ["entry-wide"]}]}
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Respiratory:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "5"},
+                      "items": [{"kind": "field", "item": "phyRespiratory", "classes": ["entry-wide"]}]
+                    }
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Neurological: Gait/Mobility"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyNeurological", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": ["Reflexes"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyReflexes", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": ["Babinski"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyBabinski", "classes": ["entry-wide"]}]}
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Power"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyPower", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": ["Tone"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyTone", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": ["Other"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "phyPowerOther", "classes": ["entry-wide"]}]}
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["MMSE: ", {"kind": "field", "item": "phyMMSE"}, " / 30 Comment"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "4"},
+                      "items": [{"kind": "field", "item": "phyComment", "classes": ["entry-wide"]}]
+                    }
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Skin:"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "5"},
+                      "items": [{"kind": "field", "item": "phySkin", "classes": ["entry-wide"]}]
+                    }
+                  ],
+                  "classes": ["row-right"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "Abdomen/Rectal",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "span", "items": ["(if indicated)"], "style": {"font-size": "10px"}},
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "5"},
+                      "items": [{"kind": "field", "item": "phyAbdomen", "classes": ["entry-wide"]}]
+                    }
+                  ],
+                  "classes": ["row-right"]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"colspan": "2"},
+                      "items": ["IDENTIFICATION OF HIGH RISK PROBLEMS AND PLAN OF CARE:"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "th", "attributes": {"width": "50%"}, "items": ["High Risk Problem:"]},
+                    {"kind": "element", "tag": "th", "items": ["Investigations/ Plan of Care:"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "highRiskProb1", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "investPlanCare1", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "highRiskProb2", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "investPlanCare2", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "highRiskProb3", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "investPlanCare3", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "highRiskProb4", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "investPlanCare4", "classes": ["entry-wide"]}]}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"title": "yyyy/mm/dd", "width": "30%"},
+                      "items": ["Date of assessment: ", {"kind": "field", "item": "sigDate"}]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Signature : ", {"kind": "field", "item": "signature"}]},
+                    {"kind": "element", "tag": "td", "items": ["Name : ", {"kind": "field", "item": "sigName"}]}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

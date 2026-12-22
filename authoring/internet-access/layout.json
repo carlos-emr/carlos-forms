@@ -1,0 +1,424 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "#111111",
+      "display": "table",
+      "height": "95vh",
+      "width": "740px",
+      "border-collapse": "separate",
+      "border-spacing": "0",
+      "font-family": "Arial, sans-serif",
+      "font-size": "13.3333px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "table", "set": {"width": "100%", "border-spacing": "0"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {
+      "select": ".actions-wide",
+      "set": {"gap": "4.46px", "width": "740px", "align-items": "center", "margin-bottom": "4px", "margin-left": "3px", "margin-right": "3px"}
+    },
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".assessment", "set": {"color": "black", "width": "740px"}},
+    {"select": ".legacy", "set": {"font-size": "12pt", "min-width": "0"}},
+    {"select": ".top", "set": {"width": "5%", "text-align": "right", "vertical-align": "top"}},
+    {"select": ".top-2", "set": {"text-align": "left", "vertical-align": "top"}},
+    {"select": ".cell-right", "set": {"width": "5%", "text-align": "right"}},
+    {"select": ".has-text", "set": {"width": "95%", "text-align": "left"}},
+    {"select": ".subject", "set": {"padding": "0", "text-align": "center"}},
+    {"select": ".actions-wide", "set": {"display": "flex", "margin-top": "49px"}, "media": "print"},
+    {
+      "select": ".actions-wide",
+      "set": {
+        "color": "black",
+        "display": "table-cell",
+        "padding": "3px",
+        "box-sizing": "border-box",
+        "font-size": "12pt",
+        "vertical-align": "top"
+      },
+      "media": "screen"
+    },
+    {"select": ".button", "set": {"margin-left": "4.46px"}, "media": "screen"},
+    {"select": ".assessment", "set": {"display": "contents"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {"select": ".legacy", "set": {"display": "contents", "min-height": "88.93vh"}, "media": "screen"},
+    {"select": ".study-id", "set": {"font-size": "12pt"}, "media": "print"},
+    {"select": ".study-id", "set": {"position": "relative", "top": "0.5px", "margin-left": "4px"}, "media": "screen"},
+    {"select": ".table-table-row-group", "set": {"display": "table-row-group"}, "media": "screen"},
+    {"select": ".subject", "set": {"height": "33px"}, "media": "print"},
+    {"select": ".subject", "set": {"height": "auto"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "style": {"width": "auto"}},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]},
+      {
+        "kind": "element",
+        "tag": "span",
+        "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "classes": ["study-id"]
+      }
+    ],
+    "classes": ["actions-wide"]
+  },
+  "controls": {
+    "computerY": {"control": "checkbox", "label": {"text": "internetAccess.q1.yes"}},
+    "computerN": {"control": "checkbox", "label": {"text": "internetAccess.q1.no"}},
+    "internetY": {"control": "checkbox", "label": {"text": "internetAccess.q2.yes"}},
+    "internetN": {"control": "checkbox", "label": {"text": "internetAccess.q2.no"}},
+    "internetHome": {"control": "checkbox", "label": {"text": "internetAccess.q3.home"}},
+    "internetWork": {"control": "checkbox", "label": {"text": "internetAccess.q3.work"}},
+    "internetOther": {"control": "checkbox", "label": {"text": "internetAccess.q3.other-specifyWhere"}},
+    "internetOtherTx": {"size": 20, "label": {"text": "internetAccess.other.specifyWhere"}},
+    "timeDaily": {"size": 10, "label": {"text": "internetAccess.q4.hours"}},
+    "timeWeekly": {"size": 10, "label": {"text": "internetAccess.q4.hours"}},
+    "infoY": {"control": "checkbox", "label": {"text": "internetAccess.q5.yes"}},
+    "infoN": {"control": "checkbox", "label": {"text": "internetAccess.q5.no"}}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": [{"kind": "text", "text": {"text": "internetAccess.title"}}],
+                      "classes": ["subject"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-table-row-group"]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["1."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "internetAccess.q1"}}],
+                                  "classes": ["top-2"]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "computerY", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.yes"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "computerN", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.no"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["2."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "internetAccess.q2"}}],
+                                  "classes": ["top-2"]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "internetY", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.yes"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "internetN", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.no"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["2."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "internetAccess.q3"}}],
+                                  "classes": ["top-2"]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "internetHome", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "internetAccess.home"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "internetWork", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "internetAccess.work"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "internetOther", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "internetAccess.other"}},
+                                    "; ",
+                                    {"kind": "text", "text": {"text": "internetAccess.stable.specifyWhere"}},
+                                    " ",
+                                    {"kind": "field", "item": "internetOtherTx"}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["3."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "internetAccess.q4"}}],
+                                  "classes": ["top-2"]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    "a. Daily: ",
+                                    {"kind": "field", "item": "timeDaily"},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "internetAccess.hours"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    "b. Weekly: ",
+                                    {"kind": "field", "item": "timeWeekly"},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "internetAccess.hours"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["4."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "internetAccess.q5"}}],
+                                  "classes": ["top-2"]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "infoY", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.yes"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "infoN", "classes": ["entry-shaded"]},
+                                    " ",
+                                    {"kind": "text", "text": {"text": "global.no"}}
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"height": "auto"}
+                        }
+                      ],
+                      "style": {"vertical-align": "top"}
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-table-row-group"]
+            }
+          ],
+          "classes": ["assessment"]
+        }
+      ],
+      "classes": ["legacy"]
+    }
+  ]
+}

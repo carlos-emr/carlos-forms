@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "choices": [
+    {"members": ["seenDoctorY", "seenDoctorN"], "relation": "exclusive"},
+    {"members": ["otherProviderY", "otherProviderN"], "relation": "exclusive"},
+    {"members": ["plannedHospN", "plannedHospY"], "relation": "exclusive"},
+    {"members": ["nursingHomeN", "nursingHomeY"], "relation": "exclusive"},
+    {"members": ["emergencyN", "emergencyY"], "relation": "exclusive"},
+    {"members": ["walkinN", "walkinY"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "and": [
+          {"ge": [{"count": {"items": ["seenDoctorY", "seenDoctorN", "otherProviderY", "otherProviderN"]}}, 2]},
+          {
+            "ge": [
+              {
+                "add": [
+                  {
+                    "count": {
+                      "items": [
+                        "familyPhyVisits",
+                        "specialistVisits",
+                        "visitNurse",
+                        "homeMaker",
+                        "physiotherapist",
+                        "therapist",
+                        "psychologist",
+                        "socialWorker",
+                        "supportGroup",
+                        "mealOnWheels",
+                        "other",
+                        "paidServiceHour1",
+                        "paidServiceCost1",
+                        "paidServiceHour2",
+                        "paidServiceCost2",
+                        "paidServiceHour3",
+                        "paidServiceCost3"
+                      ]
+                    }
+                  },
+                  {"count": {"items": ["paidService1", "paidService2", "paidService3"]}}
+                ]
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["familyPhyVisits", "seenDoctorY"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {"items": ["plannedHospN", "plannedHospY", "nursingHomeN", "nursingHomeY", "emergencyN", "emergencyY", "walkinN", "walkinY"]}
+          },
+          4
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["plannedHospAdmitted", "plannedHospN"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "employed",
+                "employedFullTime",
+                "employedPartTime",
+                "selfEmployed",
+                "selfEmployedFullTime",
+                "selfEmployedPartTime",
+                "unemployed",
+                "unemployedAble",
+                "unemployedUnable",
+                "disability",
+                "disabilityShortTerm",
+                "disabilityLongTerm",
+                "retired",
+                "homemakerWithOutPaid"
+              ]
+            }
+          },
+          1
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["employed"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "paidServiceCost1-range",
+      "valid": {
+        "or": [
+          {"missing": {"item": "paidServiceCost1"}},
+          {"and": [{"ge": [{"item": "paidServiceCost1"}, 0]}, {"le": [{"item": "paidServiceCost1"}, 9999]}]}
+        ]
+      },
+      "items": ["paidServiceCost1"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 9999."
+    },
+    {
+      "id": "paidServiceCost2-range",
+      "valid": {
+        "or": [
+          {"missing": {"item": "paidServiceCost2"}},
+          {"and": [{"ge": [{"item": "paidServiceCost2"}, 0]}, {"le": [{"item": "paidServiceCost2"}, 9999]}]}
+        ]
+      },
+      "items": ["paidServiceCost2"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 9999."
+    },
+    {
+      "id": "paidServiceCost3-range",
+      "valid": {
+        "or": [
+          {"missing": {"item": "paidServiceCost3"}},
+          {"and": [{"ge": [{"item": "paidServiceCost3"}, 0]}, {"le": [{"item": "paidServiceCost3"}, 9999]}]}
+        ]
+      },
+      "items": ["paidServiceCost3"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 9999."
+    }
+  ],
+  "commands": {
+    "roundAmount": {
+      "arguments": {"amount": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "amount"}, "value": {"round": [{"var": "amount"}, 0]}}]}]
+    }
+  },
+  "events": [
+    {"on": "change", "items": ["paidServiceCost1"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost1"}}},
+    {"on": "change", "items": ["paidServiceCost2"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost2"}}},
+    {"on": "change", "items": ["paidServiceCost3"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost3"}}}
+  ]
+}

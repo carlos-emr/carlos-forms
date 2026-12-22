@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "clientAddress",
+      "value": {
+        "concat": [
+          {"fact": "patient.address"},
+          " ",
+          {"fact": "patient.city"},
+          " ",
+          {"upper": {"fact": "patient.province"}},
+          " ",
+          {"fact": "patient.postal"}
+        ]
+      }
+    },
+    {"item": "clientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}}
+}

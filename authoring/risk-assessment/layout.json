@@ -1,0 +1,690 @@
+{
+  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "styles": [
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {
+      "select": ".actions-flex",
+      "set": {"display": "flex", "gap": "4.46px", "margin": "3px 3px 4px", "width": "auto", "align-items": "center"}
+    },
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": "input[type=checkbox].entry-top", "set": {"vertical-align": "top"}},
+    {"select": ".study-id", "set": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt"}},
+    {"select": ".table", "set": {"border-spacing": "2px"}},
+    {"select": ".cell", "set": {"box-sizing": "border-box"}},
+    {"select": ".has-text", "set": {"padding": "0", "text-align": "right"}},
+    {"select": ".cell-left", "set": {"padding": "0", "text-align": "left"}},
+    {"select": ".cell-right", "set": {"padding": "0", "width": "5%", "text-align": "right"}},
+    {"select": ".has-text-2", "set": {"width": "25%", "box-sizing": "border-box"}},
+    {"select": ".top", "set": {"padding": "0", "text-align": "right", "vertical-align": "top"}},
+    {"select": ".actions-flex", "set": {"color": "black"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-top",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {"select": ".study-id", "set": {"position": "relative", "top": "0", "margin-left": "-0.46px"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]},
+      {
+        "kind": "element",
+        "tag": "span",
+        "items": [{"kind": "text", "text": {"text": "common.studyId"}}, " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "classes": ["study-id"]
+      }
+    ],
+    "classes": ["actions-flex"]
+  },
+  "controls": {
+    "healthEx": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q1.excellent"}},
+    "healthVG": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q1.veryGood"}},
+    "healthG": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q1.good"}},
+    "healthF": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q1.fair"}},
+    "healthP": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q1.poor"}},
+    "stayInHospNo": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q2.notAtAll"}},
+    "stayInHosp1": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q2.oneTime"}},
+    "stayInHosp2Or3": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q2.twoOrThreeTimes"}},
+    "stayInHospMore3": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q2.moreThanThreeTimes"}},
+    "visitPhyNo": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q3.notAtAll"}},
+    "visitPhy1": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q3.oneTime"}},
+    "visitPhy2Or3": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q3.twoOrThreeTimes"}},
+    "visitPhyMore3": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q3.moreThanThreeTimes"}},
+    "diabetesY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q4.yes"}},
+    "diabetesN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q4.no"}},
+    "heartDiseaseY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.coronaryHeartDisease-yes"}},
+    "heartDiseaseN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.coronaryHeartDisease-no"}},
+    "anginaPectorisY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.anginaPectoris-yes"}},
+    "anginaPectorisN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.anginaPectoris-no"}},
+    "myocardialInfarctionY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.myocardialInfarction-yes"}},
+    "myocardialInfarctionN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.myocardialInfarction-no"}},
+    "anyHeartAttackY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.anyOtherHeartAttack-yes"}},
+    "anyHeartAttackN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q5.anyOtherHeartAttack-no"}},
+    "sex": {"control": "readout"},
+    "relativeTakeCareY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q7.yes"}},
+    "relativeTakeCareN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q7.no"}},
+    "dob": {"control": "readout", "date": {"order": "year-first", "separator": "/"}}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": [{"kind": "element", "tag": "span", "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.heading"}}]}],
+                      "style": {"padding": "0", "text-align": "left"}
+                    }
+                  ],
+                  "style": {"color": "white", "width": "15%", "background-color": "#486ebd", "text-align": "center"}
+                }
+              ],
+              "style": {"width": "100%", "font-family": "Arial, sans-serif"}
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["1."], "classes": ["has-text"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q1"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "healthEx", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.excellent"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "healthVG", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.veryGood"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "healthG", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.good"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "healthF", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.fair"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "healthP", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.poor"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["2."], "classes": ["has-text"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q2"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "stayInHospNo", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.notAtAll"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "stayInHosp1", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.oneTime"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "stayInHosp2Or3", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.twoOrThreeTimes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "stayInHospMore3", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.moreThanThreeTimes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["3."], "classes": ["has-text"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q3"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "visitPhyNo", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.notAtAll"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "visitPhy1", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.oneTime"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "visitPhy2Or3", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.twoOrThreeTimes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "visitPhyMore3", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.moreThanThreeTimes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["4."], "classes": ["has-text"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q4"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "diabetesY", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "diabetesN", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["5."], "classes": ["has-text"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q5"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "table",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.coronaryHeartDisease"}}],
+                                              "style": {"width": "30%", "box-sizing": "border-box"}
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.anginaPectoris"}}],
+                                              "style": {"width": "20%", "box-sizing": "border-box"}
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.myocardialInfarction"}}],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.anyOtherHeartAttack"}}],
+                                              "classes": ["has-text-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "field", "item": "heartDiseaseY", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}},
+                                                {"kind": "element", "tag": "br"},
+                                                {"kind": "field", "item": "heartDiseaseN", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}
+                                              ],
+                                              "classes": ["cell"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "field", "item": "anginaPectorisY", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}},
+                                                {"kind": "element", "tag": "br"},
+                                                {"kind": "field", "item": "anginaPectorisN", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}
+                                              ],
+                                              "classes": ["cell"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "field", "item": "myocardialInfarctionY", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}},
+                                                {"kind": "element", "tag": "br"},
+                                                {"kind": "field", "item": "myocardialInfarctionN", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}
+                                              ],
+                                              "classes": ["cell"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "field", "item": "anyHeartAttackY", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}},
+                                                {"kind": "element", "tag": "br"},
+                                                {"kind": "field", "item": "anyHeartAttackN", "classes": ["entry-shaded"]},
+                                                " ",
+                                                {"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}
+                                              ],
+                                              "classes": ["cell"]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["table"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["6."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q6"}}, ": ", {"kind": "field", "item": "sex"}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-right"]},
+                                {"kind": "element", "tag": "td", "classes": ["cell-left"]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["7."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q7"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "relativeTakeCareY", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.yes"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "field", "item": "relativeTakeCareN", "classes": ["entry-top"]}],
+                                  "classes": ["cell-right"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.opt.no"}}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": ["8."], "classes": ["top"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "selfAdministered.stable.q8"}}, ": ", {"kind": "field", "item": "dob"}],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"width": "100%"}
+                        }
+                      ],
+                      "classes": ["cell"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table"]
+            }
+          ],
+          "style": {"color": "black", "width": "100%"}
+        }
+      ],
+      "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
+    }
+  ]
+}

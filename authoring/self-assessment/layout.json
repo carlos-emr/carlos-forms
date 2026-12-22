@@ -1,0 +1,777 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#eeeeee",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px"
+    }
+  },
+  "styles": [
+    {"select": "td", "set": {"border-color": "#000001", "border-style": "solid"}},
+    {"select": ".actions-wide", "set": {"gap": "0.25em", "width": "100%", "align-items": "center", "justify-content": "center"}},
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".light-sans", "set": {"color": "white", "font-family": "Arial, Helvetica, sans-serif", "font-size": "14pt"}},
+    {"select": ".light", "set": {"color": "white"}},
+    {"select": ".sans-light", "set": {"color": "white", "font-family": "Arial, Helvetica, sans-serif", "font-size": "9pt"}},
+    {"select": ".dark", "set": {"background-color": "black"}},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]}
+    ],
+    "classes": ["actions-wide"]
+  },
+  "controls": {
+    "Job": {"size": 25},
+    "Hours": {"size": 25},
+    "Roommates": {"size": 5},
+    "LivingSituationOther": {"size": 100},
+    "ReasonsOther": {"size": 100},
+    "Hospitalizations": {"cols": 111},
+    "Surgery": {"cols": 111},
+    "Medicalillnesses": {"cols": 111},
+    "CurrentMedicationsList": {"cols": 111},
+    "psychiatricMedicationsList": {"cols": 111},
+    "HospitalizationsOther": {"cols": 111},
+    "PastReactionsMedicationList": {"cols": 111},
+    "PastSuicideMany": {"cols": 111},
+    "PastSuicideWhen": {"cols": 111},
+    "PastPASTPSYCHIATRICOther": {"cols": 111},
+    "AgesMother": {"size": 5},
+    "AgesFather": {"size": 5},
+    "AgesSiblings": {"size": 30},
+    "AgesOthers": {"size": 100},
+    "FamilyDrugs": {"cols": 111},
+    "FamilyPsychiatricOther": {"cols": 111},
+    "SmokeQty": {"size": 100},
+    "DrinkAlcoholMany": {"size": 100},
+    "DrinkAlcoholWeekly": {"size": 100},
+    "ReligiousAffiliation": {"size": 100},
+    "GeneralOther": {"cols": 111}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Self-Assessment Intake - v1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"cellpadding": "0", "cellspacing": "0", "border": "1", "width": "803"},
+          "items": [
+            {"kind": "element", "tag": "colgroup", "items": [{"kind": "element", "tag": "col", "attributes": {"width": "433"}}]},
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [{"kind": "element", "tag": "b", "items": ["ID"]}],
+                                      "classes": ["light-sans"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "attributes": {"valign": "top"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "335"},
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["Name: ", {"kind": "field", "item": "name"}]},
+                        {"kind": "element", "tag": "p", "items": ["Sex: ", {"kind": "field", "item": "sex"}]},
+                        {"kind": "element", "tag": "p", "items": ["DOB: ", {"kind": "field", "item": "p_birthdate"}]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "433"},
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["Faculty: ", {"kind": "field", "item": "faculty"}]},
+                        {"kind": "element", "tag": "p", "items": ["Academic Year: ", {"kind": "field", "item": "AcademicYear"}]},
+                        {"kind": "element", "tag": "p", "items": ["Part-time or Full-time: ", {"kind": "field", "item": "PTFT"}]},
+                        {"kind": "element", "tag": "p", "items": ["Do you have a job: ", {"kind": "field", "item": "Job"}]},
+                        {"kind": "element", "tag": "p", "items": ["Average hours of Work/Week: ", {"kind": "field", "item": "Hours"}]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2", "width": "785", "valign": "top"}, "classes": ["dark"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        "Living Situation:",
+                        {"kind": "element", "tag": "br"},
+                        "Residence: ",
+                        {"kind": "field", "item": "Residence"},
+                        {"kind": "element", "tag": "br"},
+                        "Off Campus: ",
+                        {"kind": "field", "item": "Campus"},
+                        {"kind": "element", "tag": "br"},
+                        "At Home: ",
+                        {"kind": "field", "item": "Home"},
+                        {"kind": "element", "tag": "br"},
+                        "Number of Roommates: ",
+                        {"kind": "field", "item": "Roommates"},
+                        {"kind": "element", "tag": "br"},
+                        "Other: ",
+                        {"kind": "field", "item": "LivingSituationOther"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "attributes": {"start": "3"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": ["Please check the boxes that best describe the reasons you have come to counselling:"],
+                                      "classes": ["light-sans"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": ["Please complete to your comfort level:"],
+                                      "classes": ["light-sans"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        "Depression/Self-Esteem: ",
+                        {"kind": "field", "item": "Depression"},
+                        {"kind": "element", "tag": "br"},
+                        "Feelings of helplessness/hopelessness: ",
+                        {"kind": "field", "item": "helplessness"},
+                        {"kind": "element", "tag": "br"},
+                        "ADHD: ",
+                        {"kind": "field", "item": "ADHD"},
+                        {"kind": "element", "tag": "br"},
+                        "Obsessions/Compulsions: ",
+                        {"kind": "field", "item": "Obsessions"},
+                        {"kind": "element", "tag": "br"},
+                        "Bipolar Mood Disorder/Manic Depressive Illness: ",
+                        {"kind": "field", "item": "Bipolar"},
+                        {"kind": "element", "tag": "br"},
+                        "Anxiety: ",
+                        {"kind": "field", "item": "Anxiety"},
+                        {"kind": "element", "tag": "br"},
+                        "Self-Esteem: ",
+                        {"kind": "field", "item": "Esteem"},
+                        {"kind": "element", "tag": "br"},
+                        "Relationship Difficulties: ",
+                        {"kind": "field", "item": "Relationship"},
+                        {"kind": "element", "tag": "br"},
+                        "Eating Problems: ",
+                        {"kind": "field", "item": "Eating"},
+                        {"kind": "element", "tag": "br"},
+                        "Sexual Issues: ",
+                        {"kind": "field", "item": "Sexual"},
+                        {"kind": "element", "tag": "br"},
+                        "Suicidal Thoughts: ",
+                        {"kind": "field", "item": "Suicidal"},
+                        {"kind": "element", "tag": "br"},
+                        "Psychosis, hearing voices, hallucinations: ",
+                        {"kind": "field", "item": "Psychosis"},
+                        {"kind": "element", "tag": "br"},
+                        "Mania: ",
+                        {"kind": "field", "item": "Mania"},
+                        {"kind": "element", "tag": "br"},
+                        "Grief: ",
+                        {"kind": "field", "item": "Grief"},
+                        {"kind": "element", "tag": "br"},
+                        "Substance Abuse: ",
+                        {"kind": "field", "item": "Substance"},
+                        {"kind": "element", "tag": "br"},
+                        "Trauma:",
+                        {"kind": "element", "tag": "br"},
+                        {
+                          "kind": "element",
+                          "tag": "ul",
+                          "items": [
+                            {"kind": "element", "tag": "li", "items": ["Emotional: ", {"kind": "field", "item": "TraumaEmotional"}]},
+                            {"kind": "element", "tag": "li", "items": ["Physical: ", {"kind": "field", "item": "TraumaPhysical"}]},
+                            {"kind": "element", "tag": "li", "items": ["Sexual: ", {"kind": "field", "item": "TraumaSexual"}]}
+                          ]
+                        },
+                        "Academic Difficulties: ",
+                        {"kind": "field", "item": "Academic"},
+                        {"kind": "element", "tag": "br"},
+                        "Other please explain:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "ReasonsOther"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "attributes": {"start": "4"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [{"kind": "element", "tag": "b", "items": ["PAST MEDICAL HISTORY"]}],
+                                      "classes": ["light"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        "Hospitalizations:",
+                        {"kind": "element", "tag": "br"},
+                        "When (Date YYYY-MM-DD) and why:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "Hospitalizations"},
+                        {"kind": "element", "tag": "br"},
+                        "Surgery:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "Surgery"},
+                        {"kind": "element", "tag": "br"},
+                        "Medical illnesses:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "Medicalillnesses"},
+                        {"kind": "element", "tag": "br"},
+                        "Are you currently taking medication: ",
+                        {"kind": "field", "item": "CurrentMedications"},
+                        {"kind": "element", "tag": "br"},
+                        "Please list:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "CurrentMedicationsList"},
+                        {"kind": "element", "tag": "br"},
+                        "Have you previously taken psychiatric medication? ",
+                        {"kind": "field", "item": "psychiatricMedications"},
+                        {"kind": "element", "tag": "br"},
+                        "Please list:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "psychiatricMedicationsList"},
+                        {"kind": "element", "tag": "br"},
+                        "Please enter additional information:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "HospitalizationsOther"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "attributes": {"start": "5"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [{"kind": "element", "tag": "b", "items": ["PAST PSYCHIATRIC HISTORY"]}],
+                                      "classes": ["light"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        "Substance Abuse: ",
+                        {"kind": "field", "item": "PastSubstance"},
+                        {"kind": "element", "tag": "br"},
+                        "Alcohol: ",
+                        {"kind": "field", "item": "PastAlcohol"},
+                        {"kind": "element", "tag": "br"},
+                        "Prescribed Drugs: ",
+                        {"kind": "field", "item": "PastPrescribedDrugs"},
+                        {"kind": "element", "tag": "br"},
+                        "Over the Counter Medications: ",
+                        {"kind": "field", "item": "PastCounterMedications"},
+                        {"kind": "element", "tag": "br"},
+                        "Street Drugs: ",
+                        {"kind": "field", "item": "PastStreetDrugs"},
+                        {"kind": "element", "tag": "br"},
+                        "Tobacco: ",
+                        {"kind": "field", "item": "PastTobacco"},
+                        {"kind": "element", "tag": "br"},
+                        "Trauma:",
+                        {
+                          "kind": "element",
+                          "tag": "ul",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": ["Emotional: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaEmotional"}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": ["Physical: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaPhysical"}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": ["Sexual: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaSexual"}]
+                            }
+                          ]
+                        },
+                        "Legal Problems: ",
+                        {"kind": "field", "item": "PastLegal"},
+                        {"kind": "element", "tag": "br"},
+                        "Gambling Addiction: ",
+                        {"kind": "field", "item": "PastGambling"},
+                        {"kind": "element", "tag": "br"},
+                        "Allergies/Reactions to Psychiatric Medications: ",
+                        {"kind": "field", "item": "PastReactionsMedication"},
+                        {"kind": "element", "tag": "br"},
+                        "Medication Name:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "PastReactionsMedicationList"},
+                        {"kind": "element", "tag": "br"},
+                        "Suicide Attempts: ",
+                        {"kind": "field", "item": "PastSuicideAttempts"},
+                        {"kind": "element", "tag": "br"},
+                        "How Many?",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "PastSuicideMany"},
+                        {"kind": "element", "tag": "br"},
+                        "When?",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "PastSuicideWhen"},
+                        {"kind": "element", "tag": "br"},
+                        "Self-Harm/Cutting: ",
+                        {"kind": "field", "item": "PastCutting"},
+                        {"kind": "element", "tag": "br"},
+                        "Post traumatic stress disorder?: ",
+                        {"kind": "field", "item": "ptsd"},
+                        {"kind": "element", "tag": "br"},
+                        "Please enter additional information:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "PastPASTPSYCHIATRICOther"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "attributes": {"start": "6"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["Immediate Family Members"]}]
+                                        }
+                                      ],
+                                      "classes": ["sans-light"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "span", "items": [" "], "classes": ["sans-light"]}
+                          ]
+                        },
+                        {"kind": "element", "tag": "span", "items": [" "], "classes": ["sans-light"]}
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "width": "785", "valign": "top"},
+                      "items": [
+                        "Ages: Mother: ",
+                        {"kind": "field", "item": "AgesMother"},
+                        {"kind": "element", "tag": "br"},
+                        "Father: ",
+                        {"kind": "field", "item": "AgesFather"},
+                        {"kind": "element", "tag": "br"},
+                        "Siblings: ",
+                        {"kind": "field", "item": "AgesSiblings"},
+                        {"kind": "element", "tag": "br"},
+                        "Others: ",
+                        {"kind": "field", "item": "AgesOthers"},
+                        {"kind": "element", "tag": "br"},
+                        "Are You Adopted?: ",
+                        {"kind": "field", "item": "Adopted"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "778", "colspan": "2", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "attributes": {"start": "7"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": ["Family Psychiatric History (check all that apply to your immediate family)"]
+                                        }
+                                      ],
+                                      "classes": ["light"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["dark"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "778", "colspan": "2", "valign": "top"},
+                      "items": [
+                        "Depression: ",
+                        {"kind": "field", "item": "FamilyDepression"},
+                        {"kind": "element", "tag": "br"},
+                        "Anxiety: ",
+                        {"kind": "field", "item": "FamilyAnxiety"},
+                        {"kind": "element", "tag": "br"},
+                        "Substance Abuse: ",
+                        {"kind": "field", "item": "FamilySubstance"},
+                        {"kind": "element", "tag": "br"},
+                        "Alcohol: ",
+                        {"kind": "field", "item": "FamilyAlcohol"},
+                        {"kind": "element", "tag": "br"},
+                        "Drugs Specify:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "FamilyDrugs"},
+                        {"kind": "element", "tag": "br"},
+                        "Trauma:",
+                        {
+                          "kind": "element",
+                          "tag": "ul",
+                          "items": [
+                            {"kind": "element", "tag": "li", "items": ["Emotional: ", {"kind": "field", "item": "FamilyEmotional"}]},
+                            {"kind": "element", "tag": "li", "items": ["Physical: ", {"kind": "field", "item": "FamilyPhysical"}]},
+                            {"kind": "element", "tag": "li", "items": ["Sexual: ", {"kind": "field", "item": "FamilySexual"}]}
+                          ]
+                        },
+                        "Suicide: ",
+                        {"kind": "field", "item": "FamilySuicide"},
+                        {"kind": "element", "tag": "br"},
+                        "Eating Disorder: ",
+                        {"kind": "field", "item": "FamilyEating"},
+                        {"kind": "element", "tag": "br"},
+                        "Bipolar Disorder: ",
+                        {"kind": "field", "item": "FamilyBipolar"},
+                        {"kind": "element", "tag": "br"},
+                        "Psychosis: ",
+                        {"kind": "field", "item": "FamilyPsychosis"},
+                        {"kind": "element", "tag": "br"},
+                        "Schizophrenia: ",
+                        {"kind": "field", "item": "FamilySchizophrenia"},
+                        {"kind": "element", "tag": "br"},
+                        "ADHD: ",
+                        {"kind": "field", "item": "FamilyADHD"},
+                        {"kind": "element", "tag": "br"},
+                        "Please enter additional information:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "FamilyPsychiatricOther"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"width": "778", "colspan": "2", "valign": "top"}, "classes": ["dark"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "778", "colspan": "2", "valign": "top"},
+                      "items": [
+                        "Are you a smoker at present? ",
+                        {"kind": "field", "item": "Smoker"},
+                        {"kind": "element", "tag": "br"},
+                        "How much do you smoke? ",
+                        {"kind": "field", "item": "SmokeQty"},
+                        {"kind": "element", "tag": "br"},
+                        "Do you use street drugs of any kind: ",
+                        {"kind": "field", "item": "StreetDrugs"},
+                        {"kind": "element", "tag": "br"},
+                        "Do you drink alcohol? ",
+                        {"kind": "field", "item": "DrinkAlcohol"},
+                        {"kind": "element", "tag": "br"},
+                        "On average, how many drinks do yo have per occasion? ",
+                        {"kind": "field", "item": "DrinkAlcoholMany"},
+                        {"kind": "element", "tag": "br"},
+                        "On average, how many drinks do yo have per week? ",
+                        {"kind": "field", "item": "DrinkAlcoholWeekly"},
+                        {"kind": "element", "tag": "br"},
+                        "Do you exercise weekly? ",
+                        {"kind": "field", "item": "Exercise"},
+                        {"kind": "element", "tag": "br"},
+                        "Do you eat 3 meals a day? ",
+                        {"kind": "field", "item": "Meals"},
+                        {"kind": "element", "tag": "br"},
+                        "Are you in a relationship? ",
+                        {"kind": "field", "item": "InRelationship"},
+                        {"kind": "element", "tag": "br"},
+                        "Is your academic performance okay? ",
+                        {"kind": "field", "item": "AcademicPerformance"},
+                        {"kind": "element", "tag": "br"},
+                        "Sexual Orientation:",
+                        {"kind": "field", "item": "SexualOrientation"},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "br"},
+                        "Religious Affiliation: ",
+                        {"kind": "field", "item": "ReligiousAffiliation"},
+                        {"kind": "element", "tag": "br"},
+                        "Please enter additional information:",
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "GeneralOther"},
+                        {"kind": "element", "tag": "br"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "778", "colspan": "2", "valign": "top"},
+                      "items": [{"kind": "element", "tag": "br"}, {"kind": "element", "tag": "br"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"border-color": "#000001", "border-spacing": "0", "border-style": "solid", "margin-left": "auto", "margin-right": "auto"}
+        }
+      ]
+    }
+  ]
+}

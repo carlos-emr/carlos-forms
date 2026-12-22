@@ -1,0 +1,431 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#bbccff",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {
+      "select": ".date-tool",
+      "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
+    },
+    {"select": ".cell", "set": {"white-space": "nowrap"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "patientName": {"size": 60},
+    "c_address": {"size": 60},
+    "c_address2": {"size": 60},
+    "c_phone": {"size": 60},
+    "dateOfBirth": {"size": 10},
+    "patientSex": {"size": 1},
+    "c_phn": {"size": 20},
+    "date_invoice": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "invoiceTo": {"size": 50},
+    "invoiceRef": {"size": 50},
+    "date_service": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "serviceType": {"size": 50},
+    "amountBilled": {"size": 10},
+    "comments": {"rows": 12, "cols": 100},
+    "signature": {"size": 50},
+    "date_signature": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Personal Invoice",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "attributes": {"width": "50%"}},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"valign": "top"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "table",
+                                              "attributes": {"width": "10%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tbody",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"nowrap": "nowrap"},
+                                                          "items": ["Patient name:"],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "patientName"}]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "td", "items": ["Address:"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "c_address"},
+                                                            " ",
+                                                            {"kind": "field", "item": "c_address2"}
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "td", "items": ["Phone:"]},
+                                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "c_phone"}]}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "td", "items": ["DOB:"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "dateOfBirth"},
+                                                            " ",
+                                                            {"kind": "field", "item": "patientSex"}
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"nowrap": "nowrap"},
+                                                          "items": ["Health Number:"],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "c_phn"}]}
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "items": [{"kind": "element", "tag": "span", "items": ["INVOICE"], "style": {"font-size": "24px"}}],
+                                          "style": {"font-weight": "bold", "text-align": "center"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "style": {"background-color": "#99ccff"}
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap", "width": "10%"},
+                                          "items": ["Date:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {"kind": "field", "item": "date_invoice"},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "date_invoice",
+                                              "label": "Set Date:",
+                                              "classes": ["date-tool"]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["To:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "invoiceTo"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Ref.:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "invoiceRef"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Service date:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {"kind": "field", "item": "date_service"},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "date_service",
+                                              "label": "Set Service date:",
+                                              "classes": ["date-tool"]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Service type:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "serviceType"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Amount billed: $"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "amountBilled"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap", "valign": "top"},
+                                          "items": ["Comments:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "comments", "style": {"width": "100%"}}]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": ["Dr."], "style": {"text-align": "right"}},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "signature"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Date:"],
+                                          "classes": ["cell"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {"kind": "field", "item": "date_signature"},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "date_signature",
+                                              "label": "Set Date:",
+                                              "classes": ["date-tool"]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "style": {
+                "font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif",
+                "font-size": "10pt",
+                "margin-left": "auto",
+                "margin-right": "auto",
+                "text-align": "start"
+              }
+            }
+          ],
+          "style": {"text-align": "center"}
+        }
+      ]
+    }
+  ]
+}

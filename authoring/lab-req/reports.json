@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Laboratory Requisition",
+      "file": "laboratory-requisition",
+      "shows": "saved",
+      "origin": "top",
+      "font": {"family": "sans", "size": 12},
+      "checks": [
+        {
+          "refuseWhen": {"ne": [{"item": "h_otherC"}, {"answered": {"item": "h_other"}}]},
+          "message": "Hematology: a selected other test needs its name, and a name needs its selection."
+        },
+        {
+          "refuseWhen": {"ne": [{"item": "i_otherC"}, {"answered": {"item": "i_other"}}]},
+          "message": "Immunology: a selected other test needs its name, and a name needs its selection."
+        }
+      ],
+      "sheets": [
+        {
+          "id": "page1",
+          "size": [612, 792],
+          "background": {"asset": "assets/print/newReqLab.pdf", "page": 1},
+          "marks": [
+            {"kind": "text", "value": {"item": "reqProvName"}, "x": 89, "y": 66, "width": 148, "minSize": 6, "overflow": "refuse"},
+            {
+              "kind": "text",
+              "value": "Family Physician:",
+              "x": 33,
+              "y": 88,
+              "item": [],
+              "width": 204,
+              "minSize": 6,
+              "overflow": "refuse",
+              "when": {"answered": {"item": "provName"}}
+            },
+            {"kind": "text", "value": {"item": "provName"}, "x": 33, "y": 100, "width": 204, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "clinicAddress"}, "x": 33, "y": 112, "width": 204, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "clinicCity"}, "x": 33, "y": 124, "width": 204, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "clinicPC"}, "x": 33, "y": 136, "width": 204, "minSize": 6, "overflow": "refuse"},
+            {
+              "kind": "text",
+              "value": {"item": "practitionerNo"},
+              "x": 82.5,
+              "y": 167,
+              "align": "center",
+              "width": 131,
+              "leading": 10,
+              "wrap": true,
+              "height": 24.07,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {"kind": "mark", "symbol": "check", "when": {"item": "ohip"}, "x": 76, "y": 193, "size": 8},
+            {"kind": "mark", "symbol": "check", "when": {"item": "thirdParty"}, "x": 76, "y": 202, "size": 8},
+            {"kind": "mark", "symbol": "check", "when": {"item": "wcb"}, "x": 76, "y": 210, "size": 8},
+            {
+              "kind": "text",
+              "value": {"item": "aci"},
+              "x": 20,
+              "y": 232,
+              "width": 218,
+              "leading": 10,
+              "wrap": true,
+              "height": 79.41,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"trim": {"at": [{"split": [{"item": "patientName"}, ","]}, 0]}},
+              "x": 242,
+              "y": 230,
+              "item": ["patientName"],
+              "width": 219,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {
+              "kind": "text",
+              "value": {
+                "trim": {"slice": [{"item": "patientName"}, {"add": [{"length": [{"at": [{"split": [{"item": "patientName"}, ","]}, 0]}]}, 1]}]}
+              },
+              "x": 463,
+              "y": 230,
+              "item": ["patientName"],
+              "width": 100,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {"kind": "text", "value": {"item": "healthNumber"}, "x": 242, "y": 174, "width": 144, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "province"}, "x": 242, "y": 202, "width": 28, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "patientAddress"}, "x": 242, "y": 251, "width": 354, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "patientCity"}, "x": 242, "y": 261, "width": 354, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "patientPC"}, "x": 242, "y": 271, "width": 354, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "version"}, "x": 387, "y": 174, "width": 29, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "orn"}, "x": 271, "y": 202, "width": 152, "minSize": 6, "overflow": "refuse"},
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "birthDate"}, "yyyy"]},
+              "x": 418,
+              "y": 174,
+              "item": ["birthDate"],
+              "width": 58,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "birthDate"}, "MM"]},
+              "x": 478,
+              "y": 174,
+              "item": ["birthDate"],
+              "width": 25,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "birthDate"}, "dd"]},
+              "x": 507,
+              "y": 174,
+              "item": ["birthDate"],
+              "width": 89,
+              "minSize": 6,
+              "overflow": "refuse"
+            },
+            {"kind": "text", "value": {"item": "phoneNumber"}, "x": 448, "y": 202, "width": 148, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "paymentProgram"}, "x": 536, "y": 174, "width": 60, "minSize": 6, "overflow": "refuse"},
+            {"kind": "text", "value": {"item": "sex"}, "x": 565, "y": 230, "width": 31, "minSize": 6, "overflow": "refuse"},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_glucose"}, "x": 20, "y": 335, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_creatine"}, "x": 20, "y": 351, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_uricAcid"}, "x": 20, "y": 366, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_sodium"}, "x": 20, "y": 381, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_potassium"}, "x": 20, "y": 397, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_chloride"}, "x": 20, "y": 412, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_ast"}, "x": 20, "y": 428, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_alkPhosphate"}, "x": 20, "y": 441, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_bilirubin"}, "x": 20, "y": 456, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_cholesterol"}, "x": 20, "y": 471, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_triglyceride"}, "x": 20, "y": 487, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_urinalysis"}, "x": 20, "y": 503, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_acuteHepatitis"}, "x": 25, "y": 531, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_chronicHepatitis"}, "x": 25, "y": 547, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_immune"}, "x": 25, "y": 561, "size": 8},
+            {
+              "kind": "text",
+              "value": {"item": "v_hepA"},
+              "x": 105.0,
+              "y": 580,
+              "width": 57.0,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "v_hepB"},
+              "x": 105.0,
+              "y": 590,
+              "width": 57.0,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "formDate"},
+              "x": 122,
+              "y": 647,
+              "width": 115,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 10}
+            },
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_bloodFilmExam"}, "x": 177, "y": 335, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_hemoglobin"}, "x": 177, "y": 351, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_wcbCount"}, "x": 177, "y": 366, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_hematocrit"}, "x": 177, "y": 381, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_prothrombTime"}, "x": 177, "y": 397, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_pregnancyTest"}, "x": 177, "y": 428, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_heterophile"}, "x": 177, "y": 441, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_rubella"}, "x": 177, "y": 456, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_prenatal"}, "x": 177, "y": 471, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_repeatPrenatal"}, "x": 177, "y": 503, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_prenatalHepatitisB"}, "x": 177, "y": 517, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_vdrl"}, "x": 177, "y": 533, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_cervicalVaginal"}, "x": 177, "y": 562, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_sputum"}, "x": 177, "y": 578, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_throat"}, "x": 177, "y": 595, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_urine"}, "x": 177, "y": 610, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_stoolCulture"}, "x": 177, "y": 624, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_otherSwabs"}, "x": 177, "y": 654, "size": 8},
+            {
+              "kind": "text",
+              "value": {"item": "m_other"},
+              "x": 192,
+              "y": 654,
+              "width": 130,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "otherTest"},
+                  {"if": [{"item": "h_otherC"}, {"concat": ["Hematology – ", {"item": "h_other"}]}, null]},
+                  {"if": [{"item": "i_otherC"}, {"concat": ["Immunology – ", {"item": "i_other"}]}, null]}
+                ]
+              },
+              "x": 335,
+              "y": 352,
+              "item": ["otherTest", "h_other", "h_otherC", "i_other", "i_otherC"],
+              "width": 160,
+              "leading": 10,
+              "wrap": true,
+              "height": 129.41,
+              "minSize": 6,
+              "overflow": "refuse",
+              "font": {"size": 8}
+            }
+          ]
+        }
+      ],
+      "unplaced": []
+    }
+  }
+}

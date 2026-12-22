@@ -1,0 +1,298 @@
+{
+  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "styles": [
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit", "vertical-align": "top"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "table", "set": {"width": "100%"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {
+      "select": ".actions-flex",
+      "set": {"display": "flex", "gap": "4.46px", "margin": "3px 3px 4px", "width": "auto", "align-items": "center"}
+    },
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".study-id", "set": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt"}},
+    {"select": ".cell-right", "set": {"width": "5%", "text-align": "right"}},
+    {"select": ".actions-flex", "set": {"color": "black"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {"select": ".study-id", "set": {"position": "relative", "top": "0", "margin-left": "-0.46px"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]},
+      {
+        "kind": "element",
+        "tag": "span",
+        "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "classes": ["study-id"]
+      }
+    ],
+    "classes": ["actions-flex"]
+  },
+  "controls": {
+    "fallenLast12MY": {"control": "checkbox"},
+    "fallenLast12MN": {"control": "checkbox"},
+    "fallenLast12MNotRemember": {"control": "checkbox"},
+    "injuredY": {"control": "checkbox"},
+    "injuredN": {"control": "checkbox"},
+    "medAttnY": {"control": "checkbox"},
+    "medAttnN": {"control": "checkbox"},
+    "hospitalizedY": {"control": "checkbox"},
+    "hospitalizedN": {"control": "checkbox"},
+    "limitActY": {"control": "checkbox"},
+    "limitActN": {"control": "checkbox"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": [{"kind": "element", "tag": "span", "items": ["History of Falls Questionaire"]}],
+                      "style": {"padding": "0", "text-align": "left"}
+                    }
+                  ],
+                  "style": {"color": "white", "width": "15%", "background-color": "#486ebd", "text-align": "center"}
+                }
+              ],
+              "style": {"border-spacing": "1px", "font-family": "Arial, sans-serif"}
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": ["1. Have you fallen in the last 6 months?"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "fallenLast12MY", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Yes"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "fallenLast12MN", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["No - go to #5"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "fallenLast12MNotRemember", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Cannot Remember - go to #5"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": ["If Yes,"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": ["2. Were you injured because of your fall?"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "injuredY", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Yes"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "injuredN", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["No"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["3. Did you receive medical attention due to the fall?"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "medAttnY", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Yes"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "medAttnN", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["No"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["4. Were you hospitalized because of the fall?"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "hospitalizedY", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Yes"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "hospitalizedN", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["No"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["5. Do you limit your activities because of a fear of falling?"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "limitActY", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["Yes"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "field", "item": "limitActN", "classes": ["entry-shaded"]}],
+                      "classes": ["cell-right"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["No"]}
+                  ]
+                }
+              ],
+              "style": {"border-spacing": "0"}
+            }
+          ],
+          "style": {"color": "black", "width": "100%"}
+        }
+      ],
+      "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
+    }
+  ]
+}

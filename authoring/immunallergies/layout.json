@@ -1,0 +1,292 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#c4e9f6",
+      "font-family": "Arial, sans-serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0", "font-family": "Arial, Verdana, Tahoma, Helvetica, sans-serif"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": ".table-start", "set": {"margin-left": "auto", "margin-right": "auto", "text-align": "start"}},
+    {"select": ".cell-right", "set": {"text-align": "right"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "top",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "c_surname": {"control": "readout"},
+    "c_givenName": {"control": "readout"},
+    "dateAdmin": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "tradeName": {"size": 30},
+    "manufacturer": {"size": 30},
+    "lot": {"size": 30},
+    "expiDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "doseAdminSC": {"control": "checkbox"},
+    "doseAdminIM": {"control": "checkbox"},
+    "doseAdminml": {"control": "checkbox"},
+    "doseAdminTxtml": {"size": 10},
+    "locLtDel": {"control": "checkbox"},
+    "locRtDel": {"control": "checkbox"},
+    "locLtDelOUQ": {"control": "checkbox"},
+    "locRtDelOUQ": {"control": "checkbox"},
+    "locOther": {"control": "checkbox"},
+    "InstrStay20": {"control": "checkbox"},
+    "InstrExpectLoc": {"control": "checkbox"},
+    "InstrFU": {"control": "checkbox"},
+    "disChNoComp": {"control": "checkbox"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Immunizations/Allergies",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0", "cellspacing": "3", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [
+                        "VIEW PAGE: Immunizations / Allergies (Patient: ",
+                        {"kind": "field", "item": "c_surname"},
+                        ", ",
+                        {"kind": "field", "item": "c_givenName"},
+                        " )"
+                      ],
+                      "style": {"font-weight": "bold", "text-align": "center"}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"border-spacing": "3px"}
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "80%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "50%"},
+                          "items": ["*Date of Administration :"],
+                          "classes": ["cell-right"]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "dateAdmin"}]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": ["Trade name :"], "classes": ["cell-right"]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "tradeName"}]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": ["Manufacturer :"], "classes": ["cell-right"]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "manufacturer"}]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": ["Lot # :"], "classes": ["cell-right"]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "lot"}]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": ["Exip. date :"], "classes": ["cell-right"]},
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "expiDate"}]}
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-start"]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "80%", "border": "1", "cellspacing": "0", "cellpadding": "2"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"valign": "top", "width": "50%"},
+                          "items": ["Dose /administration :"],
+                          "classes": ["cell-right"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "doseAdminSC"},
+                            " SC",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "doseAdminIM"},
+                            " IM",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "doseAdminml"},
+                            " ml ",
+                            {"kind": "field", "item": "doseAdminTxtml"}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"valign": "top"},
+                          "items": ["Location :"],
+                          "classes": ["cell-right"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "locLtDel"},
+                            " Lt. deltoid",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "locRtDel"},
+                            " Rt. deltoid",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "locLtDelOUQ"},
+                            " Lt gluteal (OUQ)",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "locRtDelOUQ"},
+                            " Rt.gluteal (OUQ)",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "locOther"},
+                            " other ( anterolateral thigh)"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"valign": "top"},
+                          "items": ["Instructions :"],
+                          "classes": ["cell-right"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "InstrStay20"},
+                            " stay in waiting area for 20 minutes",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "InstrExpectLoc"},
+                            " expect local tenderness/small lump",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "InstrFU"},
+                            " f/u if rash, fever, Sz, leth or new Sxs"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"valign": "top"},
+                          "items": ["At discharge :"],
+                          "classes": ["cell-right"]
+                        },
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "disChNoComp"}, " no complications"]}
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-start"]
+            },
+            "* Date format: yyyy/mm/dd"
+          ],
+          "style": {"text-align": "center"}
+        }
+      ]
+    }
+  ]
+}

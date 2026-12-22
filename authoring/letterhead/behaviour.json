@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "cl_address1", "value": {"fact": "clinic.address"}},
+    {
+      "item": "cl_address2",
+      "value": {"concat": [{"fact": "clinic.city"}, ", ", {"fact": "clinic.province"}, ", ", {"fact": "clinic.postal"}]}
+    },
+    {"item": "cl_fax", "value": {"fact": "clinic.fax"}},
+    {"item": "cl_name", "value": {"fact": "clinic.name"}},
+    {"item": "cl_phone", "value": {"fact": "clinic.phone"}},
+    {"item": "consultTime", "value": {"fact": "today"}},
+    {"item": "p_address1", "value": {"fact": "patient.address"}},
+    {
+      "item": "p_address2",
+      "value": {"concat": [{"fact": "patient.city"}, ", ", {"upper": {"fact": "patient.province"}}, " ", {"fact": "patient.postal"}]}
+    },
+    {"item": "p_birthdate", "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}},
+    {"item": "p_healthcard", "value": {"concat": [{"fact": "patient.hin"}, " ", {"fact": "patient.hinVersion"}]}},
+    {"item": "p_name", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "p_phone", "value": {"fact": "patient.phone"}}
+  ]
+}

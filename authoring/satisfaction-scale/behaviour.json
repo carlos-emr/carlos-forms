@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "choices": [
+    {"members": ["believe1Y", "believe1N"], "relation": "exclusive"},
+    {"members": ["receive2Y", "receive2N"], "relation": "exclusive"},
+    {"members": ["receiveOT3Y", "receiveP3Y", "receiveB3Y"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {"ge": [{"count": {"items": ["believe1Y", "believe1N", "receive2Y", "receive2N", "receiveOT3Y", "receiveP3Y", "receiveB3Y"]}}, 2]},
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["otTreats4", "believe1Y"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": ["explaining1", "everythingNeeded2", "perfect3", "wonder4", "confident5", "careful6", "afford7", "easyaccess8", "toolong9"]
+            }
+          },
+          9
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["explaining1"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "businesslike10",
+                "veryfriendly11",
+                "hurrytoomuch12",
+                "ignore13",
+                "doubtability14",
+                "plentyoftime15",
+                "hardtogetanappointment16",
+                "dissatisfied17",
+                "abletogetrehabilitation18"
+              ]
+            }
+          },
+          9
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["businesslike10"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ],
+  "lifecycle": {"completeOn": ["save", "saveExit"]}
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "grip-strength",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "dom1": {"column": "dom1", "unset": "blank"},
+    "nonDom1": {"column": "nonDom1", "unset": "blank"},
+    "dom2": {"column": "dom2", "unset": "blank"},
+    "nonDom2": {"column": "nonDom2", "unset": "blank"},
+    "dom3": {"column": "dom3", "unset": "blank"},
+    "nonDom3": {"column": "nonDom3", "unset": "blank"},
+    "domAvg": {"column": "domAvg", "unset": "blank"},
+    "nonDomAvg": {"column": "nonDomAvg", "unset": "blank"}
+  },
+  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
+  "xmlArchive": true
+}

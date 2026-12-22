@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "risk-assessment",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "healthEx": {"column": "healthEx", "cleared": "zero", "unset": "zero"},
+    "healthVG": {"column": "healthVG", "cleared": "zero", "unset": "zero"},
+    "healthG": {"column": "healthG", "cleared": "zero", "unset": "zero"},
+    "healthF": {"column": "healthF", "cleared": "zero", "unset": "zero"},
+    "healthP": {"column": "healthP", "cleared": "zero", "unset": "zero"},
+    "stayInHospNo": {"column": "stayInHospNo", "cleared": "zero", "unset": "zero"},
+    "stayInHosp1": {"column": "stayInHosp1", "cleared": "zero", "unset": "zero"},
+    "stayInHosp2Or3": {"column": "stayInHosp2Or3", "cleared": "zero", "unset": "zero"},
+    "stayInHospMore3": {"column": "stayInHospMore3", "cleared": "zero", "unset": "zero"},
+    "visitPhyNo": {"column": "visitPhyNo", "cleared": "zero", "unset": "zero"},
+    "visitPhy1": {"column": "visitPhy1", "cleared": "zero", "unset": "zero"},
+    "visitPhy2Or3": {"column": "visitPhy2Or3", "cleared": "zero", "unset": "zero"},
+    "visitPhyMore3": {"column": "visitPhyMore3", "cleared": "zero", "unset": "zero"},
+    "diabetesY": {"column": "diabetesY", "cleared": "zero", "unset": "zero"},
+    "diabetesN": {"column": "diabetesN", "cleared": "zero", "unset": "zero"},
+    "heartDiseaseY": {"column": "heartDiseaseY", "cleared": "zero", "unset": "zero"},
+    "heartDiseaseN": {"column": "heartDiseaseN", "cleared": "zero", "unset": "zero"},
+    "anginaPectorisY": {"column": "anginaPectorisY", "cleared": "zero", "unset": "zero"},
+    "anginaPectorisN": {"column": "anginaPectorisN", "cleared": "zero", "unset": "zero"},
+    "myocardialInfarctionY": {"column": "myocardialInfarctionY", "cleared": "zero", "unset": "zero"},
+    "myocardialInfarctionN": {"column": "myocardialInfarctionN", "cleared": "zero", "unset": "zero"},
+    "anyHeartAttackY": {"column": "anyHeartAttackY", "cleared": "zero", "unset": "zero"},
+    "anyHeartAttackN": {"column": "anyHeartAttackN", "cleared": "zero", "unset": "zero"},
+    "sex": {"column": "sex", "unset": "blank"},
+    "relativeTakeCareY": {"column": "relativeTakeCareY", "cleared": "zero", "unset": "zero"},
+    "relativeTakeCareN": {"column": "relativeTakeCareN", "cleared": "zero", "unset": "zero"},
+    "dob": {"column": "dob"}
+  },
+  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
+  "xmlArchive": true
+}

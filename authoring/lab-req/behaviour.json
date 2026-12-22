@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "patientAddress", "value": {"fact": "patient.address"}},
+    {"item": "patientCity", "value": {"fact": "patient.city"}},
+    {"item": "patientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "patientPC", "value": {"fact": "patient.postal"}},
+    {"item": "phoneNumber", "value": {"fact": "patient.phone"}},
+    {"item": "sex", "value": {"fact": "patient.sex"}},
+    {"item": "reqProvName", "value": {"result": "practitioner", "field": "name"}},
+    {"item": "practitionerNo", "value": {"result": "practitioner", "field": "number"}},
+    {"item": "provName", "value": {"fact": "mrp.formattedName"}},
+    {"item": "clinicAddress", "value": {"fact": "clinic.address"}},
+    {"item": "clinicCity", "value": {"fact": "clinic.city"}},
+    {"item": "clinicPC", "value": {"fact": "clinic.postal"}},
+    {"item": "healthNumber", "value": {"fact": "patient.hin"}},
+    {"item": "version", "value": {"fact": "patient.hinVersion"}},
+    {"item": "province", "value": {"fact": "patient.province"}},
+    {"item": "birthDate", "value": {"fact": "patient.birthDate"}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "operations": {
+    "practitioner": {
+      "operation": "directory.orderingPractitioner@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"siteOverride": "none", "unnumbered": "user", "requireChartProvider": true},
+      "unavailable": "The ordering practitioner could not be read. Check name and number before the order is used."
+    }
+  }
+}

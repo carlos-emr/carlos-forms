@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "invoice",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "patientName": {"column": "patientName", "unset": "blank"},
+    "c_address": {"column": "c_address", "unset": "blank"},
+    "c_address2": {"column": "c_address2", "unset": "blank"},
+    "c_phone": {"column": "c_phone", "unset": "blank"},
+    "dateOfBirth": {"column": "dateOfBirth", "unset": "blank"},
+    "patientSex": {"column": "patientSex", "unset": "blank"},
+    "c_phn": {"column": "c_phn", "unset": "blank"},
+    "date_invoice": {"column": "date_invoice"},
+    "invoiceTo": {"column": "invoiceTo", "unset": "blank"},
+    "invoiceRef": {"column": "invoiceRef", "unset": "blank"},
+    "date_service": {"column": "date_service"},
+    "serviceType": {"column": "serviceType", "unset": "blank"},
+    "amountBilled": {"column": "amountBilled", "unset": "blank"},
+    "comments": {"column": "comments", "unset": "blank"},
+    "signature": {"column": "signature", "unset": "blank"},
+    "date_signature": {"column": "date_signature"}
+  },
+  "xmlArchive": true
+}

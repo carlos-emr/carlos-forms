@@ -1,0 +1,290 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "black", "display": "flow-root", "font-family": "Verdana, Helvetica, sans-serif", "font-size": "16px", "margin-bottom": "1em"}
+  },
+  "styles": [
+    {"select": "table", "set": {"border-spacing": "0", "font-size": "10pt"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "padding-bottom": "3px",
+        "padding-top": "3px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": "input[type=text].entry", "set": {"box-sizing": "border-box"}},
+    {"select": ".line", "set": {"margin-bottom": "0", "margin-top": "0"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "address": {"size": 100},
+    "physicianName": {"size": 60},
+    "nameOfFacility": {"size": 60},
+    "clientName": {"control": "readout"},
+    "clientDOB": {"control": "readout"},
+    "witness": {"size": 60},
+    "signature": {"size": 60},
+    "relationship": {"size": 60},
+    "signatureDate": {"size": 60}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Mental Health Act Form 14",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "height": "63", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "131", "height": "59", "scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": ["Ministry", {"kind": "element", "tag": "br"}, "Of", {"kind": "element", "tag": "br"}, "Health"],
+                          "classes": ["line"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "243", "scope": "col"},
+                      "items": ["Form14", {"kind": "element", "tag": "br"}, "Mental Health Act"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "322", "scope": "col"},
+                      "items": ["Application by Physician for", {"kind": "element", "tag": "br"}, "Psychiatric Assessment"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {"kind": "element", "tag": "hr"},
+        " ",
+        {"kind": "element", "tag": "p", "items": [" "]},
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "47"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            "I, (print full name of person) ",
+                            {"kind": "element", "tag": "label", "for": "name", "items": [" ", {"kind": "field", "item": "name"}, " "]}
+                          ],
+                          "classes": ["line"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "69"},
+                      "items": [
+                        "of (address) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "address",
+                          "items": [" ", {"kind": "field", "item": "address", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "hereby consent to the disclosure or transmittal to or the examination by (print name) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "physicianName",
+                          "items": [" ", {"kind": "field", "item": "physicianName", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "of the clinical record compiled in (name of psychiatric facility) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "nameOfFacility",
+                          "items": [" ", {"kind": "field", "item": "nameOfFacility", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "in respect of (name of patient) ",
+                        {"kind": "element", "tag": "span", "items": [" ", {"kind": "field", "item": "clientName"}]},
+                        " (date of birth, where available) ",
+                        {"kind": "element", "tag": "span", "items": [" ", {"kind": "field", "item": "clientDOB"}]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "(witness) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "witness",
+                          "items": [" ", {"kind": "field", "item": "witness", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "(signature) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "signature",
+                          "items": [" ", {"kind": "field", "item": "signature", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "(if other than the patient, state relationship to the patient) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "relationship",
+                          "items": [" ", {"kind": "field", "item": "relationship", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "Date (day / month / year) ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "signatureDate",
+                          "items": [" ", {"kind": "field", "item": "signatureDate", "classes": ["entry"]}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

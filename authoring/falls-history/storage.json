@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "falls-history",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "fallenLast12MY": {"column": "fallenLast12MY", "cleared": "zero", "unset": "zero"},
+    "fallenLast12MN": {"column": "fallenLast12MN", "cleared": "zero", "unset": "zero"},
+    "fallenLast12MNotRemember": {"column": "fallenLast12MNotRemember", "cleared": "zero", "unset": "zero"},
+    "injuredY": {"column": "injuredY", "cleared": "zero", "unset": "zero"},
+    "injuredN": {"column": "injuredN", "cleared": "zero", "unset": "zero"},
+    "medAttnY": {"column": "medAttnY", "cleared": "zero", "unset": "zero"},
+    "medAttnN": {"column": "medAttnN", "cleared": "zero", "unset": "zero"},
+    "hospitalizedY": {"column": "hospitalizedY", "cleared": "zero", "unset": "zero"},
+    "hospitalizedN": {"column": "hospitalizedN", "cleared": "zero", "unset": "zero"},
+    "limitActY": {"column": "limitActY", "cleared": "zero", "unset": "zero"},
+    "limitActN": {"column": "limitActN", "cleared": "zero", "unset": "zero"}
+  },
+  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
+  "xmlArchive": true
+}

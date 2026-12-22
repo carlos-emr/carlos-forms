@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {
+      "item": "c_address2",
+      "value": {"concat": [{"fact": "patient.city"}, ",", {"upper": {"fact": "patient.province"}}, "   ", {"fact": "patient.postal"}]}
+    },
+    {"item": "c_phn", "value": {"concat": [{"fact": "patient.hin"}, {"fact": "patient.hinVersion"}, "(", {"fact": "patient.hinType"}, ")"]}},
+    {"item": "c_phone", "value": {"concat": [{"fact": "patient.phone"}, "  ", {"fact": "patient.phoneWork"}]}},
+    {"item": "dateOfBirth", "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}},
+    {"item": "date_invoice", "value": {"fact": "today"}},
+    {"item": "date_signature", "value": {"fact": "today"}},
+    {"item": "patientName", "value": {"concat": [{"fact": "patient.firstName"}, " ", {"fact": "patient.lastName"}]}},
+    {"item": "patientSex", "value": {"fact": "patient.sex"}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]}}
+}

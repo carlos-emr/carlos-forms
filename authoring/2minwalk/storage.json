@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "form-2minwalk",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "distance": {"column": "distance", "unset": "blank"},
+    "Q1tried": {"column": "Q1tried", "cleared": "zero", "unset": "zero"},
+    "Q1FullTandem3To9": {"column": "Q1FullTandem3To9", "cleared": "zero", "unset": "zero"},
+    "Q1SideBySide10": {"column": "Q1SideBySide10", "cleared": "zero", "unset": "zero"},
+    "Q1FullTandem10": {"column": "Q1FullTandem10", "cleared": "zero", "unset": "zero"},
+    "Q1SemiTandem10": {"column": "Q1SemiTandem10", "cleared": "zero", "unset": "zero"},
+    "Q1Cmt": {"column": "Q1Cmt", "unset": "blank"},
+    "Q2time1": {"column": "Q2time1", "unset": "blank"},
+    "Q2time2": {"column": "Q2time2", "unset": "blank"},
+    "Q2Cmt": {"column": "Q2Cmt", "unset": "blank"},
+    "Q3Unable": {"column": "Q3Unable", "cleared": "zero", "unset": "zero"},
+    "Q3From11To13s": {"column": "Q3From11To13s", "cleared": "zero", "unset": "zero"},
+    "Q3LessThan16s": {"column": "Q3LessThan16s", "cleared": "zero", "unset": "zero"},
+    "Q3LessThan11s": {"column": "Q3LessThan11s", "cleared": "zero", "unset": "zero"},
+    "Q3From13To16s": {"column": "Q3From13To16s", "cleared": "zero", "unset": "zero"},
+    "Q3Cmt": {"column": "Q3Cmt", "unset": "blank"}
+  },
+  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
+  "xmlArchive": true
+}

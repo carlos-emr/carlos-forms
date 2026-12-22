@@ -1,0 +1,307 @@
+{
+  "format": 1,
+  "choices": [
+    {"members": ["Q1Ex", "Q1F", "Q1VG", "Q1P", "Q1G"], "relation": "exclusive"},
+    {"members": ["Q2MuchBetter", "Q2Worse", "Q2Better", "Q2MuchWorse", "Q2Same"], "relation": "exclusive"},
+    {"members": ["Q3aYesLot", "Q3aYesLittle", "Q3aNo"], "relation": "exclusive"},
+    {"members": ["Q3bYesLot", "Q3bYesLittle", "Q3bNo"], "relation": "exclusive"},
+    {"members": ["Q3cYesLot", "Q3cYesLittle", "Q3cNo"], "relation": "exclusive"},
+    {"members": ["Q3dYesLot", "Q3dYesLittle", "Q3dNo"], "relation": "exclusive"},
+    {"members": ["Q3eYesLot", "Q3eYesLittle", "Q3eNo"], "relation": "exclusive"},
+    {"members": ["Q3fYesLot", "Q3fYesLittle", "Q3fNo"], "relation": "exclusive"},
+    {"members": ["Q3gYesLot", "Q3gYesLittle", "Q3gNo"], "relation": "exclusive"},
+    {"members": ["Q3hYesLot", "Q3hYesLittle", "Q3hNo"], "relation": "exclusive"},
+    {"members": ["Q3iYesLot", "Q3iYesLittle", "Q3iNo"], "relation": "exclusive"},
+    {"members": ["Q3jYesLot", "Q3jYesLittle", "Q3jNo"], "relation": "exclusive"},
+    {"members": ["Q4aAll", "Q4aMost", "Q4aSome", "Q4aLittle", "Q4aNone"], "relation": "exclusive"},
+    {"members": ["Q4bAll", "Q4bMost", "Q4bSome", "Q4bLittle", "Q4bNone"], "relation": "exclusive"},
+    {"members": ["Q4cAll", "Q4cMost", "Q4cSome", "Q4cLittle", "Q4cNone"], "relation": "exclusive"},
+    {"members": ["Q4dAll", "Q4dMost", "Q4dSome", "Q4dLittle", "Q4dNone"], "relation": "exclusive"},
+    {"members": ["Q5aAll", "Q5aMost", "Q5aSome", "Q5aLittle", "Q5aNone"], "relation": "exclusive"},
+    {"members": ["Q5bAll", "Q5bMost", "Q5bSome", "Q5bLittle", "Q5bNone"], "relation": "exclusive"},
+    {"members": ["Q5cAll", "Q5cMost", "Q5cSome", "Q5cLittle", "Q5cNone"], "relation": "exclusive"},
+    {"members": ["Q6NotAtAll", "Q6QuiteABit", "Q6Slightly", "Q6Extremely", "Q6Moderately"], "relation": "exclusive"},
+    {"members": ["Q7None", "Q7Moderate", "Q7VeryMild", "Q7Severe", "Q7Mild", "Q7VerySevere"], "relation": "exclusive"},
+    {"members": ["Q8NotAtAll", "Q8QuiteABit", "Q8Slightly", "Q8Extremely", "Q8Moderately"], "relation": "exclusive"},
+    {"members": ["Q9aAll", "Q9aMost", "Q9aSome", "Q9aLittle", "Q9aNone"], "relation": "exclusive"},
+    {"members": ["Q9bAll", "Q9bMost", "Q9bSome", "Q9bLittle", "Q9bNone"], "relation": "exclusive"},
+    {"members": ["Q9cAll", "Q9cMost", "Q9cSome", "Q9cLittle", "Q9cNone"], "relation": "exclusive"},
+    {"members": ["Q9dAll", "Q9dMost", "Q9dSome", "Q9dLittle", "Q9dNone"], "relation": "exclusive"},
+    {"members": ["Q9eAll", "Q9eMost", "Q9eSome", "Q9eLittle", "Q9eNone"], "relation": "exclusive"},
+    {"members": ["Q9fAll", "Q9fMost", "Q9fSome", "Q9fLittle", "Q9fNone"], "relation": "exclusive"},
+    {"members": ["Q9gAll", "Q9gMost", "Q9gSome", "Q9gLittle", "Q9gNone"], "relation": "exclusive"},
+    {"members": ["Q9hAll", "Q9hMost", "Q9hSome", "Q9hLittle", "Q9hNone"], "relation": "exclusive"},
+    {"members": ["Q9iAll", "Q9iMost", "Q9iSome", "Q9iLittle", "Q9iNone"], "relation": "exclusive"},
+    {"members": ["Q10All", "Q10Most", "Q10Some", "Q10Little", "Q10None"], "relation": "exclusive"},
+    {"members": ["Q11aDefTrue", "Q11aMostTrue", "Q11aNotSure", "Q11aMostFalse", "Q11aDefFalse"], "relation": "exclusive"},
+    {"members": ["Q11bDefTrue", "Q11bMostTrue", "Q11bNotSure", "Q11bMostFalse", "Q11bDefFalse"], "relation": "exclusive"},
+    {"members": ["Q11cDefTrue", "Q11cMostTrue", "Q11cNotSure", "Q11cMostFalse", "Q11cDefFalse"], "relation": "exclusive"},
+    {"members": ["Q11dDefTrue", "Q11dMostTrue", "Q11dNotSure", "Q11dMostFalse", "Q11dDefFalse"], "relation": "exclusive"},
+    {"members": ["Q12aNotAns", "Q12aNot", "Q12aLittle", "Q12aSome", "Q12aLot", "Q12aMuch"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "ge": [{"count": {"items": ["Q1Ex", "Q1F", "Q1VG", "Q1P", "Q1G", "Q2MuchBetter", "Q2Worse", "Q2Better", "Q2MuchWorse", "Q2Same"]}}, 2]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q1Cmt", "Q1Ex"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "Q3aYesLot",
+                "Q3aYesLittle",
+                "Q3aNo",
+                "Q3bYesLot",
+                "Q3bYesLittle",
+                "Q3bNo",
+                "Q3cYesLot",
+                "Q3cYesLittle",
+                "Q3cNo",
+                "Q3dYesLot",
+                "Q3dYesLittle",
+                "Q3dNo",
+                "Q3eYesLot",
+                "Q3eYesLittle",
+                "Q3eNo",
+                "Q3fYesLot",
+                "Q3fYesLittle",
+                "Q3fNo",
+                "Q3gYesLot",
+                "Q3gYesLittle",
+                "Q3gNo",
+                "Q3hYesLot",
+                "Q3hYesLittle",
+                "Q3hNo",
+                "Q3iYesLot",
+                "Q3iYesLittle",
+                "Q3iNo",
+                "Q3jYesLot",
+                "Q3jYesLittle",
+                "Q3jNo"
+              ]
+            }
+          },
+          10
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q3aCmt", "Q3aYesLot"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "Q4aAll",
+                "Q4aMost",
+                "Q4aSome",
+                "Q4aLittle",
+                "Q4aNone",
+                "Q4bAll",
+                "Q4bMost",
+                "Q4bSome",
+                "Q4bLittle",
+                "Q4bNone",
+                "Q4cAll",
+                "Q4cMost",
+                "Q4cSome",
+                "Q4cLittle",
+                "Q4cNone",
+                "Q4dAll",
+                "Q4dMost",
+                "Q4dSome",
+                "Q4dLittle",
+                "Q4dNone",
+                "Q5aAll",
+                "Q5aMost",
+                "Q5aSome",
+                "Q5aLittle",
+                "Q5aNone",
+                "Q5bAll",
+                "Q5bMost",
+                "Q5bSome",
+                "Q5bLittle",
+                "Q5bNone",
+                "Q5cAll",
+                "Q5cMost",
+                "Q5cSome",
+                "Q5cLittle",
+                "Q5cNone"
+              ]
+            }
+          },
+          7
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q4aCmt", "Q4aAll"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-4-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "Q6NotAtAll",
+                "Q6QuiteABit",
+                "Q6Slightly",
+                "Q6Extremely",
+                "Q6Moderately",
+                "Q7None",
+                "Q7Moderate",
+                "Q7VeryMild",
+                "Q7Severe",
+                "Q7Mild",
+                "Q7VerySevere",
+                "Q8NotAtAll",
+                "Q8QuiteABit",
+                "Q8Slightly",
+                "Q8Extremely",
+                "Q8Moderately"
+              ]
+            }
+          },
+          3
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q6Cmt", "Q6NotAtAll"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-5-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "Q9aAll",
+                "Q9aMost",
+                "Q9aSome",
+                "Q9aLittle",
+                "Q9aNone",
+                "Q9bAll",
+                "Q9bMost",
+                "Q9bSome",
+                "Q9bLittle",
+                "Q9bNone",
+                "Q9cAll",
+                "Q9cMost",
+                "Q9cSome",
+                "Q9cLittle",
+                "Q9cNone",
+                "Q9dAll",
+                "Q9dMost",
+                "Q9dSome",
+                "Q9dLittle",
+                "Q9dNone",
+                "Q9eAll",
+                "Q9eMost",
+                "Q9eSome",
+                "Q9eLittle",
+                "Q9eNone",
+                "Q9fAll",
+                "Q9fMost",
+                "Q9fSome",
+                "Q9fLittle",
+                "Q9fNone",
+                "Q9gAll",
+                "Q9gMost",
+                "Q9gSome",
+                "Q9gLittle",
+                "Q9gNone",
+                "Q9hAll",
+                "Q9hMost",
+                "Q9hSome",
+                "Q9hLittle",
+                "Q9hNone",
+                "Q9iAll",
+                "Q9iMost",
+                "Q9iSome",
+                "Q9iLittle",
+                "Q9iNone"
+              ]
+            }
+          },
+          9
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q9aCmt", "Q9aAll"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-6-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "Q10All",
+                "Q10Most",
+                "Q10Some",
+                "Q10Little",
+                "Q10None",
+                "Q11aDefTrue",
+                "Q11aMostTrue",
+                "Q11aNotSure",
+                "Q11aMostFalse",
+                "Q11aDefFalse",
+                "Q11bDefTrue",
+                "Q11bMostTrue",
+                "Q11bNotSure",
+                "Q11bMostFalse",
+                "Q11bDefFalse",
+                "Q11cDefTrue",
+                "Q11cMostTrue",
+                "Q11cNotSure",
+                "Q11cMostFalse",
+                "Q11cDefFalse",
+                "Q11dDefTrue",
+                "Q11dMostTrue",
+                "Q11dNotSure",
+                "Q11dMostFalse",
+                "Q11dDefFalse",
+                "Q12aNotAns",
+                "Q12aNot",
+                "Q12aLittle",
+                "Q12aSome",
+                "Q12aLot",
+                "Q12aMuch"
+              ]
+            }
+          },
+          6
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["Q10Cmt", "Q10All"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ]
+}

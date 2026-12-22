@@ -1,0 +1,1942 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "font-family": "Verdana, helvetica, sans-serif",
+      "font-size": "10pt",
+      "margin-bottom": "16px"
+    }
+  },
+  "styles": [
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "td", "set": {"padding-left": "0", "padding-right": "0", "padding-top": "0"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-size": "12pt",
+        "padding-bottom": "3px",
+        "padding-top": "3px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": "input[type=text].entry", "set": {"box-sizing": "border-box"}},
+    {"select": "input[type=text].entry-wide", "set": {"width": "100%", "box-sizing": "border-box"}},
+    {"select": ".text-bold", "set": {"font-style": "italic", "font-weight": "bold"}},
+    {"select": ".no-border-top-no-border-left", "set": {"border": "0"}},
+    {"select": ".cell", "set": {"padding-bottom": "0"}},
+    {"select": ".cell-2", "set": {"padding-bottom": "0", "white-space": "nowrap"}},
+    {"select": ".rose", "set": {"background-color": "#cd9b9b", "padding-bottom": "0"}},
+    {"select": ".no-border-right", "set": {"border-right": "0", "padding-bottom": "0"}},
+    {"select": ".no-border-left", "set": {"width": "100%", "border-left": "0", "padding-bottom": "0"}},
+    {"select": ".code", "set": {"font-size": "7pt", "padding-bottom": "0", "white-space": "nowrap"}},
+    {"select": ".code-2", "set": {"font-size": "7pt", "padding-bottom": "0"}},
+    {"select": ".rose-header", "set": {"background-color": "#cd9b9b", "padding-bottom": "2px", "padding-top": "2px"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "reqProvName": {"control": "readout"},
+    "provName": {"control": "readout"},
+    "clinicAddress": {"control": "readout"},
+    "clinicCity": {"control": "readout"},
+    "clinicPC": {"control": "readout"},
+    "practitionerNo": {"control": "readout"},
+    "ohip": {"control": "checkbox", "label": "ohip"},
+    "thirdParty": {"control": "checkbox", "label": "third Party"},
+    "wcb": {"control": "checkbox", "label": "wcb"},
+    "aci": {"label": "aci"},
+    "patientName": {"control": "readout"},
+    "healthNumber": {"control": "readout"},
+    "province": {"control": "readout"},
+    "patientAddress": {"control": "readout"},
+    "version": {"control": "readout"},
+    "orn": {"size": 12, "label": "orn"},
+    "patientCity": {"control": "readout"},
+    "birthDate": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
+    "phoneNumber": {"control": "readout"},
+    "patientPC": {"control": "readout"},
+    "paymentProgram": {"size": 10, "label": "payment Program"},
+    "sex": {"control": "readout"},
+    "b_glucose": {"control": "checkbox", "label": "b glucose"},
+    "b_creatine": {"control": "checkbox", "label": "b creatine"},
+    "b_uricAcid": {"control": "checkbox", "label": "b uric Acid"},
+    "b_sodium": {"control": "checkbox", "label": "b sodium"},
+    "b_potassium": {"control": "checkbox", "label": "b potassium"},
+    "b_chloride": {"control": "checkbox", "label": "b chloride"},
+    "b_ast": {"control": "checkbox", "label": "b ast"},
+    "b_alkPhosphate": {"control": "checkbox", "label": "b alk Phosphate"},
+    "b_bilirubin": {"control": "checkbox", "label": "b bilirubin"},
+    "b_cholesterol": {"control": "checkbox", "label": "b cholesterol"},
+    "b_triglyceride": {"control": "checkbox", "label": "b triglyceride"},
+    "b_urinalysis": {"control": "checkbox", "label": "b urinalysis"},
+    "v_acuteHepatitis": {"control": "checkbox", "label": "v acute Hepatitis"},
+    "v_chronicHepatitis": {"control": "checkbox", "label": "v chronic Hepatitis"},
+    "v_immune": {"control": "checkbox", "label": "v immune"},
+    "v_hepA": {"label": "v hep A"},
+    "v_hepB": {"label": "v hep B"},
+    "formDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "form Date"},
+    "h_bloodFilmExam": {"control": "checkbox", "label": "h blood Film Exam"},
+    "h_hemoglobin": {"control": "checkbox", "label": "h hemoglobin"},
+    "h_wcbCount": {"control": "checkbox", "label": "h wcb Count"},
+    "h_hematocrit": {"control": "checkbox", "label": "h hematocrit"},
+    "h_prothrombTime": {"control": "checkbox", "label": "h prothromb Time"},
+    "h_otherC": {"control": "checkbox", "label": "h other C"},
+    "h_other": {"label": "h other"},
+    "i_pregnancyTest": {"control": "checkbox", "label": "i pregnancy Test"},
+    "i_heterophile": {"control": "checkbox", "label": "i heterophile"},
+    "i_rubella": {"control": "checkbox", "label": "i rubella"},
+    "i_prenatal": {"control": "checkbox", "label": "i prenatal"},
+    "i_repeatPrenatal": {"control": "checkbox", "label": "i repeat Prenatal"},
+    "i_prenatalHepatitisB": {"control": "checkbox", "label": "i prenatal Hepatitis B"},
+    "i_vdrl": {"control": "checkbox", "label": "i vdrl"},
+    "i_otherC": {"control": "checkbox", "label": "i other C"},
+    "i_other": {"label": "i other"},
+    "m_cervicalVaginal": {"control": "checkbox", "label": "m cervical Vaginal"},
+    "m_sputum": {"control": "checkbox", "label": "m sputum"},
+    "m_throat": {"control": "checkbox", "label": "m throat"},
+    "m_urine": {"control": "checkbox", "label": "m urine"},
+    "m_stoolCulture": {"control": "checkbox", "label": "m stool Culture"},
+    "m_otherSwabs": {"control": "checkbox", "label": "m other Swabs"},
+    "m_other": {"label": "m other"},
+    "otherTest": {"label": "other Test"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Laboratory Requisition",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"eq": [{"result": "practitioner", "field": "warning"}, "chartProviderNumber"]},
+          "items": ["You have no practitioner number. The order is in the name of the patient’s practitioner."]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"eq": [{"result": "practitioner", "field": "warning"}, "noNumber"]},
+          "items": ["Neither you nor the patient’s practitioner has a practitioner number. The order has no number."]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "3", "nowrap": "nowrap"},
+                                      "items": ["LABORATORY REQUISITION"],
+                                      "style": {"font-size": "12pt", "font-weight": "bold", "padding-bottom": "0", "white-space": "nowrap"}
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "3", "nowrap": "nowrap"},
+                                      "items": [
+                                        "Requisitioning Physician/Practitioner:",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "reqProvName"},
+                                        " ",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {
+                                          "kind": "value",
+                                          "value": {
+                                            "if": [
+                                              {"startsWith": [{"fact": "site.setting.clinic_no"}, "1022"]},
+                                              "Physician:",
+                                              "Family Physician:"
+                                            ]
+                                          }
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "provName"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "value", "value": {"fact": "clinic.name"}},
+                                        " ",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "clinicAddress"},
+                                        " ",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "clinicCity"},
+                                        {
+                                          "kind": "value",
+                                          "value": {"concat": [" ,", {"fact": "clinic.province"}]},
+                                          "when": {"answered": {"fact": "clinic.province"}}
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "clinicPC"},
+                                        " ",
+                                        {"kind": "element", "tag": "br"}
+                                      ],
+                                      "classes": ["cell-2"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        "Physician/Practitioner Number",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "practitionerNo"},
+                                                        " "
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "table",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "tbody",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"nowrap": "nowrap", "valign": "top"},
+                                                                      "items": ["Check one:"],
+                                                                      "classes": ["cell-2"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {"kind": "field", "item": "ohip"},
+                                                                        {"kind": "element", "tag": "br"},
+                                                                        {"kind": "field", "item": "thirdParty"},
+                                                                        {"kind": "element", "tag": "br"},
+                                                                        {"kind": "field", "item": "wcb"},
+                                                                        {"kind": "element", "tag": "br"}
+                                                                      ],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"nowrap": "nowrap"},
+                                                                      "items": [
+                                                                        "OHIP/Insured",
+                                                                        {"kind": "element", "tag": "br"},
+                                                                        "Third Party/Uninsured",
+                                                                        {"kind": "element", "tag": "br"},
+                                                                        "WCB"
+                                                                      ],
+                                                                      "classes": ["cell-2"]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        "Additional Clinical Information",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "aci", "style": {"height": "59px"}}
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "style": {"border-bottom": "0", "border-right": "0"}
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["cell"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "100%"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "cellspacing": "0", "border": "1"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Laboratory Number",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"}
+                                      ],
+                                      "classes": ["rose"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2", "rowspan": "2", "valign": "top", "width": "65%"},
+                                      "items": ["Laboratory Name and Address"],
+                                      "classes": ["rose"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "Total Fee",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"}
+                                      ],
+                                      "classes": ["rose"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": ["Laboratory Accounting Number", {"kind": "element", "tag": "br"}, {"kind": "element", "tag": "br"}],
+                                      "classes": ["rose"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": ["Service Date (yyyy/mm/dd)"],
+                                      "classes": ["rose"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": ["Ref. Lab."],
+                                      "classes": ["rose"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "3"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "33%"},
+                                                      "items": [{"kind": "field", "item": "patientName"}, " "],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Health Number:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "healthNumber"}, " "],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Province:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "province"}, " "],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "patientAddress"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Version:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "version"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Other Registration Number:"],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "orn", "classes": ["entry"]}],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "patientCity"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Date of Birth:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birthDate"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Phone Number:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "phoneNumber"}],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "patientPC"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Payment Program:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "paymentProgram", "classes": ["entry"]}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Sex:"], "classes": ["cell"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "sex"}],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"border-bottom": "0"}
+                        }
+                      ],
+                      "classes": ["cell"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "33%"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"border": "1", "cellspacing": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["no-border-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Biochemistry"],
+                                                          "classes": ["text-bold"]
+                                                        }
+                                                      ],
+                                                      "classes": ["no-border-left"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["LAB CODE"],
+                                                      "classes": ["code"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["FEE CODE"],
+                                                      "classes": ["code"]
+                                                    }
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_glucose"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Glucose"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_creatine"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Creatinine"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_uricAcid"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Uric Acid"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_sodium"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Sodium"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_potassium"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Potassium"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_chloride"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Chloride"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_ast"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["AST (SGOT)"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_alkPhosphate"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Alk. Phosphate"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_bilirubin"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Bilirubin"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_cholesterol"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Cholesterol"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_triglyceride"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["Triglyceride"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "b_urinalysis"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Urinalysis (chemical)"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "table",
+                                                          "attributes": {"width": "100%"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "tbody",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "4"},
+                                                                      "items": [
+                                                                        "Viral Hepatitis (check ",
+                                                                        {"kind": "element", "tag": "u", "items": ["one"]},
+                                                                        " only)"
+                                                                      ],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "v_acuteHepatitis"}],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "items": ["Acute hepatitis"],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "v_chronicHepatitis"}],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "items": ["Chronic hepatitis"],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "v_immune"}],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "items": ["Immune status / prev. exposure"],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "2"},
+                                                                      "items": ["Specify:"],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["Hepatitis A"],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "v_hepA", "classes": ["entry-wide"]}],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "2"},
+                                                                      "items": [" "],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["Hepatitis B"],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "v_hepB", "classes": ["entry-wide"]}],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "table",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "tbody",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "2"},
+                                                                      "items": [
+                                                                        "\"I certify the tests ordered are not for registered in or out patients of a hospital\".",
+                                                                        {"kind": "element", "tag": "br"},
+                                                                        {"kind": "element", "tag": "br"}
+                                                                      ],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["Signature"],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {"kind": "element", "tag": "td", "items": ["Date"], "classes": ["cell"]}
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["_________________"],
+                                                                      "classes": ["cell"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "field", "item": "formDate", "classes": ["entry"]}],
+                                                                      "classes": ["cell"]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["no-border-top-no-border-left"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "33%"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"border": "1", "cellspacing": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["no-border-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Hematology"],
+                                                          "classes": ["text-bold"]
+                                                        }
+                                                      ],
+                                                      "classes": ["no-border-left"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["LAB CODE"],
+                                                      "classes": ["code"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["FEE CODE"],
+                                                      "classes": ["code"]
+                                                    }
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_bloodFilmExam"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Blood Film Exam"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_hemoglobin"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Hemoglobin"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_wcbCount"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["W.C.B. count"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_hematocrit"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Hematocrit"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_prothrombTime"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Prothromb. time"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "h_otherC"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "h_other"}]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["no-border-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Immunology"],
+                                                          "classes": ["text-bold"]
+                                                        }
+                                                      ],
+                                                      "classes": ["no-border-left"]
+                                                    }
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_pregnancyTest"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Pregnancy Test"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_heterophile"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Heterophile antibodies screen"],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_rubella"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Rubella"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_prenatal"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Prenatal: "],
+                                                          "style": {"line-height": "normal"}
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "small",
+                                                          "items": ["ABO, RhD, anitbody screen (titre and ident. if positive"],
+                                                          "style": {"font-size": "smaller", "line-height": "normal"}
+                                                        }
+                                                      ],
+                                                      "style": {"line-height": "0", "padding-bottom": "0"}
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_repeatPrenatal"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Repeat Prenatal antibodies"],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_prenatalHepatitisB"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Prenatal Hepatitis B"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_vdrl"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["VDRL"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "i_otherC"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "i_other"}]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["no-border-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Microbiology"],
+                                                          "classes": ["text-bold"]
+                                                        },
+                                                        " Sensitivities if warranted"
+                                                      ],
+                                                      "classes": ["no-border-left"]
+                                                    }
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "m_cervicalVaginal"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Cervical, vaginal"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "m_sputum"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Sputum"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "m_throat"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Throat"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "m_urine"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Urine"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "m_stoolCulture"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": ["Stool culture"],
+                                                      "classes": ["cell-2"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"valign": "top"},
+                                                      "items": [{"kind": "field", "item": "m_otherSwabs"}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"nowrap": "nowrap"},
+                                                      "items": [{"kind": "field", "item": "m_other", "classes": ["entry-wide"]}],
+                                                      "style": {"padding-bottom": "2px", "white-space": "nowrap"}
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["no-border-top-no-border-left"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "33%"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"border": "1", "cellspacing": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Other test, one per line"],
+                                                          "classes": ["text-bold"]
+                                                        },
+                                                        " (please use terminology of the Schedule of Benefits)"
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["LAB CODE"], "classes": ["code-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["FEE CODE"], "classes": ["code-2"]},
+                                                    {"kind": "element", "tag": "td", "items": ["NO OF SERV"], "classes": ["code-2"]}
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"rowspan": "9"},
+                                                      "items": [{"kind": "field", "item": "otherTest", "style": {"height": "159px"}}],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": ["Laboratory use only"],
+                                                          "classes": ["text-bold"]
+                                                        }
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    }
+                                                  ],
+                                                  "classes": ["rose-header"]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": ["Documentation Fee"], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["Gyn. Specimen (Pap Smear)"],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": [" "]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
+                                                    {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["no-border-top-no-border-left"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["cell"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "c_address",
+      "value": {
+        "concat": [
+          {"fact": "patient.address"},
+          ", ",
+          {"fact": "patient.city"},
+          ", ",
+          {"upper": {"fact": "patient.province"}},
+          " ",
+          {"fact": "patient.postal"}
+        ]
+      }
+    },
+    {"item": "c_birthDate", "value": {"fact": "patient.birthDate"}},
+    {"item": "c_homePhone", "value": {"fact": "patient.phone"}},
+    {"item": "c_pName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "c_referralDate", "value": {"fact": "today"}},
+    {"item": "c_sex", "value": {"fact": "patient.sex"}}
+  ]
+}

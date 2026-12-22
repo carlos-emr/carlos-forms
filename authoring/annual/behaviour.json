@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "age",
+      "value": {
+        "cases": [
+          [
+            {"ge": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "years"]}, 2]},
+            {"concat": [{"text": {"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "years"]}}, " years"]}
+          ],
+          [
+            {"ge": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}, 70]},
+            {"concat": [{"text": {"idiv": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}, 30]}}, " months"]}
+          ],
+          [
+            {"ge": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}, 14]},
+            {"concat": [{"text": {"idiv": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}, 7]}}, " weeks"]}
+          ],
+          [
+            {"ge": [{"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}, 0]},
+            {"concat": [{"text": {"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}}, " days"]}
+          ]
+        ]
+      }
+    },
+    {"item": "formDate", "value": {"fact": "today"}},
+    {"item": "pName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
+  ],
+  "commands": {
+    "openPlanner": {"readOnly": true, "steps": [{"do": "open", "link": "planner"}]},
+    "printPage": {"readOnly": true, "steps": [{"do": "print", "pages": "current"}]}
+  },
+  "links": {"planner": {"to": "planner.annual"}}
+}

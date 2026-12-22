@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "treatment-preference",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "treatmentGr": {"column": "treatmentGr", "cleared": "zero", "unset": "zero"},
+    "controlGr": {"column": "controlGr", "cleared": "zero", "unset": "zero"},
+    "eitherGr": {"column": "eitherGr", "cleared": "zero", "unset": "zero"}
+  },
+  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
+  "xmlArchive": true
+}

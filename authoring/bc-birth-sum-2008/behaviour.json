@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {"item": "c_city", "value": {"fact": "patient.city"}},
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+    {"item": "c_phn", "value": {"fact": "patient.hin"}},
+    {"item": "c_phone", "value": {"fact": "patient.phone"}},
+    {"item": "c_postal", "value": {"fact": "patient.postal"}},
+    {"item": "c_province", "value": {"upper": {"fact": "patient.province"}}},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+    {"item": "pg1_formDate", "value": {"fact": "today"}}
+  ],
+  "commands": {
+    "choosePractitioner": {
+      "arguments": {"target": "item"},
+      "steps": [
+        {"do": "invoke", "operation": "practitioners", "as": "found"},
+        {
+          "do": "choose",
+          "title": "Provider List",
+          "from": {"var": "found"},
+          "label": {"concat": [{"var": "row", "field": "firstName"}, " ", {"var": "row", "field": "lastName"}]},
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "target"},
+              "value": {"concat": [{"var": "chosen", "field": "firstName"}, " ", {"var": "chosen", "field": "lastName"}]}
+            }
+          ]
+        }
+      ]
+    },
+    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]}
+  },
+  "operations": {
+    "practitioners": {
+      "operation": "directory.provider@1",
+      "input": {"active": true},
+      "load": "demand",
+      "unavailable": "The list of practitioners is not available. Type the name."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "choices": [
+    {"members": ["Q1tried", "Q1FullTandem3To9", "Q1SideBySide10", "Q1FullTandem10", "Q1SemiTandem10"], "relation": "exclusive"},
+    {"members": ["Q3Unable", "Q3From11To13s", "Q3LessThan16s", "Q3LessThan11s", "Q3From13To16s"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "Q1tried",
+                    "Q1FullTandem3To9",
+                    "Q1SideBySide10",
+                    "Q1FullTandem10",
+                    "Q1SemiTandem10",
+                    "Q3Unable",
+                    "Q3From11To13s",
+                    "Q3LessThan16s",
+                    "Q3LessThan11s",
+                    "Q3From13To16s"
+                  ]
+                }
+              },
+              2
+            ]
+          },
+          {
+            "ge": [{"add": [{"count": {"items": ["distance"]}}, {"count": {"items": ["Q1Cmt", "Q2time1", "Q2time2", "Q2Cmt", "Q3Cmt"]}}]}, 3]
+          },
+          {"and": [{"answered": {"item": "distance"}}, {"answered": {"item": "Q2time1"}}, {"answered": {"item": "Q2time2"}}]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["distance", "Q1tried"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ],
+  "lifecycle": {"completeOn": ["save", "saveExit"]}
+}

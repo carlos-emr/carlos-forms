@@ -1,0 +1,2768 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#bbccff",
+      "box-sizing": "border-box",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px",
+      "padding-bottom": "6lh"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "940px"
+      }
+    },
+    {
+      "select": ".provider",
+      "set": {
+        "appearance": "none",
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "display": "inline",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "text-align": "inherit",
+        "text-decoration": "underline"
+      }
+    },
+    {"select": ".provider:disabled", "set": {"color": "#555555", "cursor": "not-allowed", "text-decoration": "none"}},
+    {"select": ".button", "set": {"width": "100px"}},
+    {
+      "select": ".date-tool",
+      "set": {
+        "border": "0",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "line-height": "0"
+      }
+    },
+    {"select": "input[type=text].entry-wide", "set": {"width": "100%"}},
+    {"select": "input[type=text].calculated", "set": {"background-color": "#ccccff"}},
+    {"select": ".text-sized", "set": {"font-size": "8pt"}},
+    {"select": ".text-sized-2", "set": {"font-size": "9pt"}},
+    {"select": ".table-sized", "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "10pt"}},
+    {"select": ".table-sized-2", "set": {"font-size": "8pt"}},
+    {"select": ".table-sized-3", "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "8pt"}},
+    {"select": ".cell", "set": {"white-space": "nowrap"}},
+    {"select": ".cell-right", "set": {"text-align": "right"}},
+    {"select": ".cell-center", "set": {"text-align": "center"}},
+    {"select": ".head-left", "set": {"text-align": "left"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "c_newBornID": {"size": 30},
+    "singleton": {"control": "checkbox"},
+    "twinA": {"control": "checkbox"},
+    "twinB": {"control": "checkbox"},
+    "tripletA": {"control": "checkbox"},
+    "tripletB": {"control": "checkbox"},
+    "tripletC": {"control": "checkbox"},
+    "gestAge": {"size": 5},
+    "gestWks": {"size": 5},
+    "pg1_gravida": {"size": 4},
+    "pg1_term": {"size": 3},
+    "pg1_preterm": {"size": 3},
+    "pg1_abortion": {"size": 3},
+    "pg1_living": {"size": 3},
+    "pg1_formDate": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
+    "pg1_motherID": {"size": 15},
+    "c_surname": {"size": 30},
+    "c_givenName": {"size": 30},
+    "c_address": {"size": 50},
+    "c_city": {"size": 50},
+    "c_province": {"size": 18},
+    "c_postal": {"size": 7},
+    "c_phone": {"size": 60},
+    "c_phn": {"size": 20},
+    "c_phyMid": {"size": 30},
+    "labSpontaneous1": {"control": "checkbox"},
+    "labAugmented1": {"control": "checkbox"},
+    "labArm1": {"control": "checkbox"},
+    "labOxytocin1": {"control": "checkbox"},
+    "labOtherChk1": {"control": "checkbox"},
+    "labOther1": {"size": 15},
+    "labIndication1": {"size": 50},
+    "labInduced2": {"control": "checkbox"},
+    "labArm2": {"control": "checkbox"},
+    "labFoley2": {"control": "checkbox"},
+    "labProstaglandin2": {"control": "checkbox"},
+    "labOxytocin2": {"control": "checkbox"},
+    "labOtherChk2": {"control": "checkbox"},
+    "labOther2": {"size": 15},
+    "labIndication2": {"size": 50},
+    "labMemRupSpont": {"control": "checkbox"},
+    "labMemRupObv": {"control": "checkbox"},
+    "labMemRupQuer": {"control": "checkbox"},
+    "labMemRupConf": {"control": "checkbox"},
+    "labAmnFluClear": {"control": "checkbox"},
+    "labAmnFluBloody": {"control": "checkbox"},
+    "labAmnFluMeco": {"control": "checkbox"},
+    "labAmnFluTimeMeco": {"size": 10},
+    "labInterAusc": {"control": "checkbox"},
+    "labExtEfm": {"control": "checkbox"},
+    "labFetalEcg": {"control": "checkbox"},
+    "labIupc": {"control": "checkbox"},
+    "labFetalBldNo": {"size": 5},
+    "labFetalBldPh": {"size": 10},
+    "labFetalBldBe": {"size": 10},
+    "labIntAntibioN": {"control": "checkbox"},
+    "labIntAntibioY": {"control": "checkbox"},
+    "labIntAntibio": {"size": 30},
+    "delSvd": {"control": "checkbox"},
+    "delFetalPosLab": {"size": 30},
+    "delFetalPosDel": {"size": 30},
+    "delAssiDel": {"control": "checkbox"},
+    "delVacuum": {"control": "checkbox"},
+    "delForceps": {"control": "checkbox"},
+    "delOutlet": {"control": "checkbox"},
+    "delLow": {"control": "checkbox"},
+    "delMid": {"control": "checkbox"},
+    "delEasy": {"control": "checkbox"},
+    "delModDiff": {"control": "checkbox"},
+    "delDiff": {"control": "checkbox"},
+    "delForcRot": {"control": "checkbox"},
+    "delVBACAttep": {"control": "checkbox"},
+    "delVBACDecl": {"control": "checkbox"},
+    "delNotCandi": {"control": "checkbox"},
+    "delCesSect": {"control": "checkbox"},
+    "delCesSectNo": {"size": 6},
+    "delPrim": {"control": "checkbox"},
+    "delElect": {"control": "checkbox"},
+    "delRepeat": {"control": "checkbox"},
+    "delEmergy": {"control": "checkbox"},
+    "delLowTranInc": {"control": "checkbox"},
+    "delOther": {"control": "checkbox"},
+    "delOtherSpec": {"size": 20},
+    "delBreech": {"control": "checkbox"},
+    "delFrank": {"control": "checkbox"},
+    "delComplete": {"control": "checkbox"},
+    "delIncomplete": {"control": "checkbox"},
+    "delFootling": {"control": "checkbox"},
+    "delSpont": {"control": "checkbox"},
+    "delAssit": {"control": "checkbox"},
+    "delForHead": {"control": "checkbox"},
+    "delExtracted": {"control": "checkbox"},
+    "delVersion": {"control": "checkbox"},
+    "delOtherPres": {"control": "checkbox"},
+    "delOtherPresSpec": {"size": 20},
+    "delAnaNone": {"control": "checkbox"},
+    "delAnaNarcotics": {"control": "checkbox"},
+    "delAnaEpidu": {"control": "checkbox"},
+    "delAnaN2O2": {"control": "checkbox"},
+    "delAnaLocal": {"control": "checkbox"},
+    "delAnaSpinal": {"control": "checkbox"},
+    "delAnaCSE": {"control": "checkbox"},
+    "delAnaPudendal": {"control": "checkbox"},
+    "delAnaGen": {"control": "checkbox"},
+    "delAnaOther": {"control": "checkbox"},
+    "delAnaOtherSpec": {"size": 20},
+    "delOxyIV": {"control": "checkbox"},
+    "delOxyIM": {"control": "checkbox"},
+    "delOxyIMDose": {"size": 20},
+    "delOxyOther": {"control": "checkbox"},
+    "delOxyOtherSpec": {"size": 15},
+    "delOxySign": {"size": 20},
+    "delPlaSpont": {"control": "checkbox"},
+    "delPlaAssis": {"control": "checkbox"},
+    "delPlaCompN": {"control": "checkbox"},
+    "delPlaCompY": {"control": "checkbox"},
+    "delPlaManOper": {"control": "checkbox"},
+    "delPla2": {"control": "checkbox"},
+    "delPla3": {"control": "checkbox"},
+    "delPlaCGSN": {"control": "checkbox"},
+    "delPlaCGSY": {"control": "checkbox"},
+    "delPlaAbnormal": {"size": 30},
+    "delPlaPSPN": {"control": "checkbox"},
+    "delPlaPSPY": {"control": "checkbox"},
+    "delPerIntact": {"control": "checkbox"},
+    "delPerLaceration": {"control": "checkbox"},
+    "delPer1": {"control": "checkbox"},
+    "delPer2": {"control": "checkbox"},
+    "delPer3": {"control": "checkbox"},
+    "delPer4": {"control": "checkbox"},
+    "delPerCerTear": {"control": "checkbox"},
+    "delPerOthTrau": {"control": "checkbox"},
+    "delPerOthTrauSpec": {"size": 12},
+    "delPerEpisio": {"control": "checkbox"},
+    "delPerMidline": {"control": "checkbox"},
+    "delPerMedio": {"control": "checkbox"},
+    "delPerSutu": {"size": 12},
+    "delEstBld1": {"control": "checkbox"},
+    "delEstBld2": {"control": "checkbox"},
+    "delEstBld3": {"control": "checkbox"},
+    "delEstBldN": {"control": "checkbox"},
+    "delEstBldY": {"control": "checkbox"},
+    "delEstBldUnit": {"size": 6},
+    "delEstBldOther": {"control": "checkbox"},
+    "delEstBldOtherSpec": {"size": 15},
+    "delEstSpoN1": {"control": "checkbox"},
+    "delEstSpoY1": {"control": "checkbox"},
+    "delEstSpoInit1": {"size": 10},
+    "delEstSpoN2": {"control": "checkbox"},
+    "delEstSpoY2": {"control": "checkbox"},
+    "delEstSpoInit2": {"size": 10},
+    "delIndPrinc": {"size": 60},
+    "delIndOther": {"size": 60},
+    "birTimeHour1": {"size": 5},
+    "birTimeDate1": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birTimeHour2": {"size": 5},
+    "birTimeDate2": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birTimeHour3": {"size": 5},
+    "birTimeDate3": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birTimeHour4": {"size": 5},
+    "birTimeDate4": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birTimeHour5": {"size": 5},
+    "birTimeDate5": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birDurHour1": {"size": 2},
+    "birDurMin1": {"size": 2},
+    "birDurHour2": {"size": 2},
+    "birDurMin2": {"size": 2},
+    "birDurHour3": {"size": 2},
+    "birDurMin3": {"size": 2},
+    "birDurRupHour": {"size": 5},
+    "birMale": {"control": "checkbox"},
+    "birFemale": {"control": "checkbox"},
+    "birAmbiguous": {"control": "checkbox"},
+    "birWeight": {"size": 5},
+    "birFHR": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "birApgar1": {"size": 6},
+    "birApgar5": {"size": 6},
+    "birApgar10": {"size": 10},
+    "birDelBy": {"size": 60},
+    "birDelMD": {"control": "checkbox"},
+    "birDelRM": {"control": "checkbox"},
+    "birDelRN": {"control": "checkbox"},
+    "birDelOther": {"control": "checkbox"},
+    "birDelOtherSpec": {"size": 6},
+    "birMDPres": {"rows": 3, "cols": 30},
+    "birNurPres": {"rows": 3, "cols": 30},
+    "birOtherPres": {"rows": 3, "cols": 30},
+    "comLabNormal": {"control": "checkbox"},
+    "comLabNormalSpec": {"size": 10},
+    "comLabPlaHosp": {"control": "checkbox"},
+    "comLabPlaHome": {"control": "checkbox"},
+    "comLabPlaTran": {"control": "checkbox"},
+    "comLabBirth": {"rows": 2, "cols": 100},
+    "consultTo": {"size": 30},
+    "admisDateTime": {"size": 12},
+    "conObste": {"control": "checkbox"},
+    "conPedia": {"control": "checkbox"},
+    "dischargeDateTime": {"size": 12},
+    "ppLos": {"size": 3},
+    "conRmSignat": {"size": 30},
+    "conMdSignat": {"size": 30},
+    "conFamPhy": {"control": "checkbox"},
+    "conOther": {"control": "checkbox"},
+    "conOtherTxt": {"size": 20},
+    "conLos": {"size": 3}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Birth Summary (Mother:)",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "50%", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": ["VIEW PAGE: British Columbia Labour and Birth Summary Record"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"font-size": "12pt"}
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [{"kind": "element", "tag": "th", "items": ["1. IDENTIFICATION"], "classes": ["head-left"]}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "40%", "rowspan": "2", "valign": "top"},
+                                                      "items": [
+                                                        "NEWBORN ID NUMBER",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "c_newBornID", "classes": ["entry-wide"]}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "20%", "valign": "top"},
+                                                      "items": [{"kind": "field", "item": "singleton"}, " Singleton"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"valign": "top"},
+                                                      "items": [
+                                                        {"kind": "field", "item": "twinA"},
+                                                        " Twin A",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "twinB"},
+                                                        " Twin B"
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "tripletA"},
+                                                        " Triplet A",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "tripletB"},
+                                                        " Triplet B",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "tripletC"},
+                                                        " Triplet C"
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        "Gest. Age:",
+                                                        {"kind": "field", "item": "gestAge"},
+                                                        " wks. ",
+                                                        {"kind": "field", "item": "gestWks"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": ["(status prior to this delivery as on Antenatal Record, Part 1)"]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "element", "tag": "b", "items": ["G"]},
+                                        {"kind": "element", "tag": "span", "items": ["ravida"], "classes": ["text-sized"]},
+                                        " ",
+                                        {"kind": "field", "item": "pg1_gravida"},
+                                        " ",
+                                        {"kind": "element", "tag": "b", "items": ["T"]},
+                                        {"kind": "element", "tag": "span", "items": ["erm"], "classes": ["text-sized"]},
+                                        " ",
+                                        {"kind": "field", "item": "pg1_term"},
+                                        " ",
+                                        {"kind": "element", "tag": "b", "items": ["P"]},
+                                        {"kind": "element", "tag": "span", "items": ["reterm"], "classes": ["text-sized"]},
+                                        " ",
+                                        {"kind": "field", "item": "pg1_preterm"},
+                                        " ",
+                                        {"kind": "element", "tag": "b", "items": ["A"]},
+                                        {"kind": "element", "tag": "span", "items": ["bortion"], "classes": ["text-sized"]},
+                                        " ",
+                                        {"kind": "field", "item": "pg1_abortion"},
+                                        " ",
+                                        {"kind": "element", "tag": "b", "items": ["L"]},
+                                        {"kind": "element", "tag": "span", "items": ["iving"], "classes": ["text-sized"]},
+                                        " ",
+                                        {"kind": "field", "item": "pg1_living"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "55%"},
+                                      "items": [
+                                        "DATE ",
+                                        {
+                                          "kind": "icon",
+                                          "icon": "calendar",
+                                          "calendar": "pg1_formDate",
+                                          "label": "Set DATE",
+                                          "style": {
+                                            "border": "0",
+                                            "cursor": "pointer",
+                                            "padding": "0",
+                                            "background-color": "transparent",
+                                            "font-family": "inherit",
+                                            "line-height": "0"
+                                          }
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "pg1_formDate", "classes": ["entry-wide"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "MOTHER'S I.D. NUMBER",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "pg1_motherID", "classes": ["entry-wide"]}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "SURNAME",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_surname", "classes": ["entry-wide"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "GIVEN NAME",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_givenName", "classes": ["entry-wide"]}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "ADDRESS",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_address", "classes": ["entry-wide"]},
+                                        " ",
+                                        {"kind": "field", "item": "c_city", "classes": ["entry-wide"]},
+                                        " ",
+                                        {"kind": "field", "item": "c_province"},
+                                        " ",
+                                        {"kind": "field", "item": "c_postal"}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        "PHONE NUMBER",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_phone", "classes": ["entry-wide"]}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        "PERSONAL HEALTH NUMBER",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_phn", "classes": ["entry-wide"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {
+                                              "kind": "button",
+                                              "command": {"name": "choosePractitioner", "with": {"target": "c_phyMid"}},
+                                              "label": "PHYSICIAN / MIDWIFE NAME",
+                                              "classes": ["provider"]
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "c_phyMid", "classes": ["entry-wide"]}
+                                      ],
+                                      "style": {"font-size": "9pt"}
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized"]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "th", "items": ["2. LABOUR"], "classes": ["head-left"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "45%", "nowrap": "nowrap"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {"kind": "field", "item": "labSpontaneous1"},
+                                            " SPONTANEOUS   ",
+                                            {"kind": "field", "item": "labAugmented1"},
+                                            " AUGMENTED:   ",
+                                            {"kind": "field", "item": "labArm1"},
+                                            " ARM   ",
+                                            {"kind": "field", "item": "labOxytocin1"},
+                                            " OXYTOCIN   "
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [" ", {"kind": "field", "item": "labOtherChk1"}, " OTHER: "],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "10%"},
+                                      "items": [{"kind": "field", "item": "labOther1", "classes": ["entry-wide"]}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [{"kind": "element", "tag": "span", "items": ["  INDICATION"], "classes": ["text-sized-2"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "30%"},
+                                      "items": [{"kind": "field", "item": "labIndication1", "classes": ["entry-wide"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {"kind": "field", "item": "labInduced2"},
+                                            " INDUCED   ",
+                                            {"kind": "field", "item": "labArm2"},
+                                            " ARM:   ",
+                                            {"kind": "field", "item": "labFoley2"},
+                                            " FOLEY   ",
+                                            {"kind": "field", "item": "labProstaglandin2"},
+                                            " PROSTAGLANDIN   ",
+                                            {"kind": "field", "item": "labOxytocin2"},
+                                            " OXYTOCIN   "
+                                          ],
+                                          "classes": ["text-sized"]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [
+                                        {"kind": "field", "item": "labOtherChk2"},
+                                        " ",
+                                        {"kind": "element", "tag": "span", "items": [" OTHER: "], "classes": ["text-sized-2"]}
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "labOther2", "classes": ["entry-wide"]}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "span", "items": ["  INDICATION "], "classes": ["text-sized-2"]}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "labIndication2", "classes": ["entry-wide"]}]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {"kind": "element", "tag": "b", "items": ["MEMBRANE RUPTURE:"]},
+                                            " ",
+                                            {"kind": "field", "item": "labMemRupSpont"},
+                                            " SPONTANEOUS   ",
+                                            {"kind": "field", "item": "labMemRupObv"},
+                                            " OBVIOUS   ",
+                                            {"kind": "field", "item": "labMemRupQuer"},
+                                            " QUERIED   ",
+                                            {"kind": "field", "item": "labMemRupConf"},
+                                            " CONFIRMED   "
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {"kind": "element", "tag": "b", "items": ["AMNIOTIC FLUID:"]},
+                                            " ",
+                                            {"kind": "field", "item": "labAmnFluClear"},
+                                            " CLEAR   ",
+                                            {"kind": "field", "item": "labAmnFluBloody"},
+                                            " BLOODY   ",
+                                            {"kind": "field", "item": "labAmnFluMeco"},
+                                            " MECONIUM   TIME MECONIUM NOTED",
+                                            {"kind": "field", "item": "labAmnFluTimeMeco"},
+                                            " HRS. "
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            " ",
+                                            {"kind": "element", "tag": "b", "items": ["FETAL SURVEILLANCE:"]},
+                                            " ",
+                                            {"kind": "field", "item": "labInterAusc"},
+                                            " INTERMITTENT AUSCULTATION   ",
+                                            {"kind": "field", "item": "labExtEfm"},
+                                            " EXTERNAL EFM   ",
+                                            {"kind": "field", "item": "labFetalEcg"},
+                                            " FETAL ECG   ",
+                                            {"kind": "field", "item": "labIupc"},
+                                            " IUPC",
+                                            {"kind": "element", "tag": "br"},
+                                            {"kind": "element", "tag": "b", "items": ["FETAL BLOOD SAMPLING:"]},
+                                            " NO. OF TIMES",
+                                            {"kind": "field", "item": "labFetalBldNo"},
+                                            " LOWEST: pH",
+                                            {"kind": "field", "item": "labFetalBldPh"},
+                                            " B.E. ",
+                                            {"kind": "field", "item": "labFetalBldBe"},
+                                            " "
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "30%"},
+                                      "items": [
+                                        {"kind": "element", "tag": "b", "items": ["INTRAPARTUM ANTIBIOTICS:"]},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "labIntAntibioN"},
+                                        " No   ",
+                                        {"kind": "field", "item": "labIntAntibioY"},
+                                        " Yes ",
+                                        {"kind": "element", "tag": "i", "items": ["(specify)"]},
+                                        ": ",
+                                        {"kind": "field", "item": "labIntAntibio"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized"]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "45%", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "element", "tag": "div", "items": ["3. DELIVERY"], "style": {"font-size": "10pt"}}]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4", "nowrap": "nowrap"},
+                                      "items": [
+                                        {"kind": "field", "item": "delSvd"},
+                                        " SVD  FETAL POSITION IN LABOUR: FETAL POSITION IN LABOUR: ",
+                                        {"kind": "field", "item": "delFetalPosLab"},
+                                        {"kind": "element", "tag": "br"},
+                                        "        FETAL POSITION AT DELIVERY:    ",
+                                        {"kind": "field", "item": "delFetalPosDel"}
+                                      ],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [{"kind": "field", "item": "delAssiDel"}, " ASSISTED DELIVERY:"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delVacuum"},
+                                        " VACUUM",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delForceps"},
+                                        " FORCEPS"
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delOutlet"},
+                                        " OUTLET",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delLow"},
+                                        " LOW",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delMid"},
+                                        " MID"
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delEasy"},
+                                        " EASY",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delModDiff"},
+                                        " MOD. DIFFICULT",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delDiff"},
+                                        " DIFFICULT"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"colspan": "2"}},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [{"kind": "field", "item": "delForcRot"}, " FORCEPS ROTATION"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "delVBACAttep"}, " VBAC ATTEMPTED"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [{"kind": "field", "item": "delVBACDecl"}, " VBAC DECLINED"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "delNotCandi"}, " NOT A CANDIDATE"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {"kind": "field", "item": "delCesSect"},
+                                        " CESARIAN SECTION # ",
+                                        {"kind": "field", "item": "delCesSectNo"}
+                                      ]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPrim"}, " PRIMARY"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delElect"}, " ELECTIVE"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"colspan": "2"}},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delRepeat"}, " REPEAT"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEmergy"}, " EMERGENCY"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"colspan": "2"}},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [{"kind": "field", "item": "delLowTranInc"}, " LOW TRANSVERSE INCISION"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "attributes": {"colspan": "2"}},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {"kind": "field", "item": "delOther"},
+                                        " OTHER: (",
+                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                        ") ",
+                                        {"kind": "field", "item": "delOtherSpec"}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [{"kind": "field", "item": "delBreech"}, " BREECH"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2", "valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delFrank"},
+                                        " FRANK",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delComplete"},
+                                        " COMPLETE",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delIncomplete"},
+                                        " INCOMPLETE",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delFootling"},
+                                        " FOOTLING",
+                                        {"kind": "element", "tag": "br"}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delSpont"},
+                                        " SPONTANEOUS",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delAssit"},
+                                        " ASSISTED",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delForHead"},
+                                        " FORCEPS TO HEAD",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delExtracted"},
+                                        " EXTRACTED",
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "delVersion"},
+                                        " VERSION"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4", "valign": "top"},
+                                      "items": [
+                                        {"kind": "field", "item": "delOtherPres"},
+                                        " OTHER PRESENTATION (",
+                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                        ") ",
+                                        {"kind": "field", "item": "delOtherPresSpec"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-sized-2"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2", "width": "55%", "valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["ANALGESIA/ANESTHESIA"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "33%"},
+                                                      "items": [{"kind": "field", "item": "delAnaNone"}, " NONE"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "33%"},
+                                                      "items": [{"kind": "field", "item": "delAnaNarcotics"}, " NARCOTICS"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "33%"},
+                                                      "items": [{"kind": "field", "item": "delAnaEpidu"}, " EPIDURAL"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaN2O2"}, " N2O2/O2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaLocal"}, " LOCAL"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaSpinal"}, " SPINAL"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaCSE"}, " CSE"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaPudendal"}, " PUDENDAL"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delAnaGen"}, " GENERAL"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaOther"},
+                                                        " OTHER: (",
+                                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                                        ") ",
+                                                        {"kind": "field", "item": "delAnaOtherSpec"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["OXYTOCIN POSTPARTUM"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "delOxyIV"},
+                                                        " IV ",
+                                                        {"kind": "field", "item": "delOxyIM"},
+                                                        " IM DOSE(S) ",
+                                                        {"kind": "field", "item": "delOxyIMDose"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "delOxyOther"},
+                                                        " OTHER: (",
+                                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                                        ") ",
+                                                        {"kind": "field", "item": "delOxyOtherSpec"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["SIGNATURE ", {"kind": "field", "item": "delOxySign"}]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "3"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["PLACENTA AND CORD"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaSpont"},
+                                                        " SPONTANEOUS   ",
+                                                        {"kind": "field", "item": "delPlaAssis"},
+                                                        " ASSISTED"
+                                                      ]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["COMPLETE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaCompN"}, " No"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaCompY"}, " Yes"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": [{"kind": "field", "item": "delPlaManOper"}, " MANUAL/OPERATIVE REMOVAL"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["CORD VESSELS"], "classes": ["cell-right"]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPla2"}, " 2"]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPla3"}, " 3"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": ["ABNORMALITIES:"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["CORD GASES SENT"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaCGSN"}, " No"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaCGSY"}, " Yes"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": [{"kind": "field", "item": "delPlaAbnormal", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["PLACENTA SENT TO PATHOLOGY"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaPSPN"}, " No"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPlaPSPY"}, " Yes"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "40%", "rowspan": "2", "valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["PERINEUM/VAGINA/CERVIX"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPerIntact"},
+                                                        " INTACT",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "delPerLaceration"},
+                                                        " LACERATION",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "    ",
+                                                        {"kind": "field", "item": "delPer1"},
+                                                        " 1st ",
+                                                        {"kind": "field", "item": "delPer2"},
+                                                        " 2nd ",
+                                                        {"kind": "field", "item": "delPer3"},
+                                                        " 3rd ",
+                                                        {"kind": "field", "item": "delPer4"},
+                                                        " 4th",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "delPerCerTear"},
+                                                        " CERVICAL TEAR",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "delPerOthTrau"},
+                                                        " OTHER TRAUMA ",
+                                                        {"kind": "field", "item": "delPerOthTrauSpec"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPerEpisio"}, " EPISIOTOMY"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPerMidline"}, " MIDLINE"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td"},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "delPerMedio"}, " MEDIOLATERAL"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2"},
+                                                      "items": ["Sutured by: ", {"kind": "field", "item": "delPerSutu"}, " MD/RM"]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2", "valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "element", "tag": "b", "items": ["ESTIMATED BLOOD LOSS"]}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "delEstBld1"},
+                                                        " <500 cc    ",
+                                                        {"kind": "field", "item": "delEstBld2"},
+                                                        " <500-1000 cc    ",
+                                                        {"kind": "field", "item": "delEstBld3"},
+                                                        " >1000 cc",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "BLOOD TRANSFUSION",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "delEstBldN"},
+                                                        " No ",
+                                                        {"kind": "field", "item": "delEstBldY"},
+                                                        " Yes    No. of units ",
+                                                        {"kind": "field", "item": "delEstBldUnit"},
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "delEstBldOther"},
+                                                        " OTHER: (specify): ",
+                                                        {"kind": "field", "item": "delEstBldOtherSpec"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td"},
+                                                    {"kind": "element", "tag": "td", "items": ["NO"]},
+                                                    {"kind": "element", "tag": "td", "items": ["YES"]},
+                                                    {"kind": "element", "tag": "td", "items": ["INITIALS:"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["SPONGE COUNT CORRECT"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoN1"}]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoY1"}]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoInit1"}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["NEEDLE COUNT CORRECT"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoN2"}]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoY2"}]},
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEstSpoInit2"}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [{"kind": "element", "tag": "b", "items": ["INDICATION FOR OPERATIVE DELIVERY:"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "50%"},
+                                      "items": ["PRINCIPAL ", {"kind": "field", "item": "delIndPrinc", "classes": ["entry-wide"]}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": ["OTHER: ", {"kind": "field", "item": "delIndOther", "classes": ["entry-wide"]}]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized"]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "2"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "50%", "valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "element", "tag": "div", "items": ["4. BIRTH AND NEWBORN"]}]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "60%", "valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "2"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": ["TIME SUMMARY"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "attributes": {"width": "20%", "valign": "top"}},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "attributes": {"width": "30%", "valign": "top"},
+                                                      "items": ["HOURS:MINS"]
+                                                    },
+                                                    {"kind": "element", "tag": "th", "items": ["DAY/MONTH/YEAR"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["MEMBRANES RUPTURED"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birTimeHour1", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "birTimeDate1"},
+                                                        " ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birTimeDate1",
+                                                          "label": "Set MEMBRANES RUPTURED DAY/MONTH/YEAR",
+                                                          "classes": ["date-tool"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["1st STAGE STARTED"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birTimeHour2", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "birTimeDate2"},
+                                                        " ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birTimeDate2",
+                                                          "label": "Set 1st STAGE STARTED DAY/MONTH/YEAR",
+                                                          "classes": ["date-tool"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["2nd STAGE STARTED"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birTimeHour3", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "birTimeDate3"},
+                                                        " ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birTimeDate3",
+                                                          "label": "Set 2nd STAGE STARTED DAY/MONTH/YEAR",
+                                                          "classes": ["date-tool"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["NEWBORN DELIVERED"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birTimeHour4", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "birTimeDate4"},
+                                                        " ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birTimeDate4",
+                                                          "label": "Set NEWBORN DELIVERED DAY/MONTH/YEAR",
+                                                          "classes": ["date-tool"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["PLACENTA DELIVERED"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "field", "item": "birTimeHour5", "classes": ["entry-wide"]}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "birTimeDate5"},
+                                                        " ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birTimeDate5",
+                                                          "label": "Set PLACENTA DELIVERED DAY/MONTH/YEAR",
+                                                          "classes": ["date-tool"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "70%", "border": "0", "cellspacing": "0", "cellpadding": "2"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [{"kind": "element", "tag": "th", "attributes": {"colspan": "3"}, "items": ["DURATION"]}]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "attributes": {"width": "33%"}},
+                                                    {"kind": "element", "tag": "th", "items": ["HRS."]},
+                                                    {"kind": "element", "tag": "th", "items": ["MINS"]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": ["1st STAGE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "field",
+                                                          "item": "birDurHour1",
+                                                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                                                          "classes": ["calculated"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birDurMin1"}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": ["2nd STAGE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "field",
+                                                          "item": "birDurHour2",
+                                                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                                                          "classes": ["calculated"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birDurMin2"}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {"kind": "element", "tag": "td", "items": ["3rd STAGE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "field",
+                                                          "item": "birDurHour3",
+                                                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                                                          "classes": ["calculated"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birDurMin3"}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "2", "rowspan": "2"},
+                                                      "items": ["DURATION OF RUPTURED MEMBRANES"],
+                                                      "classes": ["cell-right"]
+                                                    },
+                                                    {"kind": "element", "tag": "td", "items": ["HRS."]}
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "field",
+                                                          "item": "birDurRupHour",
+                                                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                                                          "style": {"width": "100%", "background-color": "#ccccff"}
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "style": {"font-size": "8pt", "margin-left": "auto", "margin-right": "auto", "text-align": "start"}
+                                        }
+                                      ],
+                                      "classes": ["cell-center"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "table",
+                                          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "tbody",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "20%", "rowspan": "2", "nowrap": "nowrap"},
+                                                      "items": [
+                                                        {"kind": "field", "item": "birMale"},
+                                                        " MALE",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birFemale"},
+                                                        " FEMALE",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birAmbiguous"},
+                                                        " AMBIGUOUS"
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "33%", "colspan": "3"},
+                                                      "items": [
+                                                        "APGAR ",
+                                                        {"kind": "element", "tag": "i", "items": ["(see criteria on Newborn Record)"]}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "10%", "rowspan": "2", "nowrap": "nowrap"},
+                                                      "items": [
+                                                        "WEIGHT (g)",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birWeight", "classes": ["entry-wide"]}
+                                                      ],
+                                                      "classes": ["cell"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"rowspan": "2"},
+                                                      "items": [
+                                                        {"kind": "element", "tag": "b", "items": ["STILLBIRTH"]},
+                                                        " (dd/mm/yyyy)",
+                                                        {"kind": "element", "tag": "br"},
+                                                        "Last FHR ",
+                                                        {
+                                                          "kind": "icon",
+                                                          "icon": "calendar",
+                                                          "calendar": "birFHR",
+                                                          "label": "Set Last FHR",
+                                                          "classes": ["date-tool"]
+                                                        },
+                                                        " ",
+                                                        {"kind": "field", "item": "birFHR"}
+                                                      ],
+                                                      "classes": ["cell-center"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "10%"},
+                                                      "items": [
+                                                        "at 1 min.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birApgar1"}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "10%"},
+                                                      "items": [
+                                                        "at 5 min.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birApgar5"}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "20%"},
+                                                      "items": [
+                                                        "at 10 min.",
+                                                        {"kind": "element", "tag": "br"},
+                                                        {"kind": "field", "item": "birApgar10"}
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "classes": ["table-sized-2"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "2"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "10%"},
+                                      "items": ["DELIVERED BY:", {"kind": "element", "tag": "br"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "birDelBy", "classes": ["entry-wide"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td"},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "birDelMD"},
+                                        " MD   ",
+                                        {"kind": "field", "item": "birDelRM"},
+                                        " RM   ",
+                                        {"kind": "field", "item": "birDelRN"},
+                                        " RN   ",
+                                        {"kind": "field", "item": "birDelOther"},
+                                        " OTHER: ",
+                                        {"kind": "element", "tag": "i", "items": ["(specify):"]},
+                                        " ",
+                                        {"kind": "field", "item": "birDelOtherSpec"}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["MD/RMS", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birMDPres"}]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["NURSES", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birNurPres"}]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["OTHERS", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birOtherPres"}]}
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-sized-2"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized"]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "60%"},
+                      "items": [
+                        {"kind": "element", "tag": "b", "items": ["COMMENTS ON LABOUR AND BIRTH:"]},
+                        " ",
+                        {"kind": "field", "item": "comLabNormal"},
+                        " NORMAL   IF NOT (SPECIFY): ",
+                        {"kind": "field", "item": "comLabNormalSpec"}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "PLACE OF BIRTH: ",
+                        {"kind": "field", "item": "comLabPlaHosp"},
+                        " HOSPITAL   ",
+                        {"kind": "field", "item": "comLabPlaHome"},
+                        " HOME    ",
+                        {"kind": "field", "item": "comLabPlaTran"},
+                        " TRANSFER IN LABOUR"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": [{"kind": "field", "item": "comLabBirth"}]}]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized-3"]
+        },
+        {"kind": "element", "tag": "hr"},
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "nowrap": "nowrap"},
+                      "items": [
+                        {"kind": "element", "tag": "b", "items": ["CONSULT TO:"]},
+                        " ",
+                        {"kind": "field", "item": "consultTo"},
+                        "  | ADMISSION ",
+                        {"kind": "field", "item": "admisDateTime"},
+                        " ",
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "admisDateTime",
+                          "label": "Set Admission date and time",
+                          "classes": ["date-tool"]
+                        }
+                      ],
+                      "classes": ["cell"]
+                    },
+                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["SIGNATURE"]},
+                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["SIGNATURE"]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "15%"},
+                      "items": [{"kind": "field", "item": "conObste"}, " OBSTETRICIAN"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "conPedia"},
+                        " PEDIATRICIAN    | DISCHARGE ",
+                        {"kind": "field", "item": "dischargeDateTime"},
+                        " ",
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dischargeDateTime",
+                          "label": "Set Discharge date and time",
+                          "classes": ["date-tool"]
+                        },
+                        " | PP LOS ",
+                        {
+                          "kind": "field",
+                          "item": "ppLos",
+                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                          "classes": ["calculated"]
+                        },
+                        " HRS."
+                      ]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "conRmSignat", "classes": ["entry-wide"]}]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "conMdSignat", "classes": ["entry-wide"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "conFamPhy"}, " FAMILY PHYSICIAN"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"nowrap": "nowrap"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [{"kind": "field", "item": "conOther"}, " OTHER: ", {"kind": "field", "item": "conOtherTxt"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"nowrap": "nowrap"},
+                                      "items": [
+                                        "L.O.S. ",
+                                        {
+                                          "kind": "field",
+                                          "item": "conLos",
+                                          "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
+                                          "classes": ["calculated"]
+                                        },
+                                        " hr"
+                                      ],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "classes": ["cell"]
+                    },
+                    {"kind": "element", "tag": "td", "items": ["RM/RN"], "classes": ["cell-right"]},
+                    {"kind": "element", "tag": "td", "items": ["MD/RM"], "classes": ["cell-right"]}
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized-3"]
+        },
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "HLTH 1588 Rev. 02/03 Prepared by the B.C Reproductive Care Program",
+                        {"kind": "element", "tag": "br"},
+                        "* Date format: ",
+                        {"kind": "element", "tag": "span", "items": ["(dd/mm/yyyy)"]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "classes": ["table-sized-3"]
+        }
+      ]
+    }
+  ]
+}

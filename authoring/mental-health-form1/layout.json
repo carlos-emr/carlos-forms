@@ -1,0 +1,1082 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "black", "display": "flow-root", "font-family": "Verdana, Helvetica, sans-serif", "font-size": "16px", "margin-bottom": "1em"}
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0", "font-size": "10pt"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {"select": "textarea", "set": {"box-sizing": "border-box", "vertical-align": "top"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "padding-bottom": "3px",
+        "padding-top": "3px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": ".div-left", "set": {"text-align": "left"}},
+    {"select": ".line", "set": {"margin-bottom": "0", "margin-top": "0"}},
+    {"select": ".line-2", "set": {"margin-top": "0"}},
+    {"select": ".line-3", "set": {"margin-bottom": "0"}},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "physicianName": {"size": 60},
+    "physicianAddress": {"size": 60},
+    "telephoneNumber": {"size": 60},
+    "faxNumber": {"size": 60},
+    "onDate": {"size": 60},
+    "clientName": {"control": "readout"},
+    "clientAddress": {"control": "readout"},
+    "threatened": {"control": "checkbox"},
+    "attempted": {"control": "checkbox"},
+    "behaved": {"control": "checkbox"},
+    "caused": {"control": "checkbox"},
+    "shown": {"control": "checkbox"},
+    "observation": {"rows": 5, "cols": 118},
+    "facts": {"rows": 5, "cols": 118},
+    "harmHimself": {"control": "checkbox"},
+    "harmOthers": {"control": "checkbox"},
+    "impairment": {"control": "checkbox"},
+    "observation2": {"rows": 5, "cols": 118},
+    "facts2": {"rows": 5, "cols": 118},
+    "harmHimselfB": {"control": "checkbox"},
+    "harmOthersB": {"control": "checkbox"},
+    "deteriorationB": {"control": "checkbox"},
+    "impairmentB": {"control": "checkbox"},
+    "harmHimselfB2": {"control": "checkbox"},
+    "harmOthersB2": {"control": "checkbox"},
+    "deteriorationB2": {"control": "checkbox"},
+    "impairmentB2": {"control": "checkbox"},
+    "observationB": {"rows": 5, "cols": 118},
+    "factsB": {"rows": 5, "cols": 118},
+    "todayDate": {"size": 20},
+    "todayTime": {"size": 20},
+    "signature": {"size": 60},
+    "datetimeOfDetention": {"size": 20},
+    "signature1": {"size": 60},
+    "datetimeOfDelivered": {"size": 20},
+    "signature2": {"size": 60}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Mental Health Act Form 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "height": "63", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "131", "height": "59", "scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": ["Ministry", {"kind": "element", "tag": "br"}, "Of", {"kind": "element", "tag": "br"}, "Health"],
+                          "classes": ["line"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "243", "scope": "col"},
+                      "items": ["Form1", {"kind": "element", "tag": "br"}, "Mental Health Act"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "322", "scope": "col"},
+                      "items": ["Application by Physician for", {"kind": "element", "tag": "br"}, "Psychiatric Assessment"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {"kind": "element", "tag": "hr"},
+        " ",
+        {"kind": "element", "tag": "p", "items": [" "]},
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "attributes": {"width": "315", "scope": "col"}, "items": ["Name of physician"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "403", "scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "physicianName",
+                          "items": [" ", {"kind": "field", "item": "physicianName"}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "26"},
+                      "items": [{"kind": "element", "tag": "div", "items": ["Physician address"], "classes": ["div-left"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "physicianAddress",
+                          "items": [" ", {"kind": "field", "item": "physicianAddress"}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "div", "items": ["Telephone number"], "classes": ["div-left"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "telephoneNumber",
+                          "items": [" ", {"kind": "field", "item": "telephoneNumber"}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "div", "items": ["Fax number"], "classes": ["div-left"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "faxNumber", "items": [" ", {"kind": "field", "item": "faxNumber"}, " "]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["On (date)"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "onDate", "items": [" ", {"kind": "field", "item": "onDate"}, " "]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["I personally examined (print full name of person)"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "span", "items": [" ", {"kind": "field", "item": "clientName"}]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["whose address is (home address)"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "span", "items": [" ", {"kind": "field", "item": "clientAddress"}]}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {"kind": "element", "tag": "p"},
+        " ",
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "p",
+              "items": [
+                "You may only sign this ",
+                {"kind": "element", "tag": "strong", "items": ["Form 1"]},
+                " if you have personally examined the person within the past seven days. In deciding if a Form 1 is appropriate, you must complete ",
+                {"kind": "element", "tag": "strong", "items": ["either "]},
+                "Box A (serious harm test) ",
+                {"kind": "element", "tag": "strong", "items": ["or "]},
+                "Box B (persons who are incapable of consenting to treatment and meet the specified criteria test) below."
+              ]
+            },
+            {"kind": "element", "tag": "p", "items": [" "]}
+          ]
+        },
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": ["Box A - Section 15(1) of the Mental Health Act", {"kind": "element", "tag": "br"}, "Serious Harm Test"],
+                          "classes": ["line"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "strong", "items": ["The Past / Present Test"]}, " (check one or more)"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["I have reasonalbe cause to believe that the person:"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "threatened",
+                          "items": [" ", {"kind": "field", "item": "threatened"}, " "]
+                        },
+                        " has threatened or is threatening to cause bodily harm to himself or herself"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "attempted", "items": [" ", {"kind": "field", "item": "attempted"}, " "]},
+                        " has attempted or is attempting to cause bodily harm to himself or herself"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "behaved", "items": [" ", {"kind": "field", "item": "behaved"}, " "]},
+                        " has behaved or is behaving violently towards another person"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "caused", "items": [" ", {"kind": "field", "item": "caused"}, " "]},
+                        " has caused or is causing another person to fear bodily harm from him or her; or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "shown", "items": [" ", {"kind": "field", "item": "shown"}, " "]},
+                        " has shown or is showing a lack of competence to care for himself or herself"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "I base this belief on the following information (you may, as appropriate in the circumstances, rely on any combination of your own observations and information communicated to you by others.)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["My own observations:"], "classes": ["line-2"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "observation",
+                          "items": [" ", {"kind": "field", "item": "observation"}, " "]
+                        },
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["Facts communicated to me by others:"], "classes": ["line-2"]},
+                        {"kind": "field", "item": "facts"},
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "strong", "items": ["The future Test"]}, " (check one or more)"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "I am of the opinion that the person is apparently suffering from mental disorder of a nature or quality that likely will result in:"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmHimself",
+                          "items": [" ", {"kind": "field", "item": "harmHimself"}, " "]
+                        },
+                        " serious bodily harm to himself or herself,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmOthers",
+                          "items": [" ", {"kind": "field", "item": "harmOthers"}, " "]
+                        },
+                        " serious bodily harm to another person,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "impairment",
+                          "items": [" ", {"kind": "field", "item": "impairment"}, " "]
+                        },
+                        " serious physical impairment of himself or herself"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            "I base this opnion on the following information (you may, as appropriate in the circumstances, rely on any combination of your own observations and information communicated to you by others.)"
+                          ],
+                          "classes": ["line"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["My own observastions:"], "classes": ["line-2"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "observation2",
+                          "items": [" ", {"kind": "field", "item": "observation2"}, " "]
+                        },
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["Facts communicated by others:"], "classes": ["line-2"]},
+                        {"kind": "element", "tag": "label", "for": "facts2", "items": [" ", {"kind": "field", "item": "facts2"}, " "]},
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind": "element", "tag": "p", "items": [" "]},
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "1"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            "Box B - Section 15(1.1) of the Mental Health Act",
+                            {"kind": "element", "tag": "br"},
+                            "Patients who are Incapable of Consenting to Treatment and Meet the Specified Criteria"
+                          ],
+                          "classes": ["line-2"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": ["Note: The patient must meet the criteria set out in each of the following conditions."],
+                          "classes": ["line-3"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["I have reasonable cause to believe that the person:"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "1. Has previously received treatment for mental disorder of an ongoing or recurring nature that, when not treated, is of a nature or quality that likely will result in one or more of the following: (please indicate one or more)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmHimselfB",
+                          "items": [" ", {"kind": "field", "item": "harmHimselfB"}, " "]
+                        },
+                        " serious bodily harm to himself or herself,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmOthersB",
+                          "items": [" ", {"kind": "field", "item": "harmOthersB"}, " "]
+                        },
+                        " serious bodily harm to another person,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "deteriorationB",
+                          "items": [" ", {"kind": "field", "item": "deteriorationB"}, " "]
+                        },
+                        " substantial mental or physical deterioration of himself or herself, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "impairmentB",
+                          "items": [" ", {"kind": "field", "item": "impairmentB"}, " "]
+                        },
+                        " serious physical impairment of himself or herself;"
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "items": ["AND"]}]},
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["2. Has shown clinical improvement as a result of the treatment."]}]
+                },
+                {"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "items": ["AND"]}]},
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": ["I am of the opinion that the person,"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "3. Is incapable, within the meaning of the ",
+                        {"kind": "element", "tag": "em", "items": ["Health Care Consent Act, 1996"]},
+                        ", of consenting to his or her treatment in a psychiatric facility and the consent of his or her substitute decision-maker has been obtained;"
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "items": ["AND"]}]},
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "4. Is apparently suffering from the same mental disorder as the one for which he or she previously received treatment or from a mental disorder that is similar to the previous one;"
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "items": ["AND"]}]},
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "5. Given the person's history of mental disorder and current mental or physical condition, is likely to: (choose one or more of the following)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmHimselfB2",
+                          "items": [" ", {"kind": "field", "item": "harmHimselfB2"}, " "]
+                        },
+                        " cause serious bodily harm to himself or herself, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "harmOthersB2",
+                          "items": [" ", {"kind": "field", "item": "harmOthersB2"}, " "]
+                        },
+                        " cause serious bodily harm to another person, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "deteriorationB2",
+                          "items": [" ", {"kind": "field", "item": "deteriorationB2"}, " "]
+                        },
+                        " suffer substantial mental or physical deterioration, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "impairmentB2",
+                          "items": [" ", {"kind": "field", "item": "impairmentB2"}, " "]
+                        },
+                        " suffer serious physical impairment"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "44"},
+                      "items": [
+                        "I base this opinion on the following information (you may, as appropriate in the circumstances, rely on any combination of your own observations and information communicated to you by others.)"
+                      ],
+                      "style": {"box-sizing": "border-box"}
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["My own observations:"], "classes": ["line-2"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "observationB",
+                          "items": [" ", {"kind": "field", "item": "observationB"}, " "]
+                        },
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "p", "items": ["Facts communicated by others:"], "classes": ["line-2"]},
+                        {"kind": "element", "tag": "label", "for": "factsB", "items": [" ", {"kind": "field", "item": "factsB"}, " "]},
+                        {"kind": "element", "tag": "p", "items": [" "], "classes": ["line-3"]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {"kind": "element", "tag": "p", "items": [" "]},
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "height": "490", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "scope": "col"},
+                      "items": [
+                        "I have made careful inquiry into all the facts necessary for me to form my opinion as to the nature and quality of the person's mental disorder. I hereby make application for a psychiatric assessment of the person named."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "40%"},
+                      "items": [
+                        "Today's date",
+                        {"kind": "element", "tag": "label", "for": "todayDate", "items": [" ", {"kind": "field", "item": "todayDate"}, " "]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "60%"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": ["Today's time ", {"kind": "field", "item": "todayTime"}],
+                          "classes": ["line"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        "Examining physician's signature (signature of physician)",
+                        {"kind": "element", "tag": "label", "for": "signature", "items": [" ", {"kind": "field", "item": "signature"}, " "]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        "This form authorizes, for a period of 7 days including the date of signature, the apprehension of the person named and his or her detention in a psychiatirc facility for a maximum of 72 hours."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [{"kind": "element", "tag": "strong", "items": ["For Use at the Psychiatric Facility"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "53", "colspan": "2"},
+                      "items": [
+                        "Once the period of detention at the psychiatric facility begins, the attending physician should note the date and time this occurs and must promptly give the person a Form 42."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "42"},
+                      "items": ["Date and time detention commences ", {"kind": "field", "item": "datetimeOfDetention"}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "42"},
+                      "items": ["Signature of physician ", {"kind": "field", "item": "signature1"}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "42"},
+                      "items": [
+                        "Date and time Form42 Delivered      ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "datetimeOfDelivered",
+                          "items": [" ", {"kind": "field", "item": "datetimeOfDelivered"}, " "]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        "Signature of physician",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "signature2",
+                          "items": [" ", {"kind": "field", "item": "signature2"}, " "]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

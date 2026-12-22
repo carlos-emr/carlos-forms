@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "choices": [
+    {"members": ["fallenLast12MY", "fallenLast12MN", "fallenLast12MNotRemember"], "relation": "exclusive"},
+    {"members": ["injuredY", "injuredN"], "relation": "exclusive"},
+    {"members": ["medAttnY", "medAttnN"], "relation": "exclusive"},
+    {"members": ["hospitalizedY", "hospitalizedN"], "relation": "exclusive"},
+    {"members": ["limitActY", "limitActN"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "fallenLast12MY",
+                "fallenLast12MN",
+                "fallenLast12MNotRemember",
+                "injuredY",
+                "injuredN",
+                "medAttnY",
+                "medAttnN",
+                "hospitalizedY",
+                "hospitalizedN",
+                "limitActY",
+                "limitActN"
+              ]
+            }
+          },
+          2
+        ]
+      },
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["fallenLast12MY"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ]
+}

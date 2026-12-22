@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "calculations": [
+    {
+      "item": "score1",
+      "value": {"count": {"items": ["Q1Y", "Q2Y", "Q3Y", "Q4Y", "Q5Y", "Q6Y", "Q7Y", "Q8Y", "Q9Y", "Q10Y", "Q11Y", "Q12Y", "Q13Y"]}},
+      "mode": "automatic",
+      "override": "locked"
+    }
+  ],
+  "choices": [
+    {"members": ["sexM", "sexF"], "relation": "exclusive"},
+    {"members": ["spouseY", "childY", "grandchildY", "siblingY", "friendY", "otherY"], "relation": "exclusive"},
+    {"members": ["resideY", "resideN"], "relation": "exclusive"},
+    {"members": ["healthEx", "healthVG", "healthG", "healthF", "healthP"], "relation": "exclusive"},
+    {"members": ["Q1Y", "Q1N"], "relation": "exclusive"},
+    {"members": ["Q2Y", "Q2N"], "relation": "exclusive"},
+    {"members": ["Q3Y", "Q3N"], "relation": "exclusive"},
+    {"members": ["Q4Y", "Q4N"], "relation": "exclusive"},
+    {"members": ["Q5Y", "Q5N"], "relation": "exclusive"},
+    {"members": ["Q6Y", "Q6N"], "relation": "exclusive"},
+    {"members": ["Q7Y", "Q7N"], "relation": "exclusive"},
+    {"members": ["Q8Y", "Q8N"], "relation": "exclusive"},
+    {"members": ["Q9Y", "Q9N"], "relation": "exclusive"},
+    {"members": ["Q10Y", "Q10N"], "relation": "exclusive"},
+    {"members": ["Q11Y", "Q11N"], "relation": "exclusive"},
+    {"members": ["Q12Y", "Q12N"], "relation": "exclusive"},
+    {"members": ["Q13Y", "Q13N"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-1-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "sexM",
+                    "sexF",
+                    "spouseY",
+                    "childY",
+                    "grandchildY",
+                    "siblingY",
+                    "friendY",
+                    "otherY",
+                    "resideY",
+                    "resideN",
+                    "healthEx",
+                    "healthVG",
+                    "healthG",
+                    "healthF",
+                    "healthP"
+                  ]
+                }
+              },
+              4
+            ]
+          },
+          {"ge": [{"add": [{"count": {"items": ["dobYear", "dobMonth", "dobDay"]}}, {"count": {"items": ["otherRelation"]}}]}, 3]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["dobYear", "sexM"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "Q1Y",
+                    "Q1N",
+                    "Q2Y",
+                    "Q2N",
+                    "Q3Y",
+                    "Q3N",
+                    "Q4Y",
+                    "Q4N",
+                    "Q5Y",
+                    "Q5N",
+                    "Q6Y",
+                    "Q6N",
+                    "Q7Y",
+                    "Q7N",
+                    "Q8Y",
+                    "Q8N",
+                    "Q9Y",
+                    "Q9N",
+                    "Q10Y",
+                    "Q10N",
+                    "Q11Y",
+                    "Q11N",
+                    "Q12Y",
+                    "Q12N",
+                    "Q13Y",
+                    "Q13N"
+                  ]
+                }
+              },
+              13
+            ]
+          },
+          {"ge": [{"count": {"items": ["score1"]}}, 1]}
+        ]
+      },
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["score1", "Q1Y"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {"ge": [{"count": {"items": ["SRBScore"]}}, 1]},
+      "severity": "confirm",
+      "on": ["leavePage", "complete"],
+      "scope": "always",
+      "items": ["SRBScore"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "dobYear-range",
+      "valid": {"or": [{"missing": {"item": "dobYear"}}, {"and": [{"ge": [{"item": "dobYear"}, 0]}, {"le": [{"item": "dobYear"}, 9999]}]}]},
+      "items": ["dobYear"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 9999."
+    },
+    {
+      "id": "dobMonth-range",
+      "valid": {"or": [{"missing": {"item": "dobMonth"}}, {"and": [{"ge": [{"item": "dobMonth"}, 0]}, {"le": [{"item": "dobMonth"}, 12]}]}]},
+      "items": ["dobMonth"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 12."
+    },
+    {
+      "id": "dobDay-range",
+      "valid": {"or": [{"missing": {"item": "dobDay"}}, {"and": [{"ge": [{"item": "dobDay"}, 0]}, {"le": [{"item": "dobDay"}, 31]}]}]},
+      "items": ["dobDay"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 31."
+    },
+    {
+      "id": "SRBScore-range",
+      "valid": {"or": [{"missing": {"item": "SRBScore"}}, {"and": [{"ge": [{"item": "SRBScore"}, 0]}, {"le": [{"item": "SRBScore"}, 100]}]}]},
+      "items": ["SRBScore"],
+      "severity": "error",
+      "on": ["leavePage", "save"],
+      "scope": "edited",
+      "message": "Enter a value between 0 and 100."
+    }
+  ]
+}

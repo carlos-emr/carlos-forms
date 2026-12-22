@@ -1,0 +1,2108 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#eeeeff",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em"
+    }
+  },
+  "styles": [
+    {"select": "input[type=checkbox]:focus", "set": {"border-color": "black"}},
+    {"select": "input[type=text]:focus", "set": {"border-color": "black"}},
+    {"select": "table", "set": {"border-spacing": "2px"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "0.25em",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#778899",
+        "border-spacing": "2px",
+        "font-family": "Arial, Verdana, Helvetica, sans-serif",
+        "font-size": "14.4px"
+      }
+    },
+    {"select": ".button", "set": {"cursor": "pointer", "border-color": "#cccccc", "border-style": "solid"}},
+    {
+      "select": ".screen-only",
+      "set": {
+        "appearance": "none",
+        "border": "0",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "text-align": "inherit"
+      }
+    },
+    {"select": ".small-print-3", "set": {"display": "block"}},
+    {
+      "select": ".text-table-cell",
+      "set": {"display": "table-cell", "padding": "1px", "box-sizing": "border-box", "vertical-align": "middle"}
+    },
+    {"select": ".table-sized", "set": {"font-size": "16px"}},
+    {"select": ".light", "set": {"background-color": "#f3f3f3"}},
+    {"select": ".dark", "set": {"background-color": "#d9d9d9"}},
+    {"select": ".shaded-heading", "set": {"background-color": "#e6e6e6"}},
+    {"select": ".actions-shaded", "set": {"display": "table"}, "media": "screen"},
+    {"select": ".screen-only", "set": {"display": "inline"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-sized",
+      "set": {"font-family": "Arial, Verdana, Helvetica, sans-serif", "font-size": "90%"},
+      "media": "print"
+    },
+    {
+      "select": "input[type=text].entry",
+      "set": {"font-family": "Arial, Verdana, Helvetica, sans-serif", "font-size": "90%"},
+      "media": "print"
+    },
+    {"select": "input[type=text].entry", "set": {"border-color": "#cccccc", "border-style": "solid"}, "media": "screen"},
+    {"select": ".small-print", "set": {"font-size": "80%"}, "media": "screen"},
+    {"select": ".small-print-2", "set": {"font-size": "80%"}, "media": "screen"},
+    {"select": ".small-print-3", "set": {"font-size": "80%"}, "media": "screen"},
+    {"select": ".cell-sized", "set": {"font-size": "60%"}, "media": "print"},
+    {"select": ".cell-sized", "set": {"font-size": "90%"}, "media": "screen"},
+    {"select": ".light", "set": {"font-size": "60%"}, "media": "print"},
+    {"select": ".light", "set": {"font-size": "90%"}, "media": "screen"},
+    {"select": ".dark", "set": {"font-size": "60%"}, "media": "print"},
+    {"select": ".dark", "set": {"font-size": "90%"}, "media": "screen"},
+    {"select": ".shaded-heading", "set": {"font-size": "60%"}, "media": "print"},
+    {"select": ".shaded-heading", "set": {"font-size": "90%"}, "media": "screen"},
+    {"select": ".compact-label", "set": {"font-size": "60%"}, "media": "print"},
+    {"select": ".compact-label", "set": {"font-size": "90%", "line-height": "0.75"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "top",
+    "items": [
+      {
+        "kind": "element",
+        "tag": "span",
+        "items": [
+          {"kind": "button", "command": "save", "classes": ["button"]},
+          " ",
+          {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+          " ",
+          {"kind": "button", "command": "exit", "classes": ["button"]},
+          " ",
+          {"kind": "button", "command": "print", "classes": ["button"]}
+        ],
+        "classes": ["text-table-cell"]
+      },
+      {"kind": "element", "tag": "span", "items": ["   "], "classes": ["text-table-cell"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "pName": {"control": "readout"},
+    "birthDate": {"control": "readout"},
+    "SHFDx": {"control": "checkbox"},
+    "PSFDx": {"control": "checkbox"},
+    "dateFlu": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date Flu"},
+    "datePneumo": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date Pneumo"},
+    "dateEcho": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date Echo"},
+    "dateCXR": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date CXR"},
+    "CXRedema": {"control": "checkbox"},
+    "CXRcardiomegaly": {"control": "checkbox"},
+    "CXReffusion": {"control": "checkbox"},
+    "dateEKG": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date EKG"},
+    "CBC": {"control": "checkbox"},
+    "lytes": {"control": "checkbox"},
+    "creat": {"control": "checkbox"},
+    "ua": {"control": "checkbox"},
+    "RBS": {"control": "checkbox"},
+    "lipids": {"control": "checkbox"},
+    "LFT": {"control": "checkbox"},
+    "TSH": {"control": "checkbox"},
+    "date1": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date1"},
+    "date2": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date2"},
+    "date3": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "date3"},
+    "weight1": {"size": 3, "label": "weight1"},
+    "weight2": {"size": 3, "label": "weight2"},
+    "weight3": {"size": 3, "label": "weight3"},
+    "fatigue1": {"control": "checkbox", "label": "Fatigue"},
+    "dizzy1": {"control": "checkbox", "label": "Dizziness"},
+    "SOBOE1": {"control": "checkbox", "label": "Dyspnea on exertion"},
+    "SOBresting1": {"control": "checkbox", "label": "Dyspnea at rest"},
+    "orthopnea1": {"control": "checkbox", "label": "Orthopnea"},
+    "PND1": {"control": "checkbox", "label": "PND"},
+    "fatigue2": {"control": "checkbox", "label": "Fatigue"},
+    "dizzy2": {"control": "checkbox", "label": "Dizziness"},
+    "SOBOE2": {"control": "checkbox", "label": "Dyspnea on exertion"},
+    "SOBresting2": {"control": "checkbox", "label": "Dyspnea at rest"},
+    "orthopnea2": {"control": "checkbox", "label": "Orthopnea"},
+    "PND2": {"control": "checkbox", "label": "PND"},
+    "fatigue3": {"control": "checkbox", "label": "Fatigue"},
+    "dizzy3": {"control": "checkbox", "label": "Dizziness"},
+    "SOBOE3": {"control": "checkbox", "label": "Dyspnea on exertion"},
+    "SOBresting3": {"control": "checkbox", "label": "Dyspnea at rest"},
+    "orthopnea3": {"control": "checkbox", "label": "Orthopnea"},
+    "PND3": {"control": "checkbox", "label": "PND"},
+    "NYHAI1": {"control": "checkbox", "label": "Class I"},
+    "NYHAII1": {"control": "checkbox", "label": "Class II"},
+    "NYHAIII1": {"control": "checkbox", "label": "Class III"},
+    "NYHAIV1": {"control": "checkbox", "label": "Class IV"},
+    "NYHAI2": {"control": "checkbox", "label": "Class I"},
+    "NYHAII2": {"control": "checkbox", "label": "Class II"},
+    "NYHAIII2": {"control": "checkbox", "label": "Class III"},
+    "NYHAIV2": {"control": "checkbox", "label": "Class IV"},
+    "NYHAI3": {"control": "checkbox", "label": "Class I"},
+    "NYHAII3": {"control": "checkbox", "label": "Class II"},
+    "NYHAIII3": {"control": "checkbox", "label": "Class III"},
+    "NYHAIV3": {"control": "checkbox", "label": "Class IV"},
+    "BP1": {"size": 6, "label": "BP1"},
+    "BP2": {"size": 6, "label": "BP2"},
+    "BP3": {"size": 6, "label": "BP3"},
+    "JVPyes1": {"control": "checkbox", "label": "yes"},
+    "JVPno1": {"control": "checkbox", "label": "no"},
+    "JVPyes2": {"control": "checkbox", "label": "yes"},
+    "JVPno2": {"control": "checkbox", "label": "no"},
+    "JVPyes3": {"control": "checkbox", "label": "yes"},
+    "JVPno3": {"control": "checkbox", "label": "no"},
+    "edemayes1": {"control": "checkbox", "label": "yes"},
+    "edemano1": {"control": "checkbox", "label": "no"},
+    "edema1": {"size": 30, "label": "edema1"},
+    "edemayes2": {"control": "checkbox", "label": "yes"},
+    "edemano2": {"control": "checkbox", "label": "no"},
+    "edema2": {"size": 30, "label": "edema2"},
+    "edemayes3": {"control": "checkbox", "label": "yes"},
+    "edemano3": {"control": "checkbox", "label": "no"},
+    "edema3": {"size": 30, "label": "edema3"},
+    "cracklesyes1": {"control": "checkbox", "label": "yes"},
+    "cracklesno1": {"control": "checkbox", "label": "no"},
+    "crackles1": {"size": 30, "label": "crackles1"},
+    "cracklesyes2": {"control": "checkbox", "label": "yes"},
+    "cracklesno2": {"control": "checkbox", "label": "no"},
+    "crackles2": {"size": 30, "label": "crackles2"},
+    "cracklesyes3": {"control": "checkbox", "label": "yes"},
+    "cracklesno3": {"control": "checkbox", "label": "no"},
+    "crackles3": {"size": 30, "label": "crackles3"},
+    "PI1": {"size": 30, "label": "PI1"},
+    "PI2": {"size": 30, "label": "PI2"},
+    "PI3": {"size": 30, "label": "PI3"},
+    "Na1": {"size": 4, "label": "Na1"},
+    "Na2": {"size": 4, "label": "Na2"},
+    "Na3": {"size": 4, "label": "Na3"},
+    "K1": {"size": 4, "label": "K1"},
+    "K2": {"size": 4, "label": "K2"},
+    "K3": {"size": 4, "label": "K3"},
+    "creat1": {"size": 4, "label": "creat1"},
+    "creat2": {"size": 4, "label": "creat2"},
+    "creat3": {"size": 4, "label": "creat3"},
+    "eGFR1": {"size": 4, "label": "e GFR1"},
+    "eGFR2": {"size": 4, "label": "e GFR2"},
+    "eGFR3": {"size": 4, "label": "e GFR3"},
+    "ervisits1": {"size": 4, "label": "ervisits1"},
+    "ervisits2": {"size": 4, "label": "ervisits2"},
+    "ervisits3": {"size": 4, "label": "ervisits3"},
+    "compliance1": {"control": "checkbox", "label": "compliance1"},
+    "fluids1": {"control": "checkbox", "label": "fluids1"},
+    "weights1": {"control": "checkbox", "label": "weights1"},
+    "exercise1": {"control": "checkbox", "label": "exercise1"},
+    "compliance2": {"control": "checkbox", "label": "compliance2"},
+    "fluids2": {"control": "checkbox", "label": "fluids2"},
+    "weights2": {"control": "checkbox", "label": "weights2"},
+    "exercise2": {"control": "checkbox", "label": "exercise2"},
+    "compliance3": {"control": "checkbox", "label": "compliance3"},
+    "fluids3": {"control": "checkbox", "label": "fluids3"},
+    "weights3": {"control": "checkbox", "label": "weights3"},
+    "exercise3": {"control": "checkbox", "label": "exercise3"},
+    "discussbp1": {"control": "checkbox", "label": "discussbp1"},
+    "discussdm1": {"control": "checkbox", "label": "discussdm1"},
+    "discusslipids1": {"control": "checkbox", "label": "discusslipids1"},
+    "discusssmoking1": {"control": "checkbox", "label": "discusssmoking1"},
+    "discussweight1": {"control": "checkbox", "label": "discussweight1"},
+    "discussbp2": {"control": "checkbox", "label": "discussbp2"},
+    "discussdm2": {"control": "checkbox", "label": "discussdm2"},
+    "discusslipids2": {"control": "checkbox", "label": "discusslipids2"},
+    "discusssmoking2": {"control": "checkbox", "label": "discusssmoking2"},
+    "discussweight2": {"control": "checkbox", "label": "discussweight2"},
+    "discussbp3": {"control": "checkbox", "label": "discussbp3"},
+    "discussdm3": {"control": "checkbox", "label": "discussdm3"},
+    "discusslipids3": {"control": "checkbox", "label": "discusslipids3"},
+    "discusssmoking3": {"control": "checkbox", "label": "discusssmoking3"},
+    "discussweight3": {"control": "checkbox", "label": "discussweight3"},
+    "goal1": {"size": 30, "label": "goal1"},
+    "goal2": {"size": 30, "label": "goal2"},
+    "goal3": {"size": 30, "label": "goal3"},
+    "challange1": {"size": 30, "label": "challange1"},
+    "challange2": {"size": 30, "label": "challange2"},
+    "challange3": {"size": 30, "label": "challange3"},
+    "ACEintolerant": {"control": "checkbox", "label": "Intolerant"},
+    "ACEcontraindicated": {"control": "checkbox", "label": "Contraindicated"},
+    "ACE1": {"size": 30, "label": "ACE1"},
+    "ACEtargetY1": {"control": "checkbox", "label": "yes"},
+    "ACEtargetN1": {"control": "checkbox", "label": "no"},
+    "ACE2": {"size": 30, "label": "ACE2"},
+    "ACEtargetY2": {"control": "checkbox", "label": "yes"},
+    "ACEtargetN2": {"control": "checkbox", "label": "no"},
+    "ACE3": {"size": 30, "label": "ACE3"},
+    "ACEtargetY3": {"control": "checkbox", "label": "yes"},
+    "ACEtargetN3": {"control": "checkbox", "label": "no"},
+    "bbintolerant": {"control": "checkbox", "label": "Intolerant"},
+    "bbcontraindicated": {"control": "checkbox", "label": "Contraindicated"},
+    "bb1": {"size": 30, "label": "bb1"},
+    "bbtargetY1": {"control": "checkbox", "label": "yes"},
+    "bbtargetN1": {"control": "checkbox", "label": "no"},
+    "bb2": {"size": 30, "label": "bb2"},
+    "bbtargetY2": {"control": "checkbox", "label": "yes"},
+    "bbtargetN2": {"control": "checkbox", "label": "no"},
+    "bb3": {"size": 30, "label": "bb3"},
+    "bbtargetY3": {"control": "checkbox", "label": "yes"},
+    "bbtargetN3": {"control": "checkbox", "label": "no"},
+    "ARB1": {"size": 30, "label": "ARB1"},
+    "ARBtargetY1": {"control": "checkbox", "label": "yes"},
+    "ARBtargetN1": {"control": "checkbox", "label": "no"},
+    "ARB2": {"size": 30, "label": "ARB2"},
+    "ARBtargetY2": {"control": "checkbox", "label": "yes"},
+    "ARBtargetN2": {"control": "checkbox", "label": "no"},
+    "ARB3": {"size": 30, "label": "ARB3"},
+    "ARBtargetY3": {"control": "checkbox", "label": "yes"},
+    "ARBtargetN3": {"control": "checkbox", "label": "no"},
+    "loop1": {"size": 30, "label": "loop1"},
+    "loop2": {"size": 30, "label": "loop2"},
+    "loop3": {"size": 30, "label": "loop3"},
+    "spironolactone1": {"size": 30, "label": "spironolactone1"},
+    "spironolactone2": {"size": 30, "label": "spironolactone2"},
+    "spironolactone3": {"size": 30, "label": "spironolactone3"},
+    "digoxin1": {"size": 30, "label": "digoxin1"},
+    "digoxin2": {"size": 30, "label": "digoxin2"},
+    "digoxin3": {"size": 30, "label": "digoxin3"},
+    "ASA1": {"size": 30, "label": "ASA1"},
+    "ASA2": {"size": 30, "label": "ASA2"},
+    "ASA3": {"size": 30, "label": "ASA3"},
+    "anticoagulant1": {"size": 30, "label": "anticoagulant1"},
+    "anticoagulant2": {"size": 30, "label": "anticoagulant2"},
+    "anticoagulant3": {"size": 30, "label": "anticoagulant3"},
+    "sig1": {"size": 30, "label": "sig1"},
+    "sig2": {"size": 30, "label": "sig2"},
+    "sig3": {"size": 30, "label": "sig3"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Congestive Heart Failure Record",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"border": "2", "cellspacing": "0"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "100%", "colspan": "6"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "33%"},
+                                          "items": [
+                                            "Patient Name: ",
+                                            {"kind": "field", "item": "pName"},
+                                            {"kind": "element", "tag": "br"},
+                                            "DOB: ",
+                                            {"kind": "field", "item": "birthDate"}
+                                          ],
+                                          "classes": ["cell-sized"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "33%"},
+                                          "items": [
+                                            "Diagnosis: ",
+                                            {"kind": "field", "item": "SHFDx", "attributes": {"tabindex": "1"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "SHFDx", "items": [" Systolic Heart Failure"]},
+                                            {"kind": "element", "tag": "br"},
+                                            "(LVEF<40% - consider ICD if <30%)"
+                                          ],
+                                          "classes": ["cell-sized"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "33%"},
+                                          "items": [
+                                            {"kind": "field", "item": "PSFDx", "attributes": {"tabindex": "2"}, "classes": ["entry-sized"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "label",
+                                              "for": "PSFDx",
+                                              "items": [" Heart Failure with Preserved Systolic Function (PSF)"]
+                                            }
+                                          ],
+                                          "classes": ["cell-sized"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table-sized"]
+                            },
+                            "Annual Influenza Vaccine: ",
+                            {"kind": "field", "item": "dateFlu", "attributes": {"tabindex": "3"}, "classes": ["entry"]},
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "dateFlu", "label": "Set date Flu", "classes": ["screen-only"]},
+                            " Pneumococcal Vaccine: ",
+                            {"kind": "field", "item": "datePneumo", "attributes": {"tabindex": "4"}, "classes": ["entry"]},
+                            " ",
+                            {
+                              "kind": "icon",
+                              "icon": "calendar",
+                              "calendar": "datePneumo",
+                              "label": "Set date Pneumo",
+                              "classes": ["screen-only"]
+                            },
+                            " ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [" (A single re-immunization is appropriate after 5 years.)"],
+                              "classes": ["small-print-2"]
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "100%", "colspan": "6"},
+                          "items": [{"kind": "element", "tag": "b", "items": ["Initial Investigations"]}],
+                          "classes": ["light"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"colspan": "6"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "attributes": {"valign": "top"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "47%"},
+                                          "items": [
+                                            {"kind": "element", "tag": "u", "items": ["Laboratory Testing to Assist Diagnosis:"]},
+                                            {"kind": "element", "tag": "br"},
+                                            "Echocardiography: ",
+                                            {"kind": "field", "item": "dateEcho", "attributes": {"tabindex": "5"}, "classes": ["entry"]},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "dateEcho",
+                                              "label": "Set date Echo",
+                                              "classes": ["screen-only"]
+                                            },
+                                            " ",
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "items": ["consider echo within first yr of diagnosis"],
+                                              "classes": ["small-print-3"]
+                                            },
+                                            "  Chest radiograph: ",
+                                            {"kind": "field", "item": "dateCXR", "attributes": {"tabindex": "6"}, "classes": ["entry"]},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "dateCXR",
+                                              "label": "Set date CXR",
+                                              "classes": ["screen-only"]
+                                            },
+                                            {"kind": "element", "tag": "br"},
+                                            {
+                                              "kind": "field",
+                                              "item": "CXRedema",
+                                              "attributes": {"tabindex": "7"},
+                                              "classes": ["entry-sized"]
+                                            },
+                                            " ",
+                                            {"kind": "element", "tag": "label", "for": "CXRedema", "items": [" interstitial edema "]},
+                                            " ",
+                                            {
+                                              "kind": "field",
+                                              "item": "CXRcardiomegaly",
+                                              "attributes": {"tabindex": "8"},
+                                              "classes": ["entry-sized"]
+                                            },
+                                            " ",
+                                            {"kind": "element", "tag": "label", "for": "CXRcardiomegaly", "items": [" cardiomegaly "]},
+                                            " ",
+                                            {
+                                              "kind": "field",
+                                              "item": "CXReffusion",
+                                              "attributes": {"tabindex": "9"},
+                                              "classes": ["entry-sized"]
+                                            },
+                                            " ",
+                                            {"kind": "element", "tag": "label", "for": "CXReffusion", "items": [" pleural effusion"]},
+                                            " Electrocardiogram: ",
+                                            {"kind": "field", "item": "dateEKG", "attributes": {"tabindex": "10"}, "classes": ["entry"]},
+                                            " ",
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "dateEKG",
+                                              "label": "Set date EKG",
+                                              "classes": ["screen-only"]
+                                            }
+                                          ],
+                                          "classes": ["cell-sized"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "6%"},
+                                          "items": [" "],
+                                          "classes": ["cell-sized"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "47%"},
+                                          "items": [
+                                            {"kind": "element", "tag": "u", "items": ["Laboratory Testing to Identify Systemic Disorders:"]},
+                                            {"kind": "element", "tag": "br"},
+                                            {"kind": "element", "tag": "i", "items": ["If diagnostic suspicion is high consider:"]},
+                                            {"kind": "element", "tag": "br"},
+                                            {"kind": "field", "item": "CBC", "attributes": {"tabindex": "11"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "CBC", "items": [" CBC "]},
+                                            " ",
+                                            {"kind": "field", "item": "lytes", "attributes": {"tabindex": "12"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "lytes", "items": [" electrolytes "]},
+                                            " ",
+                                            {"kind": "field", "item": "creat", "attributes": {"tabindex": "13"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "creat", "items": [" renal function "]},
+                                            " ",
+                                            {"kind": "field", "item": "ua", "attributes": {"tabindex": "14"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "ua", "items": [" urinalysis "]},
+                                            {"kind": "element", "tag": "br"},
+                                            {"kind": "field", "item": "RBS", "attributes": {"tabindex": "15"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "RBS", "items": [" glucose "]},
+                                            " ",
+                                            {
+                                              "kind": "field",
+                                              "item": "lipids",
+                                              "attributes": {"tabindex": "16"},
+                                              "classes": ["entry-sized"]
+                                            },
+                                            {"kind": "element", "tag": "label", "for": "lipids", "items": [" lipids "]},
+                                            " ",
+                                            {"kind": "field", "item": "LFT", "attributes": {"tabindex": "17"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "LFT", "items": [" liver enzymes "]},
+                                            " ",
+                                            {"kind": "field", "item": "TSH", "attributes": {"tabindex": "18"}, "classes": ["entry-sized"]},
+                                            {"kind": "element", "tag": "label", "for": "TSH", "items": [" thyroid "]}
+                                          ],
+                                          "classes": ["cell-sized"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table-sized"]
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "26%", "colspan": "3"},
+                          "items": [{"kind": "element", "tag": "b", "items": ["Required Elements of Care"]}],
+                          "classes": ["dark"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            "Date:",
+                            {"kind": "field", "item": "date1", "attributes": {"tabindex": "19"}, "classes": ["entry"]},
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date1", "label": "Set date1", "classes": ["screen-only"]}
+                          ],
+                          "classes": ["dark"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            "Date:",
+                            {"kind": "field", "item": "date2", "attributes": {"tabindex": "119"}, "classes": ["entry"]},
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date2", "label": "Set date2", "classes": ["screen-only"]}
+                          ],
+                          "classes": ["dark"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            "Date:",
+                            {"kind": "field", "item": "date3", "attributes": {"tabindex": "219"}, "classes": ["entry"]},
+                            " ",
+                            {"kind": "icon", "icon": "calendar", "calendar": "date3", "label": "Set date3", "classes": ["screen-only"]}
+                          ],
+                          "classes": ["dark"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "5%", "rowspan": "8"},
+                          "items": [{"kind": "element", "tag": "b", "items": ["Physical Examination *"]}],
+                          "classes": ["shaded-heading"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Weight"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "element", "tag": "span", "items": [" lb →  "]},
+                            " ",
+                            {"kind": "field", "item": "weight1", "attributes": {"tabindex": "21"}, "classes": ["entry"]},
+                            "kg"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "element", "tag": "span", "items": [" lb →  "]},
+                            " ",
+                            {"kind": "field", "item": "weight2", "attributes": {"tabindex": "121"}, "classes": ["entry"]},
+                            "kg"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "element", "tag": "span", "items": [" lb →  "]},
+                            " ",
+                            {"kind": "field", "item": "weight3", "attributes": {"tabindex": "221"}, "classes": ["entry"]},
+                            "kg"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Symptoms of Heart Failure"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "fatigue1", "attributes": {"tabindex": "22"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "fatigue1", "items": [" Fatigue"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "dizzy1", "attributes": {"tabindex": "23"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "dizzy1", "items": [" Dizziness"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBOE1", "attributes": {"tabindex": "24"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBOE1", "items": [" Dyspnea on exertion"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBresting1", "attributes": {"tabindex": "25"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBresting1", "items": [" Dyspnea at rest"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "orthopnea1", "attributes": {"tabindex": "26"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "orthopnea1", "items": [" Orthopnea"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "PND1", "attributes": {"tabindex": "27"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "PND1", "items": [" PND"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "fatigue2", "attributes": {"tabindex": "122"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "fatigue2", "items": [" Fatigue"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "dizzy2", "attributes": {"tabindex": "123"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "dizzy2", "items": [" Dizziness"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBOE2", "attributes": {"tabindex": "124"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBOE2", "items": [" Dyspnea on exertion"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBresting2", "attributes": {"tabindex": "125"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBresting2", "items": [" Dyspnea at rest"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "orthopnea2", "attributes": {"tabindex": "126"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "orthopnea2", "items": [" Orthopnea"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "PND2", "attributes": {"tabindex": "127"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "PND2", "items": [" PND"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "fatigue3", "attributes": {"tabindex": "222"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "fatigue3", "items": [" Fatigue"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "dizzy3", "attributes": {"tabindex": "223"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "dizzy3", "items": [" Dizziness"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBOE3", "attributes": {"tabindex": "224"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBOE3", "items": [" Dyspnea on exertion"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "SOBresting3", "attributes": {"tabindex": "225"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "SOBresting3", "items": [" Dyspnea at rest"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "orthopnea3", "attributes": {"tabindex": "226"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "orthopnea3", "items": [" Orthopnea"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "PND3", "attributes": {"tabindex": "227"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "PND3", "items": [" PND"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["NYHA Functional Capacity Classification σ"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "NYHAI1", "attributes": {"tabindex": "28"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAI1", "items": [" Class I "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAII1", "attributes": {"tabindex": "29"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAII1", "items": [" Class II "]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "NYHAIII1", "attributes": {"tabindex": "30"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIII1", "items": [" Class III "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAIV1", "attributes": {"tabindex": "31"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIV1", "items": [" Class IV "]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "NYHAI2", "attributes": {"tabindex": "128"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAI2", "items": [" Class I "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAII2", "attributes": {"tabindex": "129"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAII2", "items": [" Class II "]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "NYHAIII2", "attributes": {"tabindex": "130"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIII2", "items": [" Class III "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAIV2", "attributes": {"tabindex": "131"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIV2", "items": [" Class IV "]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "NYHAI3", "attributes": {"tabindex": "228"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAI3", "items": [" Class I "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAII3", "attributes": {"tabindex": "229"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAII3", "items": [" Class II "]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "NYHAIII3", "attributes": {"tabindex": "230"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIII3", "items": [" Class III "]},
+                            " ",
+                            {"kind": "field", "item": "NYHAIV3", "attributes": {"tabindex": "231"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "NYHAIV3", "items": [" Class IV "]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Blood Pressure"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "BP1", "attributes": {"tabindex": "41"}, "classes": ["entry"]}, " mmHg"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "BP2", "attributes": {"tabindex": "141"}, "classes": ["entry"]}, " mmHg"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "BP3", "attributes": {"tabindex": "241"}, "classes": ["entry"]}, " mmHg"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["JVP Elevation"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "JVPyes1", "attributes": {"tabindex": "42"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPyes1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "JVPno1", "attributes": {"tabindex": "43"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPno1", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "JVPyes2", "attributes": {"tabindex": "142"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPyes2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "JVPno2", "attributes": {"tabindex": "143"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPno2", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "JVPyes3", "attributes": {"tabindex": "242"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPyes3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "JVPno3", "attributes": {"tabindex": "243"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "JVPno3", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Pitting Edema"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "edemayes1", "attributes": {"tabindex": "44"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemayes1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "edemano1", "attributes": {"tabindex": "45"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemano1", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "edema1", "attributes": {"tabindex": "46"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "edemayes2", "attributes": {"tabindex": "144"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemayes2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "edemano2", "attributes": {"tabindex": "145"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemano2", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "edema2", "attributes": {"tabindex": "146"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "edemayes3", "attributes": {"tabindex": "244"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemayes3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "edemano3", "attributes": {"tabindex": "245"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "edemano3", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "edema3", "attributes": {"tabindex": "246"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Lung Crackles and/or wheezing"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "cracklesyes1", "attributes": {"tabindex": "51"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesyes1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "cracklesno1", "attributes": {"tabindex": "52"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesno1", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "crackles1", "attributes": {"tabindex": "53"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "cracklesyes2", "attributes": {"tabindex": "151"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesyes2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "cracklesno2", "attributes": {"tabindex": "152"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesno2", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "crackles2", "attributes": {"tabindex": "153"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "cracklesyes3", "attributes": {"tabindex": "251"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesyes3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "cracklesno3", "attributes": {"tabindex": "252"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "cracklesno3", "items": [" no"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "crackles3", "attributes": {"tabindex": "253"}, "classes": ["entry"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Signs of Pharmacological Intolerance"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "PI1", "attributes": {"tabindex": "61"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "PI2", "attributes": {"tabindex": "161"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "PI3", "attributes": {"tabindex": "261"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "5%", "rowspan": "4"},
+                          "items": [{"kind": "element", "tag": "b", "items": ["Lab *"]}],
+                          "classes": ["shaded-heading"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Na+"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "Na1", "attributes": {"tabindex": "62"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "Na2", "attributes": {"tabindex": "162"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "Na3", "attributes": {"tabindex": "262"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["K+"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "K1", "attributes": {"tabindex": "63"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "K2", "attributes": {"tabindex": "163"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "K3", "attributes": {"tabindex": "263"}, "classes": ["entry"]}, " mmol/L"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": [
+                            "Serum Creatinine ↑ ",
+                            {"kind": "element", "tag": "span", "items": [" male <114 female <90 umol/L"], "classes": ["small-print-3"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "creat1", "attributes": {"tabindex": "64"}, "classes": ["entry"]}, " µmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "creat2", "attributes": {"tabindex": "164"}, "classes": ["entry"]}, " µmol/L"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "creat3", "attributes": {"tabindex": "264"}, "classes": ["entry"]}, " µmol/L"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": [
+                            "eGFR ",
+                            {"kind": "element", "tag": "span", "items": ["(+/- refer if < 60mL/min)"], "classes": ["small-print-2"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "eGFR1", "attributes": {"tabindex": "65"}, "classes": ["entry"]}, " mL/min"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "eGFR2", "attributes": {"tabindex": "165"}, "classes": ["entry"]}, " mL/min"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "eGFR3", "attributes": {"tabindex": "265"}, "classes": ["entry"]}, " mL/min"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "5%", "rowspan": "5"},
+                          "items": [{"kind": "element", "tag": "b", "items": ["Patient Self Management*"]}],
+                          "classes": ["shaded-heading"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": [
+                            "# ER visits for HF",
+                            {"kind": "element", "tag": "span", "items": [" since last assessment"], "classes": ["small-print-2"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "ervisits1", "attributes": {"tabindex": "66"}, "classes": ["entry"]}, " visits"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "ervisits2", "attributes": {"tabindex": "166"}, "classes": ["entry"]}, " visits"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "ervisits3", "attributes": {"tabindex": "266"}, "classes": ["entry"]}, " visits"],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Education / self management training"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "compliance1", "attributes": {"tabindex": "71"}, "classes": ["entry-sized"]},
+                            " Patient medication use",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "fluids1", "attributes": {"tabindex": "72"}, "classes": ["entry-sized"]},
+                            " Salt / fluid vigilance ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "weights1", "attributes": {"tabindex": "73"}, "classes": ["entry-sized"]},
+                            " Daily weight monitoring ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "exercise1", "attributes": {"tabindex": "74"}, "classes": ["entry-sized"]},
+                            " Exercise / activity"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "compliance2", "attributes": {"tabindex": "171"}, "classes": ["entry-sized"]},
+                            " Patient medication use",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "fluids2", "attributes": {"tabindex": "172"}, "classes": ["entry-sized"]},
+                            " Salt / fluid vigilance ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "weights2", "attributes": {"tabindex": "173"}, "classes": ["entry-sized"]},
+                            " Daily weight monitoring ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "exercise2", "attributes": {"tabindex": "174"}, "classes": ["entry-sized"]},
+                            " Exercise / activity"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "compliance3", "attributes": {"tabindex": "271"}, "classes": ["entry-sized"]},
+                            " Patient medication use",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "fluids3", "attributes": {"tabindex": "272"}, "classes": ["entry-sized"]},
+                            " Salt / fluid vigilance ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "weights3", "attributes": {"tabindex": "273"}, "classes": ["entry-sized"]},
+                            " Daily weight monitoring ∧",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "exercise3", "attributes": {"tabindex": "274"}, "classes": ["entry-sized"]},
+                            " Exercise / activity"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Target Modifiable Risk Factors for Heart Failure and Coronary Artery Disease"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "discussbp1", "attributes": {"tabindex": "76"}, "classes": ["entry-sized"]},
+                            " Hypertension",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussdm1", "attributes": {"tabindex": "77"}, "classes": ["entry-sized"]},
+                            " Diabetes",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusslipids1", "attributes": {"tabindex": "78"}, "classes": ["entry-sized"]},
+                            " Hyperlipidemia",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusssmoking1", "attributes": {"tabindex": "79"}, "classes": ["entry-sized"]},
+                            " Smoking",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussweight1", "attributes": {"tabindex": "80"}, "classes": ["entry-sized"]},
+                            " Overweight / Obesity"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "discussbp2", "attributes": {"tabindex": "176"}, "classes": ["entry-sized"]},
+                            " Hypertension",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussdm2", "attributes": {"tabindex": "177"}, "classes": ["entry-sized"]},
+                            " Diabetes",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusslipids2", "attributes": {"tabindex": "178"}, "classes": ["entry-sized"]},
+                            " Hyperlipidemia",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusssmoking2", "attributes": {"tabindex": "179"}, "classes": ["entry-sized"]},
+                            " Smoking",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussweight2", "attributes": {"tabindex": "180"}, "classes": ["entry-sized"]},
+                            " Overweight / Obesity"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "discussbp3", "attributes": {"tabindex": "276"}, "classes": ["entry-sized"]},
+                            " Hypertension",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussdm3", "attributes": {"tabindex": "277"}, "classes": ["entry-sized"]},
+                            " Diabetes",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusslipids3", "attributes": {"tabindex": "278"}, "classes": ["entry-sized"]},
+                            " Hyperlipidemia",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discusssmoking3", "attributes": {"tabindex": "279"}, "classes": ["entry-sized"]},
+                            " Smoking",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "discussweight3", "attributes": {"tabindex": "280"}, "classes": ["entry-sized"]},
+                            " Overweight / Obesity"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": [
+                            "Collaborative Goal Setting  ",
+                            {"kind": "element", "tag": "span", "items": [" Indicate goal → "], "classes": ["small-print-3"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "goal1", "attributes": {"tabindex": "81"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "goal2", "attributes": {"tabindex": "181"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "goal3", "attributes": {"tabindex": "281"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": [
+                            "Self Management  ",
+                            {"kind": "element", "tag": "span", "items": ["Indicate challenge →"], "classes": ["small-print-3"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "challange1", "attributes": {"tabindex": "82"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "challange2", "attributes": {"tabindex": "182"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "challange3", "attributes": {"tabindex": "282"}, "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "5%", "rowspan": "10"},
+                          "items": [
+                            {"kind": "element", "tag": "b", "items": ["Pharmacologic Management *"]},
+                            {
+                              "kind": "element",
+                              "tag": "p",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "b",
+                                  "items": ["For ", {"kind": "element", "tag": "u", "items": ["Systolic"]}, " Heart Failure"]
+                                }
+                              ],
+                              "style": {"margin-bottom": "0", "text-align": "center"}
+                            }
+                          ],
+                          "classes": ["shaded-heading"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "94%", "colspan": "5"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "b",
+                              "items": [
+                                "NB: The CCS Guidelines are specific for the treatment of heart failure with systolic dysfunction and do not apply to patients with PSF. However, the following drug agents can be used to treat the ",
+                                {"kind": "element", "tag": "u", "items": ["underlying cause"]},
+                                " of heart failure with PSF. See below."
+                              ]
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "3%", "rowspan": "3"},
+                          "items": ["First Line"],
+                          "classes": ["light"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "ACEI",
+                            {"kind": "element", "tag": "span", "items": ["ACE inhibitor"], "classes": ["small-print-2"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "ACEintolerant", "attributes": {"tabindex": "83"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEintolerant", "items": ["Intolerant"], "classes": ["small-print"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "ACEcontraindicated", "attributes": {"tabindex": "84"}, "classes": ["entry-sized"]},
+                            {
+                              "kind": "element",
+                              "tag": "label",
+                              "for": "ACEcontraindicated",
+                              "items": ["Contraindicated"],
+                              "classes": ["small-print"]
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "ACE1", "attributes": {"tabindex": "85"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ACEtargetY1", "attributes": {"tabindex": "86"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetY1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ACEtargetN1", "attributes": {"tabindex": "87"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetN1", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "ACE2", "attributes": {"tabindex": "185"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ACEtargetY2", "attributes": {"tabindex": "186"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetY2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ACEtargetN2", "attributes": {"tabindex": "187"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetN2", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "ACE3", "attributes": {"tabindex": "285"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ACEtargetY3", "attributes": {"tabindex": "286"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetY3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ACEtargetN3", "attributes": {"tabindex": "287"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ACEtargetN3", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "β Blocker",
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "bbintolerant", "attributes": {"tabindex": "88"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbintolerant", "items": ["Intolerant"], "classes": ["small-print"]},
+                            {"kind": "element", "tag": "br"},
+                            {"kind": "field", "item": "bbcontraindicated", "attributes": {"tabindex": "89"}, "classes": ["entry-sized"]},
+                            {
+                              "kind": "element",
+                              "tag": "label",
+                              "for": "bbcontraindicated",
+                              "items": ["Contraindicated"],
+                              "classes": ["small-print"]
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "bb1", "attributes": {"tabindex": "90"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "bbtargetY1", "attributes": {"tabindex": "91"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetY1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "bbtargetN1", "attributes": {"tabindex": "92"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetN1", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "bb2", "attributes": {"tabindex": "190"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "bbtargetY2", "attributes": {"tabindex": "191"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetY2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "bbtargetN2", "attributes": {"tabindex": "192"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetN2", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "bb3", "attributes": {"tabindex": "290"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "bbtargetY3", "attributes": {"tabindex": "291"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetY3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "bbtargetN3", "attributes": {"tabindex": "292"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "bbtargetN3", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "ARB ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": ["Angiotensin Receptor Blocker if ACEI intolerant"],
+                              "classes": ["small-print-2"]
+                            }
+                          ],
+                          "classes": ["compact-label"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "ARB1", "attributes": {"tabindex": "93"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ARBtargetY1", "attributes": {"tabindex": "94"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetY1", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ARBtargetN1", "attributes": {"tabindex": "95"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetN1", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "ARB2", "attributes": {"tabindex": "193"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ARBtargetY2", "attributes": {"tabindex": "194"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetY2", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ARBtargetN2", "attributes": {"tabindex": "195"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetN2", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "ARB3", "attributes": {"tabindex": "293"}, "classes": ["entry"]},
+                            "  At Target Dose? ",
+                            {"kind": "field", "item": "ARBtargetY3", "attributes": {"tabindex": "294"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetY3", "items": [" yes "]},
+                            " ",
+                            {"kind": "field", "item": "ARBtargetN3", "attributes": {"tabindex": "295"}, "classes": ["entry-sized"]},
+                            {"kind": "element", "tag": "label", "for": "ARBtargetN3", "items": [" no"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "3%", "rowspan": "3"},
+                          "items": ["Symptom Relief"],
+                          "classes": ["light"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "Loop Diuretic ",
+                            {"kind": "element", "tag": "span", "items": ["minimum effective dose"], "classes": ["small-print-2"]}
+                          ],
+                          "classes": ["compact-label"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "loop1", "attributes": {"tabindex": "96"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "loop2", "attributes": {"tabindex": "196"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "loop3", "attributes": {"tabindex": "296"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "Spironolactone ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": ["(LVEF<30%) Class III - IV Heart Failure"],
+                              "classes": ["small-print-2"]
+                            }
+                          ],
+                          "classes": ["compact-label"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "spironolactone1", "attributes": {"tabindex": "97"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "spironolactone2", "attributes": {"tabindex": "197"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "spironolactone3", "attributes": {"tabindex": "297"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "Digoxin ",
+                            {"kind": "element", "tag": "span", "items": ["If A-fib or advanced HF"], "classes": ["small-print-2"]}
+                          ],
+                          "classes": ["compact-label"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "digoxin1", "attributes": {"tabindex": "98"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "digoxin2", "attributes": {"tabindex": "198"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "digoxin3", "attributes": {"tabindex": "298"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "3%", "rowspan": "2"},
+                          "items": ["Preventive"],
+                          "classes": ["light"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": ["Consider ASA"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "ASA1", "attributes": {"tabindex": "99"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "ASA2", "attributes": {"tabindex": "199"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "ASA3", "attributes": {"tabindex": "299"}, "classes": ["entry"]},
+                            {"kind": "element", "tag": "br"},
+                            "mg/d dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "17%"},
+                          "items": [
+                            "Anticoagulant  ",
+                            {"kind": "element", "tag": "span", "items": ["if A-fib present"], "classes": ["small-print-3"]}
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [
+                            {"kind": "field", "item": "anticoagulant1", "attributes": {"tabindex": "100"}, "classes": ["entry"]},
+                            " Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [
+                            {"kind": "field", "item": "anticoagulant2", "attributes": {"tabindex": "200"}, "classes": ["entry"]},
+                            " Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [
+                            {"kind": "field", "item": "anticoagulant3", "attributes": {"tabindex": "300"}, "classes": ["entry"]},
+                            " Agent / dose"
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "21%", "colspan": "2"},
+                          "items": ["Signature"],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "23%"},
+                          "items": [{"kind": "field", "item": "sig1", "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "24%"},
+                          "items": [{"kind": "field", "item": "sig2", "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "25%"},
+                          "items": [{"kind": "field", "item": "sig3", "classes": ["entry"]}],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "100%", "colspan": "6"},
+                          "items": [
+                            "σ NYHA Classification: Class I - no symptoms; Class II - symptoms with ordinary activity; Class III - symptoms with less than ordinary activity; Class IV - symptoms at rest",
+                            {
+                              "kind": "element",
+                              "tag": "p",
+                              "items": [
+                                "An increase in serum creatinine up to 30% is not uncommon when an ACEI or ARB is introduced; if stabilizes at <30% above baseline, may continue medication however closer long-term monitoring may be required."
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "p",
+                              "items": [
+                                "∧ Essential for patients with fluid retention or congestion not easily controlled with diuretics, or in patients with significant renal dysfunction"
+                              ],
+                              "style": {"margin-bottom": "0"}
+                            }
+                          ],
+                          "classes": ["cell-sized"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "style": {"border-spacing": "0", "font-family": "Arial, Verdana, Helvetica, sans-serif", "text-align": "start"}
+            }
+          ],
+          "style": {"text-align": "left"}
+        }
+      ]
+    }
+  ]
+}
