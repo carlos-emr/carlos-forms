@@ -1,0 +1,1553 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "familyDrName", "value": {"result": "familyDoctor", "field": "name"}, "record": "always"},
+    {"item": "familyDrPhone", "value": {"result": "familyDoctor", "field": "phone"}, "record": "always"},
+    {"item": "familyDrFax", "value": {"result": "familyDoctor", "field": "fax"}, "record": "always"},
+    {"item": "form.confirm", "value": false, "record": "always"}
+  ],
+  "derived": {
+    "preparedBy": {
+      "type": "text",
+      "value": {
+        "if": [
+          {"record": "isNew"},
+          {"fact": "provider.formattedName"},
+          {
+            "if": [
+              {"eq": [{"add": [{"countRows": [{"result": "author"}]}, {"countRows": [{"result": "authorWithZeros"}]}]}, 1]},
+              {"first": [{"result": "author", "field": "formattedName"}, {"result": "authorWithZeros", "field": "formattedName"}]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "preparedNumber": {
+      "type": "text",
+      "value": {
+        "if": [
+          {"record": "isNew"},
+          {"fact": "provider.ohipNumber"},
+          {
+            "if": [
+              {"eq": [{"add": [{"countRows": [{"result": "author"}]}, {"countRows": [{"result": "authorWithZeros"}]}]}, 1]},
+              {"first": [{"result": "author", "field": "ohipNumber"}, {"result": "authorWithZeros", "field": "ohipNumber"}]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "chartMedicines": {"type": "text", "value": {"join": ["|", {"each": [{"result": "medicines"}, {"var": "row", "field": "version"}]}]}},
+    "chartAllergies": {
+      "type": "text",
+      "value": {
+        "join": [
+          "|",
+          {
+            "each": [
+              {"result": "allergies"},
+              {
+                "concat": [
+                  "[",
+                  {"var": "row", "field": "id"},
+                  "] ",
+                  {"var": "row", "field": "description"},
+                  " / ",
+                  {"var": "row", "field": "reaction"},
+                  ";"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "listedAllergies": {
+      "type": "text",
+      "value": {
+        "join": [
+          "|",
+          {
+            "each": [
+              "allergies",
+              {
+                "concat": [
+                  "[",
+                  {"var": "row", "field": "allergy.id"},
+                  "] ",
+                  {"var": "row", "field": "allergy.description"},
+                  " / ",
+                  {"var": "row", "field": "allergy.reaction"},
+                  ";"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "allergyLine": {
+      "type": "text",
+      "value": {
+        "if": [
+          {"le": [{"countRows": ["allergies"]}, 30]},
+          {
+            "join": [
+              " ",
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 0]},
+                  {
+                    "concat": [
+                      "1. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 1]},
+                  {
+                    "concat": [
+                      "2. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 2]},
+                  {
+                    "concat": [
+                      "3. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          2
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 3]},
+                  {
+                    "concat": [
+                      "4. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 4]},
+                  {
+                    "concat": [
+                      "5. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 5]},
+                  {
+                    "concat": [
+                      "6. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          5
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 6]},
+                  {
+                    "concat": [
+                      "7. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 7]},
+                  {
+                    "concat": [
+                      "8. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          7
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 8]},
+                  {
+                    "concat": [
+                      "9. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          8
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 9]},
+                  {
+                    "concat": [
+                      "10. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          9
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 10]},
+                  {
+                    "concat": [
+                      "11. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          10
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 11]},
+                  {
+                    "concat": [
+                      "12. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          11
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 12]},
+                  {
+                    "concat": [
+                      "13. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          12
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 13]},
+                  {
+                    "concat": [
+                      "14. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          13
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 14]},
+                  {
+                    "concat": [
+                      "15. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          14
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 15]},
+                  {
+                    "concat": [
+                      "16. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          15
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 16]},
+                  {
+                    "concat": [
+                      "17. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          16
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 17]},
+                  {
+                    "concat": [
+                      "18. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          17
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 18]},
+                  {
+                    "concat": [
+                      "19. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          18
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 19]},
+                  {
+                    "concat": [
+                      "20. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          19
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 20]},
+                  {
+                    "concat": [
+                      "21. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          20
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 21]},
+                  {
+                    "concat": [
+                      "22. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          21
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 22]},
+                  {
+                    "concat": [
+                      "23. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          22
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 23]},
+                  {
+                    "concat": [
+                      "24. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          23
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 24]},
+                  {
+                    "concat": [
+                      "25. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          24
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 25]},
+                  {
+                    "concat": [
+                      "26. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          25
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 26]},
+                  {
+                    "concat": [
+                      "27. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          26
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 27]},
+                  {
+                    "concat": [
+                      "28. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          27
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 28]},
+                  {
+                    "concat": [
+                      "29. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          28
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "if": [
+                  {"gt": [{"countRows": ["allergies"]}, 29]},
+                  {
+                    "concat": [
+                      "30. ",
+                      {
+                        "at": [
+                          {
+                            "each": [
+                              "allergies",
+                              {
+                                "concat": [
+                                  {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                                  {
+                                    "if": [
+                                      {"answered": {"var": "row", "field": "allergy.reaction"}},
+                                      {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          29
+                        ]
+                      }
+                    ]
+                  },
+                  null
+                ]
+              }
+            ]
+          },
+          {
+            "join": [
+              "; ",
+              {
+                "each": [
+                  "allergies",
+                  {
+                    "concat": [
+                      {"first": [{"var": "row", "field": "allergy.description"}, "Unknown"]},
+                      {
+                        "if": [
+                          {"answered": {"var": "row", "field": "allergy.reaction"}},
+                          {"concat": [" , RX: ", {"var": "row", "field": "allergy.reaction"}]},
+                          null
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "medicationData",
+      "items": ["medicine.how", "medicine.why"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "not": {
+          "and": [
+            {"answered": {"item": "medicine.reviewedVersion"}},
+            {
+              "or": [
+                {
+                  "not": {
+                    "anyAnswered": [{"item": "medicine.how"}, {"item": "medicine.recordedMinimumOnly"}, {"item": "medicine.recordedMaximumOnly"}]
+                  }
+                },
+                {"missing": {"item": "medicine.why"}}
+              ]
+            }
+          ]
+        }
+      },
+      "message": {"text": "bpmh.missingMedicationData"}
+    },
+    {
+      "id": "reportedName",
+      "items": ["medicine.reportedMedication"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {"or": [{"answered": {"item": "medicine.reviewedVersion"}}, {"answered": {"trim": {"item": "medicine.reportedMedication"}}}]},
+      "message": {"text": "formBPMH.reported.nameRequired"}
+    },
+    {
+      "id": "medicinesAgain",
+      "items": [],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "and": [
+          {
+            "eq": [
+              {"countRows": ["medicines", {"answered": {"var": "row", "field": "medicine.reviewedVersion"}}]},
+              {"countRows": [{"result": "medicines"}]}
+            ]
+          },
+          {
+            "eq": [
+              {
+                "countRows": [
+                  "medicines",
+                  {
+                    "and": [
+                      {"answered": {"var": "row", "field": "medicine.reviewedVersion"}},
+                      {"not": {"contains": [{"derived": "chartMedicines"}, {"var": "row", "field": "medicine.reviewedVersion"}]}}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          }
+        ]
+      },
+      "message": {"text": "formBPMH.review.changed"}
+    },
+    {
+      "id": "allergies",
+      "items": [],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {"gt": [{"countRows": ["allergies"]}, 0]},
+      "message": {"text": "bpmh.allergyNotationRequired"}
+    },
+    {
+      "id": "allergiesAgain",
+      "items": [],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "and": [
+          {"eq": [{"countRows": ["allergies"]}, {"countRows": [{"result": "allergies"}]}]},
+          {
+            "eq": [
+              {
+                "countRows": [
+                  "allergies",
+                  {
+                    "and": [
+                      {"answered": {"var": "row", "field": "allergy.id"}},
+                      {
+                        "not": {
+                          "contains": [
+                            {"derived": "chartAllergies"},
+                            {
+                              "concat": [
+                                "[",
+                                {"var": "row", "field": "allergy.id"},
+                                "] ",
+                                {"var": "row", "field": "allergy.description"},
+                                " / ",
+                                {"var": "row", "field": "allergy.reaction"},
+                                ";"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          }
+        ]
+      },
+      "message": "The list of allergies is not the one of the chart. Reload the chart and check the allergies again."
+    },
+    {
+      "id": "provider",
+      "items": [],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {"answered": {"fact": "provider.formattedName"}},
+      "message": {"text": "formBPMH.error.missing.provider"}
+    }
+  ],
+  "commands": {
+    "editCareTeam": {
+      "steps": [
+        {"do": "open", "link": "careTeam"},
+        {
+          "do": "confirm",
+          "message": "When you have finished in the window of the care team: read the family physician from the chart again?"
+        },
+        {"do": "invoke", "operation": "familyDoctor"},
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "familyDrName", "value": {"result": "familyDoctor", "field": "name"}},
+            {"item": "familyDrPhone", "value": {"result": "familyDoctor", "field": "phone"}},
+            {"item": "familyDrFax", "value": {"result": "familyDoctor", "field": "fax"}}
+          ]
+        }
+      ]
+    },
+    "readMedicines": {
+      "steps": [
+        {
+          "do": "rows",
+          "group": "medicines",
+          "action": "fill",
+          "assign": {
+            "medicine.reviewedVersion": {"var": "row", "field": "version"},
+            "medicine.id": {"var": "row", "field": "id"},
+            "medicine.what": {"var": "row", "field": "product"},
+            "medicine.how": {"var": "row", "field": "directions"},
+            "medicine.why": {"var": "row", "field": "reason"},
+            "medicine.recordedMinimumOnly": {"var": "row", "field": "minimumOnly"},
+            "medicine.recordedMaximumOnly": {"var": "row", "field": "maximumOnly"},
+            "medicine.conflictingWrittenQuantity": {"var": "row", "field": "writtenQuantity"},
+            "medicine.conflictingChartQuantity": {"var": "row", "field": "chartQuantity"},
+            "medicine.conflictingWrittenRepeats": {"var": "row", "field": "writtenRepeats"},
+            "medicine.conflictingChartRepeats": {"var": "row", "field": "chartRepeats"},
+            "medicine.dispenseUnitUnconfirmed": {"if": [{"var": "row", "field": "unitUnconfirmed"}, "true", null]}
+          },
+          "when": {"record": "isNew"},
+          "from": {
+            "where": [{"result": "medicines"}, {"not": {"in": [{"var": "row", "field": "version"}, {"column": "medicine.reviewedVersion"}]}}]
+          }
+        }
+      ]
+    },
+    "readAllergies": {
+      "steps": [
+        {
+          "do": "rows",
+          "group": "allergies",
+          "action": "fill",
+          "assign": {
+            "allergy.id": {"var": "row", "field": "id"},
+            "allergy.description": {"var": "row", "field": "description"},
+            "allergy.reaction": {"var": "row", "field": "reaction"}
+          },
+          "when": {"record": "isNew"},
+          "from": {
+            "where": [
+              {"result": "allergies"},
+              {
+                "not": {
+                  "contains": [
+                    {"derived": "listedAllergies"},
+                    {
+                      "concat": [
+                        "[",
+                        {"var": "row", "field": "id"},
+                        "] ",
+                        {"var": "row", "field": "description"},
+                        " / ",
+                        {"var": "row", "field": "reaction"},
+                        ";"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "readAgain": {
+      "steps": [
+        {"do": "invoke", "operation": "medicines"},
+        {
+          "do": "rows",
+          "group": "medicines",
+          "action": "fill",
+          "assign": {
+            "medicine.reviewedVersion": {"var": "row", "field": "version"},
+            "medicine.id": {"var": "row", "field": "id"},
+            "medicine.what": {"var": "row", "field": "product"},
+            "medicine.how": {"var": "row", "field": "directions"},
+            "medicine.why": {"var": "row", "field": "reason"},
+            "medicine.recordedMinimumOnly": {"var": "row", "field": "minimumOnly"},
+            "medicine.recordedMaximumOnly": {"var": "row", "field": "maximumOnly"},
+            "medicine.conflictingWrittenQuantity": {"var": "row", "field": "writtenQuantity"},
+            "medicine.conflictingChartQuantity": {"var": "row", "field": "chartQuantity"},
+            "medicine.conflictingWrittenRepeats": {"var": "row", "field": "writtenRepeats"},
+            "medicine.conflictingChartRepeats": {"var": "row", "field": "chartRepeats"},
+            "medicine.dispenseUnitUnconfirmed": {"if": [{"var": "row", "field": "unitUnconfirmed"}, "true", null]},
+            "medicine.reviewChanged": "true"
+          },
+          "when": {"record": "isNew"},
+          "from": {
+            "where": [{"result": "medicines"}, {"not": {"in": [{"var": "row", "field": "version"}, {"column": "medicine.reviewedVersion"}]}}]
+          }
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  "medicines",
+                  {
+                    "or": [
+                      {"answered": {"var": "row", "field": "medicine.reviewChanged"}},
+                      {
+                        "and": [
+                          {"answered": {"var": "row", "field": "medicine.reviewedVersion"}},
+                          {"not": {"contains": [{"derived": "chartMedicines"}, {"var": "row", "field": "medicine.reviewedVersion"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": {"text": "formBPMH.review.changed"}
+        },
+        {"do": "invoke", "operation": "allergies"},
+        {
+          "do": "alert",
+          "when": {
+            "or": [
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "allergies"},
+                          {
+                            "not": {
+                              "contains": [
+                                {"derived": "listedAllergies"},
+                                {
+                                  "concat": [
+                                    "[",
+                                    {"var": "row", "field": "id"},
+                                    "] ",
+                                    {"var": "row", "field": "description"},
+                                    " / ",
+                                    {"var": "row", "field": "reaction"},
+                                    ";"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      "allergies",
+                      {
+                        "and": [
+                          {"answered": {"var": "row", "field": "allergy.id"}},
+                          {
+                            "not": {
+                              "contains": [
+                                {"derived": "chartAllergies"},
+                                {
+                                  "concat": [
+                                    "[",
+                                    {"var": "row", "field": "allergy.id"},
+                                    "] ",
+                                    {"var": "row", "field": "allergy.description"},
+                                    " / ",
+                                    {"var": "row", "field": "allergy.reaction"},
+                                    ";"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          "message": "The allergies in the chart changed during the review. Check the list of allergies again before saving or printing."
+        },
+        {
+          "do": "rows",
+          "group": "allergies",
+          "action": "fill",
+          "assign": {
+            "allergy.id": {"var": "row", "field": "id"},
+            "allergy.description": {"var": "row", "field": "description"},
+            "allergy.reaction": {"var": "row", "field": "reaction"}
+          },
+          "when": {"record": "isNew"},
+          "from": {
+            "where": [
+              {"result": "allergies"},
+              {
+                "not": {
+                  "contains": [
+                    {"derived": "listedAllergies"},
+                    {
+                      "concat": [
+                        "[",
+                        {"var": "row", "field": "id"},
+                        "] ",
+                        {"var": "row", "field": "description"},
+                        " / ",
+                        {"var": "row", "field": "reaction"},
+                        ";"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {"do": "invoke", "operation": "familyDoctor"},
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "familyDrName", "value": {"result": "familyDoctor", "field": "name"}},
+            {"item": "familyDrPhone", "value": {"result": "familyDoctor", "field": "phone"}},
+            {"item": "familyDrFax", "value": {"result": "familyDoctor", "field": "fax"}}
+          ]
+        }
+      ]
+    },
+    "printList": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "always"}]}
+  },
+  "events": [{"on": "open", "command": "readMedicines"}, {"on": "open", "command": "readAllergies"}],
+  "operations": {
+    "medicines": {
+      "operation": "medication.list@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"scope": "current", "order": "position", "review": true}
+    },
+    "allergies": {"operation": "allergy.list@1", "load": "open", "when": {"record": "isNew"}},
+    "familyDoctor": {
+      "operation": "careTeam.member@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"role": "family physician", "noteName": "familyphysician", "notePhone": "p", "noteFax": "f"}
+    },
+    "author": {
+      "operation": "directory.provider@1",
+      "load": "open",
+      "when": {"not": {"record": "isNew"}},
+      "input": {"number": {"record": "author"}, "active": false}
+    },
+    "authorWithZeros": {
+      "operation": "directory.provider@1",
+      "load": "open",
+      "when": {"and": [{"not": {"record": "isNew"}}, {"record": "savedBefore", "release": "3.0.0"}, {"lt": [{"length": {"record": "author"}}, 6]}]},
+      "input": {"number": {"padLeft": [{"record": "author"}, 6, "0"]}, "active": false}
+    }
+  },
+  "effects": [
+    {
+      "id": "review",
+      "operation": "medication.review@1",
+      "on": ["save", "saveExit"],
+      "input": {
+        "versions": {"column": "medicine.reviewedVersion"},
+        "products": {"column": "medicine.what"},
+        "directions": {"column": "medicine.how"},
+        "reasons": {"column": "medicine.why"},
+        "withAllergies": true,
+        "allergyVersion": {"result": "allergies", "field": "listVersion"}
+      }
+    }
+  ],
+  "lifecycle": {"saveWhen": "always", "readOnlyAfterSave": true, "completeOn": ["save", "saveExit"]},
+  "links": {"careTeam": {"to": "careTeam", "width": 700, "height": 400}}
+}

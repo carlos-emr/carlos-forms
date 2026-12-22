@@ -12,11 +12,12 @@ import sys
 from pathlib import Path
 
 
-def main(form, carlos, packages=None):
+def main(form, carlos, packages=None, isQuiet=False):
     form = Path(form).resolve()
     listed = form / 'review/media.json'
     if not listed.exists():
-        print('This form has no pictures.')
+        if not isQuiet:
+            print('This form has no pictures.')
         return
     roots = {'carlos': Path(carlos), 'packages': Path(packages) if packages else form.parent.parent}
     for name, entry in json.loads(listed.read_text(encoding='utf-8')).items():
@@ -26,7 +27,8 @@ def main(form, carlos, packages=None):
         target = form / 'media' / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        print(target)
+        if not isQuiet:
+            print(target)
 
 
 if __name__ == '__main__':

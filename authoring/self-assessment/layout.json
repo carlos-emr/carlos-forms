@@ -17,44 +17,113 @@
     {"select": ".light", "set": {"color": "white"}},
     {"select": ".sans-light", "set": {"color": "white", "font-family": "Arial, Helvetica, sans-serif", "font-size": "9pt"}},
     {"select": ".dark", "set": {"background-color": "black"}},
-    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-wide", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "bottom",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]}
     ],
     "classes": ["actions-wide"]
   },
   "controls": {
-    "Job": {"size": 25},
-    "Hours": {"size": 25},
-    "Roommates": {"size": 5},
-    "LivingSituationOther": {"size": 100},
-    "ReasonsOther": {"size": 100},
-    "Hospitalizations": {"cols": 111},
-    "Surgery": {"cols": 111},
-    "Medicalillnesses": {"cols": 111},
-    "CurrentMedicationsList": {"cols": 111},
-    "psychiatricMedicationsList": {"cols": 111},
-    "HospitalizationsOther": {"cols": 111},
-    "PastReactionsMedicationList": {"cols": 111},
-    "PastSuicideMany": {"cols": 111},
-    "PastSuicideWhen": {"cols": 111},
-    "PastPASTPSYCHIATRICOther": {"cols": 111},
-    "AgesMother": {"size": 5},
-    "AgesFather": {"size": 5},
-    "AgesSiblings": {"size": 30},
-    "AgesOthers": {"size": 100},
-    "FamilyDrugs": {"cols": 111},
-    "FamilyPsychiatricOther": {"cols": 111},
-    "SmokeQty": {"size": 100},
-    "DrinkAlcoholMany": {"size": 100},
-    "DrinkAlcoholWeekly": {"size": 100},
-    "ReligiousAffiliation": {"size": 100},
-    "GeneralOther": {"cols": 111}
+    "Job": {"size": 25, "label": {"text": "selfAssessment.name.Job"}},
+    "Hours": {"size": 25, "label": {"text": "selfAssessment.name.Hours"}},
+    "Roommates": {"size": 5, "label": {"text": "selfAssessment.name.Roommates"}},
+    "LivingSituationOther": {"size": 100, "label": {"text": "selfAssessment.name.LivingSituationOther"}},
+    "ReasonsOther": {"size": 100, "label": {"text": "selfAssessment.name.ReasonsOther"}},
+    "Hospitalizations": {"cols": 111, "label": {"text": "selfAssessment.name.Hospitalizations"}},
+    "Surgery": {"cols": 111, "label": {"text": "selfAssessment.name.Surgery"}},
+    "Medicalillnesses": {"cols": 111, "label": {"text": "selfAssessment.name.Medicalillnesses"}},
+    "CurrentMedicationsList": {"cols": 111, "label": {"text": "selfAssessment.name.CurrentMedicationsList"}},
+    "psychiatricMedicationsList": {"cols": 111, "label": {"text": "selfAssessment.name.psychiatricMedicationsList"}},
+    "HospitalizationsOther": {"cols": 111, "label": {"text": "selfAssessment.name.HospitalizationsOther"}},
+    "PastReactionsMedicationList": {"cols": 111, "label": {"text": "selfAssessment.name.PastReactionsMedicationList"}},
+    "PastSuicideMany": {"cols": 111, "label": {"text": "selfAssessment.name.PastSuicideMany"}},
+    "PastSuicideWhen": {"cols": 111, "label": {"text": "selfAssessment.name.PastSuicideWhen"}},
+    "PastPASTPSYCHIATRICOther": {"cols": 111, "label": {"text": "selfAssessment.name.PastPASTPSYCHIATRICOther"}},
+    "AgesMother": {"size": 5, "label": {"text": "selfAssessment.name.AgesMother"}},
+    "AgesFather": {"size": 5, "label": {"text": "selfAssessment.name.AgesFather"}},
+    "AgesSiblings": {"size": 30, "label": {"text": "selfAssessment.name.AgesSiblings"}},
+    "AgesOthers": {"size": 100, "label": {"text": "selfAssessment.name.AgesOthers"}},
+    "FamilyDrugs": {"cols": 111, "label": {"text": "selfAssessment.name.FamilyDrugs"}},
+    "FamilyPsychiatricOther": {"cols": 111, "label": {"text": "selfAssessment.name.FamilyPsychiatricOther"}},
+    "SmokeQty": {"size": 100, "label": {"text": "selfAssessment.name.SmokeQty"}},
+    "DrinkAlcoholMany": {"size": 100, "label": {"text": "selfAssessment.name.DrinkAlcoholMany"}},
+    "DrinkAlcoholWeekly": {"size": 100, "label": {"text": "selfAssessment.name.DrinkAlcoholWeekly"}},
+    "ReligiousAffiliation": {"size": 100, "label": {"text": "selfAssessment.name.ReligiousAffiliation"}},
+    "GeneralOther": {"cols": 111},
+    "name": {"label": {"text": "selfAssessment.name.name"}},
+    "sex": {"label": {"text": "selfAssessment.name.sex"}},
+    "p_birthdate": {"label": {"text": "selfAssessment.name.p_birthdate"}},
+    "faculty": {"label": {"text": "selfAssessment.name.faculty"}},
+    "AcademicYear": {"label": {"text": "selfAssessment.name.AcademicYear"}},
+    "PTFT": {"label": {"text": "selfAssessment.name.PTFT"}},
+    "Residence": {"label": {"text": "selfAssessment.name.Residence"}},
+    "Campus": {"label": {"text": "selfAssessment.name.Campus"}},
+    "Home": {"label": {"text": "selfAssessment.name.Home"}},
+    "Depression": {"label": {"text": "selfAssessment.name.Depression"}},
+    "helplessness": {"label": {"text": "selfAssessment.name.helplessness"}},
+    "ADHD": {"label": {"text": "selfAssessment.name.ADHD"}},
+    "Obsessions": {"label": {"text": "selfAssessment.name.Obsessions"}},
+    "Bipolar": {"label": {"text": "selfAssessment.name.Bipolar"}},
+    "Anxiety": {"label": {"text": "selfAssessment.name.Anxiety"}},
+    "Esteem": {"label": {"text": "selfAssessment.name.Esteem"}},
+    "Relationship": {"label": {"text": "selfAssessment.name.Relationship"}},
+    "Eating": {"label": {"text": "selfAssessment.name.Eating"}},
+    "Sexual": {"label": {"text": "selfAssessment.name.Sexual"}},
+    "Suicidal": {"label": {"text": "selfAssessment.name.Suicidal"}},
+    "Psychosis": {"label": {"text": "selfAssessment.name.Psychosis"}},
+    "Mania": {"label": {"text": "selfAssessment.name.Mania"}},
+    "Grief": {"label": {"text": "selfAssessment.name.Grief"}},
+    "Substance": {"label": {"text": "selfAssessment.name.Substance"}},
+    "TraumaEmotional": {"label": {"text": "selfAssessment.name.TraumaEmotional"}},
+    "TraumaPhysical": {"label": {"text": "selfAssessment.name.TraumaPhysical"}},
+    "TraumaSexual": {"label": {"text": "selfAssessment.name.TraumaSexual"}},
+    "Academic": {"label": {"text": "selfAssessment.name.Academic"}},
+    "CurrentMedications": {"label": {"text": "selfAssessment.name.CurrentMedications"}},
+    "psychiatricMedications": {"label": {"text": "selfAssessment.name.psychiatricMedications"}},
+    "PastSubstance": {"label": {"text": "selfAssessment.name.PastSubstance"}},
+    "PastAlcohol": {"label": {"text": "selfAssessment.name.PastAlcohol"}},
+    "PastPrescribedDrugs": {"label": {"text": "selfAssessment.name.PastPrescribedDrugs"}},
+    "PastCounterMedications": {"label": {"text": "selfAssessment.name.PastCounterMedications"}},
+    "PastStreetDrugs": {"label": {"text": "selfAssessment.name.PastStreetDrugs"}},
+    "PastTobacco": {"label": {"text": "selfAssessment.name.PastTobacco"}},
+    "PastPSYCHIATRICTraumaEmotional": {"label": {"text": "selfAssessment.name.PastPSYCHIATRICTraumaEmotional"}},
+    "PastPSYCHIATRICTraumaPhysical": {"label": {"text": "selfAssessment.name.PastPSYCHIATRICTraumaPhysical"}},
+    "PastPSYCHIATRICTraumaSexual": {"label": {"text": "selfAssessment.name.PastPSYCHIATRICTraumaSexual"}},
+    "PastLegal": {"label": {"text": "selfAssessment.name.PastLegal"}},
+    "PastGambling": {"label": {"text": "selfAssessment.name.PastGambling"}},
+    "PastReactionsMedication": {"label": {"text": "selfAssessment.name.PastReactionsMedication"}},
+    "PastSuicideAttempts": {"label": {"text": "selfAssessment.name.PastSuicideAttempts"}},
+    "PastCutting": {"label": {"text": "selfAssessment.name.PastCutting"}},
+    "ptsd": {"label": {"text": "selfAssessment.name.ptsd"}},
+    "Adopted": {"label": {"text": "selfAssessment.name.Adopted"}},
+    "FamilyDepression": {"label": {"text": "selfAssessment.name.FamilyDepression"}},
+    "FamilyAnxiety": {"label": {"text": "selfAssessment.name.FamilyAnxiety"}},
+    "FamilySubstance": {"label": {"text": "selfAssessment.name.FamilySubstance"}},
+    "FamilyAlcohol": {"label": {"text": "selfAssessment.name.FamilyAlcohol"}},
+    "FamilyEmotional": {"label": {"text": "selfAssessment.name.FamilyEmotional"}},
+    "FamilyPhysical": {"label": {"text": "selfAssessment.name.FamilyPhysical"}},
+    "FamilySexual": {"label": {"text": "selfAssessment.name.FamilySexual"}},
+    "FamilySuicide": {"label": {"text": "selfAssessment.name.FamilySuicide"}},
+    "FamilyEating": {"label": {"text": "selfAssessment.name.FamilyEating"}},
+    "FamilyBipolar": {"label": {"text": "selfAssessment.name.FamilyBipolar"}},
+    "FamilyPsychosis": {"label": {"text": "selfAssessment.name.FamilyPsychosis"}},
+    "FamilySchizophrenia": {"label": {"text": "selfAssessment.name.FamilySchizophrenia"}},
+    "FamilyADHD": {"label": {"text": "selfAssessment.name.FamilyADHD"}},
+    "Smoker": {"label": {"text": "selfAssessment.name.Smoker"}},
+    "StreetDrugs": {"label": {"text": "selfAssessment.name.StreetDrugs"}},
+    "DrinkAlcohol": {"label": {"text": "selfAssessment.name.DrinkAlcohol"}},
+    "Exercise": {"label": {"text": "selfAssessment.name.Exercise"}},
+    "Meals": {"label": {"text": "selfAssessment.name.Meals"}},
+    "InRelationship": {"label": {"text": "selfAssessment.name.InRelationship"}},
+    "AcademicPerformance": {"label": {"text": "selfAssessment.name.AcademicPerformance"}},
+    "SexualOrientation": {"label": {"text": "selfAssessment.name.SexualOrientation"}}
   },
   "pages": [
     {
@@ -119,9 +188,33 @@
                       "tag": "td",
                       "attributes": {"width": "335"},
                       "items": [
-                        {"kind": "element", "tag": "p", "items": ["Name: ", {"kind": "field", "item": "name"}]},
-                        {"kind": "element", "tag": "p", "items": ["Sex: ", {"kind": "field", "item": "sex"}]},
-                        {"kind": "element", "tag": "p", "items": ["DOB: ", {"kind": "field", "item": "p_birthdate"}]}
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.name"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "name"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.sex"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "sex"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.dob"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "p_birthdate"}
+                          ]
+                        }
                       ]
                     },
                     {
@@ -129,11 +222,51 @@
                       "tag": "td",
                       "attributes": {"width": "433"},
                       "items": [
-                        {"kind": "element", "tag": "p", "items": ["Faculty: ", {"kind": "field", "item": "faculty"}]},
-                        {"kind": "element", "tag": "p", "items": ["Academic Year: ", {"kind": "field", "item": "AcademicYear"}]},
-                        {"kind": "element", "tag": "p", "items": ["Part-time or Full-time: ", {"kind": "field", "item": "PTFT"}]},
-                        {"kind": "element", "tag": "p", "items": ["Do you have a job: ", {"kind": "field", "item": "Job"}]},
-                        {"kind": "element", "tag": "p", "items": ["Average hours of Work/Week: ", {"kind": "field", "item": "Hours"}]}
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.faculty"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "faculty"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.academicYear"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "AcademicYear"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.ptft"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "PTFT"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.job"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "Job"}
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {"kind": "text", "text": {"text": "selfAssessment.hoursPerWeek"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "Hours"}
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -152,21 +285,26 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "width": "785", "valign": "top"},
                       "items": [
-                        "Living Situation:",
+                        {"kind": "text", "text": {"text": "selfAssessment.livingSituation"}},
                         {"kind": "element", "tag": "br"},
-                        "Residence: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.residence"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Residence"},
                         {"kind": "element", "tag": "br"},
-                        "Off Campus: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.offCampus"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Campus"},
                         {"kind": "element", "tag": "br"},
-                        "At Home: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.atHome"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Home"},
                         {"kind": "element", "tag": "br"},
-                        "Number of Roommates: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.roommates"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Roommates"},
                         {"kind": "element", "tag": "br"},
-                        "Other: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.other"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "LivingSituationOther"}
                       ]
                     }
@@ -197,7 +335,7 @@
                                     {
                                       "kind": "element",
                                       "tag": "span",
-                                      "items": ["Please check the boxes that best describe the reasons you have come to counselling:"],
+                                      "items": [{"kind": "text", "text": {"text": "selfAssessment.reasonsCounselling"}}],
                                       "classes": ["light-sans"]
                                     }
                                   ]
@@ -215,7 +353,7 @@
                                     {
                                       "kind": "element",
                                       "tag": "span",
-                                      "items": ["Please complete to your comfort level:"],
+                                      "items": [{"kind": "text", "text": {"text": "selfAssessment.comfortLevel"}}],
                                       "classes": ["light-sans"]
                                     }
                                   ]
@@ -238,66 +376,106 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "width": "785", "valign": "top"},
                       "items": [
-                        "Depression/Self-Esteem: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.depressionSelfEsteem"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Depression"},
                         {"kind": "element", "tag": "br"},
-                        "Feelings of helplessness/hopelessness: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.helplessnessHopelessness"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "helplessness"},
                         {"kind": "element", "tag": "br"},
-                        "ADHD: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.adhd"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "ADHD"},
                         {"kind": "element", "tag": "br"},
-                        "Obsessions/Compulsions: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.obsessionsCompulsions"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Obsessions"},
                         {"kind": "element", "tag": "br"},
-                        "Bipolar Mood Disorder/Manic Depressive Illness: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.bipolarMoodDisorder"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Bipolar"},
                         {"kind": "element", "tag": "br"},
-                        "Anxiety: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.anxiety"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Anxiety"},
                         {"kind": "element", "tag": "br"},
-                        "Self-Esteem: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.selfEsteem"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Esteem"},
                         {"kind": "element", "tag": "br"},
-                        "Relationship Difficulties: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.relationshipDifficulties"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Relationship"},
                         {"kind": "element", "tag": "br"},
-                        "Eating Problems: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.eatingProblems"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Eating"},
                         {"kind": "element", "tag": "br"},
-                        "Sexual Issues: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.sexualIssues"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Sexual"},
                         {"kind": "element", "tag": "br"},
-                        "Suicidal Thoughts: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.suicidalThoughts"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Suicidal"},
                         {"kind": "element", "tag": "br"},
-                        "Psychosis, hearing voices, hallucinations: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.psychosis"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Psychosis"},
                         {"kind": "element", "tag": "br"},
-                        "Mania: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.mania"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Mania"},
                         {"kind": "element", "tag": "br"},
-                        "Grief: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.grief"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Grief"},
                         {"kind": "element", "tag": "br"},
-                        "Substance Abuse: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.substanceAbuse"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Substance"},
                         {"kind": "element", "tag": "br"},
-                        "Trauma:",
+                        {"kind": "text", "text": {"text": "selfAssessment.trauma"}},
                         {"kind": "element", "tag": "br"},
                         {
                           "kind": "element",
                           "tag": "ul",
                           "items": [
-                            {"kind": "element", "tag": "li", "items": ["Emotional: ", {"kind": "field", "item": "TraumaEmotional"}]},
-                            {"kind": "element", "tag": "li", "items": ["Physical: ", {"kind": "field", "item": "TraumaPhysical"}]},
-                            {"kind": "element", "tag": "li", "items": ["Sexual: ", {"kind": "field", "item": "TraumaSexual"}]}
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.emotional"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "TraumaEmotional"}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.physical"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "TraumaPhysical"}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.sexual"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "TraumaSexual"}
+                              ]
+                            }
                           ]
                         },
-                        "Academic Difficulties: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.academicDifficulties"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Academic"},
                         {"kind": "element", "tag": "br"},
-                        "Other please explain:",
+                        {"kind": "text", "text": {"text": "selfAssessment.otherPleaseExplain"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ReasonsOther"}
                       ]
@@ -329,7 +507,13 @@
                                     {
                                       "kind": "element",
                                       "tag": "span",
-                                      "items": [{"kind": "element", "tag": "b", "items": ["PAST MEDICAL HISTORY"]}],
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "selfAssessment.pastMedicalHistory"}}]
+                                        }
+                                      ],
                                       "classes": ["light"]
                                     }
                                   ]
@@ -352,35 +536,37 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "width": "785", "valign": "top"},
                       "items": [
-                        "Hospitalizations:",
+                        {"kind": "text", "text": {"text": "selfAssessment.hospitalizations"}},
                         {"kind": "element", "tag": "br"},
-                        "When (Date YYYY-MM-DD) and why:",
+                        {"kind": "text", "text": {"text": "selfAssessment.whenDateWhy"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "Hospitalizations"},
                         {"kind": "element", "tag": "br"},
-                        "Surgery:",
+                        {"kind": "text", "text": {"text": "selfAssessment.surgery"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "Surgery"},
                         {"kind": "element", "tag": "br"},
-                        "Medical illnesses:",
+                        {"kind": "text", "text": {"text": "selfAssessment.medicalIllnesses"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "Medicalillnesses"},
                         {"kind": "element", "tag": "br"},
-                        "Are you currently taking medication: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.currentlyTakingMedication"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "CurrentMedications"},
                         {"kind": "element", "tag": "br"},
-                        "Please list:",
+                        {"kind": "text", "text": {"text": "selfAssessment.pleaseList"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "CurrentMedicationsList"},
                         {"kind": "element", "tag": "br"},
-                        "Have you previously taken psychiatric medication? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.previousPsychiatricMedication"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "psychiatricMedications"},
                         {"kind": "element", "tag": "br"},
-                        "Please list:",
+                        {"kind": "text", "text": {"text": "selfAssessment.pleaseList"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "psychiatricMedicationsList"},
                         {"kind": "element", "tag": "br"},
-                        "Please enter additional information:",
+                        {"kind": "text", "text": {"text": "selfAssessment.additionalInformation"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "HospitalizationsOther"},
                         {"kind": "element", "tag": "br"}
@@ -413,7 +599,13 @@
                                     {
                                       "kind": "element",
                                       "tag": "span",
-                                      "items": [{"kind": "element", "tag": "b", "items": ["PAST PSYCHIATRIC HISTORY"]}],
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "selfAssessment.pastPsychiatricHistory"}}]
+                                        }
+                                      ],
                                       "classes": ["light"]
                                     }
                                   ]
@@ -436,25 +628,31 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "width": "785", "valign": "top"},
                       "items": [
-                        "Substance Abuse: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.substanceAbuse"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastSubstance"},
                         {"kind": "element", "tag": "br"},
-                        "Alcohol: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.alcohol"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastAlcohol"},
                         {"kind": "element", "tag": "br"},
-                        "Prescribed Drugs: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.prescribedDrugs"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastPrescribedDrugs"},
                         {"kind": "element", "tag": "br"},
-                        "Over the Counter Medications: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.overTheCounterMedications"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastCounterMedications"},
                         {"kind": "element", "tag": "br"},
-                        "Street Drugs: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.streetDrugs"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastStreetDrugs"},
                         {"kind": "element", "tag": "br"},
-                        "Tobacco: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.tobacco"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastTobacco"},
                         {"kind": "element", "tag": "br"},
-                        "Trauma:",
+                        {"kind": "text", "text": {"text": "selfAssessment.trauma"}},
                         {
                           "kind": "element",
                           "tag": "ul",
@@ -462,51 +660,69 @@
                             {
                               "kind": "element",
                               "tag": "li",
-                              "items": ["Emotional: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaEmotional"}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.emotional"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "PastPSYCHIATRICTraumaEmotional"}
+                              ]
                             },
                             {
                               "kind": "element",
                               "tag": "li",
-                              "items": ["Physical: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaPhysical"}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.physical"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "PastPSYCHIATRICTraumaPhysical"}
+                              ]
                             },
                             {
                               "kind": "element",
                               "tag": "li",
-                              "items": ["Sexual: ", {"kind": "field", "item": "PastPSYCHIATRICTraumaSexual"}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.sexual"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "PastPSYCHIATRICTraumaSexual"}
+                              ]
                             }
                           ]
                         },
-                        "Legal Problems: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.legalProblems"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastLegal"},
                         {"kind": "element", "tag": "br"},
-                        "Gambling Addiction: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.gamblingAddiction"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastGambling"},
                         {"kind": "element", "tag": "br"},
-                        "Allergies/Reactions to Psychiatric Medications: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.allergiesReactionsToPsychiatricMedications"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastReactionsMedication"},
                         {"kind": "element", "tag": "br"},
-                        "Medication Name:",
+                        {"kind": "text", "text": {"text": "selfAssessment.medicationName"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "PastReactionsMedicationList"},
                         {"kind": "element", "tag": "br"},
-                        "Suicide Attempts: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.suicideAttempts"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastSuicideAttempts"},
                         {"kind": "element", "tag": "br"},
-                        "How Many?",
+                        {"kind": "text", "text": {"text": "selfAssessment.howMany"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "PastSuicideMany"},
                         {"kind": "element", "tag": "br"},
-                        "When?",
+                        {"kind": "text", "text": {"text": "selfAssessment.when"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "PastSuicideWhen"},
                         {"kind": "element", "tag": "br"},
-                        "Self-Harm/Cutting: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.selfHarmCutting"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "PastCutting"},
                         {"kind": "element", "tag": "br"},
-                        "Post traumatic stress disorder?: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.ptsd"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "ptsd"},
                         {"kind": "element", "tag": "br"},
-                        "Please enter additional information:",
+                        {"kind": "text", "text": {"text": "selfAssessment.additionalInformation"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "PastPASTPSYCHIATRICOther"},
                         {"kind": "element", "tag": "br"}
@@ -570,19 +786,26 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "width": "785", "valign": "top"},
                       "items": [
-                        "Ages: Mother: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.ages"}},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "selfAssessment.mother"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "AgesMother"},
                         {"kind": "element", "tag": "br"},
-                        "Father: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.father"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "AgesFather"},
                         {"kind": "element", "tag": "br"},
-                        "Siblings: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.siblings"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "AgesSiblings"},
                         {"kind": "element", "tag": "br"},
-                        "Others: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.others"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "AgesOthers"},
                         {"kind": "element", "tag": "br"},
-                        "Are You Adopted?: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.adopted"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Adopted"},
                         {"kind": "element", "tag": "br"}
                       ]
@@ -618,7 +841,7 @@
                                         {
                                           "kind": "element",
                                           "tag": "b",
-                                          "items": ["Family Psychiatric History (check all that apply to your immediate family)"]
+                                          "items": [{"kind": "text", "text": {"text": "selfAssessment.familyPsychiatricHistory"}}]
                                         }
                                       ],
                                       "classes": ["light"]
@@ -643,51 +866,84 @@
                       "tag": "td",
                       "attributes": {"width": "778", "colspan": "2", "valign": "top"},
                       "items": [
-                        "Depression: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.depression"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyDepression"},
                         {"kind": "element", "tag": "br"},
-                        "Anxiety: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.anxiety"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyAnxiety"},
                         {"kind": "element", "tag": "br"},
-                        "Substance Abuse: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.substanceAbuse"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilySubstance"},
                         {"kind": "element", "tag": "br"},
-                        "Alcohol: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.alcohol"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyAlcohol"},
                         {"kind": "element", "tag": "br"},
-                        "Drugs Specify:",
+                        {"kind": "text", "text": {"text": "selfAssessment.drugsSpecify"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "FamilyDrugs"},
                         {"kind": "element", "tag": "br"},
-                        "Trauma:",
+                        {"kind": "text", "text": {"text": "selfAssessment.trauma"}},
                         {
                           "kind": "element",
                           "tag": "ul",
                           "items": [
-                            {"kind": "element", "tag": "li", "items": ["Emotional: ", {"kind": "field", "item": "FamilyEmotional"}]},
-                            {"kind": "element", "tag": "li", "items": ["Physical: ", {"kind": "field", "item": "FamilyPhysical"}]},
-                            {"kind": "element", "tag": "li", "items": ["Sexual: ", {"kind": "field", "item": "FamilySexual"}]}
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.emotional"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "FamilyEmotional"}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.physical"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "FamilyPhysical"}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                {"kind": "text", "text": {"text": "selfAssessment.sexual"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "field", "item": "FamilySexual"}
+                              ]
+                            }
                           ]
                         },
-                        "Suicide: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.suicide"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilySuicide"},
                         {"kind": "element", "tag": "br"},
-                        "Eating Disorder: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.eatingDisorder"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyEating"},
                         {"kind": "element", "tag": "br"},
-                        "Bipolar Disorder: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.bipolarDisorder"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyBipolar"},
                         {"kind": "element", "tag": "br"},
                         "Psychosis: ",
                         {"kind": "field", "item": "FamilyPsychosis"},
                         {"kind": "element", "tag": "br"},
-                        "Schizophrenia: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.schizophrenia"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilySchizophrenia"},
                         {"kind": "element", "tag": "br"},
-                        "ADHD: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.adhd"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "FamilyADHD"},
                         {"kind": "element", "tag": "br"},
-                        "Please enter additional information:",
+                        {"kind": "text", "text": {"text": "selfAssessment.additionalInformation"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "FamilyPsychiatricOther"},
                         {"kind": "element", "tag": "br"}
@@ -709,44 +965,53 @@
                       "tag": "td",
                       "attributes": {"width": "778", "colspan": "2", "valign": "top"},
                       "items": [
-                        "Are you a smoker at present? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.smokerAtPresent"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Smoker"},
                         {"kind": "element", "tag": "br"},
-                        "How much do you smoke? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.howMuchSmoke"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "SmokeQty"},
                         {"kind": "element", "tag": "br"},
-                        "Do you use street drugs of any kind: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.streetDrugsAnyKind"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "StreetDrugs"},
                         {"kind": "element", "tag": "br"},
-                        "Do you drink alcohol? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.drinkAlcohol"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "DrinkAlcohol"},
                         {"kind": "element", "tag": "br"},
-                        "On average, how many drinks do yo have per occasion? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.drinksPerOccasion"}},
                         {"kind": "field", "item": "DrinkAlcoholMany"},
                         {"kind": "element", "tag": "br"},
-                        "On average, how many drinks do yo have per week? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.drinksPerWeek"}},
                         {"kind": "field", "item": "DrinkAlcoholWeekly"},
                         {"kind": "element", "tag": "br"},
-                        "Do you exercise weekly? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.exerciseWeekly"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Exercise"},
                         {"kind": "element", "tag": "br"},
-                        "Do you eat 3 meals a day? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.eatThreeMeals"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "Meals"},
                         {"kind": "element", "tag": "br"},
-                        "Are you in a relationship? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.inRelationship"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "InRelationship"},
                         {"kind": "element", "tag": "br"},
-                        "Is your academic performance okay? ",
+                        {"kind": "text", "text": {"text": "selfAssessment.academicPerformanceOkay"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "AcademicPerformance"},
                         {"kind": "element", "tag": "br"},
-                        "Sexual Orientation:",
+                        {"kind": "text", "text": {"text": "selfAssessment.sexualOrientation"}},
                         {"kind": "field", "item": "SexualOrientation"},
                         {"kind": "element", "tag": "br"},
                         {"kind": "element", "tag": "br"},
-                        "Religious Affiliation: ",
+                        {"kind": "text", "text": {"text": "selfAssessment.religiousAffiliation"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "ReligiousAffiliation"},
                         {"kind": "element", "tag": "br"},
-                        "Please enter additional information:",
+                        {"kind": "text", "text": {"text": "selfAssessment.additionalInformation"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "GeneralOther"},
                         {"kind": "element", "tag": "br"}

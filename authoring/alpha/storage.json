@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "alpha",
+  "source": "formAlpha",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -53,6 +53,6 @@
     "resources": {"column": "resources", "cleared": "zero", "unset": "zero"},
     "comments": {"column": "comments", "unset": "blank"}
   },
-  "columns": {"pName": {"set": "create", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}},
+  "columns": {"pName": {"set": "create", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}}},
   "xmlArchive": true
 }

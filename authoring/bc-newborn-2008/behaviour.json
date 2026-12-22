@@ -24,16 +24,28 @@
         ]
       }
     },
-    {"item": "MothersName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "MothersName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}},
     {"item": "c_address", "value": {"fact": "patient.address"}},
     {"item": "c_city", "value": {"fact": "patient.city"}},
     {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
     {"item": "c_phone", "value": {"fact": "patient.phone"}},
     {"item": "c_postal", "value": {"fact": "patient.postal"}},
-    {"item": "c_province", "value": {"upper": {"fact": "patient.province"}}},
+    {"item": "c_province", "value": {"fact": "patient.province"}},
     {"item": "c_surname", "value": {"fact": "patient.lastName"}},
     {"item": "pg1_formDate", "value": {"format": [{"fact": "today"}, "dd/MM/yyyy"]}}
   ],
+  "chartRefresh": {
+    "mode": "command",
+    "items": [
+      {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+      {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+      {"item": "c_address", "value": {"fact": "patient.address"}},
+      {"item": "c_city", "value": {"fact": "patient.city"}},
+      {"item": "c_province", "value": {"fact": "patient.province"}},
+      {"item": "c_postal", "value": {"fact": "patient.postal"}},
+      {"item": "c_phone", "value": {"fact": "patient.phone"}}
+    ]
+  },
   "commands": {
     "choosePractitioner": {
       "arguments": {"target": "item"},
@@ -59,14 +71,28 @@
     },
     "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
     "printPage2": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page2", "save": "never"}]},
-    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]}
+    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]},
+    "writeHospital": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"answered": {"fact": "site.setting.BCAR_hospital"}},
+          "assign": [{"item": "c_hospitalName", "value": {"fact": "site.setting.BCAR_hospital"}}]
+        }
+      ]
+    }
   },
+  "events": [
+    {"on": "doubleClick", "items": ["c_hospitalName"], "command": "writeHospital"},
+    {"on": "key", "key": "Alt+Enter", "items": ["c_hospitalName"], "command": "writeHospital"}
+  ],
   "operations": {
     "practitioners": {
       "operation": "directory.provider@1",
-      "input": {"active": true},
       "load": "demand",
-      "unavailable": "The list of practitioners is not available. Type the name."
+      "unavailable": "The list of practitioners is not available. Type the name.",
+      "input": {"active": true, "withNumber": ["ohipNumber", "rmaNumber", "billingNumber", "hsoNumber"]}
     }
-  }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

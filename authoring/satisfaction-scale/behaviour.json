@@ -1,34 +1,45 @@
 {
   "format": 1,
-  "choices": [
-    {"members": ["believe1Y", "believe1N"], "relation": "exclusive"},
-    {"members": ["receive2Y", "receive2N"], "relation": "exclusive"},
-    {"members": ["receiveOT3Y", "receiveP3Y", "receiveB3Y"], "relation": "exclusive"}
-  ],
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "checks": [
     {
       "id": "page-1-complete",
-      "valid": {"ge": [{"count": {"items": ["believe1Y", "believe1N", "receive2Y", "receive2N", "receiveOT3Y", "receiveP3Y", "receiveB3Y"]}}, 2]},
+      "valid": {
+        "or": [{"eq": [{"record": "page"}, "page-3"]}, {"ge": [{"count": {"items": ["believe1Y", "believe1N", "receive2Y", "receive2N"]}}, 2]}]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
-      "items": ["otTreats4", "believe1Y"],
+      "items": ["believe1Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-2-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-3"]},
           {
-            "count": {
-              "items": ["explaining1", "everythingNeeded2", "perfect3", "wonder4", "confident5", "careful6", "afford7", "easyaccess8", "toolong9"]
-            }
-          },
-          9
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "explaining1"}},
+                  {"answered": {"item": "everythingNeeded2"}},
+                  {"answered": {"item": "perfect3"}},
+                  {"answered": {"item": "wonder4"}},
+                  {"answered": {"item": "confident5"}},
+                  {"answered": {"item": "careful6"}},
+                  {"answered": {"item": "afford7"}},
+                  {"answered": {"item": "easyaccess8"}},
+                  {"answered": {"item": "toolong9"}}
+                ]
+              },
+              9
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["explaining1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -38,29 +49,36 @@
       "valid": {
         "ge": [
           {
-            "count": {
-              "items": [
-                "businesslike10",
-                "veryfriendly11",
-                "hurrytoomuch12",
-                "ignore13",
-                "doubtability14",
-                "plentyoftime15",
-                "hardtogetanappointment16",
-                "dissatisfied17",
-                "abletogetrehabilitation18"
-              ]
-            }
+            "count": [
+              {"answered": {"item": "businesslike10"}},
+              {"answered": {"item": "veryfriendly11"}},
+              {"answered": {"item": "hurrytoomuch12"}},
+              {"answered": {"item": "ignore13"}},
+              {"answered": {"item": "doubtability14"}},
+              {"answered": {"item": "plentyoftime15"}},
+              {"answered": {"item": "hardtogetanappointment16"}},
+              {"answered": {"item": "dissatisfied17"}},
+              {"answered": {"item": "abletogetrehabilitation18"}}
+            ]
           },
           9
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["businesslike10"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     }
   ],
-  "lifecycle": {"completeOn": ["save", "saveExit"]}
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"completeOn": ["save", "saveExit"], "confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

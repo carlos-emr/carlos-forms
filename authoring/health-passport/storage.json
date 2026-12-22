@@ -1,13 +1,14 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "health-passport",
+  "source": "formBCHP",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
     "author": {"column": "provider_no", "set": "revision"},
     "created": {"column": "formCreated", "codec": "date", "set": "create"},
-    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true},
+    "page": {"column": "c_lastVisited", "codes": {"page-1": "pg1", "page-2": "pg2"}}
   },
   "fields": {
     "pg1_patientName": {"column": "pg1_patientName", "unset": "blank"},
@@ -270,6 +271,5 @@
     "pg2_other5Date6": {"column": "pg2_other5Date6"},
     "pg2_other5Date7": {"column": "pg2_other5Date7"}
   },
-  "retained": [{"column": "c_lastVisited", "label": "Last Visited"}],
   "xmlArchive": true
 }

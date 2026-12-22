@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "b", "set": {"font-weight": "bolder"}},
     {"select": "div", "set": {"width": "740px"}},
@@ -74,8 +78,12 @@
     {"select": ".has-text-2", "set": {"padding": "0", "width": "45%"}},
     {"select": ".has-text-3", "set": {"padding": "0", "width": "30%"}},
     {"select": ".subject", "set": {"height": "18px"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -94,65 +102,66 @@
   "navigation": {"style": "custom", "show": "one"},
   "actions": {"placement": "none", "items": []},
   "controls": {
-    "seenDoctorY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.seenDoctorLast9Months.yes"}},
-    "seenDoctorN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.seenDoctorLast9Months.no"}},
-    "familyPhyVisits": {"size": 5, "label": {"text": "costQuestionnaire.ifYes.familyPhysician-numberOfVisits"}},
-    "specialistVisits": {"size": 5, "label": {"text": "costQuestionnaire.specialist.numberOfVisits"}},
-    "otherProviderY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths.yes"}},
-    "otherProviderN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths.no"}},
-    "visitNurse": {"size": 5, "label": {"text": "costQuestionnaire.visitingNurse"}},
-    "homeMaker": {"size": 5, "label": {"text": "costQuestionnaire.homeMaker"}},
-    "physiotherapist": {"size": 5, "label": {"text": "costQuestionnaire.physiotherapist"}},
-    "therapist": {"size": 5, "label": {"text": "costQuestionnaire.occupationalTherapist"}},
-    "psychologist": {"size": 5},
-    "socialWorker": {"size": 5, "label": {"text": "costQuestionnaire.socialWorker"}},
-    "supportGroup": {"size": 5, "label": {"text": "costQuestionnaire.supportGroup"}},
-    "mealOnWheels": {"size": 5, "label": {"text": "costQuestionnaire.mealOnWheels"}},
-    "other": {"size": 5},
+    "seenDoctorY": {"control": "checkbox"},
+    "seenDoctorN": {"control": "checkbox"},
+    "familyPhyVisits": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "specialistVisits": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "otherProviderY": {"control": "checkbox"},
+    "otherProviderN": {"control": "checkbox"},
+    "visitNurse": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "homeMaker": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "physiotherapist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "therapist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "psychologist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "socialWorker": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "supportGroup": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "mealOnWheels": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "other": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
     "paidService1": {"size": 40},
-    "paidServiceHour1": {"size": 5, "label": {"text": "costQuestionnaire.numberOfHours.name"}},
-    "paidServiceCost1": {"size": 20},
+    "paidServiceHour1": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost1": {"size": 20, "number": {"signed": false}},
     "paidService2": {"size": 40},
-    "paidServiceHour2": {"size": 5, "label": {"text": "costQuestionnaire.numberOfHours.name"}},
-    "paidServiceCost2": {"size": 20},
+    "paidServiceHour2": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost2": {"size": 20, "number": {"signed": false}},
     "paidService3": {"size": 40},
-    "paidServiceHour3": {"size": 5, "label": {"text": "costQuestionnaire.numberOfHours.name"}},
-    "paidServiceCost3": {"size": 20},
-    "plannedHospN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.plannedHospitalizationLast9Months.no"}},
-    "plannedHospY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.plannedHospitalizationLast9Months.yes"}},
-    "plannedHospAdmitted": {"size": 5, "label": {"text": "costQuestionnaire.ifYes.howManyTimesAdmitted"}},
-    "plannedHospDays": {"size": 5, "label": {"text": "costQuestionnaire.totalDaysInHospital"}},
-    "nursingHomeN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.nursingHomeLast9Months.no"}},
-    "nursingHomeY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.nursingHomeLast9Months.yes"}},
-    "nursingHomeDays": {"size": 5, "label": {"text": "costQuestionnaire.ifYes.totalDays"}},
-    "emergencyN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.emergencyRoomLast9Months.no"}},
-    "emergencyY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.emergencyRoomLast9Months.yes"}},
-    "emergency911": {"size": 5, "label": {"text": "costQuestionnaire.ifYes.howManyTimesCall911"}},
-    "emergency": {"size": 5, "label": {"text": "costQuestionnaire.howManyTimesEmergency"}},
-    "emergencyAmbulance": {"size": 5, "label": {"text": "costQuestionnaire.question.ambulanceCount"}},
-    "walkinN": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.walkInClinicLast9Months.no"}},
-    "walkinY": {"control": "checkbox", "label": {"text": "costQuestionnaire.question.walkInClinicLast9Months.yes"}},
-    "walkin": {"size": 5, "label": {"text": "costQuestionnaire.ifYes.totalDays"}},
-    "itemPurchased1": {"size": 40, "label": {"text": "costQuestionnaire.label.itemPurchased"}},
-    "itemCost1": {"size": 10, "label": {"text": "costQuestionnaire.label.cost"}},
-    "itemPurchased2": {"size": 40, "label": {"text": "costQuestionnaire.label.itemPurchased"}},
-    "itemCost2": {"size": 10, "label": {"text": "costQuestionnaire.label.cost"}},
-    "itemPurchased3": {"size": 40, "label": {"text": "costQuestionnaire.label.itemPurchased"}},
-    "itemCost3": {"size": 10, "label": {"text": "costQuestionnaire.label.cost"}},
-    "employed": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.employed"}},
-    "employedFullTime": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.fullTime"}},
-    "employedPartTime": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.partTime"}},
-    "selfEmployed": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.selfEmployed"}},
-    "selfEmployedFullTime": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.fullTime"}},
-    "selfEmployedPartTime": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.partTime"}},
-    "unemployed": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.unemployed"}},
-    "unemployedAble": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.ableToWork"}},
-    "unemployedUnable": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.unableToWork"}},
-    "disability": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.onDisability"}},
-    "disabilityShortTerm": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.shortTerm"}},
-    "disabilityLongTerm": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.longTerm"}},
-    "retired": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.retired"}},
-    "homemakerWithOutPaid": {"control": "checkbox", "label": {"text": "costQuestionnaire.label.homemakerWithoutPay"}}
+    "paidServiceHour3": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost3": {"size": 20, "number": {"signed": false}},
+    "studyID": {"control": "hidden", "group": "details"},
+    "plannedHospN": {"control": "checkbox"},
+    "plannedHospY": {"control": "checkbox"},
+    "plannedHospAdmitted": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "plannedHospDays": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "nursingHomeN": {"control": "checkbox"},
+    "nursingHomeY": {"control": "checkbox"},
+    "nursingHomeDays": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergencyN": {"control": "checkbox"},
+    "emergencyY": {"control": "checkbox"},
+    "emergency911": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergency": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergencyAmbulance": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "walkinN": {"control": "checkbox"},
+    "walkinY": {"control": "checkbox"},
+    "walkin": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "itemPurchased1": {"size": 40},
+    "itemCost1": {"size": 10, "number": {"signed": false}},
+    "itemPurchased2": {"size": 40},
+    "itemCost2": {"size": 10, "number": {"signed": false}},
+    "itemPurchased3": {"size": 40},
+    "itemCost3": {"size": 10, "number": {"signed": false}},
+    "employed": {"control": "checkbox"},
+    "employedFullTime": {"control": "checkbox"},
+    "employedPartTime": {"control": "checkbox"},
+    "selfEmployed": {"control": "checkbox"},
+    "selfEmployedFullTime": {"control": "checkbox"},
+    "selfEmployedPartTime": {"control": "checkbox"},
+    "unemployed": {"control": "checkbox"},
+    "unemployedAble": {"control": "checkbox"},
+    "unemployedUnable": {"control": "checkbox"},
+    "disability": {"control": "checkbox"},
+    "disabilityShortTerm": {"control": "checkbox"},
+    "disabilityLongTerm": {"control": "checkbox"},
+    "retired": {"control": "checkbox"},
+    "homemakerWithOutPaid": {"control": "checkbox"}
   },
   "pages": [
     {
@@ -233,7 +242,18 @@
                                               "kind": "element",
                                               "tag": "th",
                                               "attributes": {"scope": "col", "colspan": "7"},
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.providerVisits"}}]
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.providerVisits.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.providerVisits"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ]
                                             }
                                           ]
                                         },
@@ -278,7 +298,19 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}, ":"],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                },
+                                                ":"
+                                              ],
                                               "classes": ["has-text"]
                                             },
                                             {
@@ -350,7 +382,13 @@
                                               "items": [
                                                 {
                                                   "kind": "text",
-                                                  "text": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths"}
+                                                  "text": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                 }
                                               ],
                                               "classes": ["cell-inset"]
@@ -385,7 +423,19 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}, ":"],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                },
+                                                ":"
+                                              ],
                                               "classes": ["has-text"]
                                             },
                                             {"kind": "element", "tag": "td", "attributes": {"colspan": "3"}, "classes": ["cell-inset"]}
@@ -476,7 +526,18 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "td",
-                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.visitingNurse"}}],
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.visitingNurse.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.visitingNurse"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
                                                           "classes": ["cell"]
                                                         },
                                                         {
@@ -494,7 +555,18 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "td",
-                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.homeMaker"}}],
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.homeMaker.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.homeMaker"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
                                                           "classes": ["cell"]
                                                         },
                                                         {
@@ -530,7 +602,18 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "td",
-                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.occupationalTherapist"}}],
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.occupationalTherapist.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.occupationalTherapist"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
                                                           "classes": ["cell"]
                                                         },
                                                         {
@@ -561,7 +644,18 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "td",
-                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.socialWorker"}}],
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.socialWorker.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.socialWorker"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
                                                           "classes": ["cell"]
                                                         },
                                                         {
@@ -815,7 +909,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -848,7 +949,7 @@
                               "tag": "div",
                               "items": [
                                 {"kind": "button", "command": "save", "classes": ["button-2"]},
-                                {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                                 {"kind": "button", "command": "exit", "classes": ["button-2"]},
                                 {"kind": "button", "command": "print", "classes": ["button-2"]}
                               ],
@@ -857,7 +958,12 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
                             },
                             {
                               "kind": "element",
@@ -878,7 +984,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -959,7 +1066,18 @@
                                               "kind": "element",
                                               "tag": "th",
                                               "attributes": {"scope": "col", "colspan": "6"},
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.hospitalsEmergency"}}]
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.hospitalsEmergency.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.hospitalsEmergency"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ]
                                             }
                                           ]
                                         },
@@ -1047,7 +1165,18 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.totalDaysInHospital"}}],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDaysInHospital.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDaysInHospital"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
                                               "classes": ["has-text-2"]
                                             },
                                             {
@@ -1131,7 +1260,18 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.totalDays"}}],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
                                               "classes": ["has-text-2"]
                                             },
                                             {
@@ -1234,7 +1374,18 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.howManyTimesEmergency"}}],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.howManyTimesEmergency.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.howManyTimesEmergency"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
                                               "classes": ["has-text-2"]
                                             },
                                             {
@@ -1337,7 +1488,18 @@
                                             {
                                               "kind": "element",
                                               "tag": "td",
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.totalDays"}}],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
                                               "classes": ["has-text-2"]
                                             },
                                             {
@@ -1543,8 +1705,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -1578,7 +1750,7 @@
                               "tag": "div",
                               "items": [
                                 {"kind": "button", "command": "save", "classes": ["button-2"]},
-                                {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                                 {"kind": "button", "command": "exit", "classes": ["button-2"]},
                                 {"kind": "button", "command": "print", "classes": ["button-2"]}
                               ],
@@ -1587,7 +1759,12 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
                             },
                             {
                               "kind": "element",
@@ -1701,7 +1878,18 @@
                                               "kind": "element",
                                               "tag": "td",
                                               "attributes": {"colspan": "2"},
-                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.instruction.currentEmploymentStatus"}}],
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.instruction.currentEmploymentStatus.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.instruction.currentEmploymentStatus"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
                                               "classes": ["cell-inset"]
                                             }
                                           ]
@@ -1729,7 +1917,16 @@
                                                           "items": [
                                                             {"kind": "field", "item": "employed", "classes": ["entry-shaded"]},
                                                             " ",
-                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.employed"}}
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.employed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.employed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
                                                           ],
                                                           "classes": ["has-text-3"]
                                                         },
@@ -1765,7 +1962,16 @@
                                                           "items": [
                                                             {"kind": "field", "item": "selfEmployed", "classes": ["entry-shaded"]},
                                                             " ",
-                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.selfEmployed"}}
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.selfEmployed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.selfEmployed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
                                                           ],
                                                           "classes": ["has-text-3"]
                                                         },
@@ -1801,7 +2007,16 @@
                                                           "items": [
                                                             {"kind": "field", "item": "unemployed", "classes": ["entry-shaded"]},
                                                             " ",
-                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.unemployed"}}
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.unemployed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.unemployed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
                                                           ],
                                                           "classes": ["has-text-3"]
                                                         },
@@ -1837,7 +2052,16 @@
                                                           "items": [
                                                             {"kind": "field", "item": "disability", "classes": ["entry-shaded"]},
                                                             " ",
-                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.onDisability"}}
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.onDisability.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.onDisability"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
                                                           ],
                                                           "classes": ["has-text-3"]
                                                         },
@@ -1963,7 +2187,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -1996,7 +2227,7 @@
                               "tag": "div",
                               "items": [
                                 {"kind": "button", "command": "save", "classes": ["button-2"]},
-                                {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                                 {"kind": "button", "command": "exit", "classes": ["button-2"]},
                                 {"kind": "button", "command": "print", "classes": ["button-2"]}
                               ],
@@ -2005,7 +2236,12 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}]
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
                             },
                             {
                               "kind": "element",

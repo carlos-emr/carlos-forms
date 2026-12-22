@@ -22,8 +22,10 @@
             {"concat": [{"text": {"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}}, " days"]}
           ]
         ]
-      }
+      },
+      "overflow": "cut"
     },
-    {"item": "pName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
-  ]
+    {"item": "pName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"}
+  ],
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

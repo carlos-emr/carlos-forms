@@ -39,18 +39,24 @@
       "set": {"border-spacing": "0", "font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "10pt"}
     },
     {"select": ".table", "set": {"border-spacing": "0"}},
-    {"select": ".reference-colour", "set": {"background-color": "#ffccff"}},
+    {"select": ".reference-colour", "set": {"background-color": "#dddddd"}},
     {"select": ".cell", "set": {"white-space": "nowrap"}},
     {"select": ".cell-center", "set": {"text-align": "center"}},
     {"select": ".row-center", "set": {"text-align": "center"}},
     {"select": ".print-row", "set": {"background-color": "#bbbbbb", "font-size": "12pt"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".undecided", "set": {"background-color": "#dddddd"}},
+    {"select": ".girls", "set": {"background-color": "#ffccff"}},
+    {"select": ".boys", "set": {"background-color": "#99ccff"}}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]}
     ],
     "classes": ["actions-shaded"]
@@ -360,7 +366,7 @@
                                               "kind": "value",
                                               "value": {"map": [{"fact": "patient.sex"}, {"F": "GIRLS:", "M": "BOYS:"}, "Unspecified:"]}
                                             },
-                                            " 2 TO 20 YEARS",
+                                            " 2 TO 19 YEARS",
                                             {"kind": "element", "tag": "br"},
                                             "WHO GROWTH CHARTS"
                                           ],
@@ -371,7 +377,12 @@
                                   ]
                                 }
                               ],
-                              "style": {"background-color": "#ffccff", "border-spacing": "0"}
+                              "style": {"border-spacing": "0"},
+                              "classes": ["undecided"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             },
                             {
                               "kind": "element",
@@ -519,13 +530,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_1",
-                                              "label": "Set Date row 1",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_1", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -552,13 +557,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_2",
-                                              "label": "Set Date row 2",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_2", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -585,13 +584,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_3",
-                                              "label": "Set Date row 3",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_3", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -618,13 +611,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_4",
-                                              "label": "Set Date row 4",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_4", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -651,13 +638,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_5",
-                                              "label": "Set Date row 5",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_5", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -684,13 +665,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_6",
-                                              "label": "Set Date row 6",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_6", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -717,13 +692,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_7",
-                                              "label": "Set Date row 7",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_7", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -756,7 +725,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         },
@@ -810,13 +783,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_8",
-                                              "label": "Set Date row 8",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_8", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -843,13 +810,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_9",
-                                              "label": "Set Date row 9",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_9", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -876,13 +837,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_10",
-                                              "label": "Set Date row 10",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_10", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -909,13 +864,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_11",
-                                              "label": "Set Date row 11",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_11", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -942,13 +891,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_12",
-                                              "label": "Set Date row 12",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_12", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -975,13 +918,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_13",
-                                              "label": "Set Date row 13",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_13", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1008,13 +945,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_14",
-                                              "label": "Set Date row 14",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_14", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1047,7 +978,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         }
@@ -1107,13 +1042,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_15",
-                                              "label": "Set Date row 15",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_15", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1140,13 +1069,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_16",
-                                              "label": "Set Date row 16",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_16", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1173,13 +1096,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_17",
-                                              "label": "Set Date row 17",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_17", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1206,13 +1123,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_18",
-                                              "label": "Set Date row 18",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_18", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1239,13 +1150,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_19",
-                                              "label": "Set Date row 19",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_19", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1272,13 +1177,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_20",
-                                              "label": "Set Date row 20",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_20", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1305,13 +1204,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_21",
-                                              "label": "Set Date row 21",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_21", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1344,7 +1237,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         },
@@ -1398,13 +1295,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_22",
-                                              "label": "Set Date row 22",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_22", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1431,13 +1322,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_23",
-                                              "label": "Set Date row 23",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_23", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1464,13 +1349,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_24",
-                                              "label": "Set Date row 24",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_24", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1497,13 +1376,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_25",
-                                              "label": "Set Date row 25",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_25", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1530,13 +1403,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_26",
-                                              "label": "Set Date row 26",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_26", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1563,13 +1430,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_27",
-                                              "label": "Set Date row 27",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_27", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1596,13 +1457,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_28",
-                                              "label": "Set Date row 28",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_28", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1635,7 +1490,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         }
@@ -1695,13 +1554,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_29",
-                                              "label": "Set Date row 29",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_29", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1728,13 +1581,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_30",
-                                              "label": "Set Date row 30",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_30", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1761,13 +1608,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_31",
-                                              "label": "Set Date row 31",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_31", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1794,13 +1635,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_32",
-                                              "label": "Set Date row 32",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_32", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1827,13 +1662,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_33",
-                                              "label": "Set Date row 33",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_33", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1860,13 +1689,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_34",
-                                              "label": "Set Date row 34",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_34", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1893,13 +1716,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_35",
-                                              "label": "Set Date row 35",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_35", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -1932,7 +1749,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         },
@@ -1986,13 +1807,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_36",
-                                              "label": "Set Date row 36",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_36", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2019,13 +1834,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_37",
-                                              "label": "Set Date row 37",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_37", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2052,13 +1861,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_38",
-                                              "label": "Set Date row 38",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_38", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2085,13 +1888,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_39",
-                                              "label": "Set Date row 39",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_39", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2118,13 +1915,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_40",
-                                              "label": "Set Date row 40",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_40", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2151,13 +1942,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_41",
-                                              "label": "Set Date row 41",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_41", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2184,13 +1969,7 @@
                                               "attributes": {"title": "Use the calendar or press Delete to clear."}
                                             },
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_42",
-                                              "label": "Set Date row 42",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_42", "classes": ["date-tool"]}
                                           ],
                                           "classes": ["cell"]
                                         },
@@ -2223,7 +2002,11 @@
                                   ]
                                 }
                               ],
-                              "classes": ["reference-colour"]
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
                             }
                           ]
                         }

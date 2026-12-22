@@ -21,6 +21,7 @@
     {"select": "th", "set": {"padding": "0", "text-align": "center"}},
     {"select": ".actions-wide", "set": {"gap": "4.46px", "margin": "49px 3px 4px", "width": "740px", "align-items": "center"}},
     {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".button-2", "set": {"width": "auto"}},
     {"select": ".legacy", "set": {"font-size": "12pt", "min-width": "0"}},
     {"select": ".assessment", "set": {"color": "black"}},
     {"select": ".top", "set": {"padding-top": "0", "vertical-align": "top"}},
@@ -45,7 +46,9 @@
       },
       "media": "screen"
     },
-    {"select": ".button", "set": {"margin-left": "4.46px"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"margin-left": "4.46px"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
       "set": {
@@ -63,24 +66,27 @@
     {"select": ".assessment", "set": {"display": "table-row-group"}, "media": "screen"},
     {"select": ".top", "set": {"display": "flex", "height": "85%", "width": "100%", "align-items": "safe center"}, "media": "screen"},
     {"select": ".subject", "set": {"height": "19px"}, "media": "print"},
-    {"select": ".subject", "set": {"height": "auto"}, "media": "screen"}
+    {"select": ".subject", "set": {"height": "auto"}, "media": "screen"},
+    {"select": ".study-id", "set": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "margin-left": "9px"}}
   ],
   "actions": {
     "placement": "bottom",
     "items": [
-      {"kind": "button", "command": "save", "style": {"width": "auto"}},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
-      {"kind": "button", "command": "exit", "classes": ["button"]},
-      {"kind": "button", "command": "print", "classes": ["button"]}
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+      {"kind": "button", "command": "exit", "classes": ["button-2"]},
+      {"kind": "button", "command": "print", "classes": ["button-2"]},
+      {
+        "kind": "element",
+        "tag": "span",
+        "classes": ["study-id"],
+        "items": [{"kind": "text", "text": {"text": "common.studyId"}}, ": ", {"kind": "value", "value": {"item": "studyID"}}]
+      }
     ],
     "classes": ["actions-wide"]
   },
   "controls": {
-    "distance": {
-      "size": 10,
-      "number": {"integerDigits": 4, "fractionDigits": 1},
-      "label": {"text": "form-2MinWalk.stable.section.walk.distance-unitMeter"}
-    },
+    "distance": {"size": 10, "label": {"text": "form-2MinWalk.stable.section.walk.distance-unitMeter"}},
     "Q1tried": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.triedButUnable"}},
     "Q1FullTandem3To9": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.fullTandem3To9Secs"}},
     "Q1SideBySide10": {"control": "checkbox", "label": {"text": "form-2MinWalk.balance.sideBySide10Secs"}},
@@ -95,7 +101,8 @@
     "Q3LessThan16s": {"control": "checkbox"},
     "Q3LessThan11s": {"control": "checkbox"},
     "Q3From13To16s": {"control": "checkbox"},
-    "Q3Cmt": {"size": 80, "label": {"text": "form-2MinWalk.stable.comments.name"}}
+    "Q3Cmt": {"size": 80, "label": {"text": "form-2MinWalk.stable.comments.name2"}},
+    "studyID": {"control": "hidden", "group": "details"}
   },
   "pages": [
     {
@@ -534,7 +541,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ],
       "classes": ["legacy"]
     }

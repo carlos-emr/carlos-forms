@@ -5,7 +5,9 @@
 import collections
 import re
 
-from facts import age_text, initial
+import originals
+from facts import age_text, initial, no_birth_date
+from package import BUNDLE
 from storage import TEXT, Mapping, words
 from wording import SPACE, text_of
 
@@ -13,6 +15,7 @@ from wording import SPACE, text_of
 class Behaviour:
     """What every form shares. A form with rules of its own has a subclass in forms.py."""
     AUTHOR = 'revision'
+    PRESENTED = False  # True if an alternate has questions of its own, which need columns of their own
     SAMPLES = {}  # facts for a comparison of the screens
 
     def __init__(self, layout):
@@ -21,7 +24,7 @@ class Behaviour:
         self.fields = layout.form['fields']
         self.commands, self.operations, self.links, self.events, self.derived = {}, {}, {}, [], {}
         self.prefills, self.live, self.calculations, self.choices, self.dependencies, self.copies, self.checks, self.effects = {}, [], [], [], [], [], [], []
-        self.lifecycle, self.refresh = {}, None
+        self.lifecycle, self.refresh, self.synchronized = {}, None, []
         self.extra = collections.OrderedDict()
         self.displays = {}  # what stands in place of a value that the old page printed
         self.other_names = {}  # {column: question} where a paper form prints a column that a question of another name stores
@@ -30,15 +33,22 @@ class Behaviour:
         self.retype()
         self.setup()
 
+    DATE_FORMAT = ''  # how the original wrote the dates of its DATE columns, where the previous package did not say it
+
     def setup(self):
         """Rules that the layout needs while it is converted."""
 
     def retype(self):
         """A DATE column holds dates, whatever the old control was called. A date typed into a text column keeps its spelling, so it is a text with a date entry."""
-        self.date_text = set()
+        self.date_text, self.number_text, self.picked = set(), set(), set()
+        self.checked = {part: set().union(*map(set, originals.told(self.mapping.pages, part))) for part in ('dates', 'times')}
         for page in self.layout.questionnaire['item']:
             for item in page.get('item', []):
                 kind = self.mapping.kind(item['linkId'])
+                if item.get('readOnly') and self.fields.get(item['linkId'], {}).get('doubleClick'):
+                    # Nobody could type into the box, but its calendar and a double click changed the answer.
+                    del item['readOnly']
+                    self.picked.add(item['linkId'])
                 if item['type'] == 'string' and kind == 'date':
                     item['type'] = 'date'
                     item.pop('maxLength', None)
@@ -47,6 +57,14 @@ class Behaviour:
                     width = re.search(r'\((\d+)\)', self.mapping.column(item['linkId']).type)
                     item['maxLength'] = int(width.group(1)) if width else 255
                     self.date_text.add(item['linkId'])
+                elif item['type'] in ('decimal', 'integer') and kind in TEXT:
+                    # Free text of the original that usually holds a number, such as "38 1/2".
+                    item['type'] = 'string'
+                    self.number_text.add(item['linkId'])
+                width = kind in ('varchar', 'char') and re.search(r'\((\d+)\)', self.mapping.column(item['linkId']).type)
+                if width and item['type'] in ('string', 'text'):
+                    allowed = originals.longest(self.mapping.pages, self.column_name(item['linkId']))
+                    item['maxLength'] = min(int(width.group(1)), (item.get('maxLength') if allowed is None else allowed) or 1 << 16)
 
     # ---- the companion files
 
@@ -56,6 +74,17 @@ class Behaviour:
         self.exclusive(questions)
         self.shortcuts(questions)
         self.rules(questions)
+        self.asks()
+        if self.synchronized and not self.refresh:
+            self.refresh = {'mode': 'command', 'items': [{'item': key, 'value': self.chart(key)} for key in self.synchronized]}
+        for key, prefill in self.prefills.items():
+            # Nobody can shorten a value of the chart in a box that is read-only or only printed.
+            fixed = self.fields.get(key, {}).get('readOnly') is True or self.screen.controls.get(key, {}).get('control') == 'readout'
+            if fixed and questions[key].get('maxLength'):
+                prefill.setdefault('overflow', 'cut')
+        self.silent()
+        # A double click has no counterpart on a keyboard, so Alt+Enter does the same.
+        self.events += [{'on': 'key', 'key': 'Alt+Enter', **{name: event[name] for name in ('items', 'command')}} for event in self.events if event['on'] == 'doubleClick']
         out = {'format': 1}
         parts = {'prefill': list(self.prefills.values()), 'live': self.live, 'chartRefresh': self.refresh, 'derived': self.derived, 'calculations': self.calculations,
                  'choices': self.choices, 'dependencies': self.dependencies, 'copies': self.copies, 'checks': self.checks, 'commands': self.commands,
@@ -63,8 +92,36 @@ class Behaviour:
         out.update({name: value for name, value in parts.items() if value})
         return out
 
+    def silent(self):
+        """A date of birth or an address of the clinic that is not there would only be noticed on the paper, so a new form says it."""
+        words = {'patient.birthDate': no_birth_date(),
+                 'clinic.': 'CARLOS has no {} of the clinic. Ask an administrator to enter it before this form is printed or sent.'}
+        for start, message in words.items():
+            for prefill in sorted(self.prefills.values(), key=lambda prefill: 'clinic.name' not in repr(prefill['value'])):
+                facts = set(re.findall(r"'fact': '([^']+)'", repr(prefill['value'])))
+                if facts and all(fact.startswith(start) for fact in facts) and "'age'" not in repr(prefill['value']):
+                    prefill.setdefault('missing', message.format(min(facts).split('.')[1]) if isinstance(message, str) else message)
+                    break
+
     def after_layout(self, out):
         """Last word of one form on its layout file."""
+
+    def message(self, words):
+        """The message of CARLOS with these words, in every language that has it, else the words."""
+        resource = next((name for name, text in BUNDLE['en'].items() if text == words), None)
+        return {'text': self.screen.message(resource)} if resource else words
+
+    def asks(self):
+        """The question before saving, one for each button that asked. Some pages asked only when the window was to be closed as well."""
+        asked = next(iter(originals.told(self.mapping.pages, 'confirm')), {})
+        if asked:
+            self.lifecycle.setdefault('confirmSave', {submission: self.message(words) for submission, words in asked.items()})
+
+    @staticmethod
+    def fitted(width, *texts):
+        """The first of these calculated texts that a column can hold, or nothing. A result is never cut, and never keeps a record from being saved."""
+        fitting = [{'if': [{'le': [{'length': text}, width]}, text, None]} for text in texts]
+        return fitting[0] if len(fitting) == 1 else {'first': fitting}
 
     def rules(self, questions):
         """Rules of one form that need the final list of questions."""
@@ -95,6 +152,14 @@ class Behaviour:
         for members in groups.values():
             self.choices.append({'members': members, 'relation': 'exclusive'})
 
+    def repeated(self):
+        """Controls that show a value of another question again: {key: question}."""
+        return {}
+
+    def unasked(self, screen, key, node, paper):
+        """Node in place of a control of the old page that never held an answer of the record."""
+        return None
+
     def storage_field(self, key, question):
         return None
 
@@ -111,6 +176,11 @@ class Behaviour:
     def routes(self):
         """Original page names below /form/, with what they open."""
         return {route: None for route in self.rows.get('routes', [])}
+
+    def originals(self, page, count):
+        """Original pages below /form/ that show this page of the package. Their words come from the message files."""
+        routes, own = self.routes(), self.layout.routes['path'].rsplit('/', 1)[-1].split('?')[0].split('.')[0]
+        return [name for name, target in routes.items() if (target or {}).get('page') == page] or list(dict.fromkeys([*(name for number, name in enumerate(self.rows.get('pages', []), 1) if f'page-{number}' == page), own]))
 
     # ---- asked by the layout converter
 
@@ -131,19 +201,26 @@ class Behaviour:
 
     def control(self, key, field, question, control):
         kind = (question or {}).get('type')
+        counter = self.layout.screen.get('textCounters', {}).get(key)
+        if counter:
+            control['counter'] = {name: counter[name] for name in ('characters', 'lines') if name in counter}
         if kind == 'date' or key in self.date_text:
-            pattern = (field.get('dateFormat') or '').lower()
+            pattern = (field.get('dateFormat') or self.DATE_FORMAT).lower()
             rule = self.rows.get('controls', {}).get(key, {}).get('date')
             date = {'order': 'day-first' if pattern.startswith('dd') or not pattern and rule == 'day-first' else 'year-first', 'separator': '-' if '-' in pattern else '/'}
             if key in self.date_text:
-                date['accept'] = 'date'
+                date['accept'] = 'date' if self.mapping.column(key).name.lower() in self.checked['dates'] else 'text'
             for name in ('minYear', 'maxYear'):
-                if field.get(name) or rule:
+                if (field.get(name) or rule) and date.get('accept') != 'text':
                     date[name] = field.get(name) or (1900 if name == 'minYear' else self.rows['maxYear'])
-            if field.get('readOnly') is not True:
+            if key in self.picked:
+                control['date'] = {**date, 'typed': False}
+            elif field.get('readOnly') is not True:
                 control['date'] = date
             else:
                 control['date'] = {name: date[name] for name in ('order', 'separator')}
+        elif key in self.number_text:
+            control['number'] = {'accept': 'text'}
         elif kind == 'decimal':
             number = {}
             if field.get('integerDigits'):
@@ -172,7 +249,7 @@ class Behaviour:
             return {'next': 'nextPage', 'previous': 'previousPage'}[step]
         classes = node.get('classes', [])
         if 'planner' in classes or 'inline-planner' in classes:
-            return self.open_link('planner', 'planner.annual')
+            return self.open_link('planner', 'prevention.planner')
         if 'consultation' in classes:
             return self.open_link('consultation', 'consultation.new')
         if text in self.page_labels():
@@ -272,7 +349,9 @@ class Behaviour:
         if made == 'string':
             question['maxLength'] = int(width.group(1)) if width else 255
         self.extra[column] = (screen.page, question)
-        screen.controls[column] = {'control': control, **({'date': {'order': 'day-first' if self.rows.get('dayFirst') else 'year-first', 'separator': '/'}} if kind == 'date' else {})}
+        # The original stored 0 for each box that was not ticked: a box that no page shows says nothing then.
+        silent = {'default': False} if control == 'hidden' and made == 'boolean' else {}
+        screen.controls[column] = {'control': control, **silent, **({'date': {'order': 'day-first' if self.rows.get('dayFirst') else 'year-first', 'separator': '/'}} if kind == 'date' else {})}
 
     def special_icon(self, screen, node, paper, source):
         """The calendar button beside a date, or a tick drawn on the page."""
@@ -281,12 +360,17 @@ class Behaviour:
             screen.decorate(made, node, paper, 'i')
             return screen.finish(made)
         target = screen.link_id(source.get('target') or node['data']['target'])
+        if source.get('icon') == 'clear':
+            made = {'kind': 'button', 'command': self.action('clear' + re.sub(r'\W|_', '', target.title()), {'do': 'clear', 'items': [target]}), 'label': 'Clear the date',
+                    'appearance': 'plain', 'items': [{'kind': 'icon', 'icon': 'xmark'}], 'classes': []}
+            screen.decorate(made, node, paper, 'icon')
+            return screen.finish(made)
         if source.get('icon', 'calendar') != 'calendar':
             return None
         text = SPACE.sub(' ', text_of(node)).strip()
         made = {'kind': 'icon', 'icon': 'calendar', 'calendar': target, 'classes': []}
         label = node['attributes'].get('aria-label') or node['attributes'].get('title')
-        if label:
+        if label and not label.startswith('Set '):  # words that the previous engine made of the name of the column
             made['label'] = screen.wording(label)
         if text:
             made['label'] = text
@@ -302,7 +386,7 @@ class Behaviour:
         return screen.button(node, paper)
 
     def special_planner(self, screen, node, paper, source):
-        return self.pressed(screen, node, paper, self.open_link('planner', 'planner.annual'))
+        return self.pressed(screen, node, paper, self.open_link('planner', 'prevention.planner'))
 
     def special_hint(self, screen, node, paper, source):
         self.hints = getattr(self, 'hints', {})
@@ -316,12 +400,35 @@ class Behaviour:
     SELECTIONS = {}
 
     def special_sync(self, screen, node, paper, source):
-        return self.pressed(screen, node, paper, 'refreshChart')
+        """
+        "Synchronize" of the original (syncDemo) copied the chart into the record, and was there only while one of the details that it compared
+        differed. Most pages copied the health number without comparing it.
+        """
+        flow = self.flow.get('syncTargetsByPage') or [self.flow.get('syncTargets', [])]
+        self.synchronized = list(dict.fromkeys(screen.link_id(key) for keys in flow for key in keys))
+        compared = {name for page in originals.told(self.mapping.pages, 'compared') for name in page}
+        made = {'kind': 'button', 'command': 'refreshChart', 'label': screen.wording(source['value']) if source.get('value') else 'Synchronize', 'appearance': 'link', 'classes': [],
+                'when': {'not': {'and': [self.unchanged(key) for key in self.synchronized if self.column_name(key) in compared]}}}
+        if 'tag' in node:
+            screen.decorate(made, node, paper, 'span')
+        return screen.finish(made)
+
+    def column_name(self, key):
+        return self.mapping.column(key).name.lower()
+
+    def unchanged(self, key):
+        chart = self.chart(key)
+        return {'or': [{'eq': [{'item': key}, chart]}, {'and': [{'missing': {'item': key}}, {'missing': chart}]}]}
+
+    def chart(self, key):
+        """What the chart says now, for a question that a new record takes from it."""
+        return initial(self.rows['fresh'][self.mapping.column(key).name], False)
 
     def special_provider(self, screen, node, paper, source):
         """The list of the clinic's practitioners, which wrote "First Last" (formbcarpg1namepopup.jsp)."""
-        self.operations['practitioners'] = {'operation': 'directory.provider@1', 'input': {'active': True}, 'load': 'demand',
-                                            'unavailable': 'The list of practitioners is not available. Type the name.'}
+        # Whoever bills under one of these numbers (OSCAR 19: ProviderDao.getBillableProvidersInBC).
+        self.operations['practitioners'] = {'operation': 'directory.provider@1', 'load': 'demand', 'unavailable': 'The list of practitioners is not available. Type the name.',
+                                            'input': {'active': True, 'withNumber': ['ohipNumber', 'rmaNumber', 'billingNumber', 'hsoNumber']}}
         name = lambda row: {'concat': [{'var': row, 'field': 'firstName'}, ' ', {'var': row, 'field': 'lastName'}]}
         self.commands['choosePractitioner'] = {'arguments': {'target': 'item'}, 'steps': [
             {'do': 'invoke', 'operation': 'practitioners', 'as': 'found'},
@@ -333,6 +440,13 @@ class Behaviour:
         keys = [screen.link_id(key) for key in source['keys']]
         name = 'clear' + '-'.join(re.sub(r'[^A-Za-z0-9]', '', key) for key in keys[:2])
         return self.pressed(screen, node, paper, self.action(name[:120], {'do': 'clear', 'items': keys}))
+
+    def special_bulk(self, screen, node, paper, source):
+        """One button for every positive answer of a column."""
+        rule = next(rule for page in self.flow['pages'] for rule in page.get('bulkChoices', []) if rule['before'] == source['target'])
+        name = 'all' + source['target'].title().replace('_', '')  # with the page: the same question has a column on several pages
+        self.commands[name] = {'steps': [{'do': 'assign', 'assign': [{'item': key, 'value': True} for key in rule['keys']]}]}
+        return self.pressed(screen, node, paper, name)
 
     def special_page(self, screen, node, paper, source):
         """A look at another page while this one is being filled in."""
@@ -362,6 +476,27 @@ class Behaviour:
             suffix = '' if self.commands.get(name, {'steps': [{'assign': [entry]}]})['steps'][0]['assign'] == [entry] else 'Text'
             self.commands.setdefault(name + suffix, {'arguments': {'date': 'item'}, 'steps': [{'do': 'assign', 'assign': [entry]}]})
             self.events.append({'on': 'doubleClick', 'items': [key], 'command': {'name': name + suffix, 'with': {'date': key}}})
+
+    def on_double_click(self, key, command, **arguments):
+        self.events.append({'on': 'doubleClick', 'items': [key], 'command': {'name': command, 'with': arguments}})
+
+    def measurement_command(self, kinds):
+        """demographicMeasurementModal.jsp: take an earlier value, or type one and keep it in the chart as well."""
+        unavailable = 'The measurements of the chart could not be read. Type the value.'
+        self.operations['measurements'] = {'operation': 'measurement.history@1', 'load': 'demand', 'input': {'types': kinds}, 'unavailable': unavailable}
+        self.operations['newMeasurement'] = {'operation': 'measurement.append@1', 'load': 'demand', 'unavailable': 'The measurement was not saved in the chart. The form keeps its value.'}
+        row = lambda name: {'var': 'row', 'field': name}
+        self.commands['measurement'] = {'arguments': {'answer': 'item', 'kind': 'text'}, 'steps': [
+            {'do': 'invoke', 'operation': 'measurements', 'as': 'found'},
+            {'do': 'choose', 'title': 'What do you want to do?', 'as': 'wish', 'options': [
+                {'label': 'Use a measurement of the chart', 'value': 'take'}, {'label': 'Save the value of the form in the chart', 'value': 'keep'}]},
+            {'do': 'choose', 'when': {'eq': [{'var': 'wish'}, 'take']}, 'title': 'Measurements', 'from': {'where': [{'var': 'found'}, {'eq': [row('type'), {'var': 'kind'}]}]},
+             'label': {'join': [' ', row('value'), row('instruction'), {'concat': ['(', {'text': row('date')}, ')']}]}, 'as': 'chosen'},
+            {'do': 'assign', 'when': {'eq': [{'var': 'wish'}, 'take']}, 'assign': [{'item': {'var': 'answer'}, 'value': {'var': 'chosen', 'field': 'value'}}]},
+            {'do': 'stop', 'when': {'eq': [{'var': 'wish'}, 'take']}},
+            {'do': 'alert', 'when': {'missing': {'var': 'answer'}}, 'message': 'Enter the value in the form first.', 'stop': True},
+            {'do': 'confirm', 'message': {'value': {'concat': ['Save ', {'var': 'kind'}, ' ', {'var': 'answer'}, ' in the chart of this patient, with the date of today?']}}},
+            {'do': 'invoke', 'operation': 'newMeasurement', 'input': {'type': {'var': 'kind'}, 'value': {'var': 'answer'}, 'date': {'fact': 'today'}}}]}
 
     def banner(self):
         return self.flow['banner']['asset'] if isinstance(self.flow.get('banner'), dict) else self.flow['banner']

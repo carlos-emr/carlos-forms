@@ -13,6 +13,7 @@
     {"select": ".study-id", "set": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt"}},
     {"select": ".cell-right", "set": {"width": "5%", "text-align": "right"}},
     {"select": ".actions-flex", "set": {"color": "black"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {
       "select": "input[type=checkbox].entry-shaded",
       "set": {
@@ -32,13 +33,13 @@
     "placement": "bottom",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]},
       {
         "kind": "element",
         "tag": "span",
-        "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
         "classes": ["study-id"]
       }
     ],
@@ -55,7 +56,8 @@
     "hospitalizedY": {"control": "checkbox"},
     "hospitalizedN": {"control": "checkbox"},
     "limitActY": {"control": "checkbox"},
-    "limitActN": {"control": "checkbox"}
+    "limitActN": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"}
   },
   "pages": [
     {
@@ -290,7 +292,8 @@
             }
           ],
           "style": {"color": "black", "width": "100%"}
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ],
       "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
     }

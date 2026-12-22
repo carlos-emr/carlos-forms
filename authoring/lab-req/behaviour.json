@@ -1,31 +1,1283 @@
 {
   "format": 1,
   "prefill": [
-    {"item": "patientAddress", "value": {"fact": "patient.address"}},
-    {"item": "patientCity", "value": {"fact": "patient.city"}},
-    {"item": "patientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
-    {"item": "patientPC", "value": {"fact": "patient.postal"}},
-    {"item": "phoneNumber", "value": {"fact": "patient.phone"}},
-    {"item": "sex", "value": {"fact": "patient.sex"}},
-    {"item": "reqProvName", "value": {"result": "practitioner", "field": "name"}},
-    {"item": "practitionerNo", "value": {"result": "practitioner", "field": "number"}},
-    {"item": "provName", "value": {"fact": "mrp.formattedName"}},
-    {"item": "clinicAddress", "value": {"fact": "clinic.address"}},
-    {"item": "clinicCity", "value": {"fact": "clinic.city"}},
-    {"item": "clinicPC", "value": {"fact": "clinic.postal"}},
-    {"item": "healthNumber", "value": {"fact": "patient.hin"}},
-    {"item": "version", "value": {"fact": "patient.hinVersion"}},
-    {"item": "province", "value": {"fact": "patient.province"}},
-    {"item": "birthDate", "value": {"fact": "patient.birthDate"}}
+    {"item": "patientAddress", "value": {"fact": "patient.address"}, "overflow": "cut"},
+    {"item": "patientCity", "value": {"fact": "patient.city"}, "overflow": "cut"},
+    {"item": "patientName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"},
+    {"item": "patientPC", "value": {"fact": "patient.postal"}, "overflow": "cut"},
+    {"item": "phoneNumber", "value": {"fact": "patient.phone"}, "overflow": "cut"},
+    {"item": "sex", "value": {"fact": "patient.sex"}, "overflow": "cut"},
+    {"item": "reqProvName", "value": {"result": "practitioner", "field": "name"}, "overflow": "cut"},
+    {
+      "item": "practitionerNo",
+      "value": {
+        "first": [
+          {"result": "practitioner", "field": "siteNumber"},
+          {
+            "if": [
+              {"answered": {"result": "practitioner", "field": "billingNumber"}},
+              {
+                "concat": [
+                  "0000-",
+                  {"result": "practitioner", "field": "billingNumber"},
+                  "-",
+                  {"first": [{"result": "practitioner", "field": "specialty"}, "00"]}
+                ]
+              },
+              null
+            ]
+          }
+        ]
+      },
+      "overflow": "blank"
+    },
+    {"item": "provName", "value": {"fact": "mrp.formattedName"}, "overflow": "cut"},
+    {
+      "item": "clinicAddress",
+      "value": {"fact": "clinic.address"},
+      "overflow": "cut",
+      "missing": "CARLOS has no address of the clinic. Ask an administrator to enter it before this form is printed or sent."
+    },
+    {"item": "clinicCity", "value": {"fact": "clinic.city"}, "overflow": "cut"},
+    {"item": "clinicPC", "value": {"fact": "clinic.postal"}, "overflow": "cut"},
+    {"item": "healthNumber", "value": {"fact": "patient.hin"}, "overflow": "cut"},
+    {"item": "version", "value": {"fact": "patient.hinVersion"}, "overflow": "cut"},
+    {"item": "province", "value": {"fact": "patient.province"}, "overflow": "cut"},
+    {
+      "item": "birthDate",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {
+      "item": "ohip",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["ohip"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "thirdParty",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["thirdParty"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "wcb",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["wcb"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "aci",
+      "value": {
+        "at": [
+          {
+            "each": [{"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["aci"]]}]}, {"var": "row", "field": "value"}]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "orn",
+      "value": {
+        "at": [
+          {
+            "each": [{"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["orn"]]}]}, {"var": "row", "field": "value"}]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "paymentProgram",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["paymentProgram"]]}]},
+              {"var": "row", "field": "value"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "b_glucose",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_glucose"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_creatine",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_creatine"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_uricAcid",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_uricAcid"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_sodium",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_sodium"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_potassium",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_potassium"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_chloride",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_chloride"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_ast",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_ast"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_alkPhosphate",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_alkPhosphate"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_bilirubin",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_bilirubin"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_cholesterol",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_cholesterol"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_triglyceride",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_triglyceride"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "b_urinalysis",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["b_urinalysis"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "v_acuteHepatitis",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["v_acuteHepatitis"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "v_chronicHepatitis",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["v_chronicHepatitis"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "v_immune",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["v_immune"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "v_hepA",
+      "value": {
+        "at": [
+          {
+            "each": [{"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["v_hepA"]]}]}, {"var": "row", "field": "value"}]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "v_hepB",
+      "value": {
+        "at": [
+          {
+            "each": [{"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["v_hepB"]]}]}, {"var": "row", "field": "value"}]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "h_bloodFilmExam",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_bloodFilmExam"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_hemoglobin",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_hemoglobin"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_wcbCount",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_wcbCount"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_hematocrit",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_hematocrit"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_prothrombTime",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_prothrombTime"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_otherC",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_otherC"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "h_other",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["h_other"]]}]},
+              {"var": "row", "field": "value"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "i_pregnancyTest",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_pregnancyTest"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_heterophile",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_heterophile"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_rubella",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_rubella"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_prenatal",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_prenatal"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_repeatPrenatal",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_repeatPrenatal"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_prenatalHepatitisB",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_prenatalHepatitisB"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_vdrl",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_vdrl"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_otherC",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_otherC"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "i_other",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["i_other"]]}]},
+              {"var": "row", "field": "value"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "m_cervicalVaginal",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_cervicalVaginal"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_sputum",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_sputum"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_throat",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_throat"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_urine",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_urine"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_stoolCulture",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_stoolCulture"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_otherSwabs",
+      "value": {
+        "if": [
+          {
+            "in": [
+              {
+                "lower": {
+                  "at": [
+                    {
+                      "each": [
+                        {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_otherSwabs"]]}]},
+                        {"var": "row", "field": "value"}
+                      ]
+                    },
+                    0
+                  ]
+                }
+              },
+              ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+            ]
+          },
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "item": "m_other",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["m_other"]]}]},
+              {"var": "row", "field": "value"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "otherTest",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "preset"}, {"in": [{"var": "row", "field": "question"}, ["otherTest"]]}]},
+              {"var": "row", "field": "value"}
+            ]
+          },
+          0
+        ]
+      }
+    }
   ],
-  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "checks": [
+    {
+      "id": "h_otherC-unticked",
+      "items": ["h_other", "h_otherC"],
+      "valid": {"not": {"and": [{"answered": {"item": "h_other"}}, {"not": {"eq": [{"item": "h_otherC"}, true]}}]}},
+      "severity": "confirm",
+      "on": ["print"],
+      "scope": "always",
+      "message": {"text": "h_otherC.unticked", "with": {"name": {"item": "h_other"}}}
+    },
+    {
+      "id": "h_otherC-unnamed",
+      "items": ["h_other", "h_otherC"],
+      "valid": {"not": {"and": [{"eq": [{"item": "h_otherC"}, true]}, {"missing": {"item": "h_other"}}]}},
+      "severity": "confirm",
+      "on": ["print"],
+      "scope": "always",
+      "message": {"text": "h_otherC.unnamed"}
+    },
+    {
+      "id": "i_otherC-unticked",
+      "items": ["i_other", "i_otherC"],
+      "valid": {"not": {"and": [{"answered": {"item": "i_other"}}, {"not": {"eq": [{"item": "i_otherC"}, true]}}]}},
+      "severity": "confirm",
+      "on": ["print"],
+      "scope": "always",
+      "message": {"text": "i_otherC.unticked", "with": {"name": {"item": "i_other"}}}
+    },
+    {
+      "id": "i_otherC-unnamed",
+      "items": ["i_other", "i_otherC"],
+      "valid": {"not": {"and": [{"eq": [{"item": "i_otherC"}, true]}, {"missing": {"item": "i_other"}}]}},
+      "severity": "confirm",
+      "on": ["print"],
+      "scope": "always",
+      "message": {"text": "i_otherC.unnamed"}
+    }
+  ],
+  "commands": {
+    "printForm": {
+      "readOnly": true,
+      "steps": [
+        {"do": "print", "report": "print", "save": "changed", "when": {"not": {"record": "isNew"}}},
+        {"do": "print", "report": "print", "save": "always", "when": {"record": "isNew"}}
+      ]
+    }
+  },
   "operations": {
     "practitioner": {
       "operation": "directory.orderingPractitioner@1",
       "load": "open",
       "when": {"record": "isNew"},
-      "input": {"siteOverride": "none", "unnumbered": "user", "requireChartProvider": true},
+      "input": {"siteOverride": "none", "unnumbered": "user"},
       "unavailable": "The ordering practitioner could not be read. Check name and number before the order is used."
+    },
+    "preset": {
+      "operation": "preset.answers@1",
+      "load": "open",
+      "when": {"and": [{"record": "isNew"}, {"answered": {"parameter": "labType"}}]},
+      "input": {"name": {"parameter": "labType"}},
+      "unavailable": "The preset tests could not be read. Select the required tests by hand."
     }
-  }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

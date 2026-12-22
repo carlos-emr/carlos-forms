@@ -34,15 +34,18 @@
       "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
     },
     {"select": ".cell", "set": {"white-space": "nowrap"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
-      {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]}
+      {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
     ],
     "classes": ["actions-shaded"]
   },
@@ -59,7 +62,7 @@
     "invoiceRef": {"size": 50},
     "date_service": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
     "serviceType": {"size": 50},
-    "amountBilled": {"size": 10},
+    "amountBilled": {"size": 10, "number": {"accept": "text"}},
     "comments": {"rows": 12, "cols": 100},
     "signature": {"size": 50},
     "date_signature": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}}
@@ -254,13 +257,7 @@
                                           "items": [
                                             {"kind": "field", "item": "date_invoice"},
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_invoice",
-                                              "label": "Set Date:",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_invoice", "classes": ["date-tool"]}
                                           ]
                                         }
                                       ]
@@ -310,13 +307,7 @@
                                           "items": [
                                             {"kind": "field", "item": "date_service"},
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_service",
-                                              "label": "Set Service date:",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_service", "classes": ["date-tool"]}
                                           ]
                                         }
                                       ]
@@ -392,13 +383,7 @@
                                           "items": [
                                             {"kind": "field", "item": "date_signature"},
                                             " ",
-                                            {
-                                              "kind": "icon",
-                                              "icon": "calendar",
-                                              "calendar": "date_signature",
-                                              "label": "Set Date:",
-                                              "classes": ["date-tool"]
-                                            }
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_signature", "classes": ["date-tool"]}
                                           ]
                                         }
                                       ]

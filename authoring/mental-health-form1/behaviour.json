@@ -3,19 +3,53 @@
   "prefill": [
     {
       "item": "clientAddress",
-      "value": {
-        "concat": [
-          {"fact": "patient.address"},
-          " ",
-          {"fact": "patient.city"},
-          " ",
-          {"upper": {"fact": "patient.province"}},
-          " ",
-          {"fact": "patient.postal"}
-        ]
-      }
+      "overflow": "cut",
+      "value": {"join": [" ", {"fact": "patient.address"}, {"fact": "patient.city"}, {"fact": "patient.province"}, {"fact": "patient.postal"}]}
     },
-    {"item": "clientName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
+    {"item": "clientName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"}
   ],
-  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}}
+  "checks": [
+    {
+      "id": "date-onDate",
+      "items": ["onDate"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "onDate"}},
+          {
+            "and": [
+              {"answered": {"first": [{"toDate": [{"item": "onDate"}, "year-first"]}]}},
+              {"ge": [{"year": {"first": [{"toDate": [{"item": "onDate"}, "year-first"]}]}}, 1900]},
+              {"le": [{"year": {"first": [{"toDate": [{"item": "onDate"}, "year-first"]}]}}, 3100]}
+            ]
+          }
+        ]
+      },
+      "message": "Date of the examination: Enter a valid date (yyyy/mm/dd or yyyy-mm-dd)."
+    },
+    {
+      "id": "date-todayDate",
+      "items": ["todayDate"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "todayDate"}},
+          {
+            "and": [
+              {"answered": {"first": [{"toDate": [{"item": "todayDate"}, "year-first"]}]}},
+              {"ge": [{"year": {"first": [{"toDate": [{"item": "todayDate"}, "year-first"]}]}}, 1900]},
+              {"le": [{"year": {"first": [{"toDate": [{"item": "todayDate"}, "year-first"]}]}}, 3100]}
+            ]
+          }
+        ]
+      },
+      "message": "Today’s date: Enter a valid date (yyyy/mm/dd or yyyy-mm-dd)."
+    }
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "lifecycle": {"confirmSave": {"saveExit": {"text": "global.msgSaveExit"}}}
 }

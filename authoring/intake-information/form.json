@@ -12,7 +12,7 @@
     {
       "text": "Page 1",
       "items": [
-        {"id": "sex", "type": "string", "text": "Sex:", "readOnly": true, "maxLength": 1},
+        {"id": "sex", "type": "string", "text": "Sex", "readOnly": true, "maxLength": 1},
         {"id": "dob", "type": "date", "text": "Date of Birth:", "readOnly": true},
         {"id": "phone", "type": "string", "text": "Phone Number:", "readOnly": true, "maxLength": 40},
         {"id": "contact", "type": "string", "text": "Contact Number:", "maxLength": 20},
@@ -66,7 +66,8 @@
           "id": "otherSupportNeighbour",
           "type": "boolean",
           "text": "Do you have others (not living in your home) that you can call on for support? Neighbour"
-        }
+        },
+        {"id": "studyID", "type": "string", "text": "Study ID", "readOnly": true, "maxLength": 20}
       ]
     },
     {
@@ -108,7 +109,11 @@
           "type": "boolean",
           "text": "What is the highest grade or level of education you ever completed? Completed university or teacher's college"
         },
-        {"id": "eduCompletedSec", "type": "boolean", "text": "Completed secondary"},
+        {
+          "id": "eduCompletedSec",
+          "type": "boolean",
+          "text": "What is the highest grade or level of education you ever completed? Completed secondary"
+        },
         {
           "id": "incomeBelow10",
           "type": "boolean",
@@ -137,7 +142,7 @@
         {
           "id": "incomeDoNotKnow",
           "type": "boolean",
-          "text": "What was the approximate total household income in the past 12 months; before taxes? Please include income from all sources such as wages, commissions, pensions, family allowance, rental investments income and so forth. Don't Know"
+          "text": "What was the approximate total household income in the past 12 months; before taxes? Please include income from all sources such as wages, commissions, pensions, family allowance, rental investments income and so forth. Do not know"
         },
         {
           "id": "income30To40",
@@ -164,10 +169,10 @@
           "type": "boolean",
           "text": "Thinking about your financial situation, would you say that you are... Are you comfortable?"
         },
-        {"id": "ActPaidWk", "type": "decimal", "text": "Paid work"},
-        {"id": "ActUnpaidWk", "type": "decimal", "text": "Unpaid work"},
-        {"id": "ActVolunteering", "type": "decimal", "text": "Volunteering"},
-        {"id": "ActCaregiving", "type": "decimal", "text": "Caregiving"}
+        {"id": "ActPaidWk", "type": "decimal", "text": "How many hours per week are you involved in each activity? Paid work"},
+        {"id": "ActUnpaidWk", "type": "decimal", "text": "How many hours per week are you involved in each activity? Unpaid work"},
+        {"id": "ActVolunteering", "type": "decimal", "text": "How many hours per week are you involved in each activity? Volunteering"},
+        {"id": "ActCaregiving", "type": "decimal", "text": "How many hours per week are you involved in each activity? Caregiving"}
       ]
     },
     {
@@ -176,12 +181,17 @@
         {"id": "anyHealthPb", "type": "string", "text": "Have you had any health problems in the last 6 months?", "maxLength": 255},
         {"id": "smkY", "type": "boolean", "text": "Do you smoke cigarettes? Yes"},
         {"id": "smkN", "type": "boolean", "text": "Do you smoke cigarettes? No"},
-        {"id": "nbCigarettes", "type": "decimal", "text": "How many cigarettes per day?"},
-        {"id": "howLongSmk", "type": "string", "text": "How long have you smoked?", "maxLength": 20},
+        {"id": "nbCigarettes", "type": "decimal", "text": "Do you smoke cigarettes? How many cigarettes per day?"},
+        {"id": "howLongSmk", "type": "string", "text": "Do you smoke cigarettes? How long have you smoked?", "maxLength": 20},
         {"id": "didSmkY", "type": "boolean", "text": "Did you ever smoke cigarettes regularly? Yes"},
         {"id": "didSmkN", "type": "boolean", "text": "Did you ever smoke cigarettes regularly? No"},
-        {"id": "didNbCigarettes", "type": "decimal", "text": "How many cigarettes per day?"},
-        {"id": "didHowLongSmk", "type": "string", "text": "How long have you smoked?", "maxLength": 20},
+        {"id": "didNbCigarettes", "type": "decimal", "text": "Did you ever smoke cigarettes regularly? How many cigarettes per day?"},
+        {
+          "id": "didHowLongSmk",
+          "type": "string",
+          "text": "Did you ever smoke cigarettes regularly? How long have you smoked?",
+          "maxLength": 20
+        },
         {
           "id": "alcoholY",
           "type": "boolean",
@@ -392,8 +402,8 @@
           "type": "boolean",
           "text": "20. (Has a doctor ever told you that you had...) problems with your weight? Don't Know"
         },
-        {"id": "weight", "type": "decimal", "text": "Weight: Kg"},
-        {"id": "height", "type": "decimal", "text": "Height: meter"}
+        {"id": "weight", "type": "string", "text": "Weight: Kg", "maxLength": 10},
+        {"id": "height", "type": "string", "text": "Height: meter", "maxLength": 10}
       ]
     }
   ]

@@ -1,13 +1,14 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "bc-ar-2012",
+  "source": "formBCAR2012",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
     "author": {"column": "provider_no", "set": "revision"},
     "created": {"column": "formCreated", "codec": "date", "set": "create"},
-    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true},
+    "page": {"column": "c_lastVisited", "codes": {"page-1": "pg1", "page-2": "pg2", "page-3": "pg3"}}
   },
   "fields": {
     "c_hospital": {"column": "c_hospital", "unset": "blank"},
@@ -830,23 +831,22 @@
     "pg3_doula": {"column": "pg3_doula", "unset": "blank"},
     "pg3_doulaNo": {"column": "pg3_doulaNo", "unset": "blank"},
     "pg3_signature": {"column": "pg3_signature", "unset": "blank"},
+    "pg3_probComment": {"column": "pg3_probComment"},
     "pg3_SentHosp20": {"column": "pg3_SentHosp20", "cleared": "zero"},
-    "pg3_toPatient20": {"column": "pg3_toPatient20", "cleared": "zero"},
-    "pg3_probComment": {"column": "pg3_probComment"}
+    "pg3_toPatient20": {"column": "pg3_toPatient20", "cleared": "zero"}
   },
   "retained": [
-    {"column": "c_lastVisited", "label": "Last Visited"},
-    {"column": "pg1_abortion", "label": "Abortion"},
-    {"column": "pg1_IFVpregnancy", "label": "IFVpregnancy", "default": "0"},
-    {"column": "pg1_IFVpregnancySpec", "label": "IFVpregnancy Spec"},
-    {"column": "pg1_cvOrResp", "label": "Cv Or Resp", "default": "0"},
-    {"column": "pg1_cvOrRespSpec", "label": "Cv Or Resp Spec"},
-    {"column": "pg1_smokeBef", "label": "Smoke Bef", "default": "0"},
-    {"column": "ar2_labHBsAg", "label": "Lab HBs Ag"},
-    {"column": "pg2_probComment", "label": "Prob Comment"},
-    {"column": "ar2_topMove", "label": "Top Move", "default": "0"},
-    {"column": "pg2_SentHosp20", "label": "Sent Hosp 20", "default": "0"},
-    {"column": "pg2_toPatient20", "label": "To Patient 20", "default": "0"}
+    {"column": "pg1_abortion", "label": "Obstetrical history: abortion"},
+    {"column": "pg1_IFVpregnancy", "label": "IVF pregnancy (column that no page of the form used)", "default": "0"},
+    {"column": "pg1_IFVpregnancySpec", "label": "IVF pregnancy: details"},
+    {"column": "pg1_cvOrResp", "label": "Medical history: RESP. OR CV: No", "default": "0"},
+    {"column": "pg1_cvOrRespSpec", "label": "Medical history: RESP. OR CV: yes (specify)"},
+    {"column": "pg1_smokeBef", "label": "Smoking (before pregnancy)", "default": "0"},
+    {"column": "ar2_labHBsAg", "label": "HBsAg: results"},
+    {"column": "pg2_probComment", "label": "Maternal prenatal screen: comments"},
+    {"column": "ar2_topMove", "label": "Topics: fetal movement", "default": "0"},
+    {"column": "pg2_SentHosp20", "label": "Copy sent to hospital at 20 weeks", "default": "0"},
+    {"column": "pg2_toPatient20", "label": "Copy given to patient at 20 weeks", "default": "0"}
   ],
   "xmlArchive": true
 }

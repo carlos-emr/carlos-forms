@@ -35,13 +35,15 @@
     {"select": ".note", "set": {"height": "100px"}},
     {"select": ".note-2", "set": {"height": "75px"}},
     {"select": ".note-3", "set": {"height": "60px"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -188,7 +190,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["PAIN"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openPain"
                                             }
                                           ]
                                         }
@@ -238,7 +241,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["GI:"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openGi"
                                             }
                                           ]
                                         },
@@ -376,7 +380,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["GU:"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openGu"
                                             }
                                           ]
                                         },
@@ -430,7 +435,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["SKIN:"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openSkin"
                                             }
                                           ]
                                         },
@@ -469,7 +475,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Pruritis"], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": ["Pruritus"], "classes": ["cell"]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -513,7 +519,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["PSYCH:"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openPsych"
                                             }
                                           ]
                                         },
@@ -722,7 +729,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["RESP:"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openResp"
                                             }
                                           ]
                                         },
@@ -867,7 +875,8 @@
                                               "tag": "span",
                                               "attributes": {"role": "button", "tabindex": "0"},
                                               "items": ["Other Issues / FU Plan"],
-                                              "classes": ["ref-link"]
+                                              "classes": ["ref-link"],
+                                              "command": "openOther"
                                             }
                                           ]
                                         }

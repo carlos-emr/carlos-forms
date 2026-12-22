@@ -22,6 +22,7 @@
       "set": {"gap": "4.46px", "width": "740px", "align-items": "center", "margin-bottom": "4px", "margin-left": "3px", "margin-right": "3px"}
     },
     {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".button-2", "set": {"width": "auto"}},
     {"select": ".assessment", "set": {"color": "black", "width": "740px"}},
     {"select": ".legacy", "set": {"font-size": "12pt", "min-width": "0"}},
     {"select": ".cell-right", "set": {"width": "5%", "text-align": "right"}},
@@ -40,7 +41,9 @@
       },
       "media": "screen"
     },
-    {"select": ".button", "set": {"margin-left": "4.46px"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"margin-left": "4.46px"}, "media": "screen"},
     {"select": ".assessment", "set": {"display": "contents"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -65,20 +68,25 @@
   "actions": {
     "placement": "bottom",
     "items": [
-      {"kind": "button", "command": "save", "style": {"width": "auto"}},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
-      {"kind": "button", "command": "exit", "classes": ["button"]},
-      {"kind": "button", "command": "print", "classes": ["button"]},
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+      {"kind": "button", "command": "exit", "classes": ["button-2"]},
+      {"kind": "button", "command": "print", "classes": ["button-2"]},
       {
         "kind": "element",
         "tag": "span",
-        "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
         "classes": ["study-id"]
       }
     ],
     "classes": ["actions-wide"]
   },
-  "controls": {"treatmentGr": {"control": "checkbox"}, "controlGr": {"control": "checkbox"}, "eitherGr": {"control": "checkbox"}},
+  "controls": {
+    "treatmentGr": {"control": "checkbox"},
+    "controlGr": {"control": "checkbox"},
+    "eitherGr": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"}
+  },
   "pages": [
     {
       "id": "page-1",
@@ -204,7 +212,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ],
       "classes": ["legacy"]
     }

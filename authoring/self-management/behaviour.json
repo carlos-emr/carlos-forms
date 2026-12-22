@@ -1,21 +1,49 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "calculations": [
     {
       "item": "exTime1",
-      "value": {"if": [{"missing": {"item": "ex1"}}, 0, {"map": [{"text": {"item": "ex1"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]},
+      "value": {
+        "if": [
+          {"or": [{"anyAnswered": {"items": ["ex1"]}}, {"anyAnswered": [{"stored": "ex1"}]}]},
+          {"if": [{"missing": {"item": "ex1"}}, 0, {"map": [{"text": {"item": "ex1"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]},
+          null
+        ]
+      },
       "mode": "automatic",
       "override": "locked"
     },
     {
       "item": "exTime2To6",
       "value": {
-        "add": [
-          {"if": [{"missing": {"item": "ex2"}}, 0, {"map": [{"text": {"item": "ex2"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]},
-          {"if": [{"missing": {"item": "ex3"}}, 0, {"map": [{"text": {"item": "ex3"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]},
-          {"if": [{"missing": {"item": "ex4"}}, 0, {"map": [{"text": {"item": "ex4"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]},
-          {"if": [{"missing": {"item": "ex5"}}, 0, {"map": [{"text": {"item": "ex5"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]},
-          {"if": [{"missing": {"item": "ex6"}}, 0, {"map": [{"text": {"item": "ex6"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}]}]}
+        "if": [
+          {
+            "or": [
+              {"anyAnswered": {"items": ["ex2", "ex3", "ex4", "ex5", "ex6"]}},
+              {"anyAnswered": [{"stored": "ex2"}, {"stored": "ex3"}, {"stored": "ex4"}, {"stored": "ex5"}, {"stored": "ex6"}]}
+            ]
+          },
+          {
+            "add": [
+              {
+                "if": [{"missing": {"item": "ex2"}}, 0, {"map": [{"text": {"item": "ex2"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]
+              },
+              {
+                "if": [{"missing": {"item": "ex3"}}, 0, {"map": [{"text": {"item": "ex3"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]
+              },
+              {
+                "if": [{"missing": {"item": "ex4"}}, 0, {"map": [{"text": {"item": "ex4"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]
+              },
+              {
+                "if": [{"missing": {"item": "ex5"}}, 0, {"map": [{"text": {"item": "ex5"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]
+              },
+              {
+                "if": [{"missing": {"item": "ex6"}}, 0, {"map": [{"text": {"item": "ex6"}}, {"0": 0, "1": 15, "2": 45, "3": 120, "4": 180}, 0]}]
+              }
+            ]
+          },
+          null
         ]
       },
       "mode": "automatic",
@@ -23,53 +51,174 @@
     },
     {
       "item": "cogScore",
-      "value": {"text": {"round": [{"mean": {"items": ["cog1", "cog2", "cog3", "cog4", "cog5", "cog6"]}}, 2]}},
+      "value": {
+        "if": [
+          {"ge": [{"count": {"items": ["cog1", "cog2", "cog3", "cog4", "cog5", "cog6"]}}, 4]},
+          {"fixed": [{"mean": {"items": ["cog1", "cog2", "cog3", "cog4", "cog5", "cog6"]}}, 2]},
+          null
+        ]
+      },
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "mentalStressScore",
-      "value": {"bands": [{"item": "mentalStressTimes"}, [[0, 1], [1, 2], [8, 3]]]},
+      "value": {
+        "if": [
+          {"or": [{"anyAnswered": {"items": ["mentalStressTimes"]}}, {"anyAnswered": [{"stored": "mentalStressTimes"}]}]},
+          {"text": {"bands": [{"first": [{"item": "mentalStressTimes"}, 0]}, [[0, 1], [1, 2], [8, 3]]]}},
+          null
+        ]
+      },
       "mode": "automatic",
-      "override": "locked"
+      "override": "allowed"
     },
     {
       "item": "tangibleHelpScore",
       "value": {
-        "count": {
-          "items": [
-            "tangibleHelpHouseY",
-            "tangibleHelpYardY",
-            "tangibleHelpHomeY",
-            "tangibleHelpMealY",
-            "tangibleHelpHygieneY",
-            "tangibleHelpErrandsY",
-            "tangibleHelpTransportY"
-          ]
-        }
+        "if": [
+          {
+            "or": [
+              {"gt": [{"count": {"items": ["tangibleHelpHouseN", "tangibleHelpHouseY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpYardN", "tangibleHelpYardY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpHomeN", "tangibleHelpHomeY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpMealN", "tangibleHelpMealY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpHygieneN", "tangibleHelpHygieneY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpErrandsN", "tangibleHelpErrandsY"]}}, 1]},
+              {"gt": [{"count": {"items": ["tangibleHelpTransportN", "tangibleHelpTransportY"]}}, 1]}
+            ]
+          },
+          null,
+          {
+            "if": [
+              {
+                "anyAnswered": {
+                  "items": [
+                    "tangibleHelpHouseN",
+                    "tangibleHelpHouseY",
+                    "tangibleHelpYardN",
+                    "tangibleHelpYardY",
+                    "tangibleHelpHomeN",
+                    "tangibleHelpHomeY",
+                    "tangibleHelpMealN",
+                    "tangibleHelpMealY",
+                    "tangibleHelpHygieneN",
+                    "tangibleHelpHygieneY",
+                    "tangibleHelpErrandsN",
+                    "tangibleHelpErrandsY",
+                    "tangibleHelpTransportN",
+                    "tangibleHelpTransportY"
+                  ]
+                }
+              },
+              {
+                "count": {
+                  "items": [
+                    "tangibleHelpHouseY",
+                    "tangibleHelpYardY",
+                    "tangibleHelpHomeY",
+                    "tangibleHelpMealY",
+                    "tangibleHelpHygieneY",
+                    "tangibleHelpErrandsY",
+                    "tangibleHelpTransportY"
+                  ]
+                }
+              },
+              null
+            ]
+          }
+        ]
       },
       "mode": "automatic",
       "override": "locked"
     },
-    {"item": "emotionalSupportScore", "value": {"count": {"items": ["emotionalSupportY"]}}, "mode": "automatic", "override": "locked"},
+    {
+      "item": "emotionalSupportScore",
+      "value": {
+        "if": [
+          {"or": [{"gt": [{"count": {"items": ["emotionalSupportN", "emotionalSupportY"]}}, 1]}]},
+          null,
+          {
+            "if": [{"anyAnswered": {"items": ["emotionalSupportN", "emotionalSupportY"]}}, {"count": {"items": ["emotionalSupportY"]}}, null]
+          }
+        ]
+      },
+      "mode": "automatic",
+      "override": "locked"
+    },
     {
       "item": "healthEducationScore",
-      "value": {"if": [{"item": "healthEducationY"}, {"bands": [{"item": "healthEducationHours"}, [[0, 1], [1, 2], [6, 3], [11, 4]]]}, 1]},
+      "value": {
+        "if": [
+          {"or": [{"gt": [{"count": {"items": ["healthEducationN", "healthEducationY"]}}, 1]}]},
+          null,
+          {
+            "if": [
+              {
+                "or": [
+                  {"anyAnswered": {"items": ["healthEducationN", "healthEducationY"]}},
+                  {"or": [{"anyAnswered": {"items": ["healthEducationHours"]}}, {"anyAnswered": [{"stored": "healthEducationHours"}]}]}
+                ]
+              },
+              {
+                "text": {
+                  "if": [
+                    {"item": "healthEducationY"},
+                    {"bands": [{"first": [{"item": "healthEducationHours"}, 0]}, [[0, 1], [1, 2], [6, 3], [11, 4]]]},
+                    1
+                  ]
+                }
+              },
+              null
+            ]
+          }
+        ]
+      },
       "mode": "automatic",
       "override": "locked"
     },
     {
       "item": "exercisePrgmScore",
-      "value": {"if": [{"item": "exercisePrgmY"}, {"bands": [{"item": "exercisePrgmHours"}, [[0, 1], [1, 2], [19, 3], [48, 4]]]}, 1]},
+      "value": {
+        "if": [
+          {"or": [{"gt": [{"count": {"items": ["exercisePrgmN", "exercisePrgmY"]}}, 1]}]},
+          null,
+          {
+            "if": [
+              {
+                "or": [
+                  {"anyAnswered": {"items": ["exercisePrgmN", "exercisePrgmY"]}},
+                  {"or": [{"anyAnswered": {"items": ["exercisePrgmHours"]}}, {"anyAnswered": [{"stored": "exercisePrgmHours"}]}]}
+                ]
+              },
+              {
+                "if": [
+                  {"item": "exercisePrgmY"},
+                  {"bands": [{"first": [{"item": "exercisePrgmHours"}, 0]}, [[0, 1], [1, 2], [19, 3], [48, 4]]]},
+                  1
+                ]
+              },
+              null
+            ]
+          }
+        ]
+      },
       "mode": "automatic",
       "override": "locked"
     },
     {
       "item": "communicateScore",
-      "value": {"round": [{"mean": {"items": ["communicate1", "communicate2", "communicate3"]}}, 2]},
+      "value": {
+        "if": [
+          {"ge": [{"count": {"items": ["communicate1", "communicate2", "communicate3"]}}, 2]},
+          {"fixed": [{"mean": {"items": ["communicate1", "communicate2", "communicate3"]}}, 2]},
+          null
+        ]
+      },
       "mode": "automatic",
-      "override": "locked"
+      "override": "locked",
+      "missing": "blank"
     }
   ],
   "choices": [
@@ -88,24 +237,59 @@
     {
       "id": "page-1-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-6"]},
           {
-            "add": [{"count": {"items": ["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "exTime1", "exTime2To6"]}}, {"count": {"items": ["ex6Spec"]}}]
-          },
-          6
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "ex1"}},
+                  {"answered": {"item": "ex2"}},
+                  {"answered": {"item": "ex3"}},
+                  {"answered": {"item": "ex4"}},
+                  {"answered": {"item": "ex5"}},
+                  {"answered": {"item": "ex6Spec"}},
+                  {"answered": {"item": "ex6"}},
+                  {"answered": {"item": "exTime1"}},
+                  {"answered": {"item": "exTime2To6"}}
+                ]
+              },
+              6
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["ex1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-2-complete",
-      "valid": {"ge": [{"add": [{"count": {"items": ["cog1", "cog2", "cog3", "cog4", "cog5", "cog6"]}}, {"count": {"items": ["cogScore"]}}]}, 7]},
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-6"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "cog1"}},
+                  {"answered": {"item": "cog2"}},
+                  {"answered": {"item": "cog3"}},
+                  {"answered": {"item": "cog4"}},
+                  {"answered": {"item": "cog5"}},
+                  {"answered": {"item": "cog6"}},
+                  {"answered": {"item": "cogScore"}}
+                ]
+              },
+              7
+            ]
+          }
+        ]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["cog1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -113,10 +297,24 @@
     {
       "id": "page-3-complete",
       "valid": {
-        "ge": [{"add": [{"count": {"items": ["mentalStressTimes", "mentalStressScore"]}}, {"count": {"items": ["mentalStressToRelax"]}}]}, 3]
+        "or": [
+          {"eq": [{"record": "page"}, "page-6"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "mentalStressTimes"}},
+                  {"answered": {"item": "mentalStressToRelax"}},
+                  {"answered": {"item": "mentalStressScore"}}
+                ]
+              },
+              3
+            ]
+          }
+        ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["mentalStressTimes"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -124,62 +322,96 @@
     {
       "id": "page-4-complete",
       "valid": {
-        "and": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-6"]},
           {
-            "ge": [
+            "and": [
               {
-                "count": {
-                  "items": [
-                    "tangibleHelpHouseN",
-                    "tangibleHelpHouseY",
-                    "tangibleHelpYardN",
-                    "tangibleHelpYardY",
-                    "tangibleHelpHomeN",
-                    "tangibleHelpHomeY",
-                    "tangibleHelpMealN",
-                    "tangibleHelpMealY",
-                    "tangibleHelpHygieneN",
-                    "tangibleHelpHygieneY",
-                    "tangibleHelpErrandsN",
-                    "tangibleHelpErrandsY",
-                    "tangibleHelpTransportN",
-                    "tangibleHelpTransportY",
-                    "emotionalSupportN",
-                    "emotionalSupportY"
-                  ]
-                }
+                "ge": [
+                  {
+                    "count": {
+                      "items": [
+                        "tangibleHelpHouseN",
+                        "tangibleHelpHouseY",
+                        "tangibleHelpYardN",
+                        "tangibleHelpYardY",
+                        "tangibleHelpHomeN",
+                        "tangibleHelpHomeY",
+                        "tangibleHelpMealN",
+                        "tangibleHelpMealY",
+                        "tangibleHelpHygieneN",
+                        "tangibleHelpHygieneY",
+                        "tangibleHelpErrandsN",
+                        "tangibleHelpErrandsY",
+                        "tangibleHelpTransportN",
+                        "tangibleHelpTransportY",
+                        "emotionalSupportN",
+                        "emotionalSupportY"
+                      ]
+                    }
+                  },
+                  8
+                ]
               },
-              8
+              {"ge": [{"count": [{"answered": {"item": "tangibleHelpScore"}}, {"answered": {"item": "emotionalSupportScore"}}]}, 2]}
             ]
-          },
-          {"ge": [{"count": {"items": ["tangibleHelpScore", "emotionalSupportScore"]}}, 2]}
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
-      "items": ["tangibleHelpScore", "tangibleHelpHouseN"],
+      "items": ["tangibleHelpHouseN", "tangibleHelpScore"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-5-complete",
       "valid": {
-        "and": [
-          {"ge": [{"count": {"items": ["healthEducationN", "healthEducationY", "exercisePrgmN", "exercisePrgmY"]}}, 2]},
-          {"ge": [{"count": {"items": ["healthEducationHours", "healthEducationScore", "exercisePrgmHours", "exercisePrgmScore"]}}, 2]}
+        "or": [
+          {"eq": [{"record": "page"}, "page-6"]},
+          {
+            "and": [
+              {"ge": [{"count": {"items": ["healthEducationN", "healthEducationY", "exercisePrgmN", "exercisePrgmY"]}}, 2]},
+              {
+                "ge": [
+                  {
+                    "count": [
+                      {"answered": {"item": "healthEducationHours"}},
+                      {"answered": {"item": "healthEducationScore"}},
+                      {"answered": {"item": "exercisePrgmHours"}},
+                      {"answered": {"item": "exercisePrgmScore"}}
+                    ]
+                  },
+                  2
+                ]
+              }
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
-      "items": ["healthEducationHours", "healthEducationN"],
+      "items": ["healthEducationN", "healthEducationHours"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-6-complete",
-      "valid": {"ge": [{"count": {"items": ["communicate1", "communicate2", "communicate3", "communicateScore"]}}, 4]},
+      "valid": {
+        "ge": [
+          {
+            "count": [
+              {"answered": {"item": "communicate1"}},
+              {"answered": {"item": "communicate2"}},
+              {"answered": {"item": "communicate3"}},
+              {"answered": {"item": "communicateScore"}}
+            ]
+          },
+          4
+        ]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["communicate1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -189,7 +421,7 @@
       "valid": {"or": [{"missing": {"item": "ex1"}}, {"and": [{"ge": [{"item": "ex1"}, 0]}, {"le": [{"item": "ex1"}, 4]}]}]},
       "items": ["ex1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
     },
@@ -198,7 +430,7 @@
       "valid": {"or": [{"missing": {"item": "ex2"}}, {"and": [{"ge": [{"item": "ex2"}, 0]}, {"le": [{"item": "ex2"}, 4]}]}]},
       "items": ["ex2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
     },
@@ -207,7 +439,7 @@
       "valid": {"or": [{"missing": {"item": "ex3"}}, {"and": [{"ge": [{"item": "ex3"}, 0]}, {"le": [{"item": "ex3"}, 4]}]}]},
       "items": ["ex3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
     },
@@ -216,7 +448,7 @@
       "valid": {"or": [{"missing": {"item": "ex4"}}, {"and": [{"ge": [{"item": "ex4"}, 0]}, {"le": [{"item": "ex4"}, 4]}]}]},
       "items": ["ex4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
     },
@@ -225,7 +457,7 @@
       "valid": {"or": [{"missing": {"item": "ex5"}}, {"and": [{"ge": [{"item": "ex5"}, 0]}, {"le": [{"item": "ex5"}, 4]}]}]},
       "items": ["ex5"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
     },
@@ -234,34 +466,16 @@
       "valid": {"or": [{"missing": {"item": "ex6"}}, {"and": [{"ge": [{"item": "ex6"}, 0]}, {"le": [{"item": "ex6"}, 4]}]}]},
       "items": ["ex6"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 4."
-    },
-    {
-      "id": "exTime1-range",
-      "valid": {"or": [{"missing": {"item": "exTime1"}}, {"and": [{"ge": [{"item": "exTime1"}, 0]}, {"le": [{"item": "exTime1"}, 180]}]}]},
-      "items": ["exTime1"],
-      "severity": "error",
-      "on": ["leavePage", "save"],
-      "scope": "edited",
-      "message": "Enter a value between 0 and 180."
-    },
-    {
-      "id": "exTime2To6-range",
-      "valid": {"or": [{"missing": {"item": "exTime2To6"}}, {"and": [{"ge": [{"item": "exTime2To6"}, 0]}, {"le": [{"item": "exTime2To6"}, 900]}]}]},
-      "items": ["exTime2To6"],
-      "severity": "error",
-      "on": ["leavePage", "save"],
-      "scope": "edited",
-      "message": "Enter a value between 0 and 900."
     },
     {
       "id": "cog1-range",
       "valid": {"or": [{"missing": {"item": "cog1"}}, {"and": [{"ge": [{"item": "cog1"}, 0]}, {"le": [{"item": "cog1"}, 5]}]}]},
       "items": ["cog1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -270,7 +484,7 @@
       "valid": {"or": [{"missing": {"item": "cog2"}}, {"and": [{"ge": [{"item": "cog2"}, 0]}, {"le": [{"item": "cog2"}, 5]}]}]},
       "items": ["cog2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -279,7 +493,7 @@
       "valid": {"or": [{"missing": {"item": "cog3"}}, {"and": [{"ge": [{"item": "cog3"}, 0]}, {"le": [{"item": "cog3"}, 5]}]}]},
       "items": ["cog3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -288,7 +502,7 @@
       "valid": {"or": [{"missing": {"item": "cog4"}}, {"and": [{"ge": [{"item": "cog4"}, 0]}, {"le": [{"item": "cog4"}, 5]}]}]},
       "items": ["cog4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -297,7 +511,7 @@
       "valid": {"or": [{"missing": {"item": "cog5"}}, {"and": [{"ge": [{"item": "cog5"}, 0]}, {"le": [{"item": "cog5"}, 5]}]}]},
       "items": ["cog5"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -306,7 +520,7 @@
       "valid": {"or": [{"missing": {"item": "cog6"}}, {"and": [{"ge": [{"item": "cog6"}, 0]}, {"le": [{"item": "cog6"}, 5]}]}]},
       "items": ["cog6"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -317,7 +531,7 @@
       },
       "items": ["communicate1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -328,7 +542,7 @@
       },
       "items": ["communicate2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     },
@@ -339,9 +553,19 @@
       },
       "items": ["communicate3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 0 and 5."
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

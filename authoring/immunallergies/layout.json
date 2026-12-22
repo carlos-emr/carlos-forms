@@ -30,13 +30,15 @@
     {"select": ".button", "set": {"width": "100px"}},
     {"select": ".table-start", "set": {"margin-left": "auto", "margin-right": "auto", "text-align": "start"}},
     {"select": ".cell-right", "set": {"text-align": "right"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "top",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -86,7 +88,15 @@
                       "kind": "element",
                       "tag": "th",
                       "items": [
-                        "VIEW PAGE: Immunizations / Allergies (Patient: ",
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"record": "isReadOnly"},
+                          "style": {"background-color": "yellow"},
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.viewPage"}}, {"kind": "text", "text": " "}]
+                        },
+                        {"kind": "text", "text": {"text": "immunAllergy.heading"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "c_surname"},
                         ", ",
                         {"kind": "field", "item": "c_givenName"},
@@ -123,7 +133,7 @@
                           "kind": "element",
                           "tag": "td",
                           "attributes": {"width": "50%"},
-                          "items": ["*Date of Administration :"],
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.dateOfAdministration"}}],
                           "classes": ["cell-right"]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "dateAdmin"}]}
@@ -133,7 +143,12 @@
                       "kind": "element",
                       "tag": "tr",
                       "items": [
-                        {"kind": "element", "tag": "td", "items": ["Trade name :"], "classes": ["cell-right"]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.tradeName"}}],
+                          "classes": ["cell-right"]
+                        },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "tradeName"}]}
                       ]
                     },
@@ -141,7 +156,12 @@
                       "kind": "element",
                       "tag": "tr",
                       "items": [
-                        {"kind": "element", "tag": "td", "items": ["Manufacturer :"], "classes": ["cell-right"]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.manufacturer"}}],
+                          "classes": ["cell-right"]
+                        },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "manufacturer"}]}
                       ]
                     },
@@ -149,7 +169,12 @@
                       "kind": "element",
                       "tag": "tr",
                       "items": [
-                        {"kind": "element", "tag": "td", "items": ["Lot # :"], "classes": ["cell-right"]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.lotNumber"}}],
+                          "classes": ["cell-right"]
+                        },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "lot"}]}
                       ]
                     },
@@ -157,7 +182,12 @@
                       "kind": "element",
                       "tag": "tr",
                       "items": [
-                        {"kind": "element", "tag": "td", "items": ["Exip. date :"], "classes": ["cell-right"]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.expiryDate"}}],
+                          "classes": ["cell-right"]
+                        },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "expiDate"}]}
                       ]
                     }
@@ -183,7 +213,7 @@
                           "kind": "element",
                           "tag": "td",
                           "attributes": {"valign": "top", "width": "50%"},
-                          "items": ["Dose /administration :"],
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.doseAdministration"}}],
                           "classes": ["cell-right"]
                         },
                         {
@@ -211,7 +241,7 @@
                           "kind": "element",
                           "tag": "td",
                           "attributes": {"valign": "top"},
-                          "items": ["Location :"],
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.location"}}],
                           "classes": ["cell-right"]
                         },
                         {
@@ -219,19 +249,24 @@
                           "tag": "td",
                           "items": [
                             {"kind": "field", "item": "locLtDel"},
-                            " Lt. deltoid",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.leftDeltoid"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "locRtDel"},
-                            " Rt. deltoid",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.rightDeltoid"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "locLtDelOUQ"},
-                            " Lt gluteal (OUQ)",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.leftGluteal"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "locRtDelOUQ"},
-                            " Rt.gluteal (OUQ)",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.rightGluteal"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "locOther"},
-                            " other ( anterolateral thigh)"
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.otherLocation"}}
                           ]
                         }
                       ]
@@ -244,7 +279,7 @@
                           "kind": "element",
                           "tag": "td",
                           "attributes": {"valign": "top"},
-                          "items": ["Instructions :"],
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.instructions"}}],
                           "classes": ["cell-right"]
                         },
                         {
@@ -252,13 +287,16 @@
                           "tag": "td",
                           "items": [
                             {"kind": "field", "item": "InstrStay20"},
-                            " stay in waiting area for 20 minutes",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.waitingArea"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "InstrExpectLoc"},
-                            " expect local tenderness/small lump",
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.localTenderness"}},
                             {"kind": "element", "tag": "br"},
                             {"kind": "field", "item": "InstrFU"},
-                            " f/u if rash, fever, Sz, leth or new Sxs"
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.followUp"}}
                           ]
                         }
                       ]
@@ -271,10 +309,18 @@
                           "kind": "element",
                           "tag": "td",
                           "attributes": {"valign": "top"},
-                          "items": ["At discharge :"],
+                          "items": [{"kind": "text", "text": {"text": "immunAllergy.atDischarge"}}],
                           "classes": ["cell-right"]
                         },
-                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "disChNoComp"}, " no complications"]}
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "field", "item": "disChNoComp"},
+                            {"kind": "text", "text": " "},
+                            {"kind": "text", "text": {"text": "immunAllergy.noComplications"}}
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -282,7 +328,7 @@
               ],
               "classes": ["table-start"]
             },
-            "* Date format: yyyy/mm/dd"
+            {"kind": "text", "text": {"text": "immunAllergy.dateFormatNote"}}
           ],
           "style": {"text-align": "center"}
         }

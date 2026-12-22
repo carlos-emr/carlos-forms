@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "cesd",
+  "source": "formCESD",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -58,6 +58,7 @@
     "Q12Some": {"column": "Q12Some", "cleared": "zero", "unset": "zero"},
     "Q12Occ": {"column": "Q12Occ", "cleared": "zero", "unset": "zero"},
     "Q12Most": {"column": "Q12Most", "cleared": "zero", "unset": "zero"},
+    "studyID": {"column": "studyID"},
     "Q13Rare": {"column": "Q13Rare", "cleared": "zero", "unset": "zero"},
     "Q13Some": {"column": "Q13Some", "cleared": "zero", "unset": "zero"},
     "Q13Occ": {"column": "Q13Occ", "cleared": "zero", "unset": "zero"},
@@ -92,6 +93,5 @@
     "Q20Most": {"column": "Q20Most", "cleared": "zero", "unset": "zero"},
     "score": {"column": "score"}
   },
-  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
   "xmlArchive": true
 }

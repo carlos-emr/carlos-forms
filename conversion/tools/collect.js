@@ -246,6 +246,8 @@ function collectSheet({roots, ignore, states}) {
             if (node.hidden) item.hidden = true;
             if (Object.keys(node.dataset).length) item.data = {...node.dataset};
             if (node.__source) item.source = node.__source;
+            // The pages with a program of their own name the question in the id of its control.
+            else if (['input', 'select', 'textarea'].includes(node.localName) && node.id.startsWith('item-')) item.source = {kind: 'field', key: node.id.slice(5)};
             if (node.localName === 'select') item.options = Array.from(node.options, option => [option.value, option.text]);
             else if (node.localName === 'datalist') item.options = Array.from(node.options, option => [option.value, option.text]);
             else if (node.localName === 'img') item.src = node.getAttribute('src').slice(0, 200);

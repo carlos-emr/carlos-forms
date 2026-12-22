@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Builds form.json and layout.json of one screen layout from what the previous renderer really put on the screen."""
 import collections
+import itertools
 import os
 import re
 
@@ -25,6 +26,7 @@ INITIAL = {'font-weight': '400', 'font-style': 'normal', 'line-height': 'normal'
 
 class Screen:
     def __init__(self, layout, behaviour):
+        behaviour.screen = self
         self.layout, self.behaviour, self.id = layout, behaviour, layout.id
         self.fields = layout.form['fields']
         self.questions = layout.questions
@@ -52,6 +54,7 @@ class Screen:
             else:
                 members.sort(key=lambda member: (member[1]['page'], len(member[0])))
                 merged.update({key: (members[0][0], None) for key, _ in members[1:]})
+        merged.update({key: (owner, None) for key, owner in self.behaviour.repeated().items()})
         return merged
 
     def form_json(self):
@@ -135,8 +138,9 @@ class Screen:
         if len(keys) == 1 and all(not part.strip(' :;') for part in parts if isinstance(part, str)):
             return {'text': keys[0]}
         name = keys[0] + '.' + '-'.join(key.rsplit('.', 1)[-1] for key in keys[1:]) if len(keys) > 1 else keys[0] + '.name'
-        self.messages[name] = {language: SPACE.sub(' ', ''.join(part if isinstance(part, str) else self.messages[part['text']][language] for part in parts)).strip()
-                               for language in LANGUAGES}
+        words = {language: SPACE.sub(' ', ''.join(part if isinstance(part, str) else self.messages[part['text']][language] for part in parts)).strip() for language in LANGUAGES}
+        name = next(entry for entry in itertools.chain([name], (f'{name}{number}' for number in itertools.count(2))) if self.messages.get(entry, words) == words)
+        self.messages[name] = words
         return {'text': name}
 
     def locales(self):
@@ -172,6 +176,8 @@ class Screen:
             pages.append(self.page_entry(number, children, bars))
         result['navigation'] = self.behaviour.navigation(mode, geometry, len(pages))
         if bars and all(bar and bar['actions'] and bar['key'] == bars[0]['key'] for bar in bars) and len(bars) == len(pages):
+            for bar in bars:
+                self.share(*bar['shared'])
             result['actions'] = bars[0]['actions']
         else:
             for page, bar in zip(pages, bars):
@@ -179,6 +185,8 @@ class Screen:
                     page['items'] = bar['before'] + page['items'] + bar['after']
             # Said outright: without this the runtime adds its own row below the buttons of the form.
             result['actions'] = {'placement': 'none', 'items': []}
+        if self.controls.get('studyID', {}).get('control') == 'hidden':
+            next(page for page in pages if page['id'] == self.page_id(self.placed['studyID']))['items'].append({'kind': 'field', 'item': 'studyID'})
         result['styles'] = self.sheet.rules()
         result['controls'] = {key: self.controls[key] for key in self.controls if self.controls[key]}
         result['pages'] = pages
@@ -245,22 +253,20 @@ class Screen:
         count = len(self.sheet.entries)
         upper, lower = self.nodes(before, False), self.nodes(after, False)
         strip = lambda nodes: [{key: value for key, value in node.items() if key != 'tag'} if isinstance(node, dict) else node for node in nodes]
-        result = {'before': upper, 'after': lower, 'key': None, 'actions': None}
+        result = {'before': upper, 'after': lower, 'key': None, 'actions': None, 'shared': None}
         if len(upper) <= 1 and len(lower) <= 1 and (upper or lower) and all(pair[0]['tag'] == 'footer' for pair in before + after) \
                 and (not upper or not lower or self.same(upper[0], lower[0], count)):
             node = (upper or lower)[0]
-            entries = [entry for entry in self.sheet.entries[count:]]
             placement = 'both' if upper and lower else 'top' if upper else 'bottom'
             result['actions'] = {'placement': placement, 'items': node.get('items', [])}
-            style = next((entry for entry in entries if entry[0] is node), None)
-            if style:
-                self.sheet.entries.remove(style)
-                self.sheet.entries.append((result['actions'], 'actions', style[2], []))
-            if upper and lower:
-                drop = {id(found) for found in self.walk(lower[0])}
-                self.sheet.entries = [entry for entry in self.sheet.entries if id(entry[0]) not in drop]
+            result['shared'] = (node, result['actions'], lower[0] if upper and lower else None)
             result['key'] = repr((placement, strip(node.get('items', []))))
         return result
+
+    def share(self, node, actions, twin):
+        """The style of a bar goes to the common bar, and its twin below the page is gone. A bar of one page keeps both."""
+        gone = {id(found) for found in self.walk(twin)} if twin else set()
+        self.sheet.entries = [(actions, 'actions', entry[2], []) if entry[0] is node else entry for entry in self.sheet.entries if id(entry[0]) not in gone]
 
     def walk(self, node):
         yield node
@@ -283,6 +289,8 @@ class Screen:
         # What is out of sight at first has a condition or a region of its own. A style must not hide it.
         look, print_look = ({name: value for name, value in styles[index].items() if (name, value) != ('display', 'none')}
                             for styles, index in zip(self.styles, (screen['style'], paper['style'])))
+        if self.styles[1][paper['style']].get('display') == 'none' != self.styles[0][screen['style']].get('display'):
+            print_look['display'] = 'none'
         if self.flat:
             node['style'] = shorten(tidy(look, self.dropped))
             return
@@ -329,8 +337,8 @@ class Screen:
 
     def node(self, screen, paper, keep):
         if 'text' in screen:
-            if (screen.get('source') or {}).get('kind') == 'display':
-                return self.command('display', screen, paper, screen['source'])  # a value of the record, not words of the form
+            if (screen.get('source') or {}).get('kind') in ('display', 'sync'):
+                return self.command(screen['source']['kind'], screen, paper, screen['source'])  # a value of the record, not words of the form
             text = screen['text']
             pieces = self.pieces(text)
             out = []
@@ -374,7 +382,7 @@ class Screen:
         attributes = self.attributes(screen)
         if attributes:
             node['attributes'] = attributes
-        if screen['attributes'].get('for'):
+        if '-' in screen['attributes'].get('for', ''):
             node['for'] = self.link_id(screen['attributes']['for'].split('-', 1)[1])
         if screen.get('data', {}).get('heightGroup'):
             node['alignRow'] = screen['data']['heightGroup']
@@ -419,6 +427,11 @@ class Screen:
 
     def field(self, screen, paper, source):
         key, attributes = source['key'], screen['attributes']
+        made = self.behaviour.unasked(self, key, screen, paper)
+        if made is not None:
+            made.setdefault('classes', [])
+            self.decorate(made, screen, paper, 'button')
+            return self.finish(made)
         link = self.link_id(key)
         field, question = self.fields[key], self.questions.get(key)
         option = self.merged.get(key, (None, None))[1]
@@ -545,7 +558,10 @@ class Screen:
                 node['label'] = items[0]['text']
             else:
                 node['items'] = items
-                node['label'] = self.wording(screen['attributes'].get('aria-label') or text)
+                name = screen['attributes'].get('aria-label') or text
+                icon = next((item for item in items if isinstance(item, dict) and item.get('kind') == 'icon'), None)
+                if name and icon and not text:  # the picture alone says what the button does
+                    icon['label'] = self.wording(name)
         attributes = self.attributes(screen, ('type', 'aria-label'))
         if attributes:
             node['attributes'] = attributes
@@ -568,7 +584,12 @@ class Screen:
         key = self.layout.labels.get('buttonMessages', {}).get('studyId')
         text = text_of(screen)
         label = {'kind': 'text', 'text': {'text': self.message(key)}} if key else text[:text.rindex(':') + 1]
-        node['items'] = [label, ' ', {'kind': 'value', 'value': {'fact': 'enrolment.studyId'}}]
+        # The number stands in the bar of every page, which can hold no question. Its question is out of sight on the page where it appears first.
+        if 'studyID' not in self.placed:
+            self.placed['studyID'] = self.page
+            self.behaviour.recorded_column(self, 'studyID', 'hidden')
+            self.controls['studyID']['group'] = 'details'
+        node['items'] = [label, ' ', {'kind': 'value', 'value': {'item': 'studyID'}}]
         self.decorate(node, screen, paper, 'span')
         return self.finish(node)
 

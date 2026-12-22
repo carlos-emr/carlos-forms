@@ -12,13 +12,14 @@ import zlib
 from pathlib import Path
 
 from package import BUILD, HERE, JOBS, Layout, alternate, read
+import rules
 import schema
 
 import pack  # noqa: E402
 
 LOOK = pack.SCHEMAS.files['layout.schema.json']['properties']['sheet']['properties']
 LOOK.setdefault('look', {'enum': ['plain']})  # agreed with the browser runtime, not merged into the schema yet
-BUILT_IN = {'save', 'saveExit', 'exit', 'print', 'nextPage', 'previousPage', 'refreshChart', 'page'}
+BUILT_IN = {'save', 'saveExit', 'exit', 'print', 'nextPage', 'previousPage', 'refreshChart', 'page', 'help', 'rowAdd', 'rowRemove', 'rowUp', 'rowDown'}
 
 
 def walk(value, path=''):
@@ -59,7 +60,7 @@ def image_words(path):
 class Proof:
     def __init__(self, job):
         if not job['suffix']:
-            Layout(job).write_reports(f'{HERE}/{job["out"]}/{job["id"]}', read(f'{BUILD}/merged.json', {}).get(job['name'], {}).get('columns', {}))
+            Layout(job).write_reports(f'{HERE}/{job["out"]}/{job["id"]}', read(f'{BUILD}/found/{job["name"]}.json', {}).get('columns', {}))
         self.job, self.root = job, f'{HERE}/{job["out"]}/{job["id"]}'
         self.here = self.root + (f'/alternates/{alternate(job["suffix"])}' if job['suffix'] else '')
         self.faults = []
@@ -83,12 +84,12 @@ class Proof:
         sections = {name: set(self.behaviour.get(name, {})) for name in ('commands', 'operations', 'links', 'derived')}
         used = collections.defaultdict(set)
         parameters = set(self.registration.get('parameters', {}))
-        for file, content in (('layout', self.layout), ('behaviour', self.behaviour), ('reports', self.reports), ('registration', self.registration)):
+        for file, content in (('layout', self.layout), ('behaviour', self.behaviour), ('reports', self.reports), ('registration', self.registration), ('storage', self.storage)):
             for path, node in walk(content):
                 at = f'{file}{path}'
                 if path.endswith(('/assign', '/styles')) and file == 'layout':
                     continue
-                for name in ('item', 'stored', 'column'):
+                for name in ('item', 'stored', *(('column',) if file != 'storage' else ())):
                     key = node.get(name)
                     if isinstance(key, str) and key not in self.questions and key not in self.groups and '/plots' not in path and '/overflow' not in path and '/marks' not in path:
                         self.fault(f'{at}: no question {key}')
@@ -122,7 +123,7 @@ class Proof:
                         if set(wanted) != set(given):
                             self.fault(f'{at}: command {called} takes {sorted(wanted)}, got {sorted(given)}')
                         for argument, kind in wanted.items():
-                            if kind == 'item' and given.get(argument) not in self.questions:
+                            if kind == 'item' and given.get(argument) != {'var': 'item'} and given.get(argument) not in self.questions:
                                 self.fault(f'{at}: command {called} needs a question, not {given.get(argument)}')
                 if node.get('do') == 'invoke':
                     used['operations'].add(node['operation'])
@@ -161,13 +162,14 @@ class Proof:
         """Every question of the previous package is there with its type, options, length and protection."""
         old = Layout(self.job)
         new_by_field = {}
-        merged = read(f'{BUILD}/merged.json', {}).get(self.job['name'], {}).get('keys', {})
+        merged = read(f'{BUILD}/found/{self.job["name"]}.json', {}).get('keys', {})
         changes = []
         for key, item in old.questions.items():
             target = merged.get(key, key)
             question = self.questions.get(target)
             if question is None:
-                self.fault(f'{key} of the previous package is missing')
+                if key not in old.override.get('dropped', {}):
+                    self.fault(f'{key} of the previous package is missing')
                 continue
             new_by_field[key] = target
             if target != key:
@@ -180,10 +182,23 @@ class Proof:
                 changes.append((key, 'options', len(options), len(question.get('options', []))))
         return changes
 
+    def source(self):
+        """A site grants a source under the name of its table, exactly as the database writes it. Any other key is refused when the form is opened."""
+        table = Layout(self.job).storage['parent']['table']
+        names = {actual for actual, _ in schema.table(table).values()}
+        if not self.storage:
+            return
+        for at, key in [('storage/source', self.storage['source']), *(('history/sources', key) for key in self.registration['history']['sources'])] if self.storage['backend'] != 'generic' else []:
+            if {key} != names:
+                self.fault(f'{at}: {key} is not the name of the record table {sorted(names)}')
+
     def columns(self):
         """Every column of the real table is mapped, set or retained, and no other name is used."""
         fields = self.storage.get('fields', {})
         if self.storage.get('backend') == 'generic':
+            return
+        if not self.storage:
+            self.fault('there is no storage.json')
             return
         for key in self.questions:
             if key not in fields and self.storage['record'].get('created', {}).get('item') != key and self.storage['record'].get('edited', {}).get('item') != key and key not in self.groups:
@@ -192,16 +207,30 @@ class Proof:
             if key not in self.questions:
                 self.fault(f'storage/fields/{key}: no such question')
         record = self.storage['record']
-        named = [record['id'], record['patient']] + [record[name]['column'] for name in ('author', 'created', 'edited') if name in record]
+        named = [record['id'], record['patient']] + [record[name]['column'] for name in ('author', 'created', 'edited', 'page') if name in record]
         named += [field['column'] for field in fields.values() if 'column' in field] + list(self.storage.get('columns', {})) + [entry['column'] for entry in self.storage.get('retained', [])]
+        # The rows of a list stand in one column of the record itself.
+        named += [child['column'] for child in self.storage.get('children', {}).values() if child.get('kind') == 'list']
         twice = [name for name, count in collections.Counter(named).items() if count > 1]
         if twice:
             self.fault(f'columns used twice: {twice[:5]}')
         real = {column for _, columns in schema.table(Layout(self.job).storage['parent']['table']).values() for column in columns}
         if real - set(named):
             self.fault(f'{len(real - set(named))} columns are neither mapped nor retained: {sorted(real - set(named))[:5]}')
-        if set(named) - real:
-            self.fault(f'columns that do not exist: {sorted(set(named) - real)[:5]}')
+        unknown = set(named) - real - Layout(self.job).override.get('earlier', {}).get('columns', {}).keys()
+        if unknown:
+            self.fault(f'{len(unknown)} columns that do not exist: {sorted(unknown)[:5]}')
+
+    def typed(self):
+        """A text that is typed for a column of numbers or days would be refused by the database, or changed, only after the save. The type of the question says what the box takes."""
+        tables = [columns for _, columns in schema.table(Layout(self.job).storage['parent']['table']).values()]
+        for key, question in self.questions.items():
+            column = self.storage.get('fields', {}).get(key, {}).get('column')
+            if question['type'] not in ('string', 'text') or question.get('readOnly') or column is None or self.layout.get('controls', {}).get(key, {}).get('control') in ('hidden', 'readout'):
+                continue
+            kind = next((columns[column].type for columns in tables if column in columns and re.match(r'(tiny|small|medium|big)?int|decimal|float|double|date|time|year', columns[column].type)), None)
+            if kind and not (kind.startswith('time') and any(key in check.get('items', []) and '"consistsOf"' in json.dumps(check['valid']) for check in self.behaviour.get('checks', []))):
+                self.fault(f'{key} is a text in the column {kind}')
 
     def samples(self):
         """No value of a test record is left anywhere in the package: not in the pages, the wording, the paper form or the metadata of a picture."""
@@ -229,6 +258,10 @@ class Proof:
             for key, child in value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ():
                 yield from strings(child, f'{path}/{key}')
         said = {'text', 'label', 'title', 'placeholder', 'message', 'display', 'value', 'alt', 'empty', 'unavailable'}
+        # A start value that somebody compared with the original, one question at a time: a code of a list can be the same letter as the sex of a test record.
+        constants = Layout(self.job).override.get('constants', {})
+        filled = read(f'{self.root}/behaviour.json', {}).get('prefill', [])
+        known = {f'/prefill/{at}/value' for at, entry in enumerate(filled) if constants.get(entry.get('item'), {}).get('value') == entry.get('value')}
         for path in sorted(Path(self.root).rglob('*')):
             if not path.is_file() or path.suffix == '.md':
                 continue
@@ -246,7 +279,7 @@ class Proof:
                         self.fault(f'{where}{at}: value of a test record {value!r}')
                 place = at.rsplit('/', 1)[-1]
                 if text.strip() in short and text.strip() not in own and path.name != 'form.json' and '/retained/' not in at and (place in said or place.isdigit() and at.split('/')[-2] in ('items', 'concat') or where.parts[0] == 'locale') \
-                        and not re.search(r'/controls/|/options/', at):
+                        and not re.search(r'/controls/|/options/', at) and not (path.name == 'behaviour.json' and at in known):
                     self.fault(f'{where}{at}: perhaps a value of a test record: {text!r}')
 
     def run(self):
@@ -256,6 +289,8 @@ class Proof:
         changes = self.old_questions()
         if not self.job['suffix']:
             self.columns()
+            self.typed()
+            self.source()
             try:
                 target = Path(f'{BUILD}/packed/{self.job["out"]}/{self.job["id"]}')
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -267,10 +302,11 @@ class Proof:
 
 if __name__ == '__main__':
     names, bad = sys.argv[1:] or [name for name, job in JOBS.items() if os.path.exists(f'{HERE}/{job["out"]}/{job["id"]}/form.json')], 0
-    verbose = os.environ.get('DETAILS')
+    verbose, broken = os.environ.get('DETAILS'), rules.rules_of(names)
     for name in names:
         proof = Proof(JOBS[name])
         changes = proof.run()
+        proof.faults += [f'{rule}: {text}' for rule, _, text in broken[name]]
         kinds = collections.Counter((what, str(old), str(new)) if what == 'type' else (what,) for _, what, old, new in changes)
         print(f'{name}: {len(proof.questions)} questions, {"OK" if not proof.faults else f"{len(proof.faults)} FAULTS"}' + (f', changed {dict(kinds)}' if kinds else ''))
         bad += bool(proof.faults)

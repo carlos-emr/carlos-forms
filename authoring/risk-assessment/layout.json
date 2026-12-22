@@ -19,6 +19,7 @@
     {"select": ".has-text-2", "set": {"width": "25%", "box-sizing": "border-box"}},
     {"select": ".top", "set": {"padding": "0", "text-align": "right", "vertical-align": "top"}},
     {"select": ".actions-flex", "set": {"color": "black"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {
       "select": "input[type=checkbox].entry-top",
       "set": {
@@ -51,13 +52,13 @@
     "placement": "bottom",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]},
       {
         "kind": "element",
         "tag": "span",
-        "items": [{"kind": "text", "text": {"text": "common.studyId"}}, " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+        "items": [{"kind": "text", "text": {"text": "common.studyId"}}, ":", " ", {"kind": "value", "value": {"item": "studyID"}}],
         "classes": ["study-id"]
       }
     ],
@@ -90,7 +91,8 @@
     "sex": {"control": "readout"},
     "relativeTakeCareY": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q7.yes"}},
     "relativeTakeCareN": {"control": "checkbox", "label": {"text": "selfAdministered.stable.q7.no"}},
-    "dob": {"control": "readout", "date": {"order": "year-first", "separator": "/"}}
+    "dob": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
+    "studyID": {"control": "hidden", "group": "details"}
   },
   "pages": [
     {
@@ -682,7 +684,8 @@
             }
           ],
           "style": {"color": "black", "width": "100%"}
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ],
       "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
     }

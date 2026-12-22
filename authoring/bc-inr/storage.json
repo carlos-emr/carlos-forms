@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "bc-inr",
+  "source": "formBCINR",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -169,12 +169,12 @@
     "bill20": {"column": "bill20", "unset": "blank"}
   },
   "retained": [
-    {"column": "c_address", "label": "Address"},
-    {"column": "c_city", "label": "City"},
-    {"column": "c_province", "label": "Province"},
-    {"column": "c_postal", "label": "Postal"},
-    {"column": "c_dateOfBirth", "label": "Date Of Birth"},
-    {"column": "c_hin", "label": "Hin"}
+    {"column": "c_address", "label": "Address", "group": "details"},
+    {"column": "c_city", "label": "City", "group": "details"},
+    {"column": "c_province", "label": "Province", "group": "details"},
+    {"column": "c_postal", "label": "Postal code", "group": "details"},
+    {"column": "c_dateOfBirth", "label": "Date of birth", "group": "details"},
+    {"column": "c_hin", "label": "Health number", "group": "details"}
   ],
   "xmlArchive": true
 }

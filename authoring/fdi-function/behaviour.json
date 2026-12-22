@@ -1,11 +1,226 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "derived": {
+    "conflict": {
+      "type": "boolean",
+      "value": {
+        "or": [
+          {"gt": [{"count": {"items": ["F1None", "F1ALittle", "F1Some", "F1ALot", "F1Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F2None", "F2ALittle", "F2Some", "F2ALot", "F2Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F3None", "F3ALittle", "F3Some", "F3ALot", "F3Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F4None", "F4ALittle", "F4Some", "F4ALot", "F4Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F5None", "F5ALittle", "F5Some", "F5ALot", "F5Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F6None", "F6ALittle", "F6Some", "F6ALot", "F6Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F7None", "F7ALittle", "F7Some", "F7ALot", "F7Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F8None", "F8ALittle", "F8Some", "F8ALot", "F8Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F9None", "F9ALittle", "F9Some", "F9ALot", "F9Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F10None", "F10ALittle", "F10Some", "F10ALot", "F10Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F11None", "F11ALittle", "F11Some", "F11ALot", "F11Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F12None", "F12ALittle", "F12Some", "F12ALot", "F12Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F13None", "F13ALittle", "F13Some", "F13ALot", "F13Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F14None", "F14ALittle", "F14Some", "F14ALot", "F14Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F15None", "F15ALittle", "F15Some", "F15ALot", "F15Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F16None", "F16ALittle", "F16Some", "F16ALot", "F16Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F17None", "F17ALittle", "F17Some", "F17ALot", "F17Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F18None", "F18ALittle", "F18Some", "F18ALot", "F18Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F19None", "F19ALittle", "F19Some", "F19ALot", "F19Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F20None", "F20ALittle", "F20Some", "F20ALot", "F20Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F21None", "F21ALittle", "F21Some", "F21ALot", "F21Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F22None", "F22ALittle", "F22Some", "F22ALot", "F22Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F23None", "F23ALittle", "F23Some", "F23ALot", "F23Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F24None", "F24ALittle", "F24Some", "F24ALot", "F24Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F25None", "F25ALittle", "F25Some", "F25ALot", "F25Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F26None", "F26ALittle", "F26Some", "F26ALot", "F26Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F27None", "F27ALittle", "F27Some", "F27ALot", "F27Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F28None", "F28ALittle", "F28Some", "F28ALot", "F28Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F29None", "F29ALittle", "F29Some", "F29ALot", "F29Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F30None", "F30ALittle", "F30Some", "F30ALot", "F30Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F31None", "F31ALittle", "F31Some", "F31ALot", "F31Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F32None", "F32ALittle", "F32Some", "F32ALot", "F32Cannot"]}}, 1]}
+        ]
+      }
+    },
     "total": {
       "type": "decimal",
       "value": {
         "if": [
-          {"derived": "conflict"},
+          {
+            "or": [
+              {"derived": "conflict"},
+              {
+                "eq": [
+                  {
+                    "count": {
+                      "items": [
+                        "F1None",
+                        "F1ALittle",
+                        "F1Some",
+                        "F1ALot",
+                        "F1Cannot",
+                        "F2None",
+                        "F2ALittle",
+                        "F2Some",
+                        "F2ALot",
+                        "F2Cannot",
+                        "F3None",
+                        "F3ALittle",
+                        "F3Some",
+                        "F3ALot",
+                        "F3Cannot",
+                        "F4None",
+                        "F4ALittle",
+                        "F4Some",
+                        "F4ALot",
+                        "F4Cannot",
+                        "F5None",
+                        "F5ALittle",
+                        "F5Some",
+                        "F5ALot",
+                        "F5Cannot",
+                        "F6None",
+                        "F6ALittle",
+                        "F6Some",
+                        "F6ALot",
+                        "F6Cannot",
+                        "F7None",
+                        "F7ALittle",
+                        "F7Some",
+                        "F7ALot",
+                        "F7Cannot",
+                        "F8None",
+                        "F8ALittle",
+                        "F8Some",
+                        "F8ALot",
+                        "F8Cannot",
+                        "F9None",
+                        "F9ALittle",
+                        "F9Some",
+                        "F9ALot",
+                        "F9Cannot",
+                        "F10None",
+                        "F10ALittle",
+                        "F10Some",
+                        "F10ALot",
+                        "F10Cannot",
+                        "F11None",
+                        "F11ALittle",
+                        "F11Some",
+                        "F11ALot",
+                        "F11Cannot",
+                        "F12None",
+                        "F12ALittle",
+                        "F12Some",
+                        "F12ALot",
+                        "F12Cannot",
+                        "F13None",
+                        "F13ALittle",
+                        "F13Some",
+                        "F13ALot",
+                        "F13Cannot",
+                        "F14None",
+                        "F14ALittle",
+                        "F14Some",
+                        "F14ALot",
+                        "F14Cannot",
+                        "F15None",
+                        "F15ALittle",
+                        "F15Some",
+                        "F15ALot",
+                        "F15Cannot",
+                        "F16None",
+                        "F16ALittle",
+                        "F16Some",
+                        "F16ALot",
+                        "F16Cannot",
+                        "F17None",
+                        "F17ALittle",
+                        "F17Some",
+                        "F17ALot",
+                        "F17Cannot",
+                        "F18None",
+                        "F18ALittle",
+                        "F18Some",
+                        "F18ALot",
+                        "F18Cannot",
+                        "F19None",
+                        "F19ALittle",
+                        "F19Some",
+                        "F19ALot",
+                        "F19Cannot",
+                        "F20None",
+                        "F20ALittle",
+                        "F20Some",
+                        "F20ALot",
+                        "F20Cannot",
+                        "F21None",
+                        "F21ALittle",
+                        "F21Some",
+                        "F21ALot",
+                        "F21Cannot",
+                        "F22None",
+                        "F22ALittle",
+                        "F22Some",
+                        "F22ALot",
+                        "F22Cannot",
+                        "F23None",
+                        "F23ALittle",
+                        "F23Some",
+                        "F23ALot",
+                        "F23Cannot",
+                        "F24None",
+                        "F24ALittle",
+                        "F24Some",
+                        "F24ALot",
+                        "F24Cannot",
+                        "F25None",
+                        "F25ALittle",
+                        "F25Some",
+                        "F25ALot",
+                        "F25Cannot",
+                        "F26None",
+                        "F26ALittle",
+                        "F26Some",
+                        "F26ALot",
+                        "F26Cannot",
+                        "F27None",
+                        "F27ALittle",
+                        "F27Some",
+                        "F27ALot",
+                        "F27Cannot",
+                        "F28None",
+                        "F28ALittle",
+                        "F28Some",
+                        "F28ALot",
+                        "F28Cannot",
+                        "F29None",
+                        "F29ALittle",
+                        "F29Some",
+                        "F29ALot",
+                        "F29Cannot",
+                        "F30None",
+                        "F30ALittle",
+                        "F30Some",
+                        "F30ALot",
+                        "F30Cannot",
+                        "F31None",
+                        "F31ALittle",
+                        "F31Some",
+                        "F31ALot",
+                        "F31Cannot",
+                        "F32None",
+                        "F32ALittle",
+                        "F32Some",
+                        "F32ALot",
+                        "F32Cannot"
+                      ]
+                    }
+                  },
+                  0
+                ]
+              }
+            ]
+          },
           null,
           {
             "add": [
@@ -333,45 +548,6 @@
           }
         ]
       }
-    },
-    "conflict": {
-      "type": "boolean",
-      "value": {
-        "or": [
-          {"gt": [{"count": {"items": ["F1None", "F1ALittle", "F1Some", "F1ALot", "F1Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F2None", "F2ALittle", "F2Some", "F2ALot", "F2Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F3None", "F3ALittle", "F3Some", "F3ALot", "F3Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F4None", "F4ALittle", "F4Some", "F4ALot", "F4Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F5None", "F5ALittle", "F5Some", "F5ALot", "F5Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F6None", "F6ALittle", "F6Some", "F6ALot", "F6Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F7None", "F7ALittle", "F7Some", "F7ALot", "F7Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F8None", "F8ALittle", "F8Some", "F8ALot", "F8Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F9None", "F9ALittle", "F9Some", "F9ALot", "F9Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F10None", "F10ALittle", "F10Some", "F10ALot", "F10Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F11None", "F11ALittle", "F11Some", "F11ALot", "F11Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F12None", "F12ALittle", "F12Some", "F12ALot", "F12Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F13None", "F13ALittle", "F13Some", "F13ALot", "F13Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F14None", "F14ALittle", "F14Some", "F14ALot", "F14Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F15None", "F15ALittle", "F15Some", "F15ALot", "F15Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F16None", "F16ALittle", "F16Some", "F16ALot", "F16Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F17None", "F17ALittle", "F17Some", "F17ALot", "F17Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F18None", "F18ALittle", "F18Some", "F18ALot", "F18Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F19None", "F19ALittle", "F19Some", "F19ALot", "F19Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F20None", "F20ALittle", "F20Some", "F20ALot", "F20Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F21None", "F21ALittle", "F21Some", "F21ALot", "F21Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F22None", "F22ALittle", "F22Some", "F22ALot", "F22Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F23None", "F23ALittle", "F23Some", "F23ALot", "F23Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F24None", "F24ALittle", "F24Some", "F24ALot", "F24Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F25None", "F25ALittle", "F25Some", "F25ALot", "F25Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F26None", "F26ALittle", "F26Some", "F26ALot", "F26Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F27None", "F27ALittle", "F27Some", "F27ALot", "F27Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F28None", "F28ALittle", "F28Some", "F28ALot", "F28Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F29None", "F29ALittle", "F29Some", "F29ALot", "F29Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F30None", "F30ALittle", "F30Some", "F30ALot", "F30Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F31None", "F31ALittle", "F31Some", "F31ALot", "F31Cannot"]}}, 1]},
-          {"gt": [{"count": {"items": ["F32None", "F32ALittle", "F32Some", "F32ALot", "F32Cannot"]}}, 1]}
-        ]
-      }
     }
   },
   "choices": [
@@ -418,243 +594,263 @@
   ],
   "checks": [
     {
-      "id": "page-4-complete",
+      "id": "page-2-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
           {
-            "count": {
-              "items": [
-                "F1None",
-                "F1ALittle",
-                "F1Some",
-                "F1ALot",
-                "F1Cannot",
-                "F2None",
-                "F2ALittle",
-                "F2Some",
-                "F2ALot",
-                "F2Cannot",
-                "F3None",
-                "F3ALittle",
-                "F3Some",
-                "F3ALot",
-                "F3Cannot",
-                "F4None",
-                "F4ALittle",
-                "F4Some",
-                "F4ALot",
-                "F4Cannot",
-                "F5None",
-                "F5ALittle",
-                "F5Some",
-                "F5ALot",
-                "F5Cannot",
-                "F6None",
-                "F6ALittle",
-                "F6Some",
-                "F6ALot",
-                "F6Cannot",
-                "F7None",
-                "F7ALittle",
-                "F7Some",
-                "F7ALot",
-                "F7Cannot",
-                "F8None",
-                "F8ALittle",
-                "F8Some",
-                "F8ALot",
-                "F8Cannot"
-              ]
-            }
-          },
-          8
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F1None",
+                    "F1ALittle",
+                    "F1Some",
+                    "F1ALot",
+                    "F1Cannot",
+                    "F2None",
+                    "F2ALittle",
+                    "F2Some",
+                    "F2ALot",
+                    "F2Cannot",
+                    "F3None",
+                    "F3ALittle",
+                    "F3Some",
+                    "F3ALot",
+                    "F3Cannot",
+                    "F4None",
+                    "F4ALittle",
+                    "F4Some",
+                    "F4ALot",
+                    "F4Cannot",
+                    "F5None",
+                    "F5ALittle",
+                    "F5Some",
+                    "F5ALot",
+                    "F5Cannot",
+                    "F6None",
+                    "F6ALittle",
+                    "F6Some",
+                    "F6ALot",
+                    "F6Cannot",
+                    "F7None",
+                    "F7ALittle",
+                    "F7Some",
+                    "F7ALot",
+                    "F7Cannot",
+                    "F8None",
+                    "F8ALittle",
+                    "F8Some",
+                    "F8ALot",
+                    "F8Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["F1None"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-5-complete",
+      "id": "page-3-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
           {
-            "count": {
-              "items": [
-                "F9None",
-                "F9ALittle",
-                "F9Some",
-                "F9ALot",
-                "F9Cannot",
-                "F10None",
-                "F10ALittle",
-                "F10Some",
-                "F10ALot",
-                "F10Cannot",
-                "F11None",
-                "F11ALittle",
-                "F11Some",
-                "F11ALot",
-                "F11Cannot",
-                "F12None",
-                "F12ALittle",
-                "F12Some",
-                "F12ALot",
-                "F12Cannot",
-                "F13None",
-                "F13ALittle",
-                "F13Some",
-                "F13ALot",
-                "F13Cannot",
-                "F14None",
-                "F14ALittle",
-                "F14Some",
-                "F14ALot",
-                "F14Cannot",
-                "F15None",
-                "F15ALittle",
-                "F15Some",
-                "F15ALot",
-                "F15Cannot",
-                "F16None",
-                "F16ALittle",
-                "F16Some",
-                "F16ALot",
-                "F16Cannot"
-              ]
-            }
-          },
-          8
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F9None",
+                    "F9ALittle",
+                    "F9Some",
+                    "F9ALot",
+                    "F9Cannot",
+                    "F10None",
+                    "F10ALittle",
+                    "F10Some",
+                    "F10ALot",
+                    "F10Cannot",
+                    "F11None",
+                    "F11ALittle",
+                    "F11Some",
+                    "F11ALot",
+                    "F11Cannot",
+                    "F12None",
+                    "F12ALittle",
+                    "F12Some",
+                    "F12ALot",
+                    "F12Cannot",
+                    "F13None",
+                    "F13ALittle",
+                    "F13Some",
+                    "F13ALot",
+                    "F13Cannot",
+                    "F14None",
+                    "F14ALittle",
+                    "F14Some",
+                    "F14ALot",
+                    "F14Cannot",
+                    "F15None",
+                    "F15ALittle",
+                    "F15Some",
+                    "F15ALot",
+                    "F15Cannot",
+                    "F16None",
+                    "F16ALittle",
+                    "F16Some",
+                    "F16ALot",
+                    "F16Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["F9None"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-6-complete",
+      "id": "page-4-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
           {
-            "count": {
-              "items": [
-                "F17None",
-                "F17ALittle",
-                "F17Some",
-                "F17ALot",
-                "F17Cannot",
-                "F18None",
-                "F18ALittle",
-                "F18Some",
-                "F18ALot",
-                "F18Cannot",
-                "F19None",
-                "F19ALittle",
-                "F19Some",
-                "F19ALot",
-                "F19Cannot",
-                "F20None",
-                "F20ALittle",
-                "F20Some",
-                "F20ALot",
-                "F20Cannot",
-                "F21None",
-                "F21ALittle",
-                "F21Some",
-                "F21ALot",
-                "F21Cannot",
-                "F22None",
-                "F22ALittle",
-                "F22Some",
-                "F22ALot",
-                "F22Cannot",
-                "F23None",
-                "F23ALittle",
-                "F23Some",
-                "F23ALot",
-                "F23Cannot",
-                "F24None",
-                "F24ALittle",
-                "F24Some",
-                "F24ALot",
-                "F24Cannot"
-              ]
-            }
-          },
-          8
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F17None",
+                    "F17ALittle",
+                    "F17Some",
+                    "F17ALot",
+                    "F17Cannot",
+                    "F18None",
+                    "F18ALittle",
+                    "F18Some",
+                    "F18ALot",
+                    "F18Cannot",
+                    "F19None",
+                    "F19ALittle",
+                    "F19Some",
+                    "F19ALot",
+                    "F19Cannot",
+                    "F20None",
+                    "F20ALittle",
+                    "F20Some",
+                    "F20ALot",
+                    "F20Cannot",
+                    "F21None",
+                    "F21ALittle",
+                    "F21Some",
+                    "F21ALot",
+                    "F21Cannot",
+                    "F22None",
+                    "F22ALittle",
+                    "F22Some",
+                    "F22ALot",
+                    "F22Cannot",
+                    "F23None",
+                    "F23ALittle",
+                    "F23Some",
+                    "F23ALot",
+                    "F23Cannot",
+                    "F24None",
+                    "F24ALittle",
+                    "F24Some",
+                    "F24ALot",
+                    "F24Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["F17None"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-7-complete",
+      "id": "page-5-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
           {
-            "count": {
-              "items": [
-                "F25None",
-                "F25ALittle",
-                "F25Some",
-                "F25ALot",
-                "F25Cannot",
-                "F26None",
-                "F26ALittle",
-                "F26Some",
-                "F26ALot",
-                "F26Cannot",
-                "F27None",
-                "F27ALittle",
-                "F27Some",
-                "F27ALot",
-                "F27Cannot",
-                "F28None",
-                "F28ALittle",
-                "F28Some",
-                "F28ALot",
-                "F28Cannot",
-                "F29None",
-                "F29ALittle",
-                "F29Some",
-                "F29ALot",
-                "F29Cannot",
-                "F30None",
-                "F30ALittle",
-                "F30Some",
-                "F30ALot",
-                "F30Cannot",
-                "F31None",
-                "F31ALittle",
-                "F31Some",
-                "F31ALot",
-                "F31Cannot",
-                "F32None",
-                "F32ALittle",
-                "F32Some",
-                "F32ALot",
-                "F32Cannot"
-              ]
-            }
-          },
-          8
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F25None",
+                    "F25ALittle",
+                    "F25Some",
+                    "F25ALot",
+                    "F25Cannot",
+                    "F26None",
+                    "F26ALittle",
+                    "F26Some",
+                    "F26ALot",
+                    "F26Cannot",
+                    "F27None",
+                    "F27ALittle",
+                    "F27Some",
+                    "F27ALot",
+                    "F27Cannot",
+                    "F28None",
+                    "F28ALittle",
+                    "F28Some",
+                    "F28ALot",
+                    "F28Cannot",
+                    "F29None",
+                    "F29ALittle",
+                    "F29Some",
+                    "F29ALot",
+                    "F29Cannot",
+                    "F30None",
+                    "F30ALittle",
+                    "F30Some",
+                    "F30ALot",
+                    "F30Cannot",
+                    "F31None",
+                    "F31ALittle",
+                    "F31Some",
+                    "F31ALot",
+                    "F31Cannot",
+                    "F32None",
+                    "F32ALittle",
+                    "F32Some",
+                    "F32ALot",
+                    "F32Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["F25None"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-9-complete",
+      "id": "page-7-complete",
       "valid": {
         "ge": [
           {
@@ -707,7 +903,7 @@
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["complete"],
       "scope": "always",
       "items": ["FD7None"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -1164,7 +1360,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "window": {"width": 640, "height": 768}
         }
       ]
     },
@@ -1667,10 +1864,21 @@
                 }
               ]
             }
-          ]
+          ],
+          "window": {"width": 640, "height": 768}
         }
       ]
     },
     "sections": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["sections"]}]}
-  }
+  },
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

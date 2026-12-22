@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "id": "bc-wcb",
+  "edition": "legacy",
+  "release": "3.0.0",
+  "title": "BC-WCB",
+  "language": "en",
+  "region": "CA",
+  "license": "AGPL-3.0-only",
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "pages": [
+    {
+      "text": "CARLOS BC Billing - WCB",
+      "items": [
+        {"id": "formNeeded", "type": "boolean", "text": "Form Needed"},
+        {
+          "id": "w_reporttype",
+          "type": "choice",
+          "text": "Type of report",
+          "options": [
+            {"code": "F", "display": "Physician's First Report"},
+            {"code": "C", "display": "The worker's condition or treatment has changed"}
+          ]
+        },
+        {"id": "w_wcbno", "type": "string", "text": "WCB claim number", "maxLength": 25},
+        {"id": "w_empname", "type": "string", "text": "Employer's name", "maxLength": 25},
+        {"id": "w_opaddress", "type": "string", "text": "Employer: operating address", "maxLength": 25},
+        {"id": "w_opcity", "type": "string", "text": "Employer: operating city", "maxLength": 25},
+        {"id": "w_emparea", "type": "string", "text": "Employer's telephone: area code", "maxLength": 3},
+        {"id": "w_empphone", "type": "string", "text": "Employer's telephone: number", "maxLength": 7},
+        {"id": "w_lname", "type": "string", "text": "Worker: last name", "maxLength": 18},
+        {"id": "w_fname", "type": "string", "text": "Worker: first name", "maxLength": 12},
+        {"id": "w_mname", "type": "string", "text": "Worker: initial", "maxLength": 1},
+        {"id": "w_dob", "type": "date", "text": "Worker: date of birth", "readOnly": true},
+        {"id": "w_gender", "type": "string", "text": "Worker: gender", "readOnly": true, "maxLength": 1},
+        {"id": "w_phn", "type": "string", "text": "Worker: PHN", "maxLength": 12},
+        {"id": "w_area", "type": "string", "text": "Worker's telephone: area code", "maxLength": 3},
+        {"id": "w_phone", "type": "string", "text": "Worker's telephone: number", "maxLength": 7},
+        {"id": "w_address", "type": "string", "text": "Worker: address", "maxLength": 25},
+        {"id": "w_city", "type": "string", "text": "Worker: city", "maxLength": 20},
+        {"id": "w_postal", "type": "string", "text": "Worker: postal code", "maxLength": 6},
+        {
+          "id": "w_rphysician",
+          "type": "choice",
+          "text": "Are you the worker's regular physician?",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {
+          "id": "w_duration",
+          "type": "choice",
+          "text": "How long has the worker been your patient?",
+          "options": [{"code": "1", "display": "0-6 months"}, {"code": "2", "display": "7-12 months"}, {"code": "9", "display": "> 12 months"}]
+        },
+        {"id": "w_ftreatment", "type": "string", "text": "Who rendered the first treatment?", "maxLength": 25},
+        {"id": "w_problem", "type": "text", "text": "Prior/Other Problems Affecting Injury, Recovery and Disability", "maxLength": 160},
+        {"id": "w_servicedate", "type": "date", "text": "Date of service"},
+        {"id": "w_doi", "type": "date", "text": "Date of injury"},
+        {"id": "w_diagnosis", "type": "string", "text": "Diagnosis", "maxLength": 120},
+        {"id": "w_feeitem", "type": "string", "text": "WCB code", "maxLength": 5},
+        {"id": "w_extrafeeitem", "type": "string", "text": "Service code", "maxLength": 5},
+        {"id": "w_icd9", "type": "string", "text": "ICD9", "maxLength": 5},
+        {"id": "w_bp", "type": "string", "text": "Body part", "maxLength": 5},
+        {
+          "id": "w_side",
+          "type": "choice",
+          "text": "Side",
+          "options": [
+            {"code": "N", "display": "Not Applicable"},
+            {"code": "L", "display": "Left"},
+            {"code": "R", "display": "Right"},
+            {"code": "B", "display": "Left and Right"}
+          ]
+        },
+        {"id": "w_noi", "type": "string", "text": "Nature of injury", "maxLength": 5},
+        {
+          "id": "w_work",
+          "type": "choice",
+          "text": "From injury or since last report, has the worker been disabled from work?",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {"id": "w_workdate", "type": "date", "text": "Disabled from work as of"},
+        {"id": "w_clinicinfo", "type": "text", "text": "Clinical information", "maxLength": 800},
+        {
+          "id": "w_capability",
+          "type": "choice",
+          "text": "Is the worker now medically capable of working full duties, full time?",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {"id": "w_capreason", "type": "text", "text": "Current physical and/or psychological restrictions", "maxLength": 240},
+        {
+          "id": "w_estimate",
+          "type": "choice",
+          "text": "Estimated time before the worker will be able to return to the workplace.",
+          "options": [
+            {"code": "0", "display": "At Work"},
+            {"code": "1", "display": "1-6 days"},
+            {"code": "2", "display": "7-13 days"},
+            {"code": "3", "display": "14-20 days"},
+            {"code": "9", "display": "> 20 days"}
+          ]
+        },
+        {
+          "id": "w_rehab",
+          "type": "choice",
+          "text": "If appropriate, is the worker now ready for a rehabilitation program?",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {
+          "id": "w_rehabtype",
+          "type": "choice",
+          "text": "Rehabilitation program",
+          "options": [{"code": "C", "display": "WCP"}, {"code": "O", "display": "Other"}]
+        },
+        {
+          "id": "w_wcbadvisor",
+          "type": "choice",
+          "text": "Do you wish to consult with WCB physician or nurse advisor?",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {"id": "w_estimatedate", "type": "date", "text": "Estimated date of maximal medical recovery"},
+        {
+          "id": "w_tofollow",
+          "type": "choice",
+          "text": "Further correspondence to follow (2nd electronic form or paper)",
+          "options": [{"code": "Y", "display": "Yes"}, {"code": "N", "display": "No"}]
+        },
+        {"id": "w_payeeno", "type": "string", "text": "Payee number", "readOnly": true, "maxLength": 10},
+        {"id": "w_pracno", "type": "string", "text": "Provider number", "readOnly": true, "maxLength": 10}
+      ]
+    }
+  ]
+}

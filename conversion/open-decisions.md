@@ -1,23 +1,14 @@
-# Open decisions and listed corrections of the converted forms
+# Open decisions of the converted forms
 
-The conversion keeps the behaviour of the original form unless the item is a listed correction (COR-nn, kept by the coordinator in
-`docs/native-forms/corrections-for-review.md`). Everything below is a question for the owner or for a clinician.
+The conversion keeps what the original form does. Where the original has a clear mistake, the review ledger of CARLOS has a numbered correction
+(`docs/native-forms/corrections-for-review.md`, COR-nn). Its open questions for a clinician or the owner have the numbers Q-nn. This page does not repeat them.
 
-## Listed corrections
+`review/changes.md` of each form says which corrections it has, with their tests, and which answers are kept without a place on a page.
 
-COR-03 is not built yet. The others are, but their own tests are still to be written.
+These points are in no ledger, because they are about the packages themselves:
 
-| Item | Form, fields | What the package does | Saved data |
-|---|---|---|---|
-| COR-03 | chf `bb1` `bb2` `bb3` | The choice reads and saves "Carvedilol 6.25mg bid", target dose = no | "Carvedilol 6.125mg bid" stays and is shown exactly as saved. It is never offered and never converted |
-| COR-01 | lab-req, lab-req-2007 | Ordering name, number and specialty come from one person (operation of the engine) | Unchanged |
-| COR-02 | lab-req, lab-req-2007, lab-req-2010 | The ordering practitioner is looked up for a new order only | A saved order keeps its name and number |
-| COR-04 | self-efficacy, self-management: scales with several questions | The mean divides by the number of answers given. Above the allowed number of missing answers it stays blank | A saved score is not calculated again until one of its answers changes |
-| COR-05 | annual, annual-v2, mmse, perimenopausal: age | Counts real days, also across a leap year | Unchanged |
-
-## Questions
-
-| Item | Form, fields | Question | Kept until decided |
-|---|---|---|---|
-| Q-02 | chf `eGFR1` `eGFR2` `eGFR3` | Which equation: factor 186 or 175, limit at 90, ages 18 to 85 | 186, 90, 18 to 85. The age (difference of calendar years) is a derived value of its own, `egfrAge` |
-| | chf | Visit names and three challenge aliases against imported rows | Names of the current package |
+| Form | Point | What holds until it is decided |
+|---|---|---|
+| `rh-immune-globulin` | The original has a window with 21 questions that records one injection as a prevention. The specification has no question that is only the input of a command | The form shows and withdraws injections. It cannot add one, so it is not published yet |
+| `counseling`, `internet-access`, `invoice`, `rh-immune-globulin`, `satisfaction-scale`, `self-assessment` | They are in no list of forms of a CARLOS database, so the chart does not show their saved records | The same: `"listed": "direct"` in `inventory.json`. With `"listed"` the chart would show them |
+| `bpmh` | The original keeps its two lists as JSON text in one column each. The engine reads such a column and never writes it | New revisions are kept by CARLOS itself (`"write": "frozen"`). A report that reads the original table does not see them |

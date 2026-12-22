@@ -1,0 +1,1885 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "width": "100%",
+      "background-color": "white",
+      "font-family": "Verdana, serif",
+      "font-size": "16px",
+      "max-width": "none"
+    }
+  },
+  "styles": [
+    {"select": "input[type=radio]", "set": {"font-family": "Verdana, serif", "font-size": "11px"}},
+    {"select": "input[type=radio]:disabled", "set": {"cursor": "default", "opacity": "1"}},
+    {"select": "input[type=text]", "set": {"font-family": "Verdana, serif", "font-size": "11px"}},
+    {"select": "input[type=text]:disabled", "set": {"cursor": "default", "opacity": "1"}},
+    {"select": "p", "set": {"margin-bottom": "0", "margin-top": "0"}},
+    {"select": "table", "set": {"width": "100%", "border-spacing": "0"}},
+    {
+      "select": "td",
+      "set": {"border-bottom": "1px solid #d4d4d4", "border-left": "1px solid #d4d4d4", "box-sizing": "border-box", "padding-bottom": "1px"}
+    },
+    {
+      "select": "textarea",
+      "set": {
+        "height": "80px",
+        "width": "100%",
+        "box-sizing": "border-box",
+        "font-family": "Verdana, serif",
+        "font-size": "11px",
+        "vertical-align": "top"
+      }
+    },
+    {"select": "textarea:disabled", "set": {"cursor": "default", "opacity": "1"}},
+    {
+      "select": ".wcb-lookup",
+      "set": {"border": "0", "color": "#0000cd", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit"}
+    },
+    {"select": ".wcb-lookup:disabled", "set": {"color": "black", "cursor": "default", "opacity": "1"}},
+    {"select": ".wcb-lookup:hover", "set": {"text-decoration": "underline"}},
+    {
+      "select": ".wcb-date",
+      "set": {"border": "0", "color": "#0000cd", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit"}
+    },
+    {"select": ".wcb-date:disabled", "set": {"color": "black", "cursor": "default", "opacity": "1"}},
+    {
+      "select": ".wcb-date-2",
+      "set": {
+        "border": "0",
+        "color": "#0000cd",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "margin-left": "0.25em"
+      }
+    },
+    {"select": ".wcb-date-2:disabled", "set": {"color": "black", "cursor": "default", "opacity": "1"}},
+    {"select": "input[type=checkbox].entry-sized", "set": {"font-family": "Verdana, serif", "font-size": "11px"}},
+    {"select": "input[type=checkbox].entry-sized:disabled", "set": {"cursor": "default", "opacity": "1"}},
+    {"select": "input[type=text].entry", "set": {"line-height": "normal"}},
+    {"select": ".wc-hint", "set": {"left": "-10000px", "position": "absolute"}},
+    {"select": ".choice-sized", "set": {"font-family": "Verdana, serif", "font-size": "11px"}},
+    {"select": ".choice-sized:disabled", "set": {"cursor": "default", "opacity": "1"}},
+    {"select": ".table-sized", "set": {"font-size": "16px"}},
+    {"select": ".cell-left", "set": {"width": "100%", "text-align": "left"}},
+    {"select": ".wc-small-text", "set": {"font-size": "smaller"}},
+    {"select": ".cell", "set": {"line-height": "15px"}},
+    {"select": ".wc-shaded-heading", "set": {"background-color": "#ccccff"}},
+    {"select": ".cell-left-2", "set": {"text-align": "left"}},
+    {"select": ".wc-shaded-heading-2", "set": {"background-color": "#ccccff"}},
+    {"select": ".wcb-date", "set": {"display": "none"}, "media": "print"},
+    {"select": ".wcb-date-2", "set": {"display": "none"}, "media": "print"}
+  ],
+  "actions": {"placement": "none", "items": []},
+  "controls": {
+    "formNeeded": {"control": "checkbox"},
+    "w_reporttype": {"control": "radio"},
+    "w_opaddress": {"size": 25},
+    "w_emparea": {"size": 3},
+    "w_empphone": {"size": 10},
+    "w_lname": {"size": 20},
+    "w_fname": {"size": 20},
+    "w_mname": {"size": 1},
+    "w_dob": {"size": 10, "date": {"order": "year-first", "separator": "-"}},
+    "w_gender": {"size": 1},
+    "w_phn": {"size": 12},
+    "w_area": {"size": 3},
+    "w_phone": {"size": 7},
+    "w_address": {"size": 20},
+    "w_city": {"size": 20},
+    "w_postal": {"size": 6},
+    "w_rphysician": {"control": "radio"},
+    "w_duration": {"control": "radio"},
+    "w_ftreatment": {"size": 25},
+    "w_problem": {"cols": 50, "counter": {"characters": 160}},
+    "w_servicedate": {"size": 10, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100, "typed": false, "picker": false}},
+    "w_doi": {"size": 12, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100, "typed": false, "picker": false}},
+    "w_diagnosis": {"size": 120},
+    "w_feeitem": {"size": 5},
+    "w_extrafeeitem": {"size": 5},
+    "w_icd9": {"size": 5},
+    "w_bp": {"size": 5},
+    "w_noi": {"size": 5},
+    "w_work": {"control": "radio"},
+    "w_workdate": {"size": 20, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100, "typed": false, "picker": false}},
+    "w_clinicinfo": {"counter": {"characters": 800}},
+    "w_capability": {"control": "radio"},
+    "w_capreason": {"counter": {"characters": 240}},
+    "w_estimate": {"control": "radio"},
+    "w_rehab": {"control": "radio"},
+    "w_rehabtype": {"control": "radio"},
+    "w_wcbadvisor": {"control": "radio"},
+    "w_estimatedate": {"size": 20, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100, "typed": false, "picker": false}},
+    "w_tofollow": {"control": "radio"},
+    "w_payeeno": {"size": 5},
+    "w_pracno": {"size": 5}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "CARLOS BC Billing - WCB",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "style": {"height": "40px", "width": "10%"}},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [
+                                " ",
+                                {
+                                  "kind": "element",
+                                  "tag": "b",
+                                  "items": [
+                                    " ",
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "items": [
+                                        " oscar Billing - Workers Compensation Board - Physician Report",
+                                        {"kind": "element", "tag": "span"},
+                                        " "
+                                      ],
+                                      "style": {"font-family": "Arial, Helvetica, sans-serif", "font-size": "18px"}
+                                    },
+                                    " "
+                                  ]
+                                },
+                                " "
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "style": {"width": "90%", "text-align": "left"}
+                    }
+                  ],
+                  "style": {"color": "white", "background-color": "black"}
+                }
+              ]
+            }
+          ]
+        },
+        {"kind": "element", "tag": "br"},
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "formNeeded", "items": ["Form Needed"]},
+                        " ",
+                        {"kind": "field", "item": "formNeeded", "classes": ["entry-sized"]},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["notice"],
+                          "attributes": {"role": "note"},
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"not": {"item": "formNeeded"}}]},
+                          "items": ["This report was stored without the tick. OSCAR 19 never stored it, so all parts of the report are shown."],
+                          "style": {
+                            "border": "1px solid #b45f06",
+                            "background-color": "#fff4e5",
+                            "padding": "4px 8px",
+                            "margin": "4px 0",
+                            "font-family": "Arial, Helvetica, sans-serif",
+                            "font-size": "13px",
+                            "text-align": "start"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top", "colspan": "1"},
+                      "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "w_reporttype", "items": ["Physician's First Report"]},
+                        " ",
+                        {"kind": "field", "item": "w_reporttype", "option": "F"},
+                        " or ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_reporttype",
+                          "items": ["The worker's condition or treatment has changed:"]
+                        },
+                        " ",
+                        {"kind": "field", "item": "w_reporttype", "option": "C"}
+                      ],
+                      "style": {"height": "25px", "font-size": "smaller"}
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "button",
+                          "command": "chooseClaim",
+                          "label": "WCB Claim Number:",
+                          "appearance": "link",
+                          "when": {"and": [{"record": "isNew"}, {"gt": [{"countRows": [{"result": "claims"}]}, 0]}]}
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_wcbno",
+                          "items": [{"kind": "element", "tag": "b", "items": ["WCB Claim Number:"]}],
+                          "when": {"not": {"and": [{"record": "isNew"}, {"gt": [{"countRows": [{"result": "claims"}]}, 0]}]}}
+                        },
+                        " ",
+                        {"kind": "field", "item": "w_wcbno"},
+                        " *Can be left blank"
+                      ]
+                    }
+                  ],
+                  "classes": ["wc-shaded-heading-2"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": ["Employer's Info"]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top", "colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "chooseEmployer",
+                                          "label": "Employer's Name:",
+                                          "appearance": "link",
+                                          "when": {"and": [{"record": "isNew"}, {"gt": [{"countRows": [{"result": "employers"}]}, 0]}]}
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_empname",
+                                          "items": ["Employer's Name:"],
+                                          "when": {"not": {"and": [{"record": "isNew"}, {"gt": [{"countRows": [{"result": "employers"}]}, 0]}]}}
+                                        }
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "w_empname", "classes": ["entry"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "label", "for": "w_opaddress", "items": ["Operating Address:"]}],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "w_opaddress", "classes": ["entry"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "label", "for": "w_opcity", "items": ["Operating City:"]}],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "w_opcity"}]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "element", "tag": "label", "for": "w_emparea", "items": ["Employers Telephone No:"]}],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "w_emparea"},
+                                        "- ",
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_empphone",
+                                          "items": ["Employer's telephone number"],
+                                          "classes": ["wc-hint"]
+                                        },
+                                        {"kind": "field", "item": "w_empphone"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-sized"]
+                        }
+                      ],
+                      "classes": ["cell-left"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top", "colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4"},
+                                      "items": ["Worker's Info"],
+                                      "classes": ["wc-small-text"]
+                                    }
+                                  ],
+                                  "classes": ["wc-shaded-heading-2"]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "1"},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_lname",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["Last Name:"]}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "w_lname"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_fname",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["First Name:"]}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "w_fname"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "2"},
+                                      "items": [
+                                        {"kind": "element", "tag": "label", "for": "w_mname", "items": ["Initial:"]},
+                                        " ",
+                                        {"kind": "field", "item": "w_mname"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_dob",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["Date of Birth:"]}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "w_dob"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_gender",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["Gender:"]}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "w_gender"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_phn",
+                                          "items": [{"kind": "element", "tag": "b", "items": ["PHN:"]}]
+                                        },
+                                        " ",
+                                        {"kind": "field", "item": "w_phn"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {"kind": "element", "tag": "td", "items": [" "]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "element", "tag": "label", "for": "w_area", "items": ["Worker's Telephone No:"]},
+                                        " ",
+                                        {"kind": "field", "item": "w_area"},
+                                        " ",
+                                        {
+                                          "kind": "element",
+                                          "tag": "label",
+                                          "for": "w_phone",
+                                          "items": ["Worker's telephone number"],
+                                          "classes": ["wc-hint"]
+                                        },
+                                        {"kind": "field", "item": "w_phone"},
+                                        {
+                                          "kind": "element",
+                                          "tag": "div",
+                                          "classes": ["notice"],
+                                          "attributes": {"role": "note"},
+                                          "when": {
+                                            "and": [
+                                              {"record": "isNew"},
+                                              {"answered": {"fact": "patient.phone"}},
+                                              {"missing": {"derived": "phoneNational"}},
+                                              {"missing": {"item": "w_phone"}}
+                                            ]
+                                          },
+                                          "items": [
+                                            "The telephone number in the chart, ",
+                                            {"kind": "value", "value": {"fact": "patient.phone"}},
+                                            ", does not have ten digits. Enter it yourself."
+                                          ],
+                                          "style": {
+                                            "border": "1px solid #b45f06",
+                                            "background-color": "#fff4e5",
+                                            "padding": "4px 8px",
+                                            "margin": "4px 0",
+                                            "font-family": "Arial, Helvetica, sans-serif",
+                                            "font-size": "13px",
+                                            "text-align": "start"
+                                          }
+                                        }
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "element", "tag": "label", "for": "w_address", "items": ["Address:"]},
+                                        " ",
+                                        {"kind": "field", "item": "w_address"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "element", "tag": "label", "for": "w_city", "items": ["City:"]},
+                                        " ",
+                                        {"kind": "field", "item": "w_city"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "element", "tag": "label", "for": "w_postal", "items": ["Postal Code:"]},
+                                        " ",
+                                        {"kind": "field", "item": "w_postal"}
+                                      ],
+                                      "classes": ["wc-small-text"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"colspan": "4"},
+                                      "items": [" "],
+                                      "classes": ["wc-small-text"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-sized"]
+                        }
+                      ],
+                      "classes": ["cell-left"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": [" "]}],
+                  "classes": ["wc-shaded-heading-2"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Are you the worker's regular physician?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_rphysician", "option": "Y"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_rphysician", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_rphysician", "option": "N"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_rphysician", "items": ["No"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"and": [{"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]}, {"eq": [{"item": "w_rphysician"}, "Y"]}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["If yes, how long has the worker been your patient?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_duration", "option": "1"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_duration", "items": ["0-6 months"]},
+                        " ",
+                        {"kind": "field", "item": "w_duration", "option": "2"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_duration", "items": ["7-12 months"]},
+                        " ",
+                        {"kind": "field", "item": "w_duration", "option": "9"},
+                        {"kind": "element", "tag": "label", "for": "w_duration", "items": ["> 12 months"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_ftreatment", "items": ["Who rendered the first treatment?"]}]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "w_ftreatment"}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_problem",
+                          "items": ["Prior/Other Problems Affecting Injury, Recovery and Disability"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_problem", "style": {"height": "50px"}},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["notice"],
+                          "attributes": {"role": "note"},
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {
+                                "not": {
+                                  "or": [
+                                    {"missing": {"item": "w_problem"}},
+                                    {
+                                      "consistsOf": [
+                                        {"item": "w_problem"},
+                                        "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "items": [
+                            "This text contains a character that cannot be sent to WorkSafeBC. ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "when": {
+                                "anyAnswered": [
+                                  {"if": [{"contains": [{"item": "w_problem"}, "‘"]}, "‘", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "’"]}, "’", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "“"]}, "“", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "”"]}, "”", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "–"]}, "–", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "—"]}, "—", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "…"]}, "…", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "•"]}, "•", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "°"]}, "°", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "±"]}, "±", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "½"]}, "½", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "¼"]}, "¼", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "µ"]}, "µ", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "×"]}, "×", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "≤"]}, "≤", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "≥"]}, "≥", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "→"]}, "→", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "à"]}, "à", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "â"]}, "â", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ç"]}, "ç", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "è"]}, "è", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "é"]}, "é", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ê"]}, "ê", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ë"]}, "ë", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "î"]}, "î", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ï"]}, "ï", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ô"]}, "ô", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "ù"]}, "ù", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "û"]}, "û", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "À"]}, "À", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "Ç"]}, "Ç", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "È"]}, "È", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "É"]}, "É", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "Ê"]}, "Ê", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, "\t"]}, "a tabulator", null]},
+                                  {"if": [{"contains": [{"item": "w_problem"}, " "]}, "a protected blank", null]}
+                                ]
+                              },
+                              "items": [
+                                "Remove or replace: ",
+                                {
+                                  "kind": "value",
+                                  "value": {
+                                    "join": [
+                                      "  ",
+                                      {"if": [{"contains": [{"item": "w_problem"}, "‘"]}, "‘", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "’"]}, "’", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "“"]}, "“", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "”"]}, "”", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "–"]}, "–", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "—"]}, "—", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "…"]}, "…", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "•"]}, "•", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "°"]}, "°", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "±"]}, "±", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "½"]}, "½", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "¼"]}, "¼", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "µ"]}, "µ", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "×"]}, "×", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "≤"]}, "≤", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "≥"]}, "≥", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "→"]}, "→", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "à"]}, "à", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "â"]}, "â", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ç"]}, "ç", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "è"]}, "è", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "é"]}, "é", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ê"]}, "ê", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ë"]}, "ë", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "î"]}, "î", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ï"]}, "ï", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ô"]}, "ô", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "ù"]}, "ù", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "û"]}, "û", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "À"]}, "À", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "Ç"]}, "Ç", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "È"]}, "È", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "É"]}, "É", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "Ê"]}, "Ê", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, "\t"]}, "a tabulator", null]},
+                                      {"if": [{"contains": [{"item": "w_problem"}, " "]}, "a protected blank", null]}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {
+                            "border": "1px solid #b45f06",
+                            "background-color": "#fff4e5",
+                            "padding": "4px 8px",
+                            "margin": "4px 0",
+                            "font-family": "Arial, Helvetica, sans-serif",
+                            "font-size": "13px",
+                            "text-align": "start"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": [" "]}],
+                  "classes": ["wc-shaded-heading-2"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Injury Codes and Descriptions"], "classes": ["wc-shaded-heading"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_servicedate",
+                          "items": [{"kind": "element", "tag": "b", "items": ["Date of Service"]}]
+                        },
+                        " ",
+                        {"kind": "field", "item": "w_servicedate"},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"missing": {"item": "w_servicedate"}}]},
+                          "items": [" no valid date stored"]
+                        },
+                        " ",
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "w_servicedate",
+                          "label": "Choose date for Date of Service",
+                          "when": {"record": "isNew"}
+                        },
+                        "       ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_doi",
+                          "items": [{"kind": "element", "tag": "b", "items": ["Date of Injury:"]}]
+                        },
+                        " ",
+                        {"kind": "field", "item": "w_doi"},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"missing": {"item": "w_doi"}}]},
+                          "items": [" no valid date stored"]
+                        },
+                        " ",
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "w_doi",
+                          "label": "Choose date for Date of Injury:",
+                          "when": {"record": "isNew"}
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "when": {"record": "isNew"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "small",
+                              "items": ["If the injury came on gradually, choose the date that applies in your judgement."]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_diagnosis", "items": ["Diagnosis:"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_diagnosis"},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["notice"],
+                          "attributes": {"role": "note"},
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {
+                                "not": {
+                                  "or": [
+                                    {"missing": {"item": "w_diagnosis"}},
+                                    {
+                                      "consistsOf": [
+                                        {"item": "w_diagnosis"},
+                                        "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "items": [
+                            "This text contains a character that cannot be sent to WorkSafeBC. ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "when": {
+                                "anyAnswered": [
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "‘"]}, "‘", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "’"]}, "’", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "“"]}, "“", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "”"]}, "”", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "–"]}, "–", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "—"]}, "—", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "…"]}, "…", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "•"]}, "•", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "°"]}, "°", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "±"]}, "±", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "½"]}, "½", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "¼"]}, "¼", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "µ"]}, "µ", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "×"]}, "×", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "≤"]}, "≤", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "≥"]}, "≥", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "→"]}, "→", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "à"]}, "à", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "â"]}, "â", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ç"]}, "ç", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "è"]}, "è", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "é"]}, "é", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ê"]}, "ê", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ë"]}, "ë", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "î"]}, "î", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ï"]}, "ï", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ô"]}, "ô", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "ù"]}, "ù", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "û"]}, "û", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "À"]}, "À", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "Ç"]}, "Ç", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "È"]}, "È", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "É"]}, "É", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "Ê"]}, "Ê", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, "\t"]}, "a tabulator", null]},
+                                  {"if": [{"contains": [{"item": "w_diagnosis"}, " "]}, "a protected blank", null]}
+                                ]
+                              },
+                              "items": [
+                                "Remove or replace: ",
+                                {
+                                  "kind": "value",
+                                  "value": {
+                                    "join": [
+                                      "  ",
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "‘"]}, "‘", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "’"]}, "’", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "“"]}, "“", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "”"]}, "”", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "–"]}, "–", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "—"]}, "—", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "…"]}, "…", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "•"]}, "•", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "°"]}, "°", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "±"]}, "±", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "½"]}, "½", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "¼"]}, "¼", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "µ"]}, "µ", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "×"]}, "×", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "≤"]}, "≤", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "≥"]}, "≥", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "→"]}, "→", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "à"]}, "à", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "â"]}, "â", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ç"]}, "ç", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "è"]}, "è", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "é"]}, "é", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ê"]}, "ê", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ë"]}, "ë", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "î"]}, "î", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ï"]}, "ï", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ô"]}, "ô", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "ù"]}, "ù", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "û"]}, "û", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "À"]}, "À", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "Ç"]}, "Ç", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "È"]}, "È", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "É"]}, "É", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "Ê"]}, "Ê", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, "\t"]}, "a tabulator", null]},
+                                      {"if": [{"contains": [{"item": "w_diagnosis"}, " "]}, "a protected blank", null]}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {
+                            "border": "1px solid #b45f06",
+                            "background-color": "#fff4e5",
+                            "padding": "4px 8px",
+                            "margin": "4px 0",
+                            "font-family": "Arial, Helvetica, sans-serif",
+                            "font-size": "13px",
+                            "text-align": "start"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "button", "command": "chooseFee", "label": "WCB code:", "appearance": "link", "when": {"record": "isNew"}},
+                        {"kind": "element", "tag": "span", "when": {"not": {"record": "isNew"}}, "items": ["WCB code:"]}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_feeitem"},
+                        " ",
+                        {
+                          "kind": "button",
+                          "command": {"name": "searchFee", "with": {"box": "w_feeitem"}},
+                          "label": "Search",
+                          "appearance": "link",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_extrafeeitem", "items": ["Service code:"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_extrafeeitem"},
+                        " ",
+                        {
+                          "kind": "button",
+                          "command": {"name": "searchFee", "with": {"box": "w_extrafeeitem"}},
+                          "label": "Search",
+                          "appearance": "link",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_icd9", "items": [{"kind": "element", "tag": "b", "items": ["ICD9:"]}]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_icd9"},
+                        " ",
+                        {
+                          "kind": "button",
+                          "command": {"name": "searchDiagnosis", "with": {"box": "w_icd9"}},
+                          "label": "Search",
+                          "appearance": "link",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_bp",
+                          "items": [{"kind": "element", "tag": "b", "items": ["Body Part:"]}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_bp"},
+                        " ",
+                        {
+                          "kind": "button",
+                          "command": {"name": "searchBodyPart", "with": {"box": "w_bp"}},
+                          "label": "Search",
+                          "appearance": "link",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_side", "items": [{"kind": "element", "tag": "b", "items": ["Side:"]}]}]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "w_side", "classes": ["choice-sized"]}]}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_noi",
+                          "items": [{"kind": "element", "tag": "b", "items": ["Nature of Injury"]}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_noi"},
+                        " ",
+                        {
+                          "kind": "button",
+                          "command": {"name": "searchInjury", "with": {"box": "w_noi"}},
+                          "label": "Search",
+                          "appearance": "link",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["From injury or since last report, has the worker been disabled from work?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_work", "option": "Y"},
+                        {"kind": "element", "tag": "label", "for": "w_work", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_work", "option": "N"},
+                        {"kind": "element", "tag": "label", "for": "w_work", "items": ["No"]},
+                        {"kind": "element", "tag": "p"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"and": [{"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]}, {"eq": [{"item": "w_work"}, "Y"]}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "label", "for": "w_workdate", "items": ["If Yes, as of what date? (if known)"]}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {"kind": "field", "item": "w_workdate"},
+                        " ",
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "w_workdate",
+                          "label": "Choose date for If Yes, as of what date? (if known)",
+                          "when": {"record": "isNew"}
+                        }
+                      ],
+                      "classes": ["cell-left-2"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_clinicinfo",
+                          "items": ["Clinical Information:"],
+                          "style": {"line-height": "normal"}
+                        },
+                        {"kind": "element", "tag": "br"},
+                        {
+                          "kind": "element",
+                          "tag": "small",
+                          "items": [
+                            "What happened?",
+                            {"kind": "element", "tag": "br"},
+                            "Subjective Symptoms",
+                            {"kind": "element", "tag": "br"},
+                            "Examination",
+                            {"kind": "element", "tag": "br"},
+                            "Investigations",
+                            {"kind": "element", "tag": "br"},
+                            "Treatment, Meds"
+                          ]
+                        }
+                      ],
+                      "style": {"line-height": "12px", "text-align": "left"}
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {"kind": "field", "item": "w_clinicinfo"},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["notice"],
+                          "attributes": {"role": "note"},
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {
+                                "not": {
+                                  "or": [
+                                    {"missing": {"item": "w_clinicinfo"}},
+                                    {
+                                      "consistsOf": [
+                                        {"item": "w_clinicinfo"},
+                                        "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "items": [
+                            "This text contains a character that cannot be sent to WorkSafeBC. ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "when": {
+                                "anyAnswered": [
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "‘"]}, "‘", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "’"]}, "’", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "“"]}, "“", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "”"]}, "”", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "–"]}, "–", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "—"]}, "—", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "…"]}, "…", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "•"]}, "•", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "°"]}, "°", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "±"]}, "±", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "½"]}, "½", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "¼"]}, "¼", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "µ"]}, "µ", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "×"]}, "×", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "≤"]}, "≤", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "≥"]}, "≥", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "→"]}, "→", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "à"]}, "à", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "â"]}, "â", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ç"]}, "ç", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "è"]}, "è", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "é"]}, "é", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ê"]}, "ê", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ë"]}, "ë", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "î"]}, "î", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ï"]}, "ï", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ô"]}, "ô", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "ù"]}, "ù", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "û"]}, "û", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "À"]}, "À", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "Ç"]}, "Ç", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "È"]}, "È", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "É"]}, "É", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "Ê"]}, "Ê", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, "\t"]}, "a tabulator", null]},
+                                  {"if": [{"contains": [{"item": "w_clinicinfo"}, " "]}, "a protected blank", null]}
+                                ]
+                              },
+                              "items": [
+                                "Remove or replace: ",
+                                {
+                                  "kind": "value",
+                                  "value": {
+                                    "join": [
+                                      "  ",
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "‘"]}, "‘", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "’"]}, "’", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "“"]}, "“", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "”"]}, "”", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "–"]}, "–", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "—"]}, "—", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "…"]}, "…", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "•"]}, "•", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "°"]}, "°", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "±"]}, "±", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "½"]}, "½", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "¼"]}, "¼", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "µ"]}, "µ", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "×"]}, "×", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "≤"]}, "≤", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "≥"]}, "≥", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "→"]}, "→", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "à"]}, "à", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "â"]}, "â", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ç"]}, "ç", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "è"]}, "è", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "é"]}, "é", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ê"]}, "ê", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ë"]}, "ë", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "î"]}, "î", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ï"]}, "ï", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ô"]}, "ô", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "ù"]}, "ù", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "û"]}, "û", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "À"]}, "À", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "Ç"]}, "Ç", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "È"]}, "È", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "É"]}, "É", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "Ê"]}, "Ê", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, "\t"]}, "a tabulator", null]},
+                                      {"if": [{"contains": [{"item": "w_clinicinfo"}, " "]}, "a protected blank", null]}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {
+                            "border": "1px solid #b45f06",
+                            "background-color": "#fff4e5",
+                            "padding": "4px 8px",
+                            "margin": "4px 0",
+                            "font-family": "Arial, Helvetica, sans-serif",
+                            "font-size": "13px",
+                            "text-align": "start"
+                          }
+                        }
+                      ],
+                      "classes": ["cell-left-2"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["Return to Work Planning"],
+                      "classes": ["wc-shaded-heading"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Is the worker now medically capable of working full duties, full time?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_capability", "option": "Y"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_capability", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_capability", "option": "N"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_capability", "items": ["No"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"and": [{"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]}, {"eq": [{"item": "w_capability"}, "N"]}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_capreason",
+                          "items": ["If No: What are the current physical and/or psychological restrictions?"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_capreason"},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["notice"],
+                          "attributes": {"role": "note"},
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {
+                                "not": {
+                                  "or": [
+                                    {"missing": {"item": "w_capreason"}},
+                                    {
+                                      "consistsOf": [
+                                        {"item": "w_capreason"},
+                                        "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "items": [
+                            "This text contains a character that cannot be sent to WorkSafeBC. ",
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "when": {
+                                "anyAnswered": [
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "‘"]}, "‘", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "’"]}, "’", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "“"]}, "“", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "”"]}, "”", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "–"]}, "–", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "—"]}, "—", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "…"]}, "…", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "•"]}, "•", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "°"]}, "°", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "±"]}, "±", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "½"]}, "½", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "¼"]}, "¼", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "µ"]}, "µ", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "×"]}, "×", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "≤"]}, "≤", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "≥"]}, "≥", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "→"]}, "→", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "à"]}, "à", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "â"]}, "â", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ç"]}, "ç", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "è"]}, "è", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "é"]}, "é", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ê"]}, "ê", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ë"]}, "ë", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "î"]}, "î", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ï"]}, "ï", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ô"]}, "ô", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "ù"]}, "ù", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "û"]}, "û", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "À"]}, "À", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "Ç"]}, "Ç", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "È"]}, "È", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "É"]}, "É", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "Ê"]}, "Ê", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, "\t"]}, "a tabulator", null]},
+                                  {"if": [{"contains": [{"item": "w_capreason"}, " "]}, "a protected blank", null]}
+                                ]
+                              },
+                              "items": [
+                                "Remove or replace: ",
+                                {
+                                  "kind": "value",
+                                  "value": {
+                                    "join": [
+                                      "  ",
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "‘"]}, "‘", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "’"]}, "’", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "“"]}, "“", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "”"]}, "”", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "–"]}, "–", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "—"]}, "—", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "…"]}, "…", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "•"]}, "•", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "°"]}, "°", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "±"]}, "±", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "½"]}, "½", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "¼"]}, "¼", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "µ"]}, "µ", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "×"]}, "×", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "≤"]}, "≤", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "≥"]}, "≥", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "→"]}, "→", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "à"]}, "à", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "â"]}, "â", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ç"]}, "ç", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "è"]}, "è", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "é"]}, "é", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ê"]}, "ê", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ë"]}, "ë", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "î"]}, "î", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ï"]}, "ï", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ô"]}, "ô", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "ù"]}, "ù", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "û"]}, "û", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "À"]}, "À", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "Ç"]}, "Ç", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "È"]}, "È", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "É"]}, "É", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "Ê"]}, "Ê", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, "\t"]}, "a tabulator", null]},
+                                      {"if": [{"contains": [{"item": "w_capreason"}, " "]}, "a protected blank", null]}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {
+                            "border": "1px solid #b45f06",
+                            "background-color": "#fff4e5",
+                            "padding": "4px 8px",
+                            "margin": "4px 0",
+                            "font-family": "Arial, Helvetica, sans-serif",
+                            "font-size": "13px",
+                            "text-align": "start"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top"},
+                      "items": ["Estimated time before the worker will be able to return to the workplace."]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_estimate", "option": "0"},
+                        {"kind": "element", "tag": "label", "for": "w_estimate", "items": ["At Work"]},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "w_estimate", "option": "1"},
+                        {"kind": "element", "tag": "label", "for": "w_estimate", "items": ["1-6 days"]},
+                        " ",
+                        {"kind": "field", "item": "w_estimate", "option": "2"},
+                        {"kind": "element", "tag": "label", "for": "w_estimate", "items": ["7-13 days"]},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "w_estimate", "option": "3"},
+                        {"kind": "element", "tag": "label", "for": "w_estimate", "items": ["14-20 days"]},
+                        " ",
+                        {"kind": "field", "item": "w_estimate", "option": "9"},
+                        {"kind": "element", "tag": "label", "for": "w_estimate", "items": ["> 20 days"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["If appropriate, is the worker now ready for a rehabilitation program?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_rehab", "option": "Y"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_rehab", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_rehab", "option": "N"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_rehab", "items": ["No"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"and": [{"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]}, {"eq": [{"item": "w_rehab"}, "Y"]}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["If Yes, Select \"WCP\" or Other"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_rehabtype", "option": "C"},
+                        {"kind": "element", "tag": "label", "for": "w_rehabtype", "items": ["WCP"]},
+                        " ",
+                        {"kind": "field", "item": "w_rehabtype", "option": "O"},
+                        {"kind": "element", "tag": "label", "for": "w_rehabtype", "items": ["Other"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Do you wish to consult with WCB physician or nurse advisor?"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_wcbadvisor", "option": "Y"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_wcbadvisor", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_wcbadvisor", "option": "N"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_wcbadvisor", "items": ["No"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "w_estimatedate",
+                          "items": ["If possible, please estimate date of Maximal Medical Recovery"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_estimatedate"},
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "w_estimatedate",
+                          "label": "Choose date for If possible, please estimate date of Maximal Medical Recovery",
+                          "when": {"record": "isNew"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "when": {"or": [{"item": "formNeeded"}, {"not": {"record": "isNew"}}]},
+                  "items": [
+                    {"kind": "element", "tag": "td", "items": ["Further Correspondence to Follow: (2nd electronic form or paper)"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "w_tofollow", "option": "Y"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_tofollow", "items": ["Yes"]},
+                        " ",
+                        {"kind": "field", "item": "w_tofollow", "option": "N"},
+                        " ",
+                        {"kind": "element", "tag": "label", "for": "w_tofollow", "items": ["No"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "w_payeeno", "items": ["Payee Number:"]},
+                        " ",
+                        {"kind": "field", "item": "w_payeeno"}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "label", "for": "w_pracno", "items": ["Provider No:"]},
+                        " ",
+                        {"kind": "field", "item": "w_pracno"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"valign": "top", "colspan": "2"},
+                      "items": [
+                        {"kind": "button", "command": "save", "label": "Save", "when": {"record": "isNew"}},
+                        {"kind": "element", "tag": "span", "when": {"record": "isNew"}, "items": ["| "]},
+                        {"kind": "button", "command": "saveExit", "label": "Save and Close", "when": {"record": "isNew"}},
+                        {"kind": "element", "tag": "span", "when": {"record": "isNew"}, "items": ["| "]},
+                        {
+                          "kind": "button",
+                          "command": "save",
+                          "label": "Save and Bill",
+                          "when": {"and": [{"record": "isNew"}, {"missing": {"parameter": "hideToBill"}}]}
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"and": [{"record": "isNew"}, {"missing": {"parameter": "hideToBill"}}]},
+                          "items": ["| "]
+                        },
+                        {
+                          "kind": "button",
+                          "command": "bill",
+                          "label": "Bill",
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"missing": {"parameter": "hideToBill"}}]}
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"missing": {"parameter": "hideToBill"}}]},
+                          "items": ["| "]
+                        },
+                        {"kind": "button", "command": "exit", "label": "Cancel"},
+                        " | ",
+                        {"kind": "button", "command": "print", "label": "Print"},
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "when": {"and": [{"record": "isNew"}, {"missing": {"parameter": "hideToBill"}}]},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "small",
+                              "items": [
+                                "\"Save and Bill\" saves the report. The saved report then has the button \"Bill\", which opens the new bill with its codes."
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "style": {"background-color": "#ccccff", "text-align": "center"}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"font-size": "smaller"}
+        }
+      ]
+    }
+  ]
+}

@@ -39,13 +39,32 @@
     {"select": "input[type=text].calculated", "set": {"background-color": "#ccccff"}},
     {"select": "input[type=text].entry-wide", "set": {"width": "100%"}},
     {"select": ".row-center", "set": {"text-align": "center"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".laboratory-result", "set": {"background-color": "pink"}},
+    {
+      "select": ".laboratory-note",
+      "set": {
+        "border": "1px solid #b45f06",
+        "background-color": "#fff4e5",
+        "padding": "4px 8px",
+        "margin": "4px auto",
+        "width": "80%",
+        "box-sizing": "border-box",
+        "text-align": "left",
+        "font-family": "Helvetica, Arial, sans-serif",
+        "font-size": "10pt"
+      }
+    },
+    {"select": ".laboratory-note", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -249,7 +268,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "th",
-                                      "items": [{"kind": "element", "tag": "span", "items": ["INR RECORD"], "style": {"font-size": "24px"}}]
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "text", "text": {"text": "bcINR.title"}}],
+                                          "style": {"font-size": "24px"}
+                                        }
+                                      ]
                                     }
                                   ]
                                 }
@@ -274,69 +300,88 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "Given Name: ",
+                                        {"kind": "text", "text": {"text": "bcINR.givenName"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "c_givenName"},
-                                        " Surname: ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.surname"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "c_surname"},
                                         {"kind": "element", "tag": "br"},
-                                        "Phone #1: ",
+                                        {"kind": "text", "text": {"text": "bcINR.phone1"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "c_phone1"},
                                         {"kind": "element", "tag": "br"},
-                                        "Phone #2: ",
+                                        {"kind": "text", "text": {"text": "bcINR.phone2"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "c_phone2"},
                                         {"kind": "element", "tag": "br"},
-                                        "Phone #3: ",
+                                        {"kind": "text", "text": {"text": "bcINR.phone3"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "c_phone3"},
                                         {"kind": "element", "tag": "br"},
                                         {
                                           "kind": "element",
                                           "tag": "b",
-                                          "items": [{"kind": "element", "tag": "span", "items": ["Indication:"], "style": {"font-size": "18px"}}]
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "items": [{"kind": "text", "text": {"text": "bcINR.indication"}}],
+                                              "style": {"font-size": "18px"}
+                                            }
+                                          ]
                                         },
                                         " ",
                                         {"kind": "field", "item": "indication"},
                                         {"kind": "element", "tag": "br"},
-                                        "Target INR Range:",
+                                        {"kind": "text", "text": {"text": "bcINR.targetInrRange"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "targetINR1"},
                                         " 2.0-3.0    ",
                                         {"kind": "field", "item": "targetINR2"},
                                         " 2.5-3.5    ",
                                         {"kind": "field", "item": "targetINR3"},
-                                        " Other ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.other"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "targetINROther"},
                                         {"kind": "element", "tag": "br"},
-                                        "Duration: ",
+                                        {"kind": "text", "text": {"text": "bcINR.duration"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "duration1"},
-                                        " 3 mos    ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.duration3Months"}},
+                                        {"kind": "text", "text": "    "},
                                         {"kind": "field", "item": "duration2"},
-                                        " lifelong    ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.durationLifelong"}},
+                                        {"kind": "text", "text": "    "},
                                         {"kind": "field", "item": "duration3"},
-                                        " Other ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.other"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "durationOther"},
                                         {"kind": "element", "tag": "br"},
-                                        "Date Started: ",
+                                        {"kind": "text", "text": {"text": "bcINR.dateStarted"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "dateStart"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "dateStart",
-                                          "label": "Set Date Started:",
-                                          "classes": ["date-tool"]
-                                        },
+                                        {"kind": "icon", "icon": "calendar", "calendar": "dateStart", "classes": ["date-tool"]},
                                         {"kind": "element", "tag": "br"},
-                                        "Coumadin Strength on Hand: ",
+                                        {"kind": "text", "text": {"text": "bcINR.coumadinStrengthOnHand"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "coumadin"},
                                         {"kind": "element", "tag": "br"},
-                                        "Other Anticoagulant: ",
+                                        {"kind": "text", "text": {"text": "bcINR.otherAnticoagulant"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "anticoagulant"},
                                         {"kind": "element", "tag": "br"},
-                                        "Tablet Strengths:",
+                                        {"kind": "text", "text": {"text": "bcINR.tabletStrengths"}},
                                         {"kind": "element", "tag": "br"},
                                         "1-pink   2-lavender   2.5-green   3-tan   4-blue  ",
                                         {"kind": "element", "tag": "br"},
-                                        "5-peach   6-teal   7-yellow   10-white"
+                                        "5-peach   6-teal   7.5-yellow   10-white"
                                       ]
                                     }
                                   ]
@@ -369,7 +414,11 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"valign": "top", "colspan": "2"},
-                                      "items": ["Dosage Adjustments for Warfarin Maintenance Target INR 2.0-3.0"]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcINR.dosageAdjustmentsForWarfarin"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcINR.maintenanceTargetInr"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -378,18 +427,10 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "th", "attributes": {"width": "20%"}, "items": ["INR"]},
-                                    {"kind": "element", "tag": "th", "items": ["Dosage Adjustment"]}
-                                  ]
-                                },
-                                {
-                                  "kind": "element",
-                                  "tag": "tr",
-                                  "items": [
-                                    {"kind": "element", "tag": "td", "items": ["  < 1.5"]},
                                     {
                                       "kind": "element",
-                                      "tag": "td",
-                                      "items": ["Increase weekly dose by 20% and give one time top-up additional amount equal to 20% of weekly dose"]
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bcINR.dosageAdjustment"}}]
                                     }
                                   ]
                                 },
@@ -397,8 +438,16 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
+                                    {"kind": "element", "tag": "td", "items": ["  < 1.5"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcINR.increase20"}}]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
                                     {"kind": "element", "tag": "td", "items": ["  1.5 - 1.9"]},
-                                    {"kind": "element", "tag": "td", "items": ["Increase weekly dose by 10%"]}
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcINR.increase10"}}]}
                                   ]
                                 },
                                 {
@@ -406,7 +455,7 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": ["  2.0 - 3.0"]},
-                                    {"kind": "element", "tag": "td", "items": ["No change"]}
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcINR.noChange"}}]}
                                   ]
                                 },
                                 {
@@ -418,9 +467,9 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "No change - recheck in one week.",
+                                        {"kind": "text", "text": {"text": "bcINR.noChangeRecheckOneWeek"}},
                                         {"kind": "element", "tag": "br"},
-                                        "If persistent, decrease weekly dose by 10-20%"
+                                        {"kind": "text", "text": {"text": "bcINR.decrease10to20"}}
                                       ]
                                     }
                                   ]
@@ -430,11 +479,7 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": ["  4.0 - 5.0"]},
-                                    {
-                                      "kind": "element",
-                                      "tag": "td",
-                                      "items": ["Omit 1 dose; decrease weekly dose by 10-20% and recheck in 2-5 days"]
-                                    }
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcINR.omitOneDose"}}]}
                                   ]
                                 },
                                 {
@@ -446,18 +491,16 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "See",
+                                        {"kind": "text", "text": {"text": "bcINR.see"}},
                                         {"kind": "element", "tag": "br"},
                                         {
                                           "kind": "element",
                                           "tag": "span",
-                                          "attributes": {"role": "button", "tabindex": "0"},
                                           "items": [
                                             " http://www.healthservices.gov.bc.ca/msp/",
                                             {"kind": "element", "tag": "br"},
                                             "protoguides/gps/overanticoag.pdf"
-                                          ],
-                                          "style": {"color": "#0000ee", "cursor": "pointer", "text-decoration": "underline"}
+                                          ]
                                         }
                                       ]
                                     }
@@ -471,9 +514,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": [
-                                        "Note: * Changes in warfarin dosage may take several days to affect INR. Hence, frequent dosage adjustment is not recommended."
-                                      ]
+                                      "items": [{"kind": "text", "text": {"text": "bcINR.note"}}]
                                     }
                                   ]
                                 }
@@ -493,6 +534,785 @@
         {
           "kind": "element",
           "tag": "div",
+          "classes": ["laboratory-note"],
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "results"},
+                      {
+                        "and": [
+                          {"missing": {"var": "row", "field": "issue"}},
+                          {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                          {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                          {
+                            "contains": [
+                              {"derived": "notStored"},
+                              {
+                                "concat": [
+                                  "\n",
+                                  {"text": {"var": "row", "field": "date"}},
+                                  "|",
+                                  {
+                                    "first": [
+                                      {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                      {"trim": {"var": "row", "field": "value"}}
+                                    ]
+                                  },
+                                  "\n"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [{"kind": "text", "text": {"text": "laboratory.taken"}}]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["laboratory-note"],
+          "when": {
+            "and": [
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {
+                    "eq": [
+                      {
+                        "count": [
+                          {"and": [{"missing": {"item": "date1"}}, {"missing": {"item": "inr1"}}]},
+                          {"and": [{"missing": {"item": "date2"}}, {"missing": {"item": "inr2"}}]},
+                          {"and": [{"missing": {"item": "date3"}}, {"missing": {"item": "inr3"}}]},
+                          {"and": [{"missing": {"item": "date4"}}, {"missing": {"item": "inr4"}}]},
+                          {"and": [{"missing": {"item": "date5"}}, {"missing": {"item": "inr5"}}]},
+                          {"and": [{"missing": {"item": "date6"}}, {"missing": {"item": "inr6"}}]},
+                          {"and": [{"missing": {"item": "date7"}}, {"missing": {"item": "inr7"}}]},
+                          {"and": [{"missing": {"item": "date8"}}, {"missing": {"item": "inr8"}}]},
+                          {"and": [{"missing": {"item": "date9"}}, {"missing": {"item": "inr9"}}]},
+                          {"and": [{"missing": {"item": "date10"}}, {"missing": {"item": "inr10"}}]},
+                          {"and": [{"missing": {"item": "date11"}}, {"missing": {"item": "inr11"}}]},
+                          {"and": [{"missing": {"item": "date12"}}, {"missing": {"item": "inr12"}}]},
+                          {"and": [{"missing": {"item": "date13"}}, {"missing": {"item": "inr13"}}]},
+                          {"and": [{"missing": {"item": "date14"}}, {"missing": {"item": "inr14"}}]},
+                          {"and": [{"missing": {"item": "date15"}}, {"missing": {"item": "inr15"}}]},
+                          {"and": [{"missing": {"item": "date16"}}, {"missing": {"item": "inr16"}}]},
+                          {"and": [{"missing": {"item": "date17"}}, {"missing": {"item": "inr17"}}]},
+                          {"and": [{"missing": {"item": "date18"}}, {"missing": {"item": "inr18"}}]},
+                          {"and": [{"missing": {"item": "date19"}}, {"missing": {"item": "inr19"}}]},
+                          {"and": [{"missing": {"item": "date20"}}, {"missing": {"item": "inr20"}}]}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {"kind": "text", "text": {"text": "laboratory.full"}},
+            {
+              "kind": "each",
+              "from": {
+                "where": [
+                  {"result": "results"},
+                  {
+                    "and": [
+                      {"missing": {"var": "row", "field": "issue"}},
+                      {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                      {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                      {
+                        "not": {
+                          "contains": [
+                            {"derived": "onSheet"},
+                            {
+                              "concat": [
+                                "\n",
+                                {"text": {"var": "row", "field": "date"}},
+                                "|",
+                                {
+                                  "first": [
+                                    {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                    {"trim": {"var": "row", "field": "value"}}
+                                  ]
+                                },
+                                "\n"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "as": "row",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "items": [
+                    {
+                      "kind": "value",
+                      "value": {"concat": [{"format": [{"var": "row", "field": "date"}, "dd/MM/yyyy"]}, ": ", {"var": "row", "field": "value"}]}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["laboratory-note"],
+          "when": {
+            "and": [
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {
+                "not": {
+                  "and": [
+                    {"not": {"record": "isReadOnly"}},
+                    {
+                      "eq": [
+                        {
+                          "count": [
+                            {"and": [{"missing": {"item": "date1"}}, {"missing": {"item": "inr1"}}]},
+                            {"and": [{"missing": {"item": "date2"}}, {"missing": {"item": "inr2"}}]},
+                            {"and": [{"missing": {"item": "date3"}}, {"missing": {"item": "inr3"}}]},
+                            {"and": [{"missing": {"item": "date4"}}, {"missing": {"item": "inr4"}}]},
+                            {"and": [{"missing": {"item": "date5"}}, {"missing": {"item": "inr5"}}]},
+                            {"and": [{"missing": {"item": "date6"}}, {"missing": {"item": "inr6"}}]},
+                            {"and": [{"missing": {"item": "date7"}}, {"missing": {"item": "inr7"}}]},
+                            {"and": [{"missing": {"item": "date8"}}, {"missing": {"item": "inr8"}}]},
+                            {"and": [{"missing": {"item": "date9"}}, {"missing": {"item": "inr9"}}]},
+                            {"and": [{"missing": {"item": "date10"}}, {"missing": {"item": "inr10"}}]},
+                            {"and": [{"missing": {"item": "date11"}}, {"missing": {"item": "inr11"}}]},
+                            {"and": [{"missing": {"item": "date12"}}, {"missing": {"item": "inr12"}}]},
+                            {"and": [{"missing": {"item": "date13"}}, {"missing": {"item": "inr13"}}]},
+                            {"and": [{"missing": {"item": "date14"}}, {"missing": {"item": "inr14"}}]},
+                            {"and": [{"missing": {"item": "date15"}}, {"missing": {"item": "inr15"}}]},
+                            {"and": [{"missing": {"item": "date16"}}, {"missing": {"item": "inr16"}}]},
+                            {"and": [{"missing": {"item": "date17"}}, {"missing": {"item": "inr17"}}]},
+                            {"and": [{"missing": {"item": "date18"}}, {"missing": {"item": "inr18"}}]},
+                            {"and": [{"missing": {"item": "date19"}}, {"missing": {"item": "inr19"}}]},
+                            {"and": [{"missing": {"item": "date20"}}, {"missing": {"item": "inr20"}}]}
+                          ]
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "items": [
+            {"kind": "text", "text": {"text": "laboratory.waiting"}},
+            {
+              "kind": "each",
+              "from": {
+                "where": [
+                  {"result": "results"},
+                  {
+                    "and": [
+                      {"missing": {"var": "row", "field": "issue"}},
+                      {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                      {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                      {
+                        "not": {
+                          "contains": [
+                            {"derived": "onSheet"},
+                            {
+                              "concat": [
+                                "\n",
+                                {"text": {"var": "row", "field": "date"}},
+                                "|",
+                                {
+                                  "first": [
+                                    {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                    {"trim": {"var": "row", "field": "value"}}
+                                  ]
+                                },
+                                "\n"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "as": "row",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "items": [
+                    {
+                      "kind": "value",
+                      "value": {"concat": [{"format": [{"var": "row", "field": "date"}, "dd/MM/yyyy"]}, ": ", {"var": "row", "field": "value"}]}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["laboratory-note"],
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "results"},
+                      {
+                        "and": [
+                          {"missing": {"var": "row", "field": "issue"}},
+                          {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                          {"not": {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}},
+                          {
+                            "not": {
+                              "contains": [
+                                {"derived": "onSheet"},
+                                {
+                                  "concat": [
+                                    "\n",
+                                    {"text": {"var": "row", "field": "date"}},
+                                    "|",
+                                    {
+                                      "first": [
+                                        {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                        {"trim": {"var": "row", "field": "value"}}
+                                      ]
+                                    },
+                                    "\n"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {"kind": "text", "text": {"text": "laboratory.before"}},
+            {
+              "kind": "each",
+              "from": {
+                "where": [
+                  {"result": "results"},
+                  {
+                    "and": [
+                      {"missing": {"var": "row", "field": "issue"}},
+                      {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                      {"not": {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}},
+                      {
+                        "not": {
+                          "contains": [
+                            {"derived": "onSheet"},
+                            {
+                              "concat": [
+                                "\n",
+                                {"text": {"var": "row", "field": "date"}},
+                                "|",
+                                {
+                                  "first": [
+                                    {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                    {"trim": {"var": "row", "field": "value"}}
+                                  ]
+                                },
+                                "\n"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "as": "row",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "items": [
+                    {
+                      "kind": "value",
+                      "value": {"concat": [{"format": [{"var": "row", "field": "date"}, "dd/MM/yyyy"]}, ": ", {"var": "row", "field": "value"}]}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "results"},
+              {
+                "and": [
+                  {"missing": {"var": "row", "field": "issue"}},
+                  {"not": {"le": [{"length": {"var": "row", "field": "value"}}, 6]}},
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date1"}}, {"answered": {"item": "inr1"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date1"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date2"}}, {"answered": {"item": "inr2"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date2"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date3"}}, {"answered": {"item": "inr3"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date3"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date4"}}, {"answered": {"item": "inr4"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date4"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date5"}}, {"answered": {"item": "inr5"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date5"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date6"}}, {"answered": {"item": "inr6"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date6"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date7"}}, {"answered": {"item": "inr7"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date7"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date8"}}, {"answered": {"item": "inr8"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date8"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date9"}}, {"answered": {"item": "inr9"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date9"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date10"}}, {"answered": {"item": "inr10"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date10"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date11"}}, {"answered": {"item": "inr11"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date11"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date12"}}, {"answered": {"item": "inr12"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date12"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date13"}}, {"answered": {"item": "inr13"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date13"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date14"}}, {"answered": {"item": "inr14"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date14"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date15"}}, {"answered": {"item": "inr15"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date15"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date16"}}, {"answered": {"item": "inr16"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date16"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date17"}}, {"answered": {"item": "inr17"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date17"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date18"}}, {"answered": {"item": "inr18"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date18"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date19"}}, {"answered": {"item": "inr19"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date19"}]}
+                          ]
+                        },
+                        {
+                          "and": [
+                            {"and": [{"answered": {"item": "date20"}}, {"answered": {"item": "inr20"}}]},
+                            {"eq": [{"var": "row", "field": "date"}, {"item": "date20"}]}
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "classes": ["laboratory-note"],
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "laboratory.long",
+                    "with": {"day": {"format": [{"var": "row", "field": "date"}, "dd/MM/yyyy"]}, "value": {"var": "row", "field": "value"}}
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "results"},
+              {
+                "and": [
+                  {"answered": {"var": "row", "field": "issue"}},
+                  {
+                    "not": {
+                      "and": [
+                        {"in": [{"var": "row", "field": "issue"}, ["value", "blocked"]]},
+                        {
+                          "or": [
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date1"}}, {"answered": {"item": "inr1"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date1"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date2"}}, {"answered": {"item": "inr2"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date2"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date3"}}, {"answered": {"item": "inr3"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date3"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date4"}}, {"answered": {"item": "inr4"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date4"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date5"}}, {"answered": {"item": "inr5"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date5"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date6"}}, {"answered": {"item": "inr6"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date6"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date7"}}, {"answered": {"item": "inr7"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date7"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date8"}}, {"answered": {"item": "inr8"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date8"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date9"}}, {"answered": {"item": "inr9"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date9"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date10"}}, {"answered": {"item": "inr10"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date10"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date11"}}, {"answered": {"item": "inr11"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date11"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date12"}}, {"answered": {"item": "inr12"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date12"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date13"}}, {"answered": {"item": "inr13"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date13"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date14"}}, {"answered": {"item": "inr14"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date14"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date15"}}, {"answered": {"item": "inr15"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date15"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date16"}}, {"answered": {"item": "inr16"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date16"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date17"}}, {"answered": {"item": "inr17"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date17"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date18"}}, {"answered": {"item": "inr18"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date18"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date19"}}, {"answered": {"item": "inr19"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date19"}]}
+                              ]
+                            },
+                            {
+                              "and": [
+                                {"and": [{"answered": {"item": "date20"}}, {"answered": {"item": "inr20"}}]},
+                                {"eq": [{"var": "row", "field": "date"}, {"item": "date20"}]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "classes": ["laboratory-note"],
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "laboratory.doubtful",
+                    "with": {
+                      "day": {
+                        "if": [
+                          {"answered": {"var": "row", "field": "date"}},
+                          {"concat": [" of ", {"format": [{"var": "row", "field": "date"}, "dd/MM/yyyy"]}]},
+                          ""
+                        ]
+                      },
+                      "report": {"var": "row", "field": "labId"},
+                      "reason": {
+                        "cases": [
+                          [
+                            {
+                              "and": [{"eq": [{"var": "row", "field": "issue"}, "date"]}, {"not": {"answered": {"var": "row", "field": "date"}}}]
+                            },
+                            "it has no readable date"
+                          ],
+                          [
+                            {
+                              "and": [
+                                {"eq": [{"var": "row", "field": "issue"}, "date"]},
+                                {"gt": [{"var": "row", "field": "date"}, {"fact": "today"}]}
+                              ]
+                            },
+                            "its date is in the future"
+                          ],
+                          {
+                            "map": [
+                              {"var": "row", "field": "issue"},
+                              {
+                                "unverified": "the report names another patient as well",
+                                "blocked": "the laboratory has blocked it",
+                                "date": "its date cannot be right",
+                                "value": "it has no value"
+                              },
+                              {"var": "row", "field": "issue"}
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
           "items": [
             {
               "kind": "element",
@@ -507,13 +1327,13 @@
                       "kind": "element",
                       "tag": "tr",
                       "items": [
-                        {"kind": "element", "tag": "th", "items": ["Date"]},
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.date"}}]},
                         {"kind": "element", "tag": "th", "items": ["INR"]},
-                        {"kind": "element", "tag": "th", "items": ["Was On"]},
-                        {"kind": "element", "tag": "th", "items": ["Change To"]},
-                        {"kind": "element", "tag": "th", "items": ["Repeat"]},
-                        {"kind": "element", "tag": "th", "items": ["Notified"]},
-                        {"kind": "element", "tag": "th", "items": ["Bill"]}
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.wasOn"}}]},
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.changeTo"}}]},
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.repeat"}}]},
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.notified"}}]},
+                        {"kind": "element", "tag": "th", "items": [{"kind": "text", "text": {"text": "bcINR.bill"}}]}
                       ]
                     },
                     {
@@ -524,14 +1344,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date1",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date1", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date1", "label": "Set Row 1 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date1", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr1", "classes": ["entry-wide"]}]},
@@ -543,19 +1358,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat1"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat1",
-                              "label": "Set Row 1 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat1", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified1"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill1", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date1"}}, {"missing": {"stored": "inr1"}}]},
+                              {"and": [{"answered": {"item": "date1"}}, {"answered": {"item": "inr1"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date1"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr1"}}, 0]}}, {"trim": {"item": "inr1"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -565,14 +1428,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date2",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date2", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date2", "label": "Set Row 2 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date2", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr2", "classes": ["entry-wide"]}]},
@@ -584,19 +1442,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat2"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat2",
-                              "label": "Set Row 2 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat2", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified2"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill2", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date2"}}, {"missing": {"stored": "inr2"}}]},
+                              {"and": [{"answered": {"item": "date2"}}, {"answered": {"item": "inr2"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date2"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr2"}}, 0]}}, {"trim": {"item": "inr2"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -606,14 +1512,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date3",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date3", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date3", "label": "Set Row 3 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date3", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr3", "classes": ["entry-wide"]}]},
@@ -625,19 +1526,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat3"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat3",
-                              "label": "Set Row 3 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat3", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified3"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill3", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date3"}}, {"missing": {"stored": "inr3"}}]},
+                              {"and": [{"answered": {"item": "date3"}}, {"answered": {"item": "inr3"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date3"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr3"}}, 0]}}, {"trim": {"item": "inr3"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -647,14 +1596,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date4",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date4", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date4", "label": "Set Row 4 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date4", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr4", "classes": ["entry-wide"]}]},
@@ -666,19 +1610,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat4"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat4",
-                              "label": "Set Row 4 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat4", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified4"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill4", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date4"}}, {"missing": {"stored": "inr4"}}]},
+                              {"and": [{"answered": {"item": "date4"}}, {"answered": {"item": "inr4"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date4"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr4"}}, 0]}}, {"trim": {"item": "inr4"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -688,14 +1680,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date5",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date5", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date5", "label": "Set Row 5 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date5", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr5", "classes": ["entry-wide"]}]},
@@ -707,19 +1694,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat5"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat5",
-                              "label": "Set Row 5 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat5", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified5"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill5", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date5"}}, {"missing": {"stored": "inr5"}}]},
+                              {"and": [{"answered": {"item": "date5"}}, {"answered": {"item": "inr5"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date5"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr5"}}, 0]}}, {"trim": {"item": "inr5"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -729,14 +1764,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date6",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date6", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date6", "label": "Set Row 6 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date6", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr6", "classes": ["entry-wide"]}]},
@@ -748,19 +1778,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat6"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat6",
-                              "label": "Set Row 6 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat6", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified6"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill6", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date6"}}, {"missing": {"stored": "inr6"}}]},
+                              {"and": [{"answered": {"item": "date6"}}, {"answered": {"item": "inr6"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date6"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr6"}}, 0]}}, {"trim": {"item": "inr6"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -770,14 +1848,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date7",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date7", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date7", "label": "Set Row 7 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date7", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr7", "classes": ["entry-wide"]}]},
@@ -789,19 +1862,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat7"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat7",
-                              "label": "Set Row 7 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat7", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified7"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill7", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date7"}}, {"missing": {"stored": "inr7"}}]},
+                              {"and": [{"answered": {"item": "date7"}}, {"answered": {"item": "inr7"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date7"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr7"}}, 0]}}, {"trim": {"item": "inr7"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -811,14 +1932,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date8",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date8", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date8", "label": "Set Row 8 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date8", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr8", "classes": ["entry-wide"]}]},
@@ -830,19 +1946,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat8"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat8",
-                              "label": "Set Row 8 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat8", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified8"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill8", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date8"}}, {"missing": {"stored": "inr8"}}]},
+                              {"and": [{"answered": {"item": "date8"}}, {"answered": {"item": "inr8"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date8"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr8"}}, 0]}}, {"trim": {"item": "inr8"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -852,14 +2016,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date9",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date9", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date9", "label": "Set Row 9 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date9", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr9", "classes": ["entry-wide"]}]},
@@ -871,19 +2030,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat9"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat9",
-                              "label": "Set Row 9 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat9", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified9"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill9", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date9"}}, {"missing": {"stored": "inr9"}}]},
+                              {"and": [{"answered": {"item": "date9"}}, {"answered": {"item": "inr9"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date9"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr9"}}, 0]}}, {"trim": {"item": "inr9"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -893,14 +2100,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date10",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date10", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date10", "label": "Set Row 10 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date10", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr10", "classes": ["entry-wide"]}]},
@@ -912,19 +2114,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat10"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat10",
-                              "label": "Set Row 10 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat10", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified10"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill10", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date10"}}, {"missing": {"stored": "inr10"}}]},
+                              {"and": [{"answered": {"item": "date10"}}, {"answered": {"item": "inr10"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date10"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr10"}}, 0]}}, {"trim": {"item": "inr10"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -934,14 +2184,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date11",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date11", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date11", "label": "Set Row 11 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date11", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr11", "classes": ["entry-wide"]}]},
@@ -953,19 +2198,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat11"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat11",
-                              "label": "Set Row 11 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat11", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified11"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill11", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date11"}}, {"missing": {"stored": "inr11"}}]},
+                              {"and": [{"answered": {"item": "date11"}}, {"answered": {"item": "inr11"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date11"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr11"}}, 0]}}, {"trim": {"item": "inr11"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -975,14 +2268,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date12",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date12", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date12", "label": "Set Row 12 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date12", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr12", "classes": ["entry-wide"]}]},
@@ -994,19 +2282,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat12"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat12",
-                              "label": "Set Row 12 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat12", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified12"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill12", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date12"}}, {"missing": {"stored": "inr12"}}]},
+                              {"and": [{"answered": {"item": "date12"}}, {"answered": {"item": "inr12"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date12"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr12"}}, 0]}}, {"trim": {"item": "inr12"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1016,14 +2352,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date13",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date13", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date13", "label": "Set Row 13 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date13", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr13", "classes": ["entry-wide"]}]},
@@ -1035,19 +2366,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat13"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat13",
-                              "label": "Set Row 13 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat13", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified13"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill13", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date13"}}, {"missing": {"stored": "inr13"}}]},
+                              {"and": [{"answered": {"item": "date13"}}, {"answered": {"item": "inr13"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date13"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr13"}}, 0]}}, {"trim": {"item": "inr13"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1057,14 +2436,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date14",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date14", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date14", "label": "Set Row 14 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date14", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr14", "classes": ["entry-wide"]}]},
@@ -1076,19 +2450,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat14"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat14",
-                              "label": "Set Row 14 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat14", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified14"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill14", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date14"}}, {"missing": {"stored": "inr14"}}]},
+                              {"and": [{"answered": {"item": "date14"}}, {"answered": {"item": "inr14"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date14"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr14"}}, 0]}}, {"trim": {"item": "inr14"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1098,14 +2520,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date15",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date15", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date15", "label": "Set Row 15 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date15", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr15", "classes": ["entry-wide"]}]},
@@ -1117,19 +2534,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat15"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat15",
-                              "label": "Set Row 15 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat15", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified15"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill15", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date15"}}, {"missing": {"stored": "inr15"}}]},
+                              {"and": [{"answered": {"item": "date15"}}, {"answered": {"item": "inr15"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date15"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr15"}}, 0]}}, {"trim": {"item": "inr15"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1139,14 +2604,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date16",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date16", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date16", "label": "Set Row 16 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date16", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr16", "classes": ["entry-wide"]}]},
@@ -1158,19 +2618,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat16"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat16",
-                              "label": "Set Row 16 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat16", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified16"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill16", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date16"}}, {"missing": {"stored": "inr16"}}]},
+                              {"and": [{"answered": {"item": "date16"}}, {"answered": {"item": "inr16"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date16"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr16"}}, 0]}}, {"trim": {"item": "inr16"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1180,14 +2688,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date17",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date17", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date17", "label": "Set Row 17 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date17", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr17", "classes": ["entry-wide"]}]},
@@ -1199,19 +2702,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat17"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat17",
-                              "label": "Set Row 17 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat17", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified17"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill17", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date17"}}, {"missing": {"stored": "inr17"}}]},
+                              {"and": [{"answered": {"item": "date17"}}, {"answered": {"item": "inr17"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date17"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr17"}}, 0]}}, {"trim": {"item": "inr17"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1221,14 +2772,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date18",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date18", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date18", "label": "Set Row 18 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date18", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr18", "classes": ["entry-wide"]}]},
@@ -1240,19 +2786,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat18"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat18",
-                              "label": "Set Row 18 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat18", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified18"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill18", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date18"}}, {"missing": {"stored": "inr18"}}]},
+                              {"and": [{"answered": {"item": "date18"}}, {"answered": {"item": "inr18"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date18"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr18"}}, 0]}}, {"trim": {"item": "inr18"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1262,14 +2856,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date19",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date19", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date19", "label": "Set Row 19 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date19", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr19", "classes": ["entry-wide"]}]},
@@ -1281,19 +2870,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat19"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat19",
-                              "label": "Set Row 19 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat19", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified19"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill19", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date19"}}, {"missing": {"stored": "inr19"}}]},
+                              {"and": [{"answered": {"item": "date19"}}, {"answered": {"item": "inr19"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date19"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr19"}}, 0]}}, {"trim": {"item": "inr19"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1303,14 +2940,9 @@
                           "kind": "element",
                           "tag": "td",
                           "items": [
-                            {
-                              "kind": "field",
-                              "item": "date20",
-                              "attributes": {"title": "Use the calendar, double-click for today, or press Delete to clear."},
-                              "classes": ["calculated"]
-                            },
+                            {"kind": "field", "item": "date20", "attributes": {}, "classes": ["calculated"]},
                             " ",
-                            {"kind": "icon", "icon": "calendar", "calendar": "date20", "label": "Set Row 20 Date", "classes": ["date-tool"]}
+                            {"kind": "icon", "icon": "calendar", "calendar": "date20", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "inr20", "classes": ["entry-wide"]}]},
@@ -1322,19 +2954,67 @@
                           "items": [
                             {"kind": "field", "item": "repeat20"},
                             " ",
-                            {
-                              "kind": "icon",
-                              "icon": "calendar",
-                              "calendar": "repeat20",
-                              "label": "Set Row 20 Repeat",
-                              "classes": ["date-tool"]
-                            }
+                            {"kind": "icon", "icon": "calendar", "calendar": "repeat20", "classes": ["date-tool"]}
                           ]
                         },
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "notified20"}]},
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bill20", "classes": ["entry-wide"]}]}
                       ],
-                      "classes": ["row-center"]
+                      "classes": ["row-center"],
+                      "styleWhen": [
+                        {
+                          "when": {
+                            "and": [
+                              {"and": [{"missing": {"stored": "date20"}}, {"missing": {"stored": "inr20"}}]},
+                              {"and": [{"answered": {"item": "date20"}}, {"answered": {"item": "inr20"}}]},
+                              {
+                                "in": [
+                                  {
+                                    "concat": [
+                                      "\n",
+                                      {"text": {"item": "date20"}},
+                                      "|",
+                                      {"first": [{"text": {"add": [{"number": {"item": "inr20"}}, 0]}}, {"trim": {"item": "inr20"}}]},
+                                      "\n"
+                                    ]
+                                  },
+                                  {
+                                    "each": [
+                                      {
+                                        "where": [
+                                          {"result": "results"},
+                                          {
+                                            "and": [
+                                              {"missing": {"var": "row", "field": "issue"}},
+                                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]}
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          "\n",
+                                          {"text": {"var": "row", "field": "date"}},
+                                          "|",
+                                          {
+                                            "first": [
+                                              {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                              {"trim": {"var": "row", "field": "value"}}
+                                            ]
+                                          },
+                                          "\n"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "classes": ["laboratory-result"]
+                        }
+                      ]
                     }
                   ]
                 }

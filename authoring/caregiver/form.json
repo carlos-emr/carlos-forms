@@ -12,25 +12,26 @@
     {
       "text": "Page 1",
       "items": [
-        {"id": "sexM", "type": "boolean", "text": "Sex M"},
-        {"id": "sexF", "type": "boolean", "text": "Sex F"},
-        {"id": "dobYear", "type": "decimal", "text": "Date of Birth: (yyyy/mm/dd)"},
-        {"id": "dobMonth", "type": "decimal", "text": "Date of Birth: (yyyy/mm/dd)"},
-        {"id": "dobDay", "type": "decimal", "text": "Date of Birth: (yyyy/mm/dd)"},
-        {"id": "spouseY", "type": "boolean", "text": "Spouse"},
-        {"id": "childY", "type": "boolean", "text": "Child"},
-        {"id": "grandchildY", "type": "boolean", "text": "Grandchild"},
-        {"id": "siblingY", "type": "boolean", "text": "Sibling"},
-        {"id": "friendY", "type": "boolean", "text": "Friend"},
-        {"id": "otherY", "type": "boolean", "text": "Other, please specify:"},
-        {"id": "otherRelation", "type": "string", "text": "Other, please specify:", "maxLength": 255},
+        {"id": "sexM", "type": "boolean", "text": "1. Sex: M"},
+        {"id": "sexF", "type": "boolean", "text": "1. Sex: F"},
+        {"id": "dobYear", "type": "string", "text": "2. Date of Birth: year", "maxLength": 4},
+        {"id": "dobMonth", "type": "string", "text": "2. Date of Birth: month", "maxLength": 2},
+        {"id": "dobDay", "type": "string", "text": "2. Date of Birth: day", "maxLength": 2},
+        {"id": "spouseY", "type": "boolean", "text": "3. What is your relationship to the patient? Spouse"},
+        {"id": "childY", "type": "boolean", "text": "3. What is your relationship to the patient? Child"},
+        {"id": "grandchildY", "type": "boolean", "text": "3. What is your relationship to the patient? Grandchild"},
+        {"id": "siblingY", "type": "boolean", "text": "3. What is your relationship to the patient? Sibling"},
+        {"id": "friendY", "type": "boolean", "text": "3. What is your relationship to the patient? Friend"},
+        {"id": "otherY", "type": "boolean", "text": "3. What is your relationship to the patient? Other"},
+        {"id": "otherRelation", "type": "string", "text": "3. What is your relationship to the patient? Other: which", "maxLength": 255},
         {"id": "resideY", "type": "boolean", "text": "4. Do you reside with the patient? Yes"},
         {"id": "resideN", "type": "boolean", "text": "4. Do you reside with the patient? No"},
-        {"id": "healthEx", "type": "boolean", "text": "5. In general, would you say your health is: (check one) Excellent"},
-        {"id": "healthVG", "type": "boolean", "text": "5. In general, would you say your health is: (check one) Very Good"},
-        {"id": "healthG", "type": "boolean", "text": "5. In general, would you say your health is: (check one) Good"},
-        {"id": "healthF", "type": "boolean", "text": "5. In general, would you say your health is: (check one) Fair"},
-        {"id": "healthP", "type": "boolean", "text": "Poor"}
+        {"id": "healthEx", "type": "boolean", "text": "5. In general, would you say your health is: Excellent"},
+        {"id": "healthVG", "type": "boolean", "text": "5. In general, would you say your health is: Very Good"},
+        {"id": "healthG", "type": "boolean", "text": "5. In general, would you say your health is: Good"},
+        {"id": "healthF", "type": "boolean", "text": "5. In general, would you say your health is: Fair"},
+        {"id": "healthP", "type": "boolean", "text": "5. In general, would you say your health is: Poor"},
+        {"id": "studyID", "type": "string", "text": "Study ID", "readOnly": true, "maxLength": 20}
       ]
     },
     {
@@ -126,14 +127,9 @@
           "type": "boolean",
           "text": "13. Feeling completely overwhelmed (e.g., because of worry about _____; concerns about how you will manage) No (0)"
         },
-        {
-          "id": "score1",
-          "type": "decimal",
-          "text": "TOTAL SCORE (Count yes responses. Any positive answer may indicate a need for intervention in that area. A score of 7 or higher indicates a high level of stress.)",
-          "readOnly": true
-        }
+        {"id": "score1", "type": "decimal", "text": "Caregiver Strain Index: total score (number of Yes answers)"}
       ]
     },
-    {"text": "Page 3", "items": [{"id": "SRBScore", "type": "decimal", "text": "SRB Score"}]}
+    {"text": "Page 3", "items": [{"id": "SRBScore", "type": "decimal", "text": "Self-rate burden (SRB) score, 0 to 100"}]}
   ]
 }

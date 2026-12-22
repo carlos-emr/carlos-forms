@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "intake-information",
+  "source": "formIntakeInfo",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -41,6 +41,7 @@
     "otherSupportSiblings": {"column": "otherSupportSiblings", "cleared": "zero", "unset": "zero"},
     "otherSupportGChildren": {"column": "otherSupportGChildren", "cleared": "zero", "unset": "zero"},
     "otherSupportNeighbour": {"column": "otherSupportNeighbour", "cleared": "zero", "unset": "zero"},
+    "studyID": {"column": "studyID"},
     "eduNoSchool": {"column": "eduNoSchool", "cleared": "zero", "unset": "zero"},
     "eduSomeCommunity": {"column": "eduSomeCommunity", "cleared": "zero", "unset": "zero"},
     "eduSomeElementary": {"column": "eduSomeElementary", "cleared": "zero", "unset": "zero"},
@@ -161,6 +162,5 @@
     "weight": {"column": "weight", "unset": "blank"},
     "height": {"column": "height", "unset": "blank"}
   },
-  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
   "xmlArchive": true
 }

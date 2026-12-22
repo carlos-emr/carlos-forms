@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "caregiver",
+  "source": "formCaregiver",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -29,6 +29,7 @@
     "healthG": {"column": "healthG", "cleared": "zero", "unset": "zero"},
     "healthF": {"column": "healthF", "cleared": "zero", "unset": "zero"},
     "healthP": {"column": "healthP", "cleared": "zero", "unset": "zero"},
+    "studyID": {"column": "studyID"},
     "Q1Y": {"column": "Q1Y", "cleared": "zero", "unset": "zero"},
     "Q1N": {"column": "Q1N", "cleared": "zero", "unset": "zero"},
     "Q2Y": {"column": "Q2Y", "cleared": "zero", "unset": "zero"},
@@ -58,6 +59,5 @@
     "score1": {"column": "score1"},
     "SRBScore": {"column": "SRBScore"}
   },
-  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
   "xmlArchive": true
 }

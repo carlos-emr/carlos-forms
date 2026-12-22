@@ -14,24 +14,11 @@
   },
   "styles": [
     {"select": "b", "set": {"font-weight": "bolder"}},
-    {"select": "div", "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "margin-left": "auto", "text-align": "right"}},
+    {"select": "div", "set": {"font-family": "Arial, sans-serif"}},
     {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
     {"select": "small", "set": {"font-size": "x-small"}},
     {"select": "table", "set": {"border-spacing": "0"}},
     {"select": "th", "set": {"font-weight": "bold"}},
-    {
-      "select": ".actions-shaded",
-      "set": {
-        "gap": "4.46px",
-        "padding": "6px 3px",
-        "width": "100%",
-        "align-items": "center",
-        "background-color": "#bbbbbb",
-        "box-sizing": "border-box",
-        "font-family": "Arial, sans-serif",
-        "max-width": "none"
-      }
-    },
     {"select": ".button", "set": {"width": "100px"}},
     {
       "select": ".record-link",
@@ -46,6 +33,26 @@
         "text-align": "inherit",
         "white-space": "inherit"
       }
+    },
+    {
+      "select": ".actions",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "max-width": "none"
+      }
+    },
+    {
+      "select": ".record-pages",
+      "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "margin-left": "auto", "text-align": "right"}
+    },
+    {
+      "select": ".date-tool-date-label",
+      "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit"}
     },
     {
       "select": ".date-tool",
@@ -64,7 +71,11 @@
     {"select": ".head-center", "set": {"text-align": "center"}},
     {"select": ".row-left", "set": {"text-align": "left"}},
     {"select": ".row", "set": {"position": "relative"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".date-tool-date-label", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"}
   ],
   "navigation": {"style": "custom", "show": "one"},
   "actions": {"placement": "none", "items": []},
@@ -337,29 +348,1273 @@
         {
           "kind": "element",
           "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"gt": [{"countRows": [{"result": "medications"}]}, 28]},
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.medications.many",
+                "with": {
+                  "count": {"countRows": [{"result": "medications"}]},
+                  "room": 28,
+                  "left": {"sub": [{"countRows": [{"result": "medications"}]}, 28]}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "or": [
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, "Inf"]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  14
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, "Td"]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, "HA"]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, "HB"]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              },
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  7
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.dates.many",
+                "with": {
+                  "vaccines": {
+                    "join": [
+                      ", ",
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, "Inf"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              14
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "Flu",
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, "Inf"]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "14",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "Pneumo vacc",
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, "Td"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "Td",
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, "Td"]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, "HA"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "Hep A",
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, "HA"]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, "HB"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "Hep B",
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, "HB"]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine1"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine2"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine3"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine4"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine5"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "countRows": [
+                                  {
+                                    "where": [
+                                      {"result": "vaccines"},
+                                      {
+                                        "and": [
+                                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                          {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              7
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {"derived": "otherVaccine6"},
+                              " (",
+                              {
+                                "text": {
+                                  "countRows": [
+                                    {
+                                      "where": [
+                                        {"result": "vaccines"},
+                                        {
+                                          "and": [
+                                            {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                            {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              " dates, room for ",
+                              "7",
+                              ")"
+                            ]
+                          },
+                          null
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "vaccines"},
+                      {
+                        "and": [
+                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                          {
+                            "and": [
+                              {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                              {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}},
+                              {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.types.many",
+                "with": {
+                  "room": 6,
+                  "vaccines": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "vaccines"},
+                              {
+                                "and": [
+                                  {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                  {
+                                    "and": [
+                                      {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                                      {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}},
+                                      {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}}
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"join": [" ", {"var": "row", "field": "type"}, {"var": "row", "field": "dateText"}]}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"gt": [{"countRows": [{"where": [{"result": "medications"}, {"missing": {"var": "row", "field": "startDate"}}]}]}, 0]},
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.medications.partial",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {"where": [{"result": "medications"}, {"missing": {"var": "row", "field": "startDate"}}]},
+                          {
+                            "join": [" ", {"var": "row", "field": "name"}, {"first": [{"var": "row", "field": "startText"}, "without a date"]}]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {
+                        "where": [
+                          {"result": "vaccines"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                              {
+                                "or": [
+                                  {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                  {"eq": [{"var": "row", "field": "category"}, "immunization"]}
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"missing": {"var": "row", "field": "date"}}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.vaccines.partial",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {
+                                "where": [
+                                  {"result": "vaccines"},
+                                  {
+                                    "and": [
+                                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                      {
+                                        "or": [
+                                          {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                          {"eq": [{"var": "row", "field": "category"}, "immunization"]}
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {"missing": {"var": "row", "field": "date"}}
+                            ]
+                          },
+                          {
+                            "join": [" ", {"var": "row", "field": "type"}, {"first": [{"var": "row", "field": "dateText"}, "without a date"]}]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "medications"},
+                      {"or": [{"missing": {"var": "row", "field": "dose"}}, {"eq": [{"var": "row", "field": "dose"}, "0"]}]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.medications.dose",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "medications"},
+                              {"or": [{"missing": {"var": "row", "field": "dose"}}, {"eq": [{"var": "row", "field": "dose"}, "0"]}]}
+                            ]
+                          },
+                          {"first": [{"var": "row", "field": "name"}, {"first": [{"var": "row", "field": "startText"}, "without a date"]}]}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"gt": [{"countRows": [{"where": [{"result": "medications"}, {"missing": {"var": "row", "field": "name"}}]}]}, 0]},
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.medications.name",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {"where": [{"result": "medications"}, {"missing": {"var": "row", "field": "name"}}]},
+                          {"first": [{"var": "row", "field": "startText"}, "without a date"]}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "vaccines"},
+                      {
+                        "and": [
+                          {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                          {
+                            "not": {
+                              "or": [
+                                {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                {"answered": {"var": "row", "field": "category"}}
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.vaccines.kind",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "vaccines"},
+                              {
+                                "and": [
+                                  {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                                  {
+                                    "not": {
+                                      "or": [
+                                        {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                        {"answered": {"var": "row", "field": "category"}}
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"join": [" ", {"var": "row", "field": "type"}, {"var": "row", "field": "dateText"}]}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "vaccines"},
+                      {
+                        "and": [
+                          {"not": {"in": [{"var": "row", "field": "status"}, ["given", "external", "refused", "ineligible"]]}},
+                          {
+                            "or": [
+                              {
+                                "or": [
+                                  {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                  {"eq": [{"var": "row", "field": "category"}, "immunization"]}
+                                ]
+                              },
+                              {
+                                "not": {
+                                  "or": [
+                                    {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                    {"answered": {"var": "row", "field": "category"}}
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "passport.vaccines.state",
+                "with": {
+                  "entries": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "vaccines"},
+                              {
+                                "and": [
+                                  {"not": {"in": [{"var": "row", "field": "status"}, ["given", "external", "refused", "ineligible"]]}},
+                                  {
+                                    "or": [
+                                      {
+                                        "or": [
+                                          {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                          {"eq": [{"var": "row", "field": "category"}, "immunization"]}
+                                        ]
+                                      },
+                                      {
+                                        "not": {
+                                          "or": [
+                                            {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]},
+                                            {"answered": {"var": "row", "field": "category"}}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"join": [" ", {"var": "row", "field": "type"}, {"var": "row", "field": "dateText"}]}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
-            {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]},
+            {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bchp.edit"}}]},
                 {"kind": "element", "tag": "span", "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}]},
                 " | ",
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "HP (pg.2)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 }
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         },
         {"kind": "element", "tag": "br"},
         {
@@ -391,7 +1646,22 @@
                                 {
                                   "kind": "element",
                                   "tag": "tr",
-                                  "items": [{"kind": "element", "tag": "th", "items": ["VIEW PAGE: B.C. Health Passport"]}],
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "style": {"color": "yellow"},
+                                          "when": {"record": "isReadOnly"},
+                                          "items": [{"kind": "text", "text": {"text": "bchp.viewPage"}}, {"kind": "text", "text": " "}]
+                                        },
+                                        {"kind": "text", "text": {"text": "bchp.title"}}
+                                      ]
+                                    }
+                                  ],
                                   "classes": ["row-left"]
                                 }
                               ]
@@ -412,7 +1682,12 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "25%"}, "items": ["Patient Name:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "25%"},
+                                      "items": [{"kind": "text", "text": {"text": "bchp.patientName"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -427,13 +1702,7 @@
                                           "icon": "calendar",
                                           "calendar": "pg1_formDate",
                                           "label": "Date:",
-                                          "style": {
-                                            "border": "0",
-                                            "cursor": "pointer",
-                                            "padding": "0",
-                                            "background-color": "transparent",
-                                            "font-family": "inherit"
-                                          }
+                                          "classes": ["date-tool-date-label"]
                                         }
                                       ]
                                     },
@@ -448,13 +1717,13 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Personal Health Number(PHN):"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.phn"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [{"kind": "field", "item": "pg1_phn", "classes": ["entry-wide"]}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["Tel:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.tel"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -466,13 +1735,17 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Emergency Contact Name:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.emergencyContactName"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [{"kind": "field", "item": "pg1_emergContact", "classes": ["entry-wide"]}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["Tel:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.tel"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -484,7 +1757,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Allergies:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.allergies"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -502,13 +1775,16 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
                                       "items": [
-                                        "MD: ",
+                                        {"kind": "text", "text": {"text": "bchp.md"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_md", "style": {"width": "60%"}},
-                                        " MSP for lab cc: ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bchp.mspForLabCc"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_msp", "style": {"width": "15%"}}
                                       ]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["Tel:"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.tel"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -525,11 +1801,15 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "4"},
                                       "items": [
-                                        "Living Will / Advanced Care Directive:   Yes ",
+                                        {"kind": "text", "text": {"text": "bchp.livingWill"}},
+                                        {"kind": "text", "text": "   "},
+                                        {"kind": "text", "text": {"text": "global.yes"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_livingWillY"},
                                         "   No ",
                                         {"kind": "field", "item": "pg1_livingWillN"},
-                                        "   (If DNR - enclose copy of orders with passport)"
+                                        {"kind": "text", "text": "   "},
+                                        {"kind": "text", "text": {"text": "bchp.ifDnr"}}
                                       ]
                                     }
                                   ]
@@ -552,7 +1832,13 @@
                                 {
                                   "kind": "element",
                                   "tag": "tr",
-                                  "items": [{"kind": "element", "tag": "th", "items": ["Medical Conditions"]}],
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.medicalConditions"}}]
+                                    }
+                                  ],
                                   "classes": ["row-left"]
                                 }
                               ]
@@ -578,28 +1864,48 @@
                                       "attributes": {"width": "1%"},
                                       "items": [{"kind": "field", "item": "pg1_diabetes"}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "24%"}, "items": ["Diabetes"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "24%"},
+                                      "items": [{"kind": "text", "text": {"text": "bchp.diabetes"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "1%"},
                                       "items": [{"kind": "field", "item": "pg1_atrialFib"}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "24%"}, "items": ["Atrial fibrillation"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "24%"},
+                                      "items": [{"kind": "text", "text": {"text": "bchp.atrialFibrillation"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "1%"},
                                       "items": [{"kind": "field", "item": "pg1_coronary"}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "34%"}, "items": ["Coronary heart disease"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "34%"},
+                                      "items": [{"kind": "text", "text": {"text": "bchp.coronaryHeartDisease"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "1%"},
                                       "items": [{"kind": "field", "item": "pg1_highBP"}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "14%"}, "items": ["High BP"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "14%"},
+                                      "items": [{"kind": "text", "text": {"text": "bchp.highBp"}}]
+                                    }
                                   ]
                                 },
                                 {
@@ -607,17 +1913,21 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_chf"}]},
-                                    {"kind": "element", "tag": "td", "items": ["CHF"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.chf"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_stroke"}]},
-                                    {"kind": "element", "tag": "td", "items": ["Stroke"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.stroke"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_kidneyDisease"}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["Kidney disease / low GFR ", {"kind": "field", "item": "pg1_lowGFR"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bchp.kidneyDiseaseLowGfr"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_lowGFR"}
+                                      ]
                                     },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_asthma"}]},
-                                    {"kind": "element", "tag": "td", "items": ["Asthma"]}
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.asthma"}}]}
                                   ]
                                 },
                                 {
@@ -625,15 +1935,19 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_copd"}]},
-                                    {"kind": "element", "tag": "td", "items": ["COPD"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.copd"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_co2retainer"}]},
-                                    {"kind": "element", "tag": "td", "items": ["CO2 retainer"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.co2Retainer"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_cancer"}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "3"},
-                                      "items": ["Cancer ", {"kind": "field", "item": "pg1_cancerSpec"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bchp.cancer"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_cancerSpec"}
+                                      ]
                                     }
                                   ]
                                 },
@@ -646,7 +1960,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "7"},
-                                      "items": ["Other ", {"kind": "field", "item": "pg1_otherSpec"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bchp.other"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_otherSpec"}
+                                      ]
                                     }
                                   ]
                                 },
@@ -659,7 +1977,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "7"},
-                                      "items": ["Major surg. ", {"kind": "field", "item": "pg1_majorSurgSpec"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bchp.majorSurg"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_majorSurgSpec"}
+                                      ]
                                     }
                                   ]
                                 }
@@ -713,11 +2035,36 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "th", "items": ["Date"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Medication name"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Dose"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["How often"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Reason"], "classes": ["head-center"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.medicationName"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dose"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.howOften"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.reason"}}],
+                                      "classes": ["head-center"]
+                                    }
                                   ]
                                 },
                                 {
@@ -730,13 +2077,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date1", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date1",
-                                          "label": "Set Medication 1, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -771,13 +2112,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date2", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date2",
-                                          "label": "Set Medication 2, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -812,13 +2147,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date3", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date3",
-                                          "label": "Set Medication 3, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -853,13 +2182,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date4", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date4",
-                                          "label": "Set Medication 4, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -894,13 +2217,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date5", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date5",
-                                          "label": "Set Medication 5, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -935,13 +2252,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date6", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date6",
-                                          "label": "Set Medication 6, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -976,13 +2287,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date7", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date7",
-                                          "label": "Set Medication 7, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date7", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1017,13 +2322,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date8", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date8",
-                                          "label": "Set Medication 8, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date8", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1058,13 +2357,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date9", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date9",
-                                          "label": "Set Medication 9, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date9", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1099,13 +2392,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date10", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date10",
-                                          "label": "Set Medication 10, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date10", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1140,13 +2427,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date11", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date11",
-                                          "label": "Set Medication 11, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date11", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1181,13 +2462,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date12", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date12",
-                                          "label": "Set Medication 12, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date12", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1222,13 +2497,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date13", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date13",
-                                          "label": "Set Medication 13, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date13", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1263,13 +2532,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_date14", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_date14",
-                                          "label": "Set Medication 14, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_date14", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1347,56 +2610,56 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "10%"},
-                                      "items": ["Vaccines"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.vaccines"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     }
                                   ]
@@ -1405,20 +2668,14 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Flu"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.flu"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate1",
-                                          "label": "Set Flu, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1427,13 +2684,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate2",
-                                          "label": "Set Flu, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1442,13 +2693,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate3",
-                                          "label": "Set Flu, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1457,13 +2702,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate4",
-                                          "label": "Set Flu, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1472,13 +2711,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate5",
-                                          "label": "Set Flu, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1487,13 +2720,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate6",
-                                          "label": "Set Flu, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1502,13 +2729,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_fluDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_fluDate7",
-                                          "label": "Set Flu, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_fluDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -1518,20 +2739,14 @@
                                   "tag": "tr",
                                   "attributes": {"title": "1 dose @ ≥ 65; 1 Booster @ ≥ 5 yrs if chronic dz* & ⇑ risk"},
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Pneumo vacc"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.pneumoVacc"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate1",
-                                          "label": "Set Pneumococcal vaccine, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1540,13 +2755,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate2",
-                                          "label": "Set Pneumococcal vaccine, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1555,13 +2764,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate3",
-                                          "label": "Set Pneumococcal vaccine, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1570,13 +2773,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate4",
-                                          "label": "Set Pneumococcal vaccine, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1585,13 +2782,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate5",
-                                          "label": "Set Pneumococcal vaccine, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1600,13 +2791,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate6",
-                                          "label": "Set Pneumococcal vaccine, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1615,13 +2800,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_pneumoVaccDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_pneumoVaccDate7",
-                                          "label": "Set Pneumococcal vaccine, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_pneumoVaccDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ],
@@ -1639,13 +2818,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate1",
-                                          "label": "Set Td, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1654,13 +2827,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate2",
-                                          "label": "Set Td, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1669,13 +2836,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate3",
-                                          "label": "Set Td, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1684,13 +2845,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate4",
-                                          "label": "Set Td, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1699,13 +2854,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate5",
-                                          "label": "Set Td, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1714,13 +2863,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate6",
-                                          "label": "Set Td, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1729,13 +2872,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_tdDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_tdDate7",
-                                          "label": "Set Td, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_tdDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ],
@@ -1746,20 +2883,14 @@
                                   "tag": "tr",
                                   "attributes": {"title": "2 doses* @ 6 - 12 months or in combo B vaccine"},
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Hep A"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.hepA"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate1",
-                                          "label": "Set Hep A, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1768,13 +2899,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate2",
-                                          "label": "Set Hep A, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1783,13 +2908,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate3",
-                                          "label": "Set Hep A, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1798,13 +2917,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate4",
-                                          "label": "Set Hep A, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1813,13 +2926,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate5",
-                                          "label": "Set Hep A, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1828,13 +2935,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate6",
-                                          "label": "Set Hep A, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1843,13 +2944,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepaDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepaDate7",
-                                          "label": "Set Hep A, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepaDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ],
@@ -1860,20 +2955,14 @@
                                   "tag": "tr",
                                   "attributes": {"title": "3 doses* @ 0, 1 & 6 months"},
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Hep B"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.hepB"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate1",
-                                          "label": "Set Hep B, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1882,13 +2971,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate2",
-                                          "label": "Set Hep B, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1897,13 +2980,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate3",
-                                          "label": "Set Hep B, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1912,13 +2989,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate4",
-                                          "label": "Set Hep B, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1927,13 +2998,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate5",
-                                          "label": "Set Hep B, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1942,13 +3007,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate6",
-                                          "label": "Set Hep B, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1957,13 +3016,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_hepbDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_hepbDate7",
-                                          "label": "Set Hep B, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_hepbDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ],
@@ -1984,13 +3037,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate1",
-                                          "label": "Set Other vaccine 1, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -1999,13 +3046,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate2",
-                                          "label": "Set Other vaccine 1, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2014,13 +3055,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate3",
-                                          "label": "Set Other vaccine 1, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2029,13 +3064,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate4",
-                                          "label": "Set Other vaccine 1, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2044,13 +3073,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate5",
-                                          "label": "Set Other vaccine 1, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2059,13 +3082,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate6",
-                                          "label": "Set Other vaccine 1, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2074,13 +3091,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg1_otherDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_otherDate7",
-                                          "label": "Set Other vaccine 1, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_otherDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -2128,27 +3139,29 @@
           "kind": "element",
           "tag": "div",
           "items": [
-            {"kind": "button", "command": "save"},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
-            {"kind": "button", "command": "exit"},
-            {"kind": "button", "command": "printForm", "label": "Print"},
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bchp.edit"}}]},
                 {"kind": "element", "tag": "span", "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}]},
                 " | ",
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "HP (pg.2)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 }
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         }
       ]
     },
@@ -2161,27 +3174,28 @@
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
-            {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]},
+            {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bchp.edit"}}]},
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-1"}},
                   "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "HP (pg.1)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 },
                 " | ",
                 {"kind": "element", "tag": "span", "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}]}
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         },
         {"kind": "element", "tag": "br"},
         {
@@ -2213,7 +3227,22 @@
                                 {
                                   "kind": "element",
                                   "tag": "tr",
-                                  "items": [{"kind": "element", "tag": "th", "items": ["VIEW PAGE: B.C. Health Passport"]}],
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "style": {"color": "yellow"},
+                                          "when": {"record": "isReadOnly"},
+                                          "items": [{"kind": "text", "text": {"text": "bchp.viewPage"}}, {"kind": "text", "text": " "}]
+                                        },
+                                        {"kind": "text", "text": {"text": "bchp.title"}}
+                                      ]
+                                    }
+                                  ],
                                   "classes": ["row-left"]
                                 }
                               ]
@@ -2260,11 +3289,36 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "th", "items": ["Date"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Medication name"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Dose"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["How often"], "classes": ["head-center"]},
-                                    {"kind": "element", "tag": "th", "items": ["Reason"], "classes": ["head-center"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.medicationName"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dose"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.howOften"}}],
+                                      "classes": ["head-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bchp.reason"}}],
+                                      "classes": ["head-center"]
+                                    }
                                   ]
                                 },
                                 {
@@ -2277,13 +3331,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date1", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date1",
-                                          "label": "Set Medication 15, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2318,13 +3366,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date2", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date2",
-                                          "label": "Set Medication 16, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2359,13 +3401,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date3", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date3",
-                                          "label": "Set Medication 17, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2400,13 +3436,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date4", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date4",
-                                          "label": "Set Medication 18, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2441,13 +3471,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date5", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date5",
-                                          "label": "Set Medication 19, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2482,13 +3506,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date6", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date6",
-                                          "label": "Set Medication 20, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2523,13 +3541,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date7", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date7",
-                                          "label": "Set Medication 21, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date7", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2564,13 +3576,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date8", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date8",
-                                          "label": "Set Medication 22, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date8", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2605,13 +3611,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date9", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date9",
-                                          "label": "Set Medication 23, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date9", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2646,13 +3646,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date10", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date10",
-                                          "label": "Set Medication 24, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date10", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2687,13 +3681,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date11", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date11",
-                                          "label": "Set Medication 25, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date11", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2728,13 +3716,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date12", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date12",
-                                          "label": "Set Medication 26, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date12", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2769,13 +3751,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date13", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date13",
-                                          "label": "Set Medication 27, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date13", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2810,13 +3786,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_date14", "classes": ["entry-wide-2"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_date14",
-                                          "label": "Set Medication 28, date",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_date14", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2889,56 +3859,56 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "10%"},
-                                      "items": ["Vaccines"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.vaccines"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "th",
                                       "attributes": {"width": "13%"},
-                                      "items": ["Date"],
+                                      "items": [{"kind": "text", "text": {"text": "bchp.dateHeader"}}],
                                       "classes": ["head-center"]
                                     }
                                   ]
@@ -2947,20 +3917,14 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Flu"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bchp.flu"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate1",
-                                          "label": "Set Flu, date 8",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2969,13 +3933,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate2",
-                                          "label": "Set Flu, date 9",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2984,13 +3942,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate3",
-                                          "label": "Set Flu, date 10",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -2999,13 +3951,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate4",
-                                          "label": "Set Flu, date 11",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3014,13 +3960,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate5",
-                                          "label": "Set Flu, date 12",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3029,13 +3969,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate6",
-                                          "label": "Set Flu, date 13",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3044,13 +3978,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_fluDate7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_fluDate7",
-                                          "label": "Set Flu, date 14",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_fluDate7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3070,13 +3998,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date1",
-                                          "label": "Set Other vaccine 2, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3085,13 +4007,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date2",
-                                          "label": "Set Other vaccine 2, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3100,13 +4016,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date3",
-                                          "label": "Set Other vaccine 2, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3115,13 +4025,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date4",
-                                          "label": "Set Other vaccine 2, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3130,13 +4034,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date5",
-                                          "label": "Set Other vaccine 2, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3145,13 +4043,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date6",
-                                          "label": "Set Other vaccine 2, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3160,13 +4052,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other1Date7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other1Date7",
-                                          "label": "Set Other vaccine 2, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other1Date7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3186,13 +4072,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date1",
-                                          "label": "Set Other vaccine 3, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3201,13 +4081,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date2",
-                                          "label": "Set Other vaccine 3, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3216,13 +4090,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date3",
-                                          "label": "Set Other vaccine 3, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3231,13 +4099,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date4",
-                                          "label": "Set Other vaccine 3, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3246,13 +4108,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date5",
-                                          "label": "Set Other vaccine 3, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3261,13 +4117,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date6",
-                                          "label": "Set Other vaccine 3, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3276,13 +4126,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other2Date7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other2Date7",
-                                          "label": "Set Other vaccine 3, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other2Date7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3302,13 +4146,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date1",
-                                          "label": "Set Other vaccine 4, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3317,13 +4155,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date2",
-                                          "label": "Set Other vaccine 4, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3332,13 +4164,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date3",
-                                          "label": "Set Other vaccine 4, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3347,13 +4173,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date4",
-                                          "label": "Set Other vaccine 4, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3362,13 +4182,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date5",
-                                          "label": "Set Other vaccine 4, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3377,13 +4191,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date6",
-                                          "label": "Set Other vaccine 4, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3392,13 +4200,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other3Date7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other3Date7",
-                                          "label": "Set Other vaccine 4, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other3Date7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3418,13 +4220,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date1",
-                                          "label": "Set Other vaccine 5, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3433,13 +4229,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date2",
-                                          "label": "Set Other vaccine 5, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3448,13 +4238,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date3",
-                                          "label": "Set Other vaccine 5, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3463,13 +4247,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date4",
-                                          "label": "Set Other vaccine 5, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3478,13 +4256,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date5",
-                                          "label": "Set Other vaccine 5, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3493,13 +4265,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date6",
-                                          "label": "Set Other vaccine 5, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3508,13 +4274,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other4Date7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other4Date7",
-                                          "label": "Set Other vaccine 5, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other4Date7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3534,13 +4294,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date1", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date1",
-                                          "label": "Set Other vaccine 6, date 1",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date1", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3549,13 +4303,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date2", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date2",
-                                          "label": "Set Other vaccine 6, date 2",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date2", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3564,13 +4312,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date3", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date3",
-                                          "label": "Set Other vaccine 6, date 3",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date3", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3579,13 +4321,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date4", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date4",
-                                          "label": "Set Other vaccine 6, date 4",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date4", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3594,13 +4330,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date5", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date5",
-                                          "label": "Set Other vaccine 6, date 5",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date5", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3609,13 +4339,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date6", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date6",
-                                          "label": "Set Other vaccine 6, date 6",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date6", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -3624,13 +4348,7 @@
                                       "items": [
                                         {"kind": "field", "item": "pg2_other5Date7", "classes": ["entry-wide-3"]},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_other5Date7",
-                                          "label": "Set Other vaccine 6, date 7",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_other5Date7", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -3653,27 +4371,29 @@
           "kind": "element",
           "tag": "div",
           "items": [
-            {"kind": "button", "command": "save"},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
-            {"kind": "button", "command": "exit"},
-            {"kind": "button", "command": "printForm", "label": "Print"},
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bchp.edit"}}]},
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-1"}},
                   "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "HP (pg.1)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 },
                 " | ",
                 {"kind": "element", "tag": "span", "items": ["HP ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}]}
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         }
       ]
     }

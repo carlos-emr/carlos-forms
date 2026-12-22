@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "b", "set": {"font-weight": "bolder"}},
     {"select": "div", "set": {"width": "740px"}},
@@ -26,6 +30,7 @@
       }
     },
     {"select": ".button-2", "set": {"width": "auto"}},
+    {"select": ".button-calculate", "set": {"margin-left": "4.46px"}},
     {
       "select": ".button-3",
       "set": {
@@ -68,8 +73,13 @@
     {"select": ".step-actions", "set": {"text-align": "left"}},
     {"select": ".subject", "set": {"height": "18px"}},
     {"select": ".head", "set": {"line-height": "0"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-calculate", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -137,6 +147,7 @@
     "Q12Some": {"control": "checkbox"},
     "Q12Occ": {"control": "checkbox"},
     "Q12Most": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"},
     "Q13Rare": {"control": "checkbox"},
     "Q13Some": {"control": "checkbox"},
     "Q13Occ": {"control": "checkbox"},
@@ -168,7 +179,8 @@
     "Q20Rare": {"control": "checkbox"},
     "Q20Some": {"control": "checkbox"},
     "Q20Occ": {"control": "checkbox"},
-    "Q20Most": {"control": "checkbox"}
+    "Q20Most": {"control": "checkbox"},
+    "score": {"number": {"integerDigits": 9, "fractionDigits": 0}}
   },
   "pages": [
     {
@@ -312,7 +324,7 @@
                                                 {
                                                   "kind": "element",
                                                   "tag": "span",
-                                                  "items": ["Occationally or a moderate amount of time (3-4 days)"],
+                                                  "items": ["Occasionally or a moderate amount of time (3-4 days)"],
                                                   "classes": ["tiny"]
                                                 }
                                               ],
@@ -782,7 +794,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -811,13 +830,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -833,7 +852,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -963,7 +983,7 @@
                                                 {
                                                   "kind": "element",
                                                   "tag": "span",
-                                                  "items": ["Occationally or a moderate amount of time (3-4 days)"],
+                                                  "items": ["Occasionally or a moderate amount of time (3-4 days)"],
                                                   "classes": ["tiny"]
                                                 }
                                               ],
@@ -1278,7 +1298,7 @@
                                                   "kind": "element",
                                                   "tag": "span",
                                                   "items": [
-                                                    " SCORING: Zero for answers in the first column, 1 for answers in the second column, 2 for answers in the third column, 3 for answers in the fourth column. The scoring of positive items is reserved. Possible range of scores is zero to 60, with the higher scores indicating the presence of more sympotomatology."
+                                                    " SCORING: Zero for answers in the first column, 1 for answers in the second column, 2 for answers in the third column, 3 for answers in the fourth column. The scoring of positive items is reversed. Possible range of scores is zero to 60, with the higher scores indicating the presence of more symptomatology."
                                                   ],
                                                   "style": {"font-size": "80%", "line-height": "normal"}
                                                 },
@@ -1286,7 +1306,7 @@
                                                   "kind": "button",
                                                   "command": "calculateScore",
                                                   "label": "Calculate Score",
-                                                  "style": {"margin-left": "4.46px"}
+                                                  "classes": ["button-calculate"]
                                                 }
                                               ],
                                               "style": {"line-height": "0"}
@@ -1326,7 +1346,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -1355,13 +1382,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],

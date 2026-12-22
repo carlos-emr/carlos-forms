@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "fdi-function",
+  "source": "formLateLifeFDIFunction",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -50,6 +50,7 @@
     "F8Some": {"column": "F8Some", "cleared": "zero", "unset": "zero"},
     "F8ALot": {"column": "F8ALot", "cleared": "zero", "unset": "zero"},
     "F8Cannot": {"column": "F8Cannot", "cleared": "zero", "unset": "zero"},
+    "studyID": {"column": "studyID"},
     "F9None": {"column": "F9None", "cleared": "zero", "unset": "zero"},
     "F9ALittle": {"column": "F9ALittle", "cleared": "zero", "unset": "zero"},
     "F9Some": {"column": "F9Some", "cleared": "zero", "unset": "zero"},
@@ -211,6 +212,5 @@
     "FD32ALot": {"column": "FD32ALot", "cleared": "zero", "unset": "zero"},
     "FD32Cannot": {"column": "FD32Cannot", "cleared": "zero", "unset": "zero"}
   },
-  "columns": {"studyID": {"set": "create", "value": {"first": [{"fact": "enrolment.studyId"}, "N/A"]}}},
   "xmlArchive": true
 }

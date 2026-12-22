@@ -1,10 +1,11 @@
 {
   "format": 1,
   "prefill": [
-    {"item": "c_patientname", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "c_patientname", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"},
     {"item": "sigDate", "value": {"fact": "today"}}
   ],
   "choices": [{"members": ["capTreatDecY", "capTreatDecN"], "relation": "exclusive"}],
   "commands": {"openPlanner": {"readOnly": true, "steps": [{"do": "open", "link": "planner"}]}},
-  "links": {"planner": {"to": "planner.annual"}}
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {"planner": {"to": "prevention.planner"}}
 }

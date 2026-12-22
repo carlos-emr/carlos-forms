@@ -302,12 +302,11 @@ async function examine(desk, name, number, before, after, keys, result, problems
     const server = await start();
     const desk = await browser.newPage();
     let failed = 0;
-    const table = fs.existsSync(path.join(home, 'build/compare.json')) ? JSON.parse(fs.readFileSync(path.join(home, 'build/compare.json'))) : {};
     for (const job of jobs) {
         const problems = [], result = [];
         try {
             if (!fs.existsSync(path.join(home, job.out, job.id, 'form.json'))) continue;
-            const {keys, pages: kept, displays, facts} = JSON.parse(fs.readFileSync(path.join(home, 'build/merged.json')))[job.name];
+            const {keys, pages: kept, displays, facts} = JSON.parse(fs.readFileSync(path.join(home, 'build/found', job.name + '.json')));
             const given = record(directory(job), displays, facts);
             const [old, now] = [oldPages(browser, job, kept, given.words), newPages(browser, server, job, problems, given)];
             for (let number = 1; ; number++) {
@@ -319,11 +318,11 @@ async function examine(desk, name, number, before, after, keys, result, problems
         } catch (error) {
             problems.push('FAILED ' + error.message.slice(0, 500));
         }
-        (table[job.name] ??= {})[media] = problems.length ? {pages: result, problems: [...new Set(problems)].slice(0, 12)} : {pages: result};
+        const verdict = problems.length ? {pages: result, problems: [...new Set(problems)].slice(0, 12)} : {pages: result};
+        fs.writeFileSync(path.join(out, `${job.name}.${media}.json`), JSON.stringify(verdict, null, 1));
         if (problems.length) failed++;
         console.log(job.name, media, problems.length ? '\n    ' + [...new Set(problems)].slice(0, why ? 20 : 8).join('\n    ') : 'identical');
     }
-    fs.writeFileSync(path.join(home, 'build/compare.json'), JSON.stringify(table, null, 1));
     await browser.close();
     await server.stop();
     process.exitCode = failed ? 1 : 0;

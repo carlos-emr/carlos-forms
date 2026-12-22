@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "div", "set": {"width": "740px"}},
     {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
@@ -70,8 +74,12 @@
     {"select": ".subject", "set": {"height": "18px"}},
     {"select": ".question", "set": {"width": "5%"}},
     {"select": ".question-top", "set": {"width": "5%", "vertical-align": "top"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -113,6 +121,7 @@
     "floor4Y": {"control": "checkbox", "label": {"text": "homeFalls.q4.yes"}},
     "floor4N": {"control": "checkbox", "label": {"text": "homeFalls.q4.no"}},
     "floor4NA": {"control": "checkbox", "label": {"text": "homeFalls.q4.na"}},
+    "studyID": {"control": "hidden", "group": "details"},
     "furniture5Y": {"control": "checkbox", "label": {"text": "homeFalls.q5.yes"}},
     "furniture5N": {"control": "checkbox", "label": {"text": "homeFalls.q5.no"}},
     "furniture5NA": {"control": "checkbox", "label": {"text": "homeFalls.q5.na"}},
@@ -344,7 +353,16 @@
                                                   ]
                                                 },
                                                 " ",
-                                                {"kind": "text", "text": {"text": "homeFalls.d1"}}
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "homeFalls.d1.corrected"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "homeFalls.d1"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
                                               ],
                                               "classes": ["cell-inset"]
                                             }
@@ -474,7 +492,16 @@
                                               "items": [
                                                 {"kind": "text", "text": {"text": "homeFalls.definitions"}},
                                                 " ",
-                                                {"kind": "text", "text": {"text": "homeFalls.d3"}}
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "homeFalls.d3.corrected"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "homeFalls.d3"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
                                               ],
                                               "classes": ["cell-inset"]
                                             }
@@ -628,7 +655,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -657,7 +691,7 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
@@ -665,8 +699,9 @@
                               "tag": "span",
                               "items": [
                                 {"kind": "text", "text": {"text": "homeFalls.studyId"}},
+                                ":",
                                 " ",
-                                {"kind": "value", "value": {"fact": "enrolment.studyId"}}
+                                {"kind": "value", "value": {"item": "studyID"}}
                               ],
                               "classes": ["study-id"]
                             }
@@ -683,7 +718,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -1228,8 +1264,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -1259,7 +1305,7 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
@@ -1267,8 +1313,9 @@
                               "tag": "span",
                               "items": [
                                 {"kind": "text", "text": {"text": "homeFalls.studyId"}},
+                                ":",
                                 " ",
-                                {"kind": "value", "value": {"fact": "enrolment.studyId"}}
+                                {"kind": "value", "value": {"item": "studyID"}}
                               ],
                               "classes": ["study-id"]
                             }
@@ -1844,8 +1891,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -1875,7 +1932,7 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
@@ -1883,8 +1940,9 @@
                               "tag": "span",
                               "items": [
                                 {"kind": "text", "text": {"text": "homeFalls.studyId"}},
+                                ":",
                                 " ",
-                                {"kind": "value", "value": {"fact": "enrolment.studyId"}}
+                                {"kind": "value", "value": {"item": "studyID"}}
                               ],
                               "classes": ["study-id"]
                             }
@@ -2402,8 +2460,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -2433,7 +2501,7 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
@@ -2441,8 +2509,9 @@
                               "tag": "span",
                               "items": [
                                 {"kind": "text", "text": {"text": "homeFalls.studyId"}},
+                                ":",
                                 " ",
-                                {"kind": "value", "value": {"fact": "enrolment.studyId"}}
+                                {"kind": "value", "value": {"item": "studyID"}}
                               ],
                               "classes": ["study-id"]
                             }
@@ -2959,7 +3028,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -2988,7 +3064,7 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
@@ -2996,8 +3072,9 @@
                               "tag": "span",
                               "items": [
                                 {"kind": "text", "text": {"text": "homeFalls.studyId"}},
+                                ":",
                                 " ",
-                                {"kind": "value", "value": {"fact": "enrolment.studyId"}}
+                                {"kind": "value", "value": {"item": "studyID"}}
                               ],
                               "classes": ["study-id"]
                             }

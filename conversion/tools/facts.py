@@ -11,9 +11,8 @@ FACT = {'fact': 'patient.birthDate'}
 
 
 def fact(name):
-    if name.isupper() or name.startswith('PATIENT.'):
-        return {'upper': fact(name.replace('PATIENT.PROVINCE', 'patient.province'))}
-    return {'fact': name}
+    # The original took the province as it is in the chart. Capitals were an idea of the first native version.
+    return {'fact': 'patient.province' if name == 'PATIENT.PROVINCE' else name}
 
 
 def initial(value, is_date):
@@ -26,7 +25,16 @@ def initial(value, is_date):
     if birth:
         return FACT if is_date else {'format': [FACT, birth.group(1).join(('yyyy', 'MM', 'dd'))]}
     parts = [fact(part[1:-1]) if part[0] == '\u27e6' else part for part in PART.split(value) if part]
+    if len(parts) == 3 and isinstance(parts[1], str) and not any(isinstance(parts[at], str) for at in (0, 2)):
+        return {'join': [parts[1], parts[0], parts[2]]}  # a name of which the chart has one part gets no comma
     return parts[0] if len(parts) == 1 else {'concat': parts}
+
+
+def no_birth_date(advice='Correct it in the chart, then open this form again.'):
+    """What the clinician reads when the chart has no whole date of birth: its parts as the chart has them (G46), and what to do."""
+    parts = {name: {'fact': f'patient.birth{name}'} for name in ('Year', 'Month', 'Day')}
+    known = {'join': [', ', *({'if': [{'answered': part}, {'concat': [name.lower() + ' ', part]}, None]} for name, part in parts.items())]}
+    return {'value': {'concat': ['The chart has no complete date of birth', {'if': [{'anyAnswered': [*parts.values()]}, {'concat': [' (', known, ')']}, None]}, '. ' + advice]}}
 
 
 def age_text(on=None):

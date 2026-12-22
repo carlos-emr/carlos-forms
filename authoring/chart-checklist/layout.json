@@ -37,13 +37,16 @@
     {"select": "input[type=text].entry-wide", "set": {"width": "100%"}},
     {"select": ".table-sized", "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "10pt"}},
     {"select": ".cell", "set": {"white-space": "nowrap"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -522,8 +525,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon0",
-                          "label": "Set Consult/Hx/PE visits Contact #s/when to call Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Contact #s/when to call Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -554,8 +557,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon1",
-                          "label": "Set Consult/Hx/PE visits Letter to GP completed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Letter to GP completed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -586,8 +589,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon2",
-                          "label": "Set Consult/Hx/PE visits Release of med info form Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Release of med info form Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -618,8 +621,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon3",
-                          "label": "Set Consult/Hx/PE visits Practice booklet Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Practice booklet Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -644,8 +647,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon4",
-                          "label": "Set Consult/Hx/PE visits 3 day diet history Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits 3 day diet history Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -676,8 +679,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon5",
-                          "label": "Set Consult/Hx/PE visits Intake form reviewed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Intake form reviewed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -708,8 +711,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon6",
-                          "label": "Set Consult/Hx/PE visits History to ANI Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits History to ANI Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -734,8 +737,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon7",
-                          "label": "Set Consult/Hx/PE visits Early U/S Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Early U/S Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -760,8 +763,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon8",
-                          "label": "Set Consult/Hx/PE visits Physical exam Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Physical exam Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -786,8 +789,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon9",
-                          "label": "Set Consult/Hx/PE visits Pap Discussed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Pap Discussed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -812,8 +815,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon10",
-                          "label": "Set Consult/Hx/PE visits GC/CT Discussed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits GC/CT Discussed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -838,8 +841,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon11",
-                          "label": "Set Consult/Hx/PE visits HIV/AIDS Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits HIV/AIDS Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -864,8 +867,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon12",
-                          "label": "Set Consult/Hx/PE visits HPV vaccination Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits HPV vaccination Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -890,8 +893,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateCon13",
-                          "label": "Set Consult/Hx/PE visits HSV Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits HSV Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -921,8 +924,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA0",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Type/screen Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Type/screen Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -947,8 +950,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA1",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Hematology Panel Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Hematology Panel Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -973,8 +976,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA2",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Urine culture Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Urine culture Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -999,8 +1002,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA3",
-                          "label": "Set Consult/Hx/PE visits Initial Labs HbSAg Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs HbSAg Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1025,8 +1028,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA4",
-                          "label": "Set Consult/Hx/PE visits Initial Labs HIV Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs HIV Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1051,8 +1054,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA5",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Syph Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Syph Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1077,8 +1080,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA6",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Rubella Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Rubella Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1103,8 +1106,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA7",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Rh Neg FOB blood gp Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs Rh Neg FOB blood gp Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1135,8 +1138,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA8",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1160,8 +1163,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA9",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1185,8 +1188,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "dateConA10",
-                          "label": "Set Consult/Hx/PE visits Initial Labs Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set Consult/Hx/PE visits Initial Labs, other item 3: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1229,8 +1232,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st0",
-                          "label": "Set 1st Trimester Genetic counseling Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Genetic counseling Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1261,8 +1264,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st1",
-                          "label": "Set 1st Trimester MSS ordered (16 wk) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester MSS ordered (16 wk) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1293,8 +1296,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st2",
-                          "label": "Set 1st Trimester Amniocentesis Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Amniocentesis Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1319,8 +1322,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st3",
-                          "label": "Set 1st Trimester U/S ordered (16 wk) Gender Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester U/S ordered (16 wk) Gender Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1357,8 +1360,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st4",
-                          "label": "Set 1st Trimester Teratogens Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Teratogens Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1383,8 +1386,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st5",
-                          "label": "Set 1st Trimester Toxoplasmosis Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Toxoplasmosis Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1409,8 +1412,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st6",
-                          "label": "Set 1st Trimester Lifestyle/exercise Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Lifestyle/exercise Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1441,8 +1444,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st7",
-                          "label": "Set 1st Trimester Nutritional review Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Nutritional review Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1473,8 +1476,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st8",
-                          "label": "Set 1st Trimester Complementary Therapies Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Complementary Therapies Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1505,8 +1508,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st9",
-                          "label": "Set 1st Trimester Doula info. Given Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Doula info. Given Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1537,8 +1540,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st10",
-                          "label": "Set 1st Trimester Lab results Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Lab results Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1563,8 +1566,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st11",
-                          "label": "Set 1st Trimester Prenatal classes Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester Prenatal classes Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1589,8 +1592,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st12",
-                          "label": "Set 1st Trimester Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1614,8 +1617,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date1st13",
-                          "label": "Set 1st Trimester Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 1st Trimester, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1663,8 +1666,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd0",
-                          "label": "Set 2nd trimester 24 weeks Review dates (22wks) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Review dates (22wks) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1695,8 +1698,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd1",
-                          "label": "Set 2nd trimester 24 weeks Quickening Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Quickening Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1721,8 +1724,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd2",
-                          "label": "Set 2nd trimester 24 weeks Gestational diabetes (20-24 wks) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Gestational diabetes (20-24 wks) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1753,8 +1756,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd3",
-                          "label": "Set 2nd trimester 24 weeks 50 gr/ 2 hr pc glucose Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks 50 gr/ 2 hr pc glucose Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1785,8 +1788,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd4",
-                          "label": "Set 2nd trimester 24 weeks Repeat Hgb Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Repeat Hgb Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1811,8 +1814,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd5",
-                          "label": "Set 2nd trimester 24 weeks FHT fetoscope (20+ wk) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks FHT fetoscope (20+ wk) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1843,8 +1846,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd6",
-                          "label": "Set 2nd trimester 24 weeks Work issues (22-24 wk) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Work issues (22-24 wk) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1875,8 +1878,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd7",
-                          "label": "Set 2nd trimester 24 weeks Rh Neg Repeat screen (24-26 wks) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Rh Neg Repeat screen (24-26 wks) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1907,8 +1910,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd8",
-                          "label": "Set 2nd trimester 24 weeks Rh Neg WinRho ordered (24-26 wk) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Rh Neg WinRho ordered (24-26 wk) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1939,8 +1942,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd9",
-                          "label": "Set 2nd trimester 24 weeks Home birth pkg / copy of HBDP booklet Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Home birth pkg / copy of HBDP booklet Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -1971,8 +1974,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd10",
-                          "label": "Set 2nd trimester 24 weeks Hosp pre-reg (29 wks) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks Hosp pre-reg (29 wks) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2003,8 +2006,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd11",
-                          "label": "Set 2nd trimester 24 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2028,8 +2031,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date2nd12",
-                          "label": "Set 2nd trimester 24 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 2nd trimester 24 weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2077,8 +2080,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd10",
-                          "label": "Set 3rd trimester 28 weeks home birth consent signed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks home birth consent signed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2109,8 +2112,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd11",
-                          "label": "Set 3rd trimester 28 weeks S/Sx preterm labour Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks S/Sx preterm labour Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2141,8 +2144,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd12",
-                          "label": "Set 3rd trimester 28 weeks Birth Planning Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Birth Planning Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2167,8 +2170,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd13",
-                          "label": "Set 3rd trimester 28 weeks Optimal Fetal Positioning) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Optimal Fetal Positioning) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2199,8 +2202,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd14",
-                          "label": "Set 3rd trimester 28 weeks Nutrition review Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Nutrition review Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2225,8 +2228,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd15",
-                          "label": "Set 3rd trimester 28 weeks Kegels/perineal massage Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Kegels/perineal massage Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2257,8 +2260,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd16",
-                          "label": "Set 3rd trimester 28 weeks Sibling preparation Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Sibling preparation Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2289,8 +2292,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd17",
-                          "label": "Set 3rd trimester 28 weeks Rh Neg Win Rho given (28 wks) Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Rh Neg Win Rho given (28 wks) Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2321,8 +2324,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd18",
-                          "label": "Set 3rd trimester 28 weeks Iron/anemia information Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Iron/anemia information Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2353,8 +2356,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd19",
-                          "label": "Set 3rd trimester 28 weeks Hospital - registered Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Hospital - registered Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2385,8 +2388,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd110",
-                          "label": "Set 3rd trimester 28 weeks Circumcision info Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Circumcision info Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2417,8 +2420,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd111",
-                          "label": "Set 3rd trimester 28 weeks Blood transfusion info Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks Blood transfusion info Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2449,8 +2452,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd112",
-                          "label": "Set 3rd trimester 28 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2474,8 +2477,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd113",
-                          "label": "Set 3rd trimester 28 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 3rd trimester 28 weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2518,8 +2521,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd20",
-                          "label": "Set 32 - 35 weeks Mother's cordial Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Mother's cordial Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2544,8 +2547,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd21",
-                          "label": "Set 32 - 35 weeks GBS Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks GBS Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2570,8 +2573,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd22",
-                          "label": "Set 32 - 35 weeks Pain management Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Pain management Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2596,8 +2599,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd23",
-                          "label": "Set 32 - 35 weeks Complications - SRM Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Complications - SRM Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2628,8 +2631,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd24",
-                          "label": "Set 32 - 35 weeks Breastfeeding Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Breastfeeding Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2654,8 +2657,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd25",
-                          "label": "Set 32 - 35 weeks PP preparation / care Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks PP preparation / care Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2686,8 +2689,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd26",
-                          "label": "Set 32 - 35 weeks Risk of PPD Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Risk of PPD Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2712,8 +2715,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd27",
-                          "label": "Set 32 - 35 weeks Home birth - birth papers in chart Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Home birth - birth papers in chart Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2744,8 +2747,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd28",
-                          "label": "Set 32 - 35 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2769,8 +2772,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd29",
-                          "label": "Set 32 - 35 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2799,8 +2802,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd2a0",
-                          "label": "Set 32 - 35 weeks Newborn procedures Vit K Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Newborn procedures Vit K Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2825,8 +2828,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd2a1",
-                          "label": "Set 32 - 35 weeks Newborn procedures Eye prophylaxis Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Newborn procedures Eye prophylaxis Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2851,8 +2854,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd2a2",
-                          "label": "Set 32 - 35 weeks Newborn procedures NB Screen Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Newborn procedures NB Screen Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2877,8 +2880,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd2a3",
-                          "label": "Set 32 - 35 weeks Newborn procedures Circumcision Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 32 - 35 weeks Newborn procedures Circumcision Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2922,8 +2925,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd30",
-                          "label": "Set 36 weeks Active mgt 3rd stage Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Active mgt 3rd stage Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2954,8 +2957,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd31",
-                          "label": "Set 36 weeks Home birth - home visit Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Home birth - home visit Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -2986,8 +2989,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd32",
-                          "label": "Set 36 weeks Home birth - supplies checked Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Home birth - supplies checked Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3018,8 +3021,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd33",
-                          "label": "Set 36 weeks Birth preferences review Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Birth preferences review Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3050,8 +3053,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd34",
-                          "label": "Set 36 weeks NB procedures I/C signed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks NB procedures I/C signed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3082,8 +3085,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd35",
-                          "label": "Set 36 weeks When to call in labour Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks When to call in labour Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3114,8 +3117,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd36",
-                          "label": "Set 36 weeks Chart reviewed / faxed Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Chart reviewed / faxed Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3146,8 +3149,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd37",
-                          "label": "Set 36 weeks Review Emergency birth Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks Review Emergency birth Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3178,8 +3181,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd38",
-                          "label": "Set 36 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3203,8 +3206,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd39",
-                          "label": "Set 36 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 36 weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3247,8 +3250,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd40",
-                          "label": "Set 38 - 40 weeks Postdates discussion Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 38 - 40 weeks Postdates discussion Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3279,8 +3282,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd41",
-                          "label": "Set 38 - 40 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 38 - 40 weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3304,8 +3307,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd42",
-                          "label": "Set 38 - 40 weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 38 - 40 weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3348,8 +3351,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd50",
-                          "label": "Set 41+ weeks Sweeps Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks Sweeps Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3374,8 +3377,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd51",
-                          "label": "Set 41+ weeks FM counts Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks FM counts Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3400,8 +3403,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd52",
-                          "label": "Set 41+ weeks NST scheduled Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks NST scheduled Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3426,8 +3429,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd53",
-                          "label": "Set 41+ weeks AFI / U/S scheduled Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks AFI / U/S scheduled Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3458,8 +3461,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd54",
-                          "label": "Set 41+ weeks Induction Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks Induction Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3484,8 +3487,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd55",
-                          "label": "Set 41+ weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks, other item 1: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3509,8 +3512,8 @@
                           "kind": "icon",
                           "icon": "calendar",
                           "calendar": "date3rd56",
-                          "label": "Set 41+ weeks Date",
-                          "classes": ["date-tool"]
+                          "classes": ["date-tool"],
+                          "label": "Set 41+ weeks, other item 2: Date"
                         }
                       ],
                       "classes": ["cell"]
@@ -3549,7 +3552,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther0"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther0", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther0",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 1: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3568,7 +3577,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther1"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther1", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther1",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 2: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3587,7 +3602,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther2"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther2", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther2",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 3: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3606,7 +3627,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther3"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther3", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther3",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 4: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3625,7 +3652,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther4"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther4", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther4",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 5: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3644,7 +3677,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther5"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther5", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther5",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 6: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },
@@ -3663,7 +3702,13 @@
                       "items": [
                         {"kind": "field", "item": "dateOther6"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "dateOther6", "label": "Set Other Date", "classes": ["date-tool"]}
+                        {
+                          "kind": "icon",
+                          "icon": "calendar",
+                          "calendar": "dateOther6",
+                          "classes": ["date-tool"],
+                          "label": "Set Other, item 7: Date"
+                        }
                       ],
                       "classes": ["cell"]
                     },

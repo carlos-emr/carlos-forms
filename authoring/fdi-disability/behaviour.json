@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "choices": [
     {"members": ["D1VeryOften", "D1Often", "D1OnceInAWhile", "D1AlmostNever", "D1Never"], "relation": "exclusive"},
     {"members": ["D1Not", "D1Little", "D1Somewhat", "D1Alot", "D1Completely"], "relation": "exclusive"},
@@ -36,155 +37,165 @@
   ],
   "checks": [
     {
-      "id": "page-4-complete",
+      "id": "page-2-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-4"]},
           {
-            "count": {
-              "items": [
-                "D1VeryOften",
-                "D1Often",
-                "D1OnceInAWhile",
-                "D1AlmostNever",
-                "D1Never",
-                "D1Not",
-                "D1Little",
-                "D1Somewhat",
-                "D1Alot",
-                "D1Completely",
-                "D2VeryOften",
-                "D2Often",
-                "D2OnceInAWhile",
-                "D2AlmostNever",
-                "D2Never",
-                "D2Not",
-                "D2Little",
-                "D2Somewhat",
-                "D2Alot",
-                "D2Completely",
-                "D3VeryOften",
-                "D3Often",
-                "D3OnceInAWhile",
-                "D3AlmostNever",
-                "D3Never",
-                "D3Not",
-                "D3Little",
-                "D3Somewhat",
-                "D3Alot",
-                "D3Completely",
-                "D4VeryOften",
-                "D4Often",
-                "D4OnceInAWhile",
-                "D4AlmostNever",
-                "D4Never",
-                "D4Not",
-                "D4Little",
-                "D4Somewhat",
-                "D4Alot",
-                "D4Completely",
-                "D5VeryOften",
-                "D5Often",
-                "D5OnceInAWhile",
-                "D5AlmostNever",
-                "D5Never",
-                "D5Not",
-                "D5Little",
-                "D5Somewhat",
-                "D5Alot",
-                "D5Completely",
-                "D6VeryOften",
-                "D6Often",
-                "D6OnceInAWhile",
-                "D6AlmostNever",
-                "D6Never",
-                "D6Not",
-                "D6Little",
-                "D6Somewhat",
-                "D6Alot",
-                "D6Completely"
-              ]
-            }
-          },
-          12
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "D1VeryOften",
+                    "D1Often",
+                    "D1OnceInAWhile",
+                    "D1AlmostNever",
+                    "D1Never",
+                    "D1Not",
+                    "D1Little",
+                    "D1Somewhat",
+                    "D1Alot",
+                    "D1Completely",
+                    "D2VeryOften",
+                    "D2Often",
+                    "D2OnceInAWhile",
+                    "D2AlmostNever",
+                    "D2Never",
+                    "D2Not",
+                    "D2Little",
+                    "D2Somewhat",
+                    "D2Alot",
+                    "D2Completely",
+                    "D3VeryOften",
+                    "D3Often",
+                    "D3OnceInAWhile",
+                    "D3AlmostNever",
+                    "D3Never",
+                    "D3Not",
+                    "D3Little",
+                    "D3Somewhat",
+                    "D3Alot",
+                    "D3Completely",
+                    "D4VeryOften",
+                    "D4Often",
+                    "D4OnceInAWhile",
+                    "D4AlmostNever",
+                    "D4Never",
+                    "D4Not",
+                    "D4Little",
+                    "D4Somewhat",
+                    "D4Alot",
+                    "D4Completely",
+                    "D5VeryOften",
+                    "D5Often",
+                    "D5OnceInAWhile",
+                    "D5AlmostNever",
+                    "D5Never",
+                    "D5Not",
+                    "D5Little",
+                    "D5Somewhat",
+                    "D5Alot",
+                    "D5Completely",
+                    "D6VeryOften",
+                    "D6Often",
+                    "D6OnceInAWhile",
+                    "D6AlmostNever",
+                    "D6Never",
+                    "D6Not",
+                    "D6Little",
+                    "D6Somewhat",
+                    "D6Alot",
+                    "D6Completely"
+                  ]
+                }
+              },
+              12
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["D1VeryOften"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-5-complete",
+      "id": "page-3-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-4"]},
           {
-            "count": {
-              "items": [
-                "D7VeryOften",
-                "D7Often",
-                "D7OnceInAWhile",
-                "D7AlmostNever",
-                "D7Never",
-                "D7Not",
-                "D7Little",
-                "D7Somewhat",
-                "D7Alot",
-                "D7Completely",
-                "D8VeryOften",
-                "D8Often",
-                "D8OnceInAWhile",
-                "D8AlmostNever",
-                "D8Never",
-                "D8Not",
-                "D8Little",
-                "D8Somewhat",
-                "D8Alot",
-                "D8Completely",
-                "D9VeryOften",
-                "D9Often",
-                "D9OnceInAWhile",
-                "D9AlmostNever",
-                "D9Never",
-                "D9Not",
-                "D9Little",
-                "D9Somewhat",
-                "D9Alot",
-                "D9Completely",
-                "D10VeryOften",
-                "D10Often",
-                "D10OnceInAWhile",
-                "D10AlmostNever",
-                "D10Never",
-                "D10Not",
-                "D10Little",
-                "D10Somewhat",
-                "D10Alot",
-                "D10Completely",
-                "D11VeryOften",
-                "D11Often",
-                "D11OnceInAWhile",
-                "D11AlmostNever",
-                "D11Never",
-                "D11Not",
-                "D11Little",
-                "D11Somewhat",
-                "D11Alot",
-                "D11Completely"
-              ]
-            }
-          },
-          10
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "D7VeryOften",
+                    "D7Often",
+                    "D7OnceInAWhile",
+                    "D7AlmostNever",
+                    "D7Never",
+                    "D7Not",
+                    "D7Little",
+                    "D7Somewhat",
+                    "D7Alot",
+                    "D7Completely",
+                    "D8VeryOften",
+                    "D8Often",
+                    "D8OnceInAWhile",
+                    "D8AlmostNever",
+                    "D8Never",
+                    "D8Not",
+                    "D8Little",
+                    "D8Somewhat",
+                    "D8Alot",
+                    "D8Completely",
+                    "D9VeryOften",
+                    "D9Often",
+                    "D9OnceInAWhile",
+                    "D9AlmostNever",
+                    "D9Never",
+                    "D9Not",
+                    "D9Little",
+                    "D9Somewhat",
+                    "D9Alot",
+                    "D9Completely",
+                    "D10VeryOften",
+                    "D10Often",
+                    "D10OnceInAWhile",
+                    "D10AlmostNever",
+                    "D10Never",
+                    "D10Not",
+                    "D10Little",
+                    "D10Somewhat",
+                    "D10Alot",
+                    "D10Completely",
+                    "D11VeryOften",
+                    "D11Often",
+                    "D11OnceInAWhile",
+                    "D11AlmostNever",
+                    "D11Never",
+                    "D11Not",
+                    "D11Little",
+                    "D11Somewhat",
+                    "D11Alot",
+                    "D11Completely"
+                  ]
+                }
+              },
+              10
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["D7VeryOften"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
-      "id": "page-6-complete",
+      "id": "page-4-complete",
       "valid": {
         "ge": [
           {
@@ -247,7 +258,7 @@
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["complete"],
       "scope": "always",
       "items": ["D12VeryOften"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -652,7 +663,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "window": {"width": 640, "height": 500}
         }
       ]
     },
@@ -1172,9 +1184,20 @@
                 }
               ]
             }
-          ]
+          ],
+          "window": {"width": 640, "height": 768}
         }
       ]
     }
-  }
+  },
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

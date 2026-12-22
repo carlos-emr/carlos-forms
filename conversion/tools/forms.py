@@ -2,8 +2,14 @@
 # Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
 # SPDX-License-Identifier: AGPL-3.0-only
 """Rules that belong to one form or one family of forms and cannot be derived from its old files. Each names the source it was taken from."""
+import glob
+import importlib
+import os
+import re
+import sys
+
 from behaviour import Behaviour
-from package import JOBS, alternate, read
+from package import HERE, JOBS, alternate, read
 
 FORMS = {}
 
@@ -16,7 +22,22 @@ def form(*names):
 
 
 def rules_of(layout):
+    """
+    The class of one form: from another file of this directory, or of conversion/ of a repository with its own licence, that says @form('<id>'), else from this file.
+    Only that file is loaded, so work on another form cannot break this one.
+    """
+    own = [file for file in sorted(glob.glob(f'{HERE}/tools/*.py') + glob.glob(f'{HERE}/*/conversion/*.py')) if file != os.path.abspath(__file__) and layout.id in named(file)]
+    if len(own) > 1:
+        raise ValueError(f'{layout.id} has rules in {" and ".join(map(os.path.basename, own))}')
+    for file in own:
+        sys.path.insert(0, os.path.dirname(file))
+        importlib.import_module(os.path.basename(file)[:-3])
     return FORMS.get(layout.id, Behaviour)(layout)
+
+
+def named(file):
+    with open(file, encoding='utf-8') as source:
+        return {name for names in re.findall(r"^@form\(([^)]*)\)", source.read(), re.M) for name in re.findall(r"'([^']+)'", names)}
 
 
 def answers(keys):
@@ -28,14 +49,25 @@ def chosen(keys):
     return {'count': answers(keys)}
 
 
+def filled(keys):
+    """How many of these boxes have an answer. Numbers, dates and texts stand together: a list of answers has one type, "has an answer" suits every type."""
+    return {'count': [{'answered': {'item': key}} for key in keys]}
+
+
 INCOMPLETE = 'You have not filled in all the question(s). Are you sure you want to continue?'  # native-forms/native.js 205
 
 
 class Study(Behaviour):
     """The eighteen questionnaires of the 2004 rehabilitation study: workflow.json and native-forms/rehab.js."""
+    # RehabStudyForms: the lowest enrolment number when the record is made, "N/A" without one, kept when it is reopened.
+    STUDY = {'first': [{'result': 'study', 'field': 'id'}, 'N/A']}
+
+    def setup(self):
+        self.operations['study'] = {'operation': 'form.recorded@1', 'load': 'open', 'when': {'record': 'isNew'}, 'input': {'source': 'rehabStudy2004', 'order': 'oldest'},
+                                    'unavailable': 'The study number could not be read.'}
+
     def storage_columns(self):
-        # RehabStudyForms: the lowest enrolment number when the record is made, "N/A" without one, kept when it is reopened.
-        return {'studyID': {'set': 'create', 'value': {'first': [{'fact': 'enrolment.studyId'}, 'N/A']}}}
+        return {} if 'studyID' in self.extra else {'studyID': {'set': 'create', 'value': self.STUDY}}
 
     def routes(self):
         return {}
@@ -48,6 +80,8 @@ class Study(Behaviour):
             getattr(self, 'calc_' + rule['operation'])(rule, questions)
 
     def study_prefill(self, questions):
+        if 'studyID' in self.extra:
+            self.prefills['studyID'] = {'item': 'studyID', 'value': self.STUDY, 'record': 'always', 'overflow': 'blank'}  # a study number that is cut would be another study
         for name, key, value in (('birthDate', 'dob', {'fact': 'patient.birthDate'}), ('sex', 'sex', {'fact': 'patient.sex'}), ('phone', 'phone', {'fact': 'patient.phone'})):
             if name in self.flow.get('demographicPrefill', []) and key in questions:
                 self.prefills[key] = {'item': key, 'value': value}
@@ -69,17 +103,12 @@ class Study(Behaviour):
             if rule['minimumChecks']:
                 parts.append({'ge': [chosen(key for key, question in on_page.items() if question['type'] == 'boolean'), rule['minimumChecks']]})
             if rule['minimumTexts']:
-                kinds = {}
-                for key, question in on_page.items():
-                    if question['type'] != 'boolean':
-                        kinds.setdefault('text' if question['type'] == 'string' else question['type'], []).append(key)
-                counts = [{'count': answers(keys)} for keys in kinds.values()]
-                parts.append({'ge': [counts[0] if len(counts) == 1 else {'add': counts}, rule['minimumTexts']]})
+                parts.append({'ge': [filled(key for key, question in on_page.items() if question['type'] != 'boolean'), rule['minimumTexts']]})
             if rule.get('expectedTextKeys'):
                 parts.append({'and': [{'answered': {'item': key}} for key in rule['expectedTextKeys']]})
             if parts:
                 self.checks.append({'id': f'page-{number}-complete' if number else 'complete', 'valid': parts[0] if len(parts) == 1 else {'and': parts}, 'severity': 'confirm',
-                                    'on': ['leavePage', 'complete'] if self.flow.get('forwardNavigationPrompts') and number else ['complete'], 'scope': 'always',
+                                    'on': ['nextPage', 'complete'] if self.flow.get('forwardNavigationPrompts') and number else ['complete'], 'scope': 'always',
                                     'items': [key for key in on_page if questions[key]['type'] != 'boolean'][:1] + [key for key in on_page if questions[key]['type'] == 'boolean'][:1],
                                     'message': INCOMPLETE})
 
@@ -95,12 +124,12 @@ class Study(Behaviour):
                     self.check(f'{key}-range', {'and': [{'ge': [value, low]}, {'le': [value, high]}]}, key, message)
 
     def check(self, name, valid, key, message, severity='error'):
-        self.checks.append({'id': name, 'valid': {'or': [{'missing': {'item': key}}, valid]}, 'items': [key], 'severity': severity, 'on': ['leavePage', 'save'], 'scope': 'edited',
+        self.checks.append({'id': name, 'valid': {'or': [{'missing': {'item': key}}, valid]}, 'items': [key], 'severity': severity, 'on': ['nextPage', 'save'], 'scope': 'edited',
                             'message': message})
 
-    def calculation(self, rule, value, questions):
+    def calculation(self, rule, value, questions, is_text=False):
         output = rule['output']
-        if questions[output]['type'] in ('string', 'text'):
+        if questions[output]['type'] in ('string', 'text') and not is_text:
             value = {'text': value}
         entry = {'item': output, 'value': value, 'mode': 'automatic', 'override': 'locked' if questions[output].get('readOnly') else 'allowed'}
         if rule.get('missingValue') == 'blank' and questions[output]['type'] in ('string', 'text'):
@@ -111,11 +140,21 @@ class Study(Behaviour):
         self.calculation(rule, chosen(rule['inputs']), questions)
 
     def calc_mean(self, rule, questions):
-        """COR-04: the mean of the answers given. The original divided by the number of questions, and wrote "missing" where too few were answered."""
-        given = answers(rule['inputs'])
-        value = {'round': [{'mean': given}, rule['digits']]}
-        least = len(given) - rule['maximumMissing']
-        self.calculation(rule, {'if': [{'ge': [{'count': given}, least]}, value, None]} if least > 1 else value, questions)
+        """
+        COR-04: the mean of the answers given. The original divided by the number of questions, and wrote "missing" where too few were answered. COR-90: with a missing trial
+        of the grip strength there is no average.
+        """
+        given, inputs, output = answers(rule['inputs']), [questions[key] for key in rule['inputs']], rule['output']
+        mean, least = {'mean': given}, len(inputs) - rule['maximumMissing']
+        if least > 1:
+            mean = {'if': [{'ge': [{'count': given}, least]}, mean, None]}
+        longest = max(len(str(option['code'])) if question.get('options') else question.get('maxLength', 3) for question in inputs for option in question.get('options') or [None])
+        width = questions[output].get('maxLength')
+        if not width or questions[output]['type'] == 'decimal' or longest + 1 + rule['digits'] <= width:
+            return self.calculation(rule, {'round': [mean, rule['digits']]}, questions)
+        # An average from 100 on has fewer decimals, because the column holds only so many characters.
+        self.derived[output + 'Mean'] = {'type': 'decimal', 'value': mean}
+        self.calculation(rule, self.fitted(width, *({'text': {'round': [{'derived': output + 'Mean'}, digits]}} for digits in range(rule['digits'], -1, -1))), questions, True)
 
     def calc_mappedSum(self, rule, questions):
         values = {str(category): value for category, value in enumerate(rule['values'])}
@@ -146,14 +185,24 @@ class Study(Behaviour):
             self.derived['conflict'] = {'type': 'boolean', 'value': {'or': [{'gt': [chosen(keys), 1]} for keys in groups.values()]}}
 
     def registration(self, out):
-        origins = {'-5036': 'oscar-19.5036'}
+        # Nobody knows which edition of the original asked an old visit, so it keeps the neutral words, also when it is corrected later (G39).
         old = [job['suffix'] for job in JOBS.values() if job['id'] == self.id and job['suffix']]
         if old:
-            out['presentations'] = [{'alternate': alternate(suffix), 'origins': [origins.get(suffix, suffix[1:])]} for suffix in old]
+            out['presentations'] = [{'alternate': alternate(suffix), 'origins': ['oscar19', 'unknown']} for suffix in old]
 
 
-form('2minwalk', 'caregiver', 'caregiver-sf36', 'cost-questionnaire', 'falls-history', 'grip-strength', 'home-fast', 'intake-information', 'internet-access',
+form('2minwalk', 'caregiver', 'caregiver-sf36', 'cost-questionnaire', 'falls-history', 'home-fast', 'intake-information', 'internet-access',
      'risk-assessment', 'satisfaction-scale', 'self-efficacy', 'self-management', 'sf36', 'treatment-preference')(Study)
+
+
+@form('grip-strength')
+class GripStrength(Study):
+    """The six readings take digits and a point; an average that is stored with more is shown as it is (allAreNumeric of formScripts.js)."""
+
+    def after_layout(self, out):
+        for side in ('dom', 'nonDom'):
+            for number in (1, 2, 3):
+                out['controls'][f'{side}{number}']['number'] = {'signed': False}
 
 
 @form('fdi-disability', 'fdi-function')
@@ -286,7 +335,9 @@ class Lab(Behaviour):
         person = lambda name: {'result': 'practitioner', 'field': name}
         family = {'fact': 'mrp.formattedName'}
         new('reqProvName', person('name'))
-        new('practitionerNo', person('number'))
+        # PractitionerNumber.ohipRequisition: the number as the site wrote it, or group 0000, billing number and specialty, 00 without one.
+        new('practitionerNo', {'first': [person('siteNumber'), {'if': [{'answered': person('billingNumber')},
+                                                                      {'concat': ['0000-', person('billingNumber'), '-', {'first': [person('specialty'), '00']}]}, None]}]})
         new('provName', {'if': [{'answered': family}, {'concat': ['MRP: ', family]}, None]} if self.edition == '2010' else family)
         for name, fact in (('clinicName', 'name'), ('clinicAddress', 'address'), ('clinicCity', 'city'), ('clinicPC', 'postal')):
             new(name, {'fact': 'clinic.' + fact})
@@ -305,9 +356,9 @@ class Lab(Behaviour):
         for name, pattern in (('patientBirthYear', 'yyyy'), ('patientBirthMth', 'MM'), ('patientBirthDay', 'dd')):
             new(name, {'format': [birth, pattern]})
         if self.edition == '2010':
-            female = {'startsWith': [{'fact': 'patient.sex'}, 'F']}
-            new('female', {'if': [female, True, None]})
-            new('male', {'if': [female, None, True]})
+            # COR-22: a mark only for a sex that the chart says. The original ticked male for everything that is not F.
+            for name, code in (('female', 'F'), ('male', 'M')):
+                new(name, {'if': [{'startsWith': [{'fact': 'patient.sex'}, code]}, True, None]})
         if self.edition:
             code = {'fact': 'site.setting.clinic_code'}
             new('aci', {'if': [{'answered': code}, {'concat': [' \n', code]}, None]})

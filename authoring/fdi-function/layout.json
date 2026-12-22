@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "b", "set": {"font-weight": "bolder"}},
     {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit", "vertical-align": "top"}},
@@ -137,8 +141,13 @@
     {"select": ".head-center", "set": {"padding": "0", "text-align": "center"}},
     {"select": ".has-text", "set": {"padding": "0"}},
     {"select": ".head-left", "set": {"padding": "0", "line-height": "0", "text-align": "left"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "block"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "block"}, "media": "screen"},
+    {"select": ".study-guide-d-print-none", "set": {"display": "none"}, "media": "print"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -157,206 +166,207 @@
   "navigation": {"style": "custom", "show": "one"},
   "actions": {"placement": "none", "items": []},
   "controls": {
-    "F1None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F1None": {"control": "checkbox"},
     "F1ALittle": {"control": "checkbox"},
-    "F1Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F1ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F1Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F2None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F1Some": {"control": "checkbox"},
+    "F1ALot": {"control": "checkbox"},
+    "F1Cannot": {"control": "checkbox"},
+    "F2None": {"control": "checkbox"},
     "F2ALittle": {"control": "checkbox"},
-    "F2Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F2ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F2Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F3None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F2Some": {"control": "checkbox"},
+    "F2ALot": {"control": "checkbox"},
+    "F2Cannot": {"control": "checkbox"},
+    "F3None": {"control": "checkbox"},
     "F3ALittle": {"control": "checkbox"},
-    "F3Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F3ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F3Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F4None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F3Some": {"control": "checkbox"},
+    "F3ALot": {"control": "checkbox"},
+    "F3Cannot": {"control": "checkbox"},
+    "F4None": {"control": "checkbox"},
     "F4ALittle": {"control": "checkbox"},
-    "F4Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F4ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F4Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F5None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F4Some": {"control": "checkbox"},
+    "F4ALot": {"control": "checkbox"},
+    "F4Cannot": {"control": "checkbox"},
+    "F5None": {"control": "checkbox"},
     "F5ALittle": {"control": "checkbox"},
-    "F5Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F5ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F5Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F6None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F5Some": {"control": "checkbox"},
+    "F5ALot": {"control": "checkbox"},
+    "F5Cannot": {"control": "checkbox"},
+    "F6None": {"control": "checkbox"},
     "F6ALittle": {"control": "checkbox"},
-    "F6Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F6ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F6Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F7None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F6Some": {"control": "checkbox"},
+    "F6ALot": {"control": "checkbox"},
+    "F6Cannot": {"control": "checkbox"},
+    "F7None": {"control": "checkbox"},
     "F7ALittle": {"control": "checkbox"},
-    "F7Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F7ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F7Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F8None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F7Some": {"control": "checkbox"},
+    "F7ALot": {"control": "checkbox"},
+    "F7Cannot": {"control": "checkbox"},
+    "F8None": {"control": "checkbox"},
     "F8ALittle": {"control": "checkbox"},
-    "F8Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F8ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F8Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F9None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F8Some": {"control": "checkbox"},
+    "F8ALot": {"control": "checkbox"},
+    "F8Cannot": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"},
+    "F9None": {"control": "checkbox"},
     "F9ALittle": {"control": "checkbox"},
-    "F9Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F9ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F9Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F10None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F9Some": {"control": "checkbox"},
+    "F9ALot": {"control": "checkbox"},
+    "F9Cannot": {"control": "checkbox"},
+    "F10None": {"control": "checkbox"},
     "F10ALittle": {"control": "checkbox"},
-    "F10Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F10ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F10Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F11None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F10Some": {"control": "checkbox"},
+    "F10ALot": {"control": "checkbox"},
+    "F10Cannot": {"control": "checkbox"},
+    "F11None": {"control": "checkbox"},
     "F11ALittle": {"control": "checkbox"},
-    "F11Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F11ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F11Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F12None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F11Some": {"control": "checkbox"},
+    "F11ALot": {"control": "checkbox"},
+    "F11Cannot": {"control": "checkbox"},
+    "F12None": {"control": "checkbox"},
     "F12ALittle": {"control": "checkbox"},
-    "F12Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F12ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F12Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F13None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F12Some": {"control": "checkbox"},
+    "F12ALot": {"control": "checkbox"},
+    "F12Cannot": {"control": "checkbox"},
+    "F13None": {"control": "checkbox"},
     "F13ALittle": {"control": "checkbox"},
-    "F13Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F13ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F13Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F14None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F13Some": {"control": "checkbox"},
+    "F13ALot": {"control": "checkbox"},
+    "F13Cannot": {"control": "checkbox"},
+    "F14None": {"control": "checkbox"},
     "F14ALittle": {"control": "checkbox"},
-    "F14Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F14ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F14Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F15None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F14Some": {"control": "checkbox"},
+    "F14ALot": {"control": "checkbox"},
+    "F14Cannot": {"control": "checkbox"},
+    "F15None": {"control": "checkbox"},
     "F15ALittle": {"control": "checkbox"},
-    "F15Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F15ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F15Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F16None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F15Some": {"control": "checkbox"},
+    "F15ALot": {"control": "checkbox"},
+    "F15Cannot": {"control": "checkbox"},
+    "F16None": {"control": "checkbox"},
     "F16ALittle": {"control": "checkbox"},
-    "F16Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F16ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F16Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F17None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F17ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F17Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F17ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F17Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F18None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F18ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F18Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F18ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F18Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F19None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F19ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F19Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F19ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F19Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F20None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F20ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F20Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F20ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F20Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F21None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F21ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F21Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F21ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F21Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F22None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F22ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F22Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F22ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F22Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F23None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F23ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F23Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F23ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F23Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F24None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "F24ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "F24Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F24ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F24Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F25None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F16Some": {"control": "checkbox"},
+    "F16ALot": {"control": "checkbox"},
+    "F16Cannot": {"control": "checkbox"},
+    "F17None": {"control": "checkbox"},
+    "F17ALittle": {"control": "checkbox"},
+    "F17Some": {"control": "checkbox"},
+    "F17ALot": {"control": "checkbox"},
+    "F17Cannot": {"control": "checkbox"},
+    "F18None": {"control": "checkbox"},
+    "F18ALittle": {"control": "checkbox"},
+    "F18Some": {"control": "checkbox"},
+    "F18ALot": {"control": "checkbox"},
+    "F18Cannot": {"control": "checkbox"},
+    "F19None": {"control": "checkbox"},
+    "F19ALittle": {"control": "checkbox"},
+    "F19Some": {"control": "checkbox"},
+    "F19ALot": {"control": "checkbox"},
+    "F19Cannot": {"control": "checkbox"},
+    "F20None": {"control": "checkbox"},
+    "F20ALittle": {"control": "checkbox"},
+    "F20Some": {"control": "checkbox"},
+    "F20ALot": {"control": "checkbox"},
+    "F20Cannot": {"control": "checkbox"},
+    "F21None": {"control": "checkbox"},
+    "F21ALittle": {"control": "checkbox"},
+    "F21Some": {"control": "checkbox"},
+    "F21ALot": {"control": "checkbox"},
+    "F21Cannot": {"control": "checkbox"},
+    "F22None": {"control": "checkbox"},
+    "F22ALittle": {"control": "checkbox"},
+    "F22Some": {"control": "checkbox"},
+    "F22ALot": {"control": "checkbox"},
+    "F22Cannot": {"control": "checkbox"},
+    "F23None": {"control": "checkbox"},
+    "F23ALittle": {"control": "checkbox"},
+    "F23Some": {"control": "checkbox"},
+    "F23ALot": {"control": "checkbox"},
+    "F23Cannot": {"control": "checkbox"},
+    "F24None": {"control": "checkbox"},
+    "F24ALittle": {"control": "checkbox"},
+    "F24Some": {"control": "checkbox"},
+    "F24ALot": {"control": "checkbox"},
+    "F24Cannot": {"control": "checkbox"},
+    "F25None": {"control": "checkbox"},
     "F25ALittle": {"control": "checkbox"},
-    "F25Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F25ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F25Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F26None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F25Some": {"control": "checkbox"},
+    "F25ALot": {"control": "checkbox"},
+    "F25Cannot": {"control": "checkbox"},
+    "F26None": {"control": "checkbox"},
     "F26ALittle": {"control": "checkbox"},
-    "F26Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F26ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F26Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F27None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F26Some": {"control": "checkbox"},
+    "F26ALot": {"control": "checkbox"},
+    "F26Cannot": {"control": "checkbox"},
+    "F27None": {"control": "checkbox"},
     "F27ALittle": {"control": "checkbox"},
-    "F27Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F27ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F27Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F28None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F27Some": {"control": "checkbox"},
+    "F27ALot": {"control": "checkbox"},
+    "F27Cannot": {"control": "checkbox"},
+    "F28None": {"control": "checkbox"},
     "F28ALittle": {"control": "checkbox"},
-    "F28Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F28ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F28Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F29None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.none"}},
-    "F29ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.name"}},
-    "F29Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.some"}},
-    "F29ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.quiteALot"}},
-    "F29Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.cannotDo"}},
-    "F30None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F28Some": {"control": "checkbox"},
+    "F28ALot": {"control": "checkbox"},
+    "F28Cannot": {"control": "checkbox"},
+    "F29None": {"control": "checkbox"},
+    "F29ALittle": {"control": "checkbox"},
+    "F29Some": {"control": "checkbox"},
+    "F29ALot": {"control": "checkbox"},
+    "F29Cannot": {"control": "checkbox"},
+    "F30None": {"control": "checkbox"},
     "F30ALittle": {"control": "checkbox"},
-    "F30Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F30ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F30Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F31None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F30Some": {"control": "checkbox"},
+    "F30ALot": {"control": "checkbox"},
+    "F30Cannot": {"control": "checkbox"},
+    "F31None": {"control": "checkbox"},
     "F31ALittle": {"control": "checkbox"},
-    "F31Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F31ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F31Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "F32None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
+    "F31Some": {"control": "checkbox"},
+    "F31ALot": {"control": "checkbox"},
+    "F31Cannot": {"control": "checkbox"},
+    "F32None": {"control": "checkbox"},
     "F32ALittle": {"control": "checkbox"},
-    "F32Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "F32ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "F32Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD7None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD7ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD7Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD7ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD7Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD8None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD8ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD8Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD8ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD8Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD14None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD14ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD14Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD14ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD14Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD15None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD15ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD15Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD15ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD15Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD26None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD26ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD26Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD26ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD26Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD29None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.none"}},
-    "FD29ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.aLittle"}},
-    "FD29Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.some"}},
-    "FD29ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.quiteALot"}},
-    "FD29Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.walkingSeveralBlocks.cannotDo"}},
-    "FD30None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD30ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD30Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD30ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD30Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}},
-    "FD32None": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.none.name"}},
-    "FD32ALittle": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.aLittle.name"}},
-    "FD32Some": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.some.name"}},
-    "FD32ALot": {"control": "checkbox", "label": {"text": "lateLifeFDI.function.quiteALot.name"}},
-    "FD32Cannot": {"control": "checkbox", "label": {"text": "lateLifeFDI.disability.cannotDo.name"}}
+    "F32Some": {"control": "checkbox"},
+    "F32ALot": {"control": "checkbox"},
+    "F32Cannot": {"control": "checkbox"},
+    "FD7None": {"control": "checkbox"},
+    "FD7ALittle": {"control": "checkbox"},
+    "FD7Some": {"control": "checkbox"},
+    "FD7ALot": {"control": "checkbox"},
+    "FD7Cannot": {"control": "checkbox"},
+    "FD8None": {"control": "checkbox"},
+    "FD8ALittle": {"control": "checkbox"},
+    "FD8Some": {"control": "checkbox"},
+    "FD8ALot": {"control": "checkbox"},
+    "FD8Cannot": {"control": "checkbox"},
+    "FD14None": {"control": "checkbox"},
+    "FD14ALittle": {"control": "checkbox"},
+    "FD14Some": {"control": "checkbox"},
+    "FD14ALot": {"control": "checkbox"},
+    "FD14Cannot": {"control": "checkbox"},
+    "FD15None": {"control": "checkbox"},
+    "FD15ALittle": {"control": "checkbox"},
+    "FD15Some": {"control": "checkbox"},
+    "FD15ALot": {"control": "checkbox"},
+    "FD15Cannot": {"control": "checkbox"},
+    "FD26None": {"control": "checkbox"},
+    "FD26ALittle": {"control": "checkbox"},
+    "FD26Some": {"control": "checkbox"},
+    "FD26ALot": {"control": "checkbox"},
+    "FD26Cannot": {"control": "checkbox"},
+    "FD29None": {"control": "checkbox"},
+    "FD29ALittle": {"control": "checkbox"},
+    "FD29Some": {"control": "checkbox"},
+    "FD29ALot": {"control": "checkbox"},
+    "FD29Cannot": {"control": "checkbox"},
+    "FD30None": {"control": "checkbox"},
+    "FD30ALittle": {"control": "checkbox"},
+    "FD30Some": {"control": "checkbox"},
+    "FD30ALot": {"control": "checkbox"},
+    "FD30Cannot": {"control": "checkbox"},
+    "FD32None": {"control": "checkbox"},
+    "FD32ALittle": {"control": "checkbox"},
+    "FD32Some": {"control": "checkbox"},
+    "FD32ALot": {"control": "checkbox"},
+    "FD32Cannot": {"control": "checkbox"}
   },
   "pages": [
     {
@@ -425,7 +435,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -442,23 +452,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -516,7 +531,18 @@
                                                                   "kind": "element",
                                                                   "tag": "th",
                                                                   "attributes": {"scope": "col", "colspan": "6"},
-                                                                  "items": [{"kind": "text", "text": {"text": "lateLifeFDI.function.instructions"}}],
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "text",
+                                                                      "text": {"text": "lateLifeFDI.function.instructions.oscar19"},
+                                                                      "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                    },
+                                                                    {
+                                                                      "kind": "text",
+                                                                      "text": {"text": "lateLifeFDI.function.instructions"},
+                                                                      "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                                    }
+                                                                  ],
                                                                   "classes": ["head-center"]
                                                                 }
                                                               ]
@@ -654,7 +680,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.chooseAnswers"}
+                                                                                  "text": {"text": "lateLifeFDI.function.chooseAnswers.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.chooseAnswers"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["cell"]
@@ -832,7 +864,18 @@
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "td",
-                                                                  "items": [{"kind": "text", "text": {"text": "lateLifeFDI.function.letsBegin"}}],
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "text",
+                                                                      "text": {"text": "lateLifeFDI.function.letsBegin.oscar19"},
+                                                                      "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                    },
+                                                                    {
+                                                                      "kind": "text",
+                                                                      "text": {"text": "lateLifeFDI.function.letsBegin"},
+                                                                      "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                                    }
+                                                                  ],
                                                                   "classes": ["cell-inset"]
                                                                 }
                                                               ]
@@ -978,7 +1021,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -995,23 +1038,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -1085,7 +1133,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"}
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["has-text"]
@@ -1621,7 +1675,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "nextPage",
-                                                              "label": "Next Page >>",
+                                                              "label": {"text": "homeFalls.nextPage.turn"},
                                                               "classes": ["button"]
                                                             }
                                                           ],
@@ -1668,7 +1722,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -1686,7 +1740,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],
@@ -1738,7 +1792,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -1807,7 +1862,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -1824,23 +1879,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -1914,7 +1974,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"}
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["has-text"]
@@ -2448,13 +2514,13 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "previousPage",
-                                                              "label": "<< Previous Page",
+                                                              "label": {"text": "homeFalls.previousPage.turn"},
                                                               "classes": ["button-3"]
                                                             },
                                                             {
                                                               "kind": "button",
                                                               "command": "nextPage",
-                                                              "label": "Next Page >>",
+                                                              "label": {"text": "homeFalls.nextPage.turn"},
                                                               "classes": ["button"]
                                                             }
                                                           ],
@@ -2501,7 +2567,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -2519,7 +2585,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],
@@ -2640,7 +2706,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -2657,23 +2723,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -2747,7 +2818,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"}
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["has-text"]
@@ -3281,13 +3358,13 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "previousPage",
-                                                              "label": "<< Previous Page",
+                                                              "label": {"text": "homeFalls.previousPage.turn"},
                                                               "classes": ["button-3"]
                                                             },
                                                             {
                                                               "kind": "button",
                                                               "command": "nextPage",
-                                                              "label": "Next Page >>",
+                                                              "label": {"text": "homeFalls.nextPage.turn"},
                                                               "classes": ["button"]
                                                             }
                                                           ],
@@ -3334,7 +3411,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -3352,7 +3429,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],
@@ -3473,7 +3550,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -3490,23 +3567,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -3580,7 +3662,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"}
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["has-text"]
@@ -4121,13 +4209,13 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "previousPage",
-                                                              "label": "Previous Page",
+                                                              "label": {"text": "homeFalls.previousPage.turn"},
                                                               "classes": ["button-3"]
                                                             },
                                                             {
                                                               "kind": "button",
                                                               "command": "nextPage",
-                                                              "label": "Calculate Total Score",
+                                                              "label": {"text": "lateLifeFDI.function.calculateTotalScore"},
                                                               "classes": ["button"]
                                                             }
                                                           ],
@@ -4174,7 +4262,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -4192,7 +4280,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],
@@ -4313,7 +4401,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -4330,23 +4418,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -4420,7 +4513,13 @@
                                                                               "items": [
                                                                                 {
                                                                                   "kind": "text",
-                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"}
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt.oscar19"},
+                                                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "text",
+                                                                                  "text": {"text": "lateLifeFDI.function.questionPrompt"},
+                                                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
                                                                                 }
                                                                               ],
                                                                               "classes": ["has-text"]
@@ -4543,7 +4642,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "previousPage",
-                                                              "label": "Previous Page",
+                                                              "label": {"text": "homeFalls.previousPage.turn"},
                                                               "classes": ["button-3"]
                                                             }
                                                           ],
@@ -4590,7 +4689,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -4608,7 +4707,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],
@@ -4764,7 +4863,7 @@
                                 {
                                   "kind": "button",
                                   "command": {"name": "page", "with": {"page": "page-1"}},
-                                  "label": "Instructions",
+                                  "label": {"text": "lateLifeFDI.function.instructions"},
                                   "classes": ["guide-link"]
                                 },
                                 {
@@ -4781,23 +4880,28 @@
                                   "attributes": {"title": "for additional device questions"},
                                   "classes": ["guide-link-2"]
                                 },
-                                {"kind": "button", "command": "sections", "label": "Questionnaire", "classes": ["guide-link-2"]},
+                                {
+                                  "kind": "button",
+                                  "command": "sections",
+                                  "label": {"text": "lateLifeFDI.function.questionnaire"},
+                                  "classes": ["guide-link-2"]
+                                },
                                 {
                                   "kind": "element",
                                   "tag": "div",
                                   "items": [
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-2"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Core"], "classes": ["text-sized"]}],
-                                      "label": "• Core",
+                                      "attributes": {"title": "Core questions"},
                                       "classes": ["guide-link-3"]
                                     },
                                     {
                                       "kind": "button",
-                                      "command": "sections",
+                                      "command": {"name": "page", "with": {"page": "page-7"}},
                                       "items": ["• ", {"kind": "element", "tag": "span", "items": ["Additional"], "classes": ["text-sized"]}],
-                                      "label": "• Additional",
+                                      "attributes": {"title": "Additional questions for users of assistive devices"},
                                       "classes": ["guide-link-3"]
                                     }
                                   ],
@@ -5412,7 +5516,7 @@
                                                             {
                                                               "kind": "button",
                                                               "command": "saveExit",
-                                                              "label": "Save and Exit",
+                                                              "label": {"text": "global.saveExit"},
                                                               "classes": ["button-2"]
                                                             },
                                                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
@@ -5430,7 +5534,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                                                          "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                                                           "classes": ["study-id"]
                                                         }
                                                       ],

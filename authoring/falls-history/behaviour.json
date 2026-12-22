@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "choices": [
     {"members": ["fallenLast12MY", "fallenLast12MN", "fallenLast12MNotRemember"], "relation": "exclusive"},
     {"members": ["injuredY", "injuredN"], "relation": "exclusive"},
@@ -38,5 +39,15 @@
       "items": ["fallenLast12MY"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

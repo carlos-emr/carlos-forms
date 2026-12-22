@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "div", "set": {"width": "740px"}},
     {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
@@ -64,8 +68,12 @@
     {"select": ".cell-wide", "set": {"width": "9%"}},
     {"select": ".subject", "set": {"height": "18px"}},
     {"select": ".question", "set": {"width": "4%"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -100,9 +108,9 @@
   "controls": {
     "sexM": {"control": "checkbox"},
     "sexF": {"control": "checkbox"},
-    "dobYear": {"size": 5},
-    "dobMonth": {"size": 5},
-    "dobDay": {"size": 5},
+    "dobYear": {"size": 5, "number": {"signed": false}},
+    "dobMonth": {"size": 5, "number": {"signed": false}},
+    "dobDay": {"size": 5, "number": {"signed": false}},
     "spouseY": {"control": "checkbox"},
     "childY": {"control": "checkbox"},
     "grandchildY": {"control": "checkbox"},
@@ -116,6 +124,7 @@
     "healthG": {"control": "checkbox"},
     "healthF": {"control": "checkbox"},
     "healthP": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"},
     "Q1Y": {"control": "checkbox"},
     "Q1N": {"control": "checkbox"},
     "Q2Y": {"control": "checkbox"},
@@ -142,7 +151,8 @@
     "Q12N": {"control": "checkbox"},
     "Q13Y": {"control": "checkbox"},
     "Q13N": {"control": "checkbox"},
-    "score1": {"size": 10}
+    "score1": {"size": 10, "number": {"integerDigits": 9, "fractionDigits": 0}},
+    "SRBScore": {"number": {"integerDigits": 3, "fractionDigits": 0, "signed": false}}
   },
   "pages": [
     {
@@ -533,7 +543,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -562,13 +579,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -584,7 +601,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -1038,8 +1056,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -1069,13 +1097,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -1239,7 +1267,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -1268,13 +1303,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],

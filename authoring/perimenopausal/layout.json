@@ -36,13 +36,15 @@
     {"select": ".bold-2", "set": {"font-size": "14pt", "font-weight": "bold", "text-align": "center"}},
     {"select": ".cell", "set": {"border-color": "#999999"}},
     {"select": ".cell-center", "set": {"border-color": "#999999", "text-align": "center"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -1491,7 +1493,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Vitamin D - 400 mg/day"], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": ["Vitamin D - 400 IU/day"], "classes": ["cell"]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "vitaminD1"}], "classes": ["cell"]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "vitaminD2"}], "classes": ["cell"]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "vitaminD3"}], "classes": ["cell"]},
@@ -1907,7 +1909,7 @@
                                                       "items": [
                                                         "Osteopenic > 1.0 - 2.5 Sds}",
                                                         {"kind": "element", "tag": "br"},
-                                                        "Osteopenic > 2.5 Sds}"
+                                                        "Osteoporotic > 2.5 Sds}"
                                                       ]
                                                     },
                                                     {
@@ -1939,11 +1941,11 @@
                                         {
                                           "kind": "element",
                                           "tag": "li",
-                                          "items": ["BMD (bone mass density) NOT recommended as a mass screening tool"]
+                                          "items": ["BMD (bone mineral density) NOT recommended as a mass screening tool"]
                                         },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "element", "tag": "b", "items": ["CLINICAL INDICATIONS FOR BMD"]},
-                                        ": (CMAL 1996: 155(8):P1113)",
+                                        ": (CMAJ 1996: 155(8):P1113)",
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "element", "tag": "li", "items": ["if required for decision-making on HRT"]},
@@ -2030,7 +2032,7 @@
                                             {
                                               "kind": "element",
                                               "tag": "i",
-                                              "items": ["HORMONE REPLACEMENT THERAPY (CMAL 1996; 155(8):1130)"]
+                                              "items": ["HORMONE REPLACEMENT THERAPY (CMAJ 1996; 155(8):1130)"]
                                             }
                                           ]
                                         }

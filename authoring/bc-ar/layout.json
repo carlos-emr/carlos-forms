@@ -154,9 +154,13 @@
     {"select": ".compact-lines-3", "set": {"line-height": "0", "text-align": "center"}},
     {"select": ".compact-lines-4", "set": {"line-height": "0", "text-align": "right"}},
     {"select": ".head-center", "set": {"text-align": "center"}},
-    {"select": ".compact-lines-5", "set": {"line-height": "0"}}
+    {"select": ".compact-lines-5", "set": {"line-height": "0"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".record-toolbar", "set": {"display": "none"}, "media": "print"}
   ],
-  "navigation": {"style": "custom", "show": "one"},
+  "navigation": {"style": "custom", "show": "one", "initial": {"record": "page"}},
   "actions": {"placement": "none", "items": []},
   "controls": {
     "c_hospital": {"size": 30},
@@ -189,7 +193,7 @@
     "pg1_preterm": {"size": 2},
     "pg1_abortion": {"size": 2},
     "pg1_living": {"size": 2},
-    "pg1_obHistDate1": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_obHistDate1": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "text", "writes": "MMM yyyy"}},
     "pg1_birthOrAbort1": {"size": 20},
     "pg1_deliWeek1": {"size": 8},
     "pg1_laboHr1": {"size": 8},
@@ -198,7 +202,7 @@
     "pg1_obHistSex1": {"blank": ""},
     "pg1_birthWeit1": {"size": 6},
     "pg1_presHealth1": {"size": 6},
-    "pg1_obHistDate2": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_obHistDate2": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "text", "writes": "MMM yyyy"}},
     "pg1_birthOrAbort2": {"size": 20},
     "pg1_deliWeek2": {"size": 8},
     "pg1_laboHr2": {"size": 8},
@@ -207,7 +211,7 @@
     "pg1_obHistSex2": {"blank": ""},
     "pg1_birthWeit2": {"size": 6},
     "pg1_presHealth2": {"size": 6},
-    "pg1_obHistDate3": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_obHistDate3": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "text", "writes": "MMM yyyy"}},
     "pg1_birthOrAbort3": {"size": 20},
     "pg1_deliWeek3": {"size": 8},
     "pg1_laboHr3": {"size": 8},
@@ -216,7 +220,7 @@
     "pg1_obHistSex3": {"blank": ""},
     "pg1_birthWeit3": {"size": 6},
     "pg1_presHealth3": {"size": 6},
-    "pg1_obHistDate4": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_obHistDate4": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "text", "writes": "MMM yyyy"}},
     "pg1_birthOrAbort4": {"size": 20},
     "pg1_deliWeek4": {"size": 8},
     "pg1_laboHr4": {"size": 8},
@@ -225,7 +229,7 @@
     "pg1_obHistSex4": {"blank": ""},
     "pg1_birthWeit4": {"size": 6},
     "pg1_presHealth4": {"size": 6},
-    "pg1_obHistDate5": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_obHistDate5": {"size": 6, "date": {"order": "day-first", "separator": "/", "accept": "text", "writes": "MMM yyyy"}},
     "pg1_birthOrAbort5": {"size": 20},
     "pg1_deliWeek5": {"size": 8},
     "pg1_laboHr5": {"size": 8},
@@ -237,7 +241,7 @@
     "pg1_lmp": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
     "pg1_mensCycle": {"size": 8},
     "pg1_eddByDate": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
-    "pg1_stopDate": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "date", "minYear": 1900, "maxYear": 9900}},
+    "pg1_stopDate": {"size": 10, "date": {"order": "day-first", "separator": "/", "accept": "text"}},
     "pg1_eddByUs": {"size": 10, "date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 9900}},
     "pg1_allergyN": {"control": "checkbox"},
     "pg1_allergyY": {"control": "checkbox"},
@@ -871,11 +875,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage1", "label": "Print", "classes": ["button"]},
+                        {"kind": "button", "command": "printPage1", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "printRisk", "label": "Print Risk", "classes": ["button"]}
                       ],
@@ -888,7 +892,7 @@
                         {
                           "kind": "button",
                           "command": "instruction",
-                          "label": "Instruction",
+                          "label": {"text": "bcar.instruction"},
                           "attributes": {"title": "Double click shaded fields for drop down or calculation"},
                           "classes": ["red"]
                         }
@@ -903,18 +907,25 @@
                         "AR1 | ",
                         {
                           "kind": "button",
+                          "command": {"name": "openPart2", "with": {"page": "page-2"}},
+                          "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
+                          "appearance": "link",
+                          "classes": ["record-link"],
+                          "when": {"not": {"record": "isReadOnly"}}
+                        },
+                        {
+                          "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-2"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.1)",
                           "appearance": "link",
-                          "classes": ["record-link"]
+                          "classes": ["record-link"],
+                          "when": {"record": "isReadOnly"}
                         },
                         " | ",
                         {
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-3"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.2)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         }
@@ -963,7 +974,8 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "items": [
-                                        "British Columbia Antenatal Record Part 1 ",
+                                        {"kind": "text", "text": {"text": "bcar.recordTitlePart1"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "element", "tag": "span", "items": ["HLTH-1582-1 Rev.02/03"], "classes": ["text-sized"]}
                                       ],
                                       "classes": ["head-center"]
@@ -995,7 +1007,12 @@
                                         {"kind": "element", "tag": "b", "items": ["1."]},
                                         " HOSPITAL",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "field", "item": "c_hospital", "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "field",
+                                          "item": "c_hospital",
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["calculated"]}]
+                                        }
                                       ]
                                     },
                                     {
@@ -1188,7 +1205,78 @@
                                         {"kind": "field", "item": "pg1_formDate", "classes": ["entry-wide"]}
                                       ]
                                     },
-                                    {"kind": "element", "tag": "td", "classes": ["cell-right"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "refreshChart",
+                                          "label": "Synchronize",
+                                          "appearance": "link",
+                                          "when": {
+                                            "not": {
+                                              "and": [
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_surname"}, {"fact": "patient.lastName"}]},
+                                                    {"and": [{"missing": {"item": "c_surname"}}, {"missing": {"fact": "patient.lastName"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_givenName"}, {"fact": "patient.firstName"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_givenName"}}, {"missing": {"fact": "patient.firstName"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_address"}, {"fact": "patient.address"}]},
+                                                    {"and": [{"missing": {"item": "c_address"}}, {"missing": {"fact": "patient.address"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_city"}, {"fact": "patient.city"}]},
+                                                    {"and": [{"missing": {"item": "c_city"}}, {"missing": {"fact": "patient.city"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_province"}, {"fact": "patient.province"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_province"}}, {"missing": {"fact": "patient.province"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_postal"}, {"fact": "patient.postal"}]},
+                                                    {"and": [{"missing": {"item": "c_postal"}}, {"missing": {"fact": "patient.postal"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phone"}, {"fact": "patient.phone"}]},
+                                                    {"and": [{"missing": {"item": "c_phone"}}, {"missing": {"fact": "patient.phone"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phn"}, {"fact": "patient.hin"}]},
+                                                    {"and": [{"missing": {"item": "c_phn"}}, {"missing": {"fact": "patient.hin"}}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "style": {"color": "red", "font-size": "16px", "font-weight": "bold"}
+                                        }
+                                      ],
+                                      "classes": ["cell-right"]
+                                    }
                                   ]
                                 },
                                 {
@@ -1337,7 +1425,11 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "45%"},
-                      "items": [{"kind": "element", "tag": "i", "items": ["Mother's Signature"]}, " ", {"kind": "field", "item": "pg1_moSign"}]
+                      "items": [
+                        {"kind": "element", "tag": "i", "items": [{"kind": "text", "text": {"text": "bcar.motherSignature"}}]},
+                        " ",
+                        {"kind": "field", "item": "pg1_moSign"}
+                      ]
                     },
                     {
                       "kind": "element",
@@ -1479,7 +1571,7 @@
                       "items": [
                         {"kind": "field", "item": "pg1_obHistDate1"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate1", "label": "Set DATE", "classes": ["date-tool"]}
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate1", "classes": ["date-tool"]}
                       ],
                       "classes": ["compact-lines-2"]
                     },
@@ -1503,7 +1595,7 @@
                       "items": [
                         {"kind": "field", "item": "pg1_obHistDate2"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate2", "label": "Set DATE", "classes": ["date-tool"]}
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate2", "classes": ["date-tool"]}
                       ],
                       "classes": ["compact-lines"]
                     },
@@ -1527,7 +1619,7 @@
                       "items": [
                         {"kind": "field", "item": "pg1_obHistDate3"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate3", "label": "Set DATE", "classes": ["date-tool"]}
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate3", "classes": ["date-tool"]}
                       ],
                       "classes": ["compact-lines"]
                     },
@@ -1551,7 +1643,7 @@
                       "items": [
                         {"kind": "field", "item": "pg1_obHistDate4"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate4", "label": "Set DATE", "classes": ["date-tool"]}
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate4", "classes": ["date-tool"]}
                       ],
                       "classes": ["compact-lines"]
                     },
@@ -1575,7 +1667,7 @@
                       "items": [
                         {"kind": "field", "item": "pg1_obHistDate5"},
                         " ",
-                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate5", "label": "Set DATE", "classes": ["date-tool"]}
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_obHistDate5", "classes": ["date-tool"]}
                       ],
                       "classes": ["compact-lines"]
                     },
@@ -1632,13 +1724,7 @@
                                       "items": [
                                         {"kind": "element", "tag": "b", "items": ["4."]},
                                         " LMP ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_lmp",
-                                          "label": "Set LMP dd/mm/yyyy",
-                                          "classes": ["date-tool"]
-                                        },
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_lmp", "classes": ["date-tool"]},
                                         {"kind": "element", "tag": "br"},
                                         "dd/mm/yyyy",
                                         {"kind": "element", "tag": "br"},
@@ -1726,7 +1812,6 @@
                                                               "kind": "icon",
                                                               "icon": "calendar",
                                                               "calendar": "pg1_stopDate",
-                                                              "label": "Set WHEN STOPPED: dd/mm/yyyy",
                                                               "classes": ["date-tool-2"]
                                                             },
                                                             {"kind": "element", "tag": "br"},
@@ -1750,13 +1835,7 @@
                                       "tag": "td",
                                       "items": [
                                         "EDD BY US ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_eddByUs",
-                                          "label": "Set EDD BY US dd/mm/yyyy",
-                                          "classes": ["date-tool"]
-                                        },
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_eddByUs", "classes": ["date-tool"]},
                                         {"kind": "element", "tag": "br"},
                                         "dd/mm/yyyy",
                                         {"kind": "element", "tag": "br"},
@@ -3405,13 +3484,7 @@
                                       "items": [
                                         {"kind": "element", "tag": "b", "items": ["11. EXAMINATION"]},
                                         " dd/mm/yyyy ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_examination",
-                                          "label": "Set dd/mm/yyyy",
-                                          "classes": ["date-tool-2"]
-                                        },
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_examination", "classes": ["date-tool-2"]},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_examination", "classes": ["entry-wide"]}
                                       ]
@@ -3714,7 +3787,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": [{"kind": "element", "tag": "span", "items": ["Breastfeeding "], "classes": ["text-sized-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "text", "text": {"text": "bcar.breastfeeding"}}, {"kind": "text", "text": " "}],
+                                          "classes": ["text-sized-3"]
+                                        }
+                                      ],
                                       "classes": ["compact-lines"]
                                     },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pg1_disGBS"}]},
@@ -4003,11 +4083,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage1", "label": "Print", "classes": ["button"]}
+                        {"kind": "button", "command": "printPage1", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
                       ],
                       "classes": ["cell-left"]
                     },
@@ -4022,7 +4102,6 @@
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-2"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.1)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         },
@@ -4031,7 +4110,6 @@
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-3"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.2)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         },
@@ -4047,18 +4125,25 @@
                         "AR1 | ",
                         {
                           "kind": "button",
+                          "command": {"name": "openPart2", "with": {"page": "page-2"}},
+                          "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
+                          "appearance": "link",
+                          "classes": ["record-link"],
+                          "when": {"not": {"record": "isReadOnly"}}
+                        },
+                        {
+                          "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-2"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.1)",
                           "appearance": "link",
-                          "classes": ["record-link"]
+                          "classes": ["record-link"],
+                          "when": {"record": "isReadOnly"}
                         },
                         " | ",
                         {
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-3"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.2)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         },
@@ -4236,7 +4321,11 @@
                                                       "tag": "td",
                                                       "items": [{"kind": "field", "item": "ar2_riskPriCesBirth"}]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Prior Cesarean birth (uterine surgery)"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcar.priorCesareanBirth"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -4907,11 +4996,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage2", "label": "Print", "classes": ["button"]}
+                        {"kind": "button", "command": "printPage2", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
                       ],
                       "classes": ["cell-left"]
                     },
@@ -4922,7 +5011,7 @@
                         {
                           "kind": "button",
                           "command": "instruction",
-                          "label": "Instruction",
+                          "label": {"text": "bcar.instruction"},
                           "attributes": {"title": "Double click shaded fields for drop down or calculation"},
                           "classes": ["red"]
                         }
@@ -4948,7 +5037,6 @@
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-3"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.2)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         },
@@ -4998,7 +5086,8 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "items": [
-                                        "British Columbia Antenatal Record Part 2 ",
+                                        {"kind": "text", "text": {"text": "bcar.recordTitlePart2"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "element", "tag": "span", "items": ["HLTH-1582-2 Rev.02/03"], "classes": ["text-sized"]}
                                       ],
                                       "classes": ["head-center"]
@@ -5030,7 +5119,13 @@
                                         {"kind": "element", "tag": "b", "items": ["14."]},
                                         " HOSPITAL",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "mirror", "item": "c_hospital", "editable": true, "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "mirror",
+                                          "item": "c_hospital",
+                                          "editable": true,
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["calculated"]}]
+                                        }
                                       ]
                                     },
                                     {
@@ -5252,7 +5347,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate1",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -5280,7 +5374,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate2",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -5308,7 +5401,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate3",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -5355,7 +5447,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRhIgG",
-                                                          "label": "Set dd/mm/yyyy",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -5371,7 +5462,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRhIgG2",
-                                                          "label": "Set dd/mm/yyyy",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -5526,7 +5616,8 @@
                                       "items": [
                                         "DATE",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "field", "item": "pg2_formDate", "classes": ["entry-wide"]}
+                                        {"kind": "field", "item": "pg2_formDate", "classes": ["entry-wide"]},
+                                        " "
                                       ]
                                     }
                                   ]
@@ -5705,13 +5796,7 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_labDiabDate"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_labDiabDate",
-                                          "label": "Set RESULT",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_labDiabDate", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["compact-lines-2"]
                                     },
@@ -5993,13 +6078,7 @@
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_EDD"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "c_EDD",
-                                          "label": "Set EDD DD/MM/YYYY",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "c_EDD", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -6078,7 +6157,13 @@
                       ],
                       "classes": ["compact-lines-3"]
                     },
-                    {"kind": "element", "tag": "td", "attributes": {"width": "7%"}, "items": ["FHR & ACTIVITY"], "classes": ["cell-center"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "7%"},
+                      "items": [{"kind": "text", "text": {"text": "bcar.fhrActivity"}}],
+                      "classes": ["cell-center"]
+                    },
                     {
                       "kind": "element",
                       "tag": "td",
@@ -6097,7 +6182,14 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "44%", "colspan": "2", "valign": "bottom"},
-                      "items": [{"kind": "element", "tag": "span", "items": ["Return in"], "classes": ["text-sized-3"]}],
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "items": [{"kind": "text", "text": {"text": "bcar.returnIn"}}],
+                          "classes": ["text-sized-3"]
+                        }
+                      ],
                       "classes": ["compact-lines-4"]
                     }
                   ]
@@ -6646,13 +6738,7 @@
                                         {"kind": "element", "tag": "br", "classes": ["br"]},
                                         {"kind": "field", "item": "ar2_1USoundDate"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_1USoundDate",
-                                          "label": "Set 1ST ULTRASOUND DATE",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_1USoundDate", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["compact-lines"]
                                     },
@@ -6840,11 +6926,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage2", "label": "Print", "classes": ["button"]}
+                        {"kind": "button", "command": "printPage2", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
                       ],
                       "classes": ["cell-left"]
                     },
@@ -6868,7 +6954,6 @@
                           "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-3"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.2)",
                           "appearance": "link",
                           "classes": ["record-link"]
                         },
@@ -7046,7 +7131,11 @@
                                                       "tag": "td",
                                                       "items": [{"kind": "mirror", "item": "ar2_riskPriCesBirth", "editable": true}]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Prior Cesarean birth (uterine surgery)"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcar.priorCesareanBirth"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -7765,11 +7854,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage3", "label": "Print", "classes": ["button"]}
+                        {"kind": "button", "command": "printPage3", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
                       ],
                       "classes": ["cell-left"]
                     },
@@ -7780,7 +7869,7 @@
                         {
                           "kind": "button",
                           "command": "instruction",
-                          "label": "Instruction",
+                          "label": {"text": "bcar.instruction"},
                           "attributes": {"title": "Double click shaded fields for drop down or calculation"},
                           "classes": ["red"]
                         }
@@ -7802,11 +7891,19 @@
                         " | ",
                         {
                           "kind": "button",
+                          "command": {"name": "openPart2", "with": {"page": "page-2"}},
+                          "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
+                          "appearance": "link",
+                          "classes": ["record-link"],
+                          "when": {"not": {"record": "isReadOnly"}}
+                        },
+                        {
+                          "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-2"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.1)",
                           "appearance": "link",
-                          "classes": ["record-link"]
+                          "classes": ["record-link"],
+                          "when": {"record": "isReadOnly"}
                         },
                         " | AR2",
                         {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]},
@@ -7856,7 +7953,8 @@
                                       "kind": "element",
                                       "tag": "th",
                                       "items": [
-                                        "British Columbia Antenatal Record Part 2 ",
+                                        {"kind": "text", "text": {"text": "bcar.recordTitlePart2"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "element", "tag": "span", "items": ["HLTH-1582-2 Rev.02/03"], "classes": ["text-sized"]}
                                       ],
                                       "classes": ["head-center"]
@@ -7888,7 +7986,13 @@
                                         {"kind": "element", "tag": "b", "items": ["14."]},
                                         " HOSPITAL",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "mirror", "item": "c_hospital", "editable": true, "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "mirror",
+                                          "item": "c_hospital",
+                                          "editable": true,
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["calculated"]}]
+                                        }
                                       ]
                                     },
                                     {
@@ -8125,7 +8229,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate1",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -8160,7 +8263,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate2",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -8195,7 +8297,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRATDate3",
-                                                          "label": "Set Results",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -8254,7 +8355,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRhIgG",
-                                                          "label": "Set dd/mm/yyyy",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -8275,7 +8375,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_labRhIgG2",
-                                                          "label": "Set dd/mm/yyyy",
                                                           "classes": ["date-tool"]
                                                         }
                                                       ],
@@ -8430,7 +8529,8 @@
                                       "items": [
                                         "DATE",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "field", "item": "pg3_formDate", "classes": ["entry-wide"]}
+                                        {"kind": "field", "item": "pg3_formDate", "classes": ["entry-wide"]},
+                                        " "
                                       ]
                                     }
                                   ]
@@ -8609,13 +8709,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_labDiabDate", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_labDiabDate",
-                                          "label": "Set RESULT",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_labDiabDate", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["compact-lines-2"]
                                     },
@@ -8897,13 +8991,7 @@
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_EDD", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "c_EDD",
-                                          "label": "Set EDD DD/MM/YYYY",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "c_EDD", "classes": ["date-tool"]}
                                       ]
                                     }
                                   ]
@@ -8976,7 +9064,13 @@
                       ],
                       "classes": ["compact-lines-3"]
                     },
-                    {"kind": "element", "tag": "td", "attributes": {"width": "7%"}, "items": ["FHR & ACTIVITY"], "classes": ["cell-center"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "7%"},
+                      "items": [{"kind": "text", "text": {"text": "bcar.fhrActivity"}}],
+                      "classes": ["cell-center"]
+                    },
                     {
                       "kind": "element",
                       "tag": "td",
@@ -8995,7 +9089,14 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "44%", "colspan": "2", "valign": "bottom"},
-                      "items": [{"kind": "element", "tag": "span", "items": ["Return in"], "classes": ["text-sized-3"]}],
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "items": [{"kind": "text", "text": {"text": "bcar.returnIn"}}],
+                          "classes": ["text-sized-3"]
+                        }
+                      ],
                       "classes": ["compact-lines-4"]
                     }
                   ]
@@ -9544,13 +9645,7 @@
                                         {"kind": "element", "tag": "br", "classes": ["br"]},
                                         {"kind": "mirror", "item": "ar2_1USoundDate", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_1USoundDate",
-                                          "label": "Set 1ST ULTRASOUND DATE",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_1USoundDate", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["compact-lines"]
                                     },
@@ -9738,11 +9833,11 @@
                       "items": [
                         {"kind": "button", "command": "save", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                        {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                         " ",
                         {"kind": "button", "command": "exit", "classes": ["button"]},
                         " ",
-                        {"kind": "button", "command": "printPage3", "label": "Print", "classes": ["button"]}
+                        {"kind": "button", "command": "printPage3", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
                       ],
                       "classes": ["cell-left"]
                     },
@@ -9762,11 +9857,19 @@
                         " | ",
                         {
                           "kind": "button",
+                          "command": {"name": "openPart2", "with": {"page": "page-2"}},
+                          "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
+                          "appearance": "link",
+                          "classes": ["record-link"],
+                          "when": {"not": {"record": "isReadOnly"}}
+                        },
+                        {
+                          "kind": "button",
                           "command": {"name": "page", "with": {"page": "page-2"}},
                           "items": ["AR2 ", {"kind": "element", "tag": "span", "items": ["(pg.1)"], "classes": ["text-sized"]}],
-                          "label": "AR2 (pg.1)",
                           "appearance": "link",
-                          "classes": ["record-link"]
+                          "classes": ["record-link"],
+                          "when": {"record": "isReadOnly"}
                         },
                         " | AR2",
                         {"kind": "element", "tag": "span", "items": ["(pg.2)"], "classes": ["text-sized"]},
@@ -9944,7 +10047,11 @@
                                                       "tag": "td",
                                                       "items": [{"kind": "mirror", "item": "ar2_riskPriCesBirth", "editable": true}]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Prior Cesarean birth (uterine surgery)"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcar.priorCesareanBirth"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {

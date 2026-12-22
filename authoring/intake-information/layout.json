@@ -1,5 +1,9 @@
 {
-  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
   "styles": [
     {"select": "div", "set": {"width": "740px"}},
     {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit", "vertical-align": "top"}},
@@ -74,8 +78,12 @@
     {"select": ".cell", "set": {"box-sizing": "border-box"}},
     {"select": ".subject", "set": {"height": "18px"}},
     {"select": ".top-2", "set": {"vertical-align": "top"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
     {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {
       "select": "input[type=checkbox].entry-shaded",
@@ -101,27 +109,28 @@
     "accommodationSen": {"control": "checkbox"},
     "accommodationNur": {"control": "checkbox"},
     "accommodationLTC": {"control": "checkbox"},
-    "maritalStMarried": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStWidowed": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStLivingTogether": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStRemarried": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStSeparated": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStNeverMarried": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "maritalStDivorced": {"control": "checkbox", "label": {"text": "intakeInfo.maritalStatusQuestion.name"}},
-    "nbpplInHousehold": {"label": {"text": "intakeInfo.householdCountQuestion"}},
-    "helpY": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverQuestion.yes"}},
-    "helpNoNeed": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverQuestion.name"}},
-    "helpN": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverQuestion.no"}},
-    "helpRelationshipSpouse": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverRelationshipQuestion.name"}},
-    "helpRelationshipChildren": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverRelationshipQuestion.name"}},
-    "helpRelationshipSibling": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverRelationshipQuestion.name"}},
-    "helpRelationshipGChildren": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverRelationshipQuestion.name"}},
-    "helpRelationshipFriend": {"control": "checkbox", "label": {"text": "intakeInfo.caregiverRelationshipQuestion.name"}},
-    "otherSupportFriends": {"control": "checkbox", "label": {"text": "intakeInfo.otherSupportQuestion.name"}},
-    "otherSupportChildren": {"control": "checkbox", "label": {"text": "intakeInfo.otherSupportQuestion.name"}},
-    "otherSupportSiblings": {"control": "checkbox", "label": {"text": "intakeInfo.otherSupportQuestion.name"}},
-    "otherSupportGChildren": {"control": "checkbox", "label": {"text": "intakeInfo.otherSupportQuestion.name"}},
-    "otherSupportNeighbour": {"control": "checkbox", "label": {"text": "intakeInfo.otherSupportQuestion.name"}},
+    "maritalStMarried": {"control": "checkbox"},
+    "maritalStWidowed": {"control": "checkbox"},
+    "maritalStLivingTogether": {"control": "checkbox"},
+    "maritalStRemarried": {"control": "checkbox"},
+    "maritalStSeparated": {"control": "checkbox"},
+    "maritalStNeverMarried": {"control": "checkbox"},
+    "maritalStDivorced": {"control": "checkbox"},
+    "nbpplInHousehold": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "helpY": {"control": "checkbox"},
+    "helpNoNeed": {"control": "checkbox"},
+    "helpN": {"control": "checkbox"},
+    "helpRelationshipSpouse": {"control": "checkbox"},
+    "helpRelationshipChildren": {"control": "checkbox"},
+    "helpRelationshipSibling": {"control": "checkbox"},
+    "helpRelationshipGChildren": {"control": "checkbox"},
+    "helpRelationshipFriend": {"control": "checkbox"},
+    "otherSupportFriends": {"control": "checkbox"},
+    "otherSupportChildren": {"control": "checkbox"},
+    "otherSupportSiblings": {"control": "checkbox"},
+    "otherSupportGChildren": {"control": "checkbox"},
+    "otherSupportNeighbour": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"},
     "eduNoSchool": {"control": "checkbox"},
     "eduSomeCommunity": {"control": "checkbox"},
     "eduSomeElementary": {"control": "checkbox"},
@@ -131,112 +140,114 @@
     "eduSomeSec": {"control": "checkbox"},
     "eduCompletedUni": {"control": "checkbox"},
     "eduCompletedSec": {"control": "checkbox"},
-    "incomeBelow10": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "income40To50": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "income10To20": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "incomeOver50": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "income20To30": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "incomeDoNotKnow": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "income30To40": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote"}},
-    "incomeRefusedToAns": {"control": "checkbox", "label": {"text": "intakeInfo.incomeQuestion.incomeNote-refusedToAnswer"}},
-    "financialDifficult": {"control": "checkbox", "label": {"text": "intakeInfo.financialSituationQuestion.financialDifficulty"}},
-    "financialEnough": {"control": "checkbox", "label": {"text": "intakeInfo.financialSituationQuestion.financialEnough"}},
-    "financialComfortable": {"control": "checkbox", "label": {"text": "intakeInfo.financialSituationQuestion.financialComfortable"}},
-    "anyHealthPb": {"size": 100, "label": {"text": "intakeInfo.healthProblemsQuestion"}},
-    "smkY": {"control": "checkbox", "label": {"text": "intakeInfo.smokeQuestion.yes"}},
-    "smkN": {"control": "checkbox", "label": {"text": "intakeInfo.smokeQuestion.no"}},
-    "nbCigarettes": {"label": {"text": "intakeInfo.cigarettesPerDay"}},
-    "howLongSmk": {"label": {"text": "intakeInfo.smokedHowLong"}},
-    "didSmkY": {"control": "checkbox", "label": {"text": "intakeInfo.everSmokedQuestion.yes"}},
-    "didSmkN": {"control": "checkbox", "label": {"text": "intakeInfo.everSmokedQuestion.no"}},
-    "didNbCigarettes": {"label": {"text": "intakeInfo.cigarettesPerDay"}},
-    "didHowLongSmk": {"label": {"text": "intakeInfo.smokedHowLong"}},
-    "alcoholY": {"control": "checkbox", "label": {"text": "intakeInfo.past6MonthsQuestion.yes"}},
-    "alcoholN": {"control": "checkbox", "label": {"text": "intakeInfo.past6MonthsQuestion.no"}},
-    "more12DrinksY": {"control": "checkbox", "label": {"text": "intakeInfo.more12DrinksQuestion.yes"}},
-    "more12DrinksN": {"control": "checkbox", "label": {"text": "intakeInfo.more12DrinksQuestion.no"}},
-    "heartAttackY": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis1.yes"}},
-    "heartAttackRefused": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis1.name"}},
-    "heartAttackN": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis1.no"}},
-    "heartAttackDoNotKnow": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis1.name"}},
-    "anginaY": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis2.yes"}},
-    "anginaRefused": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis2.name"}},
-    "anginaN": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis2.no"}},
-    "anginaDoNotKnow": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis2.name"}},
-    "heartFailureY": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis3.yes"}},
-    "heartFailureRefused": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis3.name"}},
-    "heartFailureN": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis3.no"}},
-    "heartFailureDoNotKnow": {"control": "checkbox", "label": {"text": "intakeInfo.diagnosis3.name"}},
-    "highBPY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "incomeBelow10": {"control": "checkbox"},
+    "income40To50": {"control": "checkbox"},
+    "income10To20": {"control": "checkbox"},
+    "incomeOver50": {"control": "checkbox"},
+    "income20To30": {"control": "checkbox"},
+    "incomeDoNotKnow": {"control": "checkbox"},
+    "income30To40": {"control": "checkbox"},
+    "incomeRefusedToAns": {"control": "checkbox"},
+    "financialDifficult": {"control": "checkbox"},
+    "financialEnough": {"control": "checkbox"},
+    "financialComfortable": {"control": "checkbox"},
+    "anyHealthPb": {"size": 100},
+    "smkY": {"control": "checkbox"},
+    "smkN": {"control": "checkbox"},
+    "nbCigarettes": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "didSmkY": {"control": "checkbox"},
+    "didSmkN": {"control": "checkbox"},
+    "didNbCigarettes": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "alcoholY": {"control": "checkbox"},
+    "alcoholN": {"control": "checkbox"},
+    "more12DrinksY": {"control": "checkbox"},
+    "more12DrinksN": {"control": "checkbox"},
+    "heartAttackY": {"control": "checkbox"},
+    "heartAttackRefused": {"control": "checkbox"},
+    "heartAttackN": {"control": "checkbox"},
+    "heartAttackDoNotKnow": {"control": "checkbox"},
+    "anginaY": {"control": "checkbox"},
+    "anginaRefused": {"control": "checkbox"},
+    "anginaN": {"control": "checkbox"},
+    "anginaDoNotKnow": {"control": "checkbox"},
+    "heartFailureY": {"control": "checkbox"},
+    "heartFailureRefused": {"control": "checkbox"},
+    "heartFailureN": {"control": "checkbox"},
+    "heartFailureDoNotKnow": {"control": "checkbox"},
+    "highBPY": {"control": "checkbox"},
     "highBPRefused": {"control": "checkbox"},
-    "highBPN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "highBPN": {"control": "checkbox"},
     "highBPDoNotKnow": {"control": "checkbox"},
-    "otherHeartDiseaseY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "otherHeartDiseaseY": {"control": "checkbox"},
     "otherHeartDiseaseRefused": {"control": "checkbox"},
-    "otherHeartDiseaseN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "otherHeartDiseaseN": {"control": "checkbox"},
     "otherHeartDiseaseDoNotKnow": {"control": "checkbox"},
-    "diabetesY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "diabetesY": {"control": "checkbox"},
     "diabetesRefused": {"control": "checkbox"},
-    "diabetesN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "diabetesN": {"control": "checkbox"},
     "diabetesDoNotKnow": {"control": "checkbox"},
-    "arthritisY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "arthritisY": {"control": "checkbox"},
     "arthritisRefused": {"control": "checkbox"},
-    "arthritisN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "arthritisN": {"control": "checkbox"},
     "arthritisDoNotKnow": {"control": "checkbox"},
-    "strokeY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "strokeY": {"control": "checkbox"},
     "strokeRefused": {"control": "checkbox"},
-    "strokeN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "strokeN": {"control": "checkbox"},
     "strokeDoNotKnow": {"control": "checkbox"},
-    "cancerY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "cancerY": {"control": "checkbox"},
     "cancerRefused": {"control": "checkbox"},
-    "cancerN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "cancerN": {"control": "checkbox"},
     "cancerDoNotKnow": {"control": "checkbox"},
-    "brokenHipY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "brokenHipY": {"control": "checkbox"},
     "brokenHipRefused": {"control": "checkbox"},
-    "brokenHipN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "brokenHipN": {"control": "checkbox"},
     "brokenHipDoNotKnow": {"control": "checkbox"},
-    "parkinsonY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "parkinsonY": {"control": "checkbox"},
     "parkinsonRefused": {"control": "checkbox"},
-    "parkinsonN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "parkinsonN": {"control": "checkbox"},
     "parkinsonDoNotKnow": {"control": "checkbox"},
-    "lungDiseaseY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "lungDiseaseY": {"control": "checkbox"},
     "lungDiseaseRefused": {"control": "checkbox"},
-    "lungDiseaseN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "lungDiseaseN": {"control": "checkbox"},
     "lungDiseaseDoNotKnow": {"control": "checkbox"},
-    "hearingPbY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "hearingPbY": {"control": "checkbox"},
     "hearingPbRefused": {"control": "checkbox"},
-    "hearingPbN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "hearingPbN": {"control": "checkbox"},
     "hearingPbDoNotKnow": {"control": "checkbox"},
-    "visionPbY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "visionPbY": {"control": "checkbox"},
     "visionPbRefused": {"control": "checkbox"},
-    "visionPbN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "visionPbN": {"control": "checkbox"},
     "visionPbDoNotKnow": {"control": "checkbox"},
-    "osteoporosisY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "osteoporosisY": {"control": "checkbox"},
     "osteoporosisRefused": {"control": "checkbox"},
-    "osteoporosisN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "osteoporosisN": {"control": "checkbox"},
     "osteoporosisDoNotKnow": {"control": "checkbox"},
-    "fibromyalgiaY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "fibromyalgiaY": {"control": "checkbox"},
     "fibromyalgiaRefused": {"control": "checkbox"},
-    "fibromyalgiaN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "fibromyalgiaN": {"control": "checkbox"},
     "fibromyalgiaDoNotKnow": {"control": "checkbox"},
-    "multiplesclerosisY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "multiplesclerosisY": {"control": "checkbox"},
     "multiplesclerosisRefused": {"control": "checkbox"},
-    "multiplesclerosisN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "multiplesclerosisN": {"control": "checkbox"},
     "multiplesclerosisDoNotKnow": {"control": "checkbox"},
-    "asthmaY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "asthmaY": {"control": "checkbox"},
     "asthmaRefused": {"control": "checkbox"},
-    "asthmaN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "asthmaN": {"control": "checkbox"},
     "asthmaDoNotKnow": {"control": "checkbox"},
-    "backpainY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "backpainY": {"control": "checkbox"},
     "backpainRefused": {"control": "checkbox"},
-    "backpainN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "backpainN": {"control": "checkbox"},
     "backpainDoNotKnow": {"control": "checkbox"},
-    "weightY": {"control": "checkbox", "label": {"text": "global.yes.name"}},
+    "weightY": {"control": "checkbox"},
     "weightRefused": {"control": "checkbox"},
-    "weightN": {"control": "checkbox", "label": {"text": "global.no.name"}},
+    "weightN": {"control": "checkbox"},
     "weightDoNotKnow": {"control": "checkbox"},
-    "weight": {"size": 10},
-    "height": {"size": 10}
+    "weight": {"size": 10, "number": {"signed": false}},
+    "height": {"size": 10, "number": {"signed": false}},
+    "ActPaidWk": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "ActUnpaidWk": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "ActVolunteering": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "ActCaregiving": {"number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}}
   },
   "pages": [
     {
@@ -816,7 +827,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "nextPage", "label": "Next Page >>", "classes": ["button"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -845,13 +863,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -867,7 +885,8 @@
             }
           ],
           "classes": ["assessment"]
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ]
     },
     {
@@ -1249,7 +1268,23 @@
                                                           "items": [{"kind": "field", "item": "incomeDoNotKnow", "classes": ["entry-shaded"]}],
                                                           "classes": ["cell-right"]
                                                         },
-                                                        {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-wide"]}
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "global.dontKnow.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "global.dontKnow"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["cell-wide"]
+                                                        }
                                                       ]
                                                     },
                                                     {
@@ -1511,8 +1546,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -1542,13 +1587,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -2022,7 +2067,12 @@
                                               "items": [{"kind": "field", "item": "heartAttackRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2047,7 +2097,12 @@
                                               "items": [{"kind": "field", "item": "heartAttackDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2085,7 +2140,12 @@
                                               "items": [{"kind": "field", "item": "anginaRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2110,7 +2170,12 @@
                                               "items": [{"kind": "field", "item": "anginaDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2148,7 +2213,12 @@
                                               "items": [{"kind": "field", "item": "heartFailureRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2173,7 +2243,12 @@
                                               "items": [{"kind": "field", "item": "heartFailureDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         }
                                       ],
@@ -2197,8 +2272,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -2228,13 +2313,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -2331,7 +2416,12 @@
                                               "kind": "element",
                                               "tag": "th",
                                               "attributes": {"scope": "col", "colspan": "8"},
-                                              "items": ["G. Diagnosis (continue...)"],
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "intakeInfo.sectionG"}},
+                                                {"kind": "text", "text": " ("},
+                                                {"kind": "text", "text": {"text": "intakeInfo.continueLabel"}},
+                                                {"kind": "text", "text": "...)"}
+                                              ],
                                               "classes": ["top-2"]
                                             }
                                           ]
@@ -2371,7 +2461,12 @@
                                               "items": [{"kind": "field", "item": "highBPRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2396,7 +2491,12 @@
                                               "items": [{"kind": "field", "item": "highBPDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2434,7 +2534,12 @@
                                               "items": [{"kind": "field", "item": "otherHeartDiseaseRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2459,7 +2564,12 @@
                                               "items": [{"kind": "field", "item": "otherHeartDiseaseDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2497,7 +2607,12 @@
                                               "items": [{"kind": "field", "item": "diabetesRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2522,7 +2637,12 @@
                                               "items": [{"kind": "field", "item": "diabetesDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2560,7 +2680,12 @@
                                               "items": [{"kind": "field", "item": "arthritisRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2585,7 +2710,12 @@
                                               "items": [{"kind": "field", "item": "arthritisDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2623,7 +2753,12 @@
                                               "items": [{"kind": "field", "item": "strokeRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2648,7 +2783,12 @@
                                               "items": [{"kind": "field", "item": "strokeDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2686,7 +2826,12 @@
                                               "items": [{"kind": "field", "item": "cancerRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2711,7 +2856,12 @@
                                               "items": [{"kind": "field", "item": "cancerDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2749,7 +2899,12 @@
                                               "items": [{"kind": "field", "item": "brokenHipRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2774,7 +2929,12 @@
                                               "items": [{"kind": "field", "item": "brokenHipDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2812,7 +2972,12 @@
                                               "items": [{"kind": "field", "item": "parkinsonRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2837,7 +3002,12 @@
                                               "items": [{"kind": "field", "item": "parkinsonDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2883,7 +3053,12 @@
                                               "items": [{"kind": "field", "item": "lungDiseaseRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -2908,7 +3083,12 @@
                                               "items": [{"kind": "field", "item": "lungDiseaseDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         }
                                       ],
@@ -2932,8 +3112,18 @@
                                       "kind": "element",
                                       "tag": "div",
                                       "items": [
-                                        {"kind": "button", "command": "previousPage", "label": "Previous Page", "classes": ["button-3"]},
-                                        {"kind": "button", "command": "nextPage", "label": "Next Page", "classes": ["button"]}
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
                                       ],
                                       "classes": ["steps"]
                                     }
@@ -2963,13 +3153,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],
@@ -3066,7 +3256,12 @@
                                               "kind": "element",
                                               "tag": "th",
                                               "attributes": {"scope": "col", "colspan": "8"},
-                                              "items": ["G. Diagnosis (continue...)"]
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "intakeInfo.sectionG"}},
+                                                {"kind": "text", "text": " ("},
+                                                {"kind": "text", "text": {"text": "intakeInfo.continueLabel"}},
+                                                {"kind": "text", "text": "...)"}
+                                              ]
                                             }
                                           ]
                                         },
@@ -3105,7 +3300,12 @@
                                               "items": [{"kind": "field", "item": "hearingPbRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3130,7 +3330,12 @@
                                               "items": [{"kind": "field", "item": "hearingPbDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3168,7 +3373,12 @@
                                               "items": [{"kind": "field", "item": "visionPbRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3193,7 +3403,12 @@
                                               "items": [{"kind": "field", "item": "visionPbDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3231,7 +3446,12 @@
                                               "items": [{"kind": "field", "item": "osteoporosisRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3256,7 +3476,12 @@
                                               "items": [{"kind": "field", "item": "osteoporosisDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3300,7 +3525,12 @@
                                               "items": [{"kind": "field", "item": "fibromyalgiaRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3325,7 +3555,12 @@
                                               "items": [{"kind": "field", "item": "fibromyalgiaDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3369,7 +3604,12 @@
                                               "items": [{"kind": "field", "item": "multiplesclerosisRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3394,7 +3634,12 @@
                                               "items": [{"kind": "field", "item": "multiplesclerosisDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3438,7 +3683,12 @@
                                               "items": [{"kind": "field", "item": "asthmaRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3463,7 +3713,12 @@
                                               "items": [{"kind": "field", "item": "asthmaDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3507,7 +3762,12 @@
                                               "items": [{"kind": "field", "item": "backpainRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3532,7 +3792,12 @@
                                               "items": [{"kind": "field", "item": "backpainDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3576,7 +3841,12 @@
                                               "items": [{"kind": "field", "item": "weightRefused", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Refused"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.refused"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3601,7 +3871,12 @@
                                               "items": [{"kind": "field", "item": "weightDoNotKnow", "classes": ["entry-shaded"]}],
                                               "classes": ["cell-right"]
                                             },
-                                            {"kind": "element", "tag": "td", "items": ["Don't Know"], "classes": ["cell-inset"]}
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "global.dontKnow"}}],
+                                              "classes": ["cell-inset"]
+                                            }
                                           ]
                                         },
                                         {
@@ -3644,7 +3919,14 @@
                                     {
                                       "kind": "element",
                                       "tag": "div",
-                                      "items": [{"kind": "button", "command": "previousPage", "label": "<< Previous Page", "classes": ["button-3"]}],
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
                                       "classes": ["steps"]
                                     }
                                   ],
@@ -3673,13 +3955,13 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button-2"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button-2"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
                             {"kind": "button", "command": "exit", "classes": ["button-2"]},
                             {"kind": "button", "command": "print", "classes": ["button-2"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
                               "classes": ["study-id"]
                             }
                           ],

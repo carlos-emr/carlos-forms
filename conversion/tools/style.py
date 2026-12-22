@@ -12,7 +12,7 @@ UNSET = {**{name: 'inherit' for name in INHERITED}, 'appearance': 'none', 'backg
          **{f'padding-{side}': '0' for side in SIDES}, **{f'border-{side}-width': '0' for side in SIDES}, **{f'border-{side}-style': 'none' for side in SIDES}}
 # Values that say nothing: the browser's own rules give the same result.
 SILENT = {('font-kerning', 'auto'), ('font-feature-settings', 'normal'), ('font-stretch', 'normal'), ('list-style-image', 'initial'),
-          ('list-style-position', 'initial'), ('text-decoration-color', 'initial'), ('appearance', 'button'), ('caption-side', 'bottom')}
+          ('list-style-position', 'initial'), ('text-decoration-color', 'initial'), ('appearance', 'button'), ('caption-side', 'bottom'), ('pointer-events', 'none')}
 LOGICAL = {'inline-start': 'left', 'inline-end': 'right', 'block-start': 'top', 'block-end': 'bottom'}
 VALUE = re.compile(r'''^[A-Za-z0-9 #%.,()'"/+*_-]*$''')
 FORBIDDEN = re.compile(r'(?i)(url|expression|image|var|env|attr) *\(|javascript|/\*')
@@ -35,7 +35,7 @@ def tidy(raw, dropped=None):
                 name = name.replace(logical, side)
                 if name in out and value == 'unset':
                     name = ''
-        if not name or (name, value) in SILENT or name.startswith('-') or name in ('text-size-adjust', 'inline-size', 'block-size'):
+        if not name or (name, value) in SILENT or name.startswith('-') or name in ('text-size-adjust', 'inline-size', 'block-size', 'user-select'):
             continue
         if value == 'unset':
             if name in UNSET:

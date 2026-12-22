@@ -4,21 +4,1052 @@
     {
       "item": "c_address",
       "value": {
-        "concat": [
-          {"fact": "patient.address"},
-          ", ",
-          {"fact": "patient.city"},
-          ", ",
-          {"upper": {"fact": "patient.province"}},
+        "join": [
           " ",
+          {"join": [", ", {"fact": "patient.address"}, {"fact": "patient.city"}, {"fact": "patient.province"}]},
           {"fact": "patient.postal"}
+        ]
+      },
+      "overflow": "cut"
+    },
+    {
+      "item": "c_birthDate",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "c_homePhone", "value": {"fact": "patient.phone"}, "overflow": "cut"},
+    {"item": "c_pName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"},
+    {"item": "c_referralDate", "value": {"fact": "today"}},
+    {"item": "c_sex", "value": {"fact": "patient.sex"}, "overflow": "cut"},
+    {"item": "c_referredBy", "value": {"concat": [{"fact": "provider.lastName"}, ", ", {"fact": "provider.firstName"}]}, "overflow": "cut"},
+    {"item": "a_formDate", "value": {"fact": "today"}, "record": "page"}
+  ],
+  "checks": [
+    {
+      "id": "numeric-r_rps1",
+      "items": ["r_rps1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rps1"}},
+          {"answered": {"number": {"item": "r_rps1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rps1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rps1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rps1"}]}}}
+                ]
+              }
+            ]
+          }
         ]
       }
     },
-    {"item": "c_birthDate", "value": {"fact": "patient.birthDate"}},
-    {"item": "c_homePhone", "value": {"fact": "patient.phone"}},
-    {"item": "c_pName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
-    {"item": "c_referralDate", "value": {"fact": "today"}},
-    {"item": "c_sex", "value": {"fact": "patient.sex"}}
-  ]
+    {
+      "id": "numeric-r_rps2",
+      "items": ["r_rps2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rps2"}},
+          {"answered": {"number": {"item": "r_rps2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rps2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rps2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rps2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rps3",
+      "items": ["r_rps3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rps3"}},
+          {"answered": {"number": {"item": "r_rps3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rps3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rps3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rps3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rpi1",
+      "items": ["r_rpi1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rpi1"}},
+          {"answered": {"number": {"item": "r_rpi1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rpi1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rpi1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rpi1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rpi2",
+      "items": ["r_rpi2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rpi2"}},
+          {"answered": {"number": {"item": "r_rpi2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rpi2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rpi2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rpi2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rpi3",
+      "items": ["r_rpi3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rpi3"}},
+          {"answered": {"number": {"item": "r_rpi3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rpi3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rpi3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rpi3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rmpi1",
+      "items": ["r_rmpi1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rmpi1"}},
+          {"answered": {"number": {"item": "r_rmpi1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rmpi1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rmpi1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rmpi1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rmpi2",
+      "items": ["r_rmpi2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rmpi2"}},
+          {"answered": {"number": {"item": "r_rmpi2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rmpi2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rmpi2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rmpi2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_rmpi3",
+      "items": ["r_rmpi3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_rmpi3"}},
+          {"answered": {"number": {"item": "r_rmpi3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_rmpi3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_rmpi3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_rmpi3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_ir1",
+      "items": ["r_ir1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_ir1"}},
+          {"answered": {"number": {"item": "r_ir1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_ir1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_ir1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_ir1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_ir2",
+      "items": ["r_ir2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_ir2"}},
+          {"answered": {"number": {"item": "r_ir2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_ir2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_ir2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_ir2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_ir3",
+      "items": ["r_ir3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_ir3"}},
+          {"answered": {"number": {"item": "r_ir3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_ir3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_ir3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_ir3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_arm1",
+      "items": ["r_arm1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_arm1"}},
+          {"answered": {"number": {"item": "r_arm1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_arm1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_arm1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_arm1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_arm2",
+      "items": ["r_arm2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_arm2"}},
+          {"answered": {"number": {"item": "r_arm2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_arm2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_arm2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_arm2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-r_arm3",
+      "items": ["r_arm3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "r_arm3"}},
+          {"answered": {"number": {"item": "r_arm3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "r_arm3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "r_arm3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "r_arm3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_aps1",
+      "items": ["a_aps1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_aps1"}},
+          {"answered": {"number": {"item": "a_aps1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_aps1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_aps1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_aps1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_aps2",
+      "items": ["a_aps2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_aps2"}},
+          {"answered": {"number": {"item": "a_aps2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_aps2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_aps2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_aps2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_aps3",
+      "items": ["a_aps3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_aps3"}},
+          {"answered": {"number": {"item": "a_aps3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_aps3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_aps3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_aps3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_api1",
+      "items": ["a_api1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_api1"}},
+          {"answered": {"number": {"item": "a_api1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_api1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_api1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_api1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_api2",
+      "items": ["a_api2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_api2"}},
+          {"answered": {"number": {"item": "a_api2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_api2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_api2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_api2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_api3",
+      "items": ["a_api3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_api3"}},
+          {"answered": {"number": {"item": "a_api3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_api3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_api3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_api3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_ampi1",
+      "items": ["a_ampi1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_ampi1"}},
+          {"answered": {"number": {"item": "a_ampi1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_ampi1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_ampi1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_ampi1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_ampi2",
+      "items": ["a_ampi2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_ampi2"}},
+          {"answered": {"number": {"item": "a_ampi2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_ampi2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_ampi2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_ampi2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_ampi3",
+      "items": ["a_ampi3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_ampi3"}},
+          {"answered": {"number": {"item": "a_ampi3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_ampi3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_ampi3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_ampi3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_tp1",
+      "items": ["a_tp1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_tp1"}},
+          {"answered": {"number": {"item": "a_tp1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_tp1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_tp1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_tp1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_tp2",
+      "items": ["a_tp2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_tp2"}},
+          {"answered": {"number": {"item": "a_tp2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_tp2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_tp2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_tp2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-a_tp3",
+      "items": ["a_tp3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "a_tp3"}},
+          {"answered": {"number": {"item": "a_tp3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "a_tp3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "a_tp3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "a_tp3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_sp1",
+      "items": ["o_sp1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_sp1"}},
+          {"answered": {"number": {"item": "o_sp1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_sp1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_sp1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_sp1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_sp2",
+      "items": ["o_sp2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_sp2"}},
+          {"answered": {"number": {"item": "o_sp2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_sp2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_sp2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_sp2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_sp3",
+      "items": ["o_sp3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_sp3"}},
+          {"answered": {"number": {"item": "o_sp3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_sp3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_sp3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_sp3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pe1",
+      "items": ["o_pe1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pe1"}},
+          {"answered": {"number": {"item": "o_pe1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pe1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pe1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pe1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pe2",
+      "items": ["o_pe2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pe2"}},
+          {"answered": {"number": {"item": "o_pe2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pe2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pe2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pe2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pe3",
+      "items": ["o_pe3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pe3"}},
+          {"answered": {"number": {"item": "o_pe3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pe3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pe3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pe3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_d1",
+      "items": ["o_d1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_d1"}},
+          {"answered": {"number": {"item": "o_d1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_d1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_d1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_d1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_d2",
+      "items": ["o_d2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_d2"}},
+          {"answered": {"number": {"item": "o_d2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_d2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_d2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_d2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_d3",
+      "items": ["o_d3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_d3"}},
+          {"answered": {"number": {"item": "o_d3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_d3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_d3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_d3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pns1",
+      "items": ["o_pns1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pns1"}},
+          {"answered": {"number": {"item": "o_pns1"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pns1"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pns1"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pns1"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pns2",
+      "items": ["o_pns2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pns2"}},
+          {"answered": {"number": {"item": "o_pns2"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pns2"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pns2"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pns2"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric-o_pns3",
+      "items": ["o_pns3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": "This value must be numeric.",
+      "valid": {
+        "or": [
+          {"missing": {"item": "o_pns3"}},
+          {"answered": {"number": {"item": "o_pns3"}}},
+          {
+            "and": [
+              {"not": {"in": [{"trim": {"item": "o_pns3"}}, ["+", "-", ".", "+.", "-."]]}},
+              {
+                "or": [
+                  {"answered": {"number": {"concat": [{"item": "o_pns3"}, "0"]}}},
+                  {"answered": {"number": {"concat": ["0", {"item": "o_pns3"}]}}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "commands": {
+    "chooseLine": {
+      "arguments": {"first": "item", "second": "item", "third": "item", "line": "text"},
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": {"var": "first"}, "value": {"var": "line"}, "ifEmpty": true},
+            {"item": {"var": "second"}, "value": {"var": "line"}, "ifEmpty": true, "when": {"answered": {"var": "first"}}},
+            {
+              "item": {"var": "third"},
+              "value": {"var": "line"},
+              "ifEmpty": true,
+              "when": {"and": [{"answered": {"var": "first"}}, {"answered": {"var": "second"}}]}
+            }
+          ]
+        }
+      ]
+    },
+    "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
+    "printPage2": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page2", "save": "never"}]},
+    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]}
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "mhAssessment.saveExitConfirm"}}}
 }

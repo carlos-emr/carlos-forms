@@ -1,23 +1,117 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
+  "derived": {
+    "domAvgMean": {
+      "type": "decimal",
+      "value": {"if": [{"ge": [{"count": {"items": ["dom1", "dom2", "dom3"]}}, 3]}, {"mean": {"items": ["dom1", "dom2", "dom3"]}}, null]}
+    },
+    "nonDomAvgMean": {
+      "type": "decimal",
+      "value": {
+        "if": [{"ge": [{"count": {"items": ["nonDom1", "nonDom2", "nonDom3"]}}, 3]}, {"mean": {"items": ["nonDom1", "nonDom2", "nonDom3"]}}, null]
+      }
+    }
+  },
   "calculations": [
-    {"item": "domAvg", "value": {"round": [{"mean": {"items": ["dom1", "dom2", "dom3"]}}, 2]}, "mode": "automatic", "override": "locked"},
+    {
+      "item": "domAvg",
+      "value": {
+        "first": [
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "domAvgMean"}, 2]}}}, 5]},
+              {"text": {"round": [{"derived": "domAvgMean"}, 2]}},
+              null
+            ]
+          },
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "domAvgMean"}, 1]}}}, 5]},
+              {"text": {"round": [{"derived": "domAvgMean"}, 1]}},
+              null
+            ]
+          },
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "domAvgMean"}, 0]}}}, 5]},
+              {"text": {"round": [{"derived": "domAvgMean"}, 0]}},
+              null
+            ]
+          }
+        ]
+      },
+      "mode": "automatic",
+      "override": "locked",
+      "missing": "blank"
+    },
     {
       "item": "nonDomAvg",
-      "value": {"round": [{"mean": {"items": ["nonDom1", "nonDom2", "nonDom3"]}}, 2]},
+      "value": {
+        "first": [
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "nonDomAvgMean"}, 2]}}}, 5]},
+              {"text": {"round": [{"derived": "nonDomAvgMean"}, 2]}},
+              null
+            ]
+          },
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "nonDomAvgMean"}, 1]}}}, 5]},
+              {"text": {"round": [{"derived": "nonDomAvgMean"}, 1]}},
+              null
+            ]
+          },
+          {
+            "if": [
+              {"le": [{"length": {"text": {"round": [{"derived": "nonDomAvgMean"}, 0]}}}, 5]},
+              {"text": {"round": [{"derived": "nonDomAvgMean"}, 0]}},
+              null
+            ]
+          }
+        ]
+      },
       "mode": "automatic",
-      "override": "locked"
+      "override": "locked",
+      "missing": "blank"
     }
   ],
   "checks": [
     {
       "id": "page-1-complete",
-      "valid": {"ge": [{"count": {"items": ["dom1", "nonDom1", "dom2", "nonDom2", "dom3", "nonDom3", "domAvg", "nonDomAvg"]}}, 8]},
+      "valid": {
+        "ge": [
+          {
+            "count": [
+              {"answered": {"item": "dom1"}},
+              {"answered": {"item": "nonDom1"}},
+              {"answered": {"item": "dom2"}},
+              {"answered": {"item": "nonDom2"}},
+              {"answered": {"item": "dom3"}},
+              {"answered": {"item": "nonDom3"}},
+              {"answered": {"item": "domAvg"}},
+              {"answered": {"item": "nonDomAvg"}}
+            ]
+          },
+          8
+        ]
+      },
       "severity": "confirm",
       "on": ["complete"],
       "scope": "always",
       "items": ["dom1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

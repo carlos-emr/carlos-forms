@@ -26,13 +26,15 @@
     {"select": ".line", "set": {"margin-bottom": "0", "margin-top": "0"}},
     {"select": ".line-2", "set": {"margin-top": "0"}},
     {"select": ".line-3", "set": {"margin-bottom": "0"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
     ],
@@ -328,7 +330,7 @@
                 {
                   "kind": "element",
                   "tag": "tr",
-                  "items": [{"kind": "element", "tag": "td", "items": ["I have reasonalbe cause to believe that the person:"]}]
+                  "items": [{"kind": "element", "tag": "td", "items": ["I have reasonable cause to believe that the person:"]}]
                 },
                 {
                   "kind": "element",
@@ -460,7 +462,7 @@
                     {
                       "kind": "element",
                       "tag": "td",
-                      "items": [{"kind": "element", "tag": "strong", "items": ["The future Test"]}, " (check one or more)"]
+                      "items": [{"kind": "element", "tag": "strong", "items": ["The Future Test"]}, " (check one or more)"]
                     }
                   ]
                 },
@@ -546,7 +548,7 @@
                           "kind": "element",
                           "tag": "p",
                           "items": [
-                            "I base this opnion on the following information (you may, as appropriate in the circumstances, rely on any combination of your own observations and information communicated to you by others.)"
+                            "I base this opinion on the following information (you may, as appropriate in the circumstances, rely on any combination of your own observations and information communicated to you by others.)"
                           ],
                           "classes": ["line"]
                         }
@@ -562,7 +564,7 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "p", "items": ["My own observastions:"], "classes": ["line-2"]},
+                        {"kind": "element", "tag": "p", "items": ["My own observations:"], "classes": ["line-2"]},
                         {
                           "kind": "element",
                           "tag": "label",
@@ -990,7 +992,7 @@
                       "tag": "td",
                       "attributes": {"colspan": "2"},
                       "items": [
-                        "This form authorizes, for a period of 7 days including the date of signature, the apprehension of the person named and his or her detention in a psychiatirc facility for a maximum of 72 hours."
+                        "This form authorizes, for a period of 7 days including the date of signature, the apprehension of the person named and his or her detention in a psychiatric facility for a maximum of 72 hours."
                       ]
                     }
                   ]

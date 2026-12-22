@@ -1,8 +1,35 @@
 {
   "format": 1,
-  "choices": [
-    {"members": ["computerY", "computerN"], "relation": "exclusive"},
-    {"members": ["internetY", "internetN"], "relation": "exclusive"},
-    {"members": ["infoY", "infoN"], "relation": "exclusive"}
-  ]
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
+  "choices": [{"members": ["computerY", "computerN"], "relation": "exclusive"}, {"members": ["internetY", "internetN"], "relation": "exclusive"}],
+  "checks": [
+    {
+      "id": "timeDaily-digits",
+      "valid": {"or": [{"missing": {"item": "timeDaily"}}, {"consistsOf": [{"item": "timeDaily"}, "0123456789."]}]},
+      "items": ["timeDaily"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": "Enter a number with digits and a point only."
+    },
+    {
+      "id": "timeWeekly-digits",
+      "valid": {"or": [{"missing": {"item": "timeWeekly"}}, {"consistsOf": [{"item": "timeWeekly"}, "0123456789."]}]},
+      "items": ["timeWeekly"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": "Enter a number with digits and a point only."
+    }
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

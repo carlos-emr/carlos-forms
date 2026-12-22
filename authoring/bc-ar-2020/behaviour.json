@@ -1,0 +1,3170 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "t_primaryCareProvider", "value": {"fact": "mrp.formattedName"}, "record": "page"},
+    {"item": "t_familyPhysician", "value": {"fact": "patient.familyPhysician.name"}, "record": "page"},
+    {"item": "t_patientPreferredName", "value": {"fact": "patient.preferredName"}, "record": "page"},
+    {"item": "t_patientAddress", "value": {"fact": "patient.address"}, "record": "page"},
+    {"item": "t_patientCity", "value": {"fact": "patient.city"}, "record": "page"},
+    {"item": "t_patientProvince", "value": {"fact": "patient.province"}, "record": "page"},
+    {"item": "t_patientPostal", "value": {"fact": "patient.postal"}, "record": "page"},
+    {"item": "t_patientPhone", "value": {"fact": "patient.phone"}, "record": "page"},
+    {"item": "t_patientPhoneWork", "value": {"fact": "patient.phoneWork"}, "record": "page"},
+    {"item": "t_patientPhoneCell", "value": {"fact": "patient.phoneCell"}, "record": "page"},
+    {"item": "s_relationshipStatus", "value": "UN", "record": "page"},
+    {"item": "s_highestEducation", "value": "UN", "record": "page"},
+    {"item": "s_investigationsABO", "value": "UN", "record": "page"},
+    {"item": "s_investigationsRhFactor", "value": "UN", "record": "page"}
+  ],
+  "live": [
+    {"item": "t_patientSurname", "value": {"fact": "patient.lastName"}},
+    {"item": "t_patientGivenName", "value": {"fact": "patient.firstName"}},
+    {"item": "t_patientHIN", "value": {"fact": "patient.hin"}},
+    {
+      "item": "t_patientDOB",
+      "value": {
+        "first": [
+          {"format": [{"fact": "patient.birthDate"}, "dd/MM/yyyy"]},
+          {"item": "t_patientDOB"},
+          {
+            "if": [
+              {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+              {
+                "concat": [
+                  {"if": [{"answered": {"fact": "patient.birthDay"}}, {"fact": "patient.birthDay"}, ""]},
+                  "/",
+                  {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"fact": "patient.birthMonth"}, ""]},
+                  "/",
+                  {"if": [{"answered": {"fact": "patient.birthYear"}}, {"fact": "patient.birthYear"}, ""]}
+                ]
+              },
+              null
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "derived": {
+    "fatherIsPartner": {
+      "type": "boolean",
+      "value": {
+        "and": [
+          {"answered": {"item": "t_partnerName"}},
+          {"answered": {"item": "t_biologicalFatherName"}},
+          {"eq": [{"item": "t_partnerName"}, {"item": "t_biologicalFatherName"}]}
+        ]
+      }
+    }
+  },
+  "calculations": [
+    {
+      "item": "t_initialExamBMI",
+      "value": {
+        "text": {
+          "round": [
+            {
+              "div": [
+                {"mul": [{"number": {"item": "t_initialExamWT"}}, 10000]},
+                {"mul": [{"number": {"item": "t_initialExamHT"}}, {"number": {"item": "t_initialExamHT"}}]}
+              ]
+            },
+            1
+          ]
+        }
+      },
+      "mode": "command",
+      "override": "allowed"
+    },
+    {
+      "item": "t_ageAtEDD",
+      "value": {"text": {"age": [{"toDate": [{"item": "t_patientDOB"}, "day-first"]}, {"item": "d_confirmedEDD"}, "years"]}},
+      "mode": "command",
+      "override": "allowed"
+    },
+    {"item": "d_EDDByLMP", "value": {"addDays": [{"item": "d_LMP"}, 280]}, "mode": "command", "override": "allowed"}
+  ],
+  "choices": [
+    {"members": ["c_presentPregnancyBleedingNo", "c_presentPregnancyBleedingYes"], "relation": "exclusive"},
+    {"members": ["c_presentPregnancyNauseaNo", "c_presentPregnancyNauseaYes"], "relation": "exclusive"},
+    {"members": ["c_presentPregnancyTravelNo", "c_presentPregnancyTravelYes"], "relation": "exclusive"},
+    {"members": ["c_presentPregnancyInfectionNo", "c_presentPregnancyInfectionYes"], "relation": "exclusive"},
+    {"members": ["c_presentPregnancyOtherNo", "c_presentPregnancyOtherYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistorySurgeryNo", "c_medicalHistorySurgeryYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryAnestheticComplicationsNo", "c_medicalHistoryAnestheticComplicationsYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryNeuroNo", "c_medicalHistoryNeuroYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryRespNo", "c_medicalHistoryRespYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryAbdoNo", "c_medicalHistoryAbdoYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryGyneNo", "c_medicalHistoryGyneYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryOtherNo", "c_medicalHistoryOtherYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryHematologyNo", "c_medicalHistoryHematologyYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleDietNo", "c_lifestyleDietYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleExerciseNo", "c_lifestyleExerciseYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleFinancialNo", "c_lifestyleFinancialYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleHousingNo", "c_lifestyleHousingYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleTransportationNo", "c_lifestyleTransportationYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleSafetyNo", "c_lifestyleSafetyYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleRelationshipsNo", "c_lifestyleRelationshipsYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleOtherNo", "c_lifestyleOtherYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryAnestheticCompNo", "c_familyHistoryAnestheticCompYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryHypertensionNo", "c_familyHistoryHypertensionYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryThromboembolicNo", "c_familyHistoryThromboembolicYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryDiabetesNo", "c_familyHistoryDiabetesYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryMentalHealthNo", "c_familyHistoryMentalHealthYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistorySubstanceUseNo", "c_familyHistorySubstanceUseYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryOtherNo", "c_familyHistoryOtherYes"], "relation": "exclusive"},
+    {"members": ["c_presentPregnancyARTNo", "c_presentPregnancyARTYes"], "relation": "exclusive"},
+    {"members": ["c_familyHistoryInheritedConditionsNo", "c_familyHistoryInheritedConditionsYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryCVNo", "c_medicalHistoryCVYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryEndocrineNo", "c_medicalHistoryEndocrineYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryMentalNo", "c_medicalHistoryMentalYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryInfectiousNo", "c_medicalHistoryInfectiousYes"], "relation": "exclusive"},
+    {"members": ["c_medicalHistoryImmunizationsNo", "c_medicalHistoryImmunizationsYes"], "relation": "exclusive"},
+    {"members": ["c_lifestyleGenderViolNo", "c_lifestyleGenderViolYes"], "relation": "exclusive"},
+    {"members": ["c_substance3MoAlcoholNo", "c_substance3MoAlcoholYes"], "relation": "exclusive"},
+    {"members": ["c_substancePregAlcoholNo", "c_substancePregAlcoholYes"], "relation": "exclusive"},
+    {"members": ["c_substanceQuitAlcoholNo", "c_substanceQuitAlcoholYes"], "relation": "exclusive"},
+    {"members": ["c_substance3MoTobaccoNo", "c_substance3MoTobaccoYes"], "relation": "exclusive"},
+    {"members": ["c_substancePregTobaccoNo", "c_substancePregTobaccoYes"], "relation": "exclusive"},
+    {"members": ["c_substanceQuitTobaccoNo", "c_substanceQuitTobaccoYes"], "relation": "exclusive"},
+    {"members": ["c_substance3MoCannabisNo", "c_substance3MoCannabisYes"], "relation": "exclusive"},
+    {"members": ["c_substancePregCannabisNo", "c_substancePregCannabisYes"], "relation": "exclusive"},
+    {"members": ["c_substanceQuitCannabisNo", "c_substanceQuitCannabisYes"], "relation": "exclusive"},
+    {"members": ["c_substanceOthersNo", "c_substanceOthersYes"], "relation": "exclusive"},
+    {"members": ["c_initialExamHeadNorm", "c_initialExamHeadAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamBreastsNorm", "c_initialExamBreastsAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamHeartNorm", "c_initialExamHeartAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamAbdomenNorm", "c_initialExamAbdomenAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamMusculoNorm", "c_initialExamMusculoAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamSkinNorm", "c_initialExamSkinAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamPelvicNorm", "c_initialExamPelvicAbNorm"], "relation": "exclusive"},
+    {"members": ["c_initialExamOtherNorm", "c_initialExamOtherAbNorm"], "relation": "exclusive"},
+    {
+      "members": [
+        "c_presentPregnancyARTOvaStim",
+        "c_presentPregnancyARTIUIOnly",
+        "c_presentPregnancyARTOvaStimIUI",
+        "c_presentPregnancyARTIVF",
+        "c_presentPregnancyARTICSI",
+        "c_presentPregnancyARTOther"
+      ],
+      "relation": "exclusive"
+    },
+    {"members": ["c_substance3MoAlcohol4DrinksNo", "c_substance3MoAlcohol4DrinksYes"], "relation": "exclusive"},
+    {"members": ["c_substancePregAlcohol4DrinksNo", "c_substancePregAlcohol4DrinksYes"], "relation": "exclusive"},
+    {"members": ["c_substance3MoTobaccoSecHndSmkNo", "c_substance3MoTobaccoSecHndSmkYes"], "relation": "exclusive"},
+    {"members": ["c_substancePregTobaccoSecHndSmkNo", "c_substancePregTobaccoSecHndSmkYes"], "relation": "exclusive"},
+    {"members": ["c_substance3MoCannabisCBDOnlyNo", "c_substance3MoCannabisCBDOnlyYes"], "relation": "exclusive"},
+    {
+      "members": ["c_substance3MoCannabisSmoke", "c_substance3MoCannabisVapo", "c_substance3MoCannabisEdi", "c_substance3MoCannabisOther"],
+      "relation": "exclusive"
+    },
+    {"members": ["c_substancePregCannabisCBDOnlyNo", "c_substancePregCannabisCBDOnlyYes"], "relation": "exclusive"},
+    {
+      "members": ["c_substancePregCannabisSmoke", "c_substancePregCannabisVapo", "c_substancePregCannabisEdi", "c_substancePregCannabisOther"],
+      "relation": "exclusive"
+    },
+    {"members": ["c_indIdentStatus", "c_indIdentNonStatus"], "relation": "exclusive"},
+    {"members": ["c_indIdentLiveOnReserve", "c_indIdentLiveOffReserve", "c_indIdentLiveOnOffReserve"], "relation": "exclusive"},
+    {"members": ["c_pregnancyPlannedYes", "c_pregnancyPlannedNo"], "relation": "exclusive"},
+    {"members": ["c_commentsMD", "c_commentsRM", "c_commentsNP"], "relation": "exclusive"},
+    {"members": ["c_confirmedEDDUS", "c_confirmedEDDIVF"], "relation": "exclusive"},
+    {"members": ["c_investigationsRubellaImm", "c_investigationsRubellaNonImm"], "relation": "exclusive"},
+    {"members": ["c_investigationsHIVNeg", "c_investigationsHIVPos"], "relation": "exclusive"},
+    {"members": ["c_investigationsSyphilisNR", "c_investigationsSyphilisR"], "relation": "exclusive"},
+    {"members": ["c_investigationsHBsAgNR", "c_investigationsHBsAgR"], "relation": "exclusive"},
+    {"members": ["c_investigationsGonorrheaNeg", "c_investigationsGonorrheaPos"], "relation": "exclusive"},
+    {"members": ["c_investigationsChlamydiaNeg", "c_investigationsChlamydiaPos"], "relation": "exclusive"},
+    {"members": ["c_investigationsUrineNeg", "c_investigationsUrinePos"], "relation": "exclusive"},
+    {"members": ["c_investigationsGDMGCTNeg", "c_investigationsGDMGCTPos"], "relation": "exclusive"},
+    {"members": ["c_investigationsGDMGTTNeg", "c_investigationsGDMGTTPos"], "relation": "exclusive"},
+    {"members": ["c_investigationsGBSNeg", "c_investigationsGBSPos"], "relation": "exclusive"},
+    {
+      "members": ["c_considerationsPregnancySingleton", "c_considerationsPregnancyTwin", "c_considerationsPregnancyMultiple"],
+      "relation": "exclusive"
+    },
+    {"members": ["c_considerationsVBACEligNo", "c_considerationsVBACEligYes", "c_considerationsVBACEligNA"], "relation": "exclusive"},
+    {"members": ["c_considerationsVBACPlanNo", "c_considerationsVBACPlanYes", "c_considerationsVBACPlanNA"], "relation": "exclusive"},
+    {"members": ["c_considerationsBreastfeedNo", "c_considerationsBreastfeedYes", "c_considerationsBreastfeedUN"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD1", "c_signOffsRM1", "c_signOffsNP1"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD2", "c_signOffsRM2", "c_signOffsNP2"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD3", "c_signOffsRM3", "c_signOffsNP3"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD1_2", "c_signOffsRM1_2", "c_signOffsNP1_2"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD2_2", "c_signOffsRM2_2", "c_signOffsNP2_2"], "relation": "exclusive"},
+    {"members": ["c_signOffsMD3_2", "c_signOffsRM3_2", "c_signOffsNP3_2"], "relation": "exclusive"}
+  ],
+  "dependencies": [
+    {
+      "items": ["t_presentPregnancyBleedingDetails"],
+      "when": {"item": "c_presentPregnancyBleedingYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyNauseaDetails"],
+      "when": {"item": "c_presentPregnancyNauseaYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyTravelDetails"],
+      "when": {"item": "c_presentPregnancyTravelYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyInfectionDetails"],
+      "when": {"item": "c_presentPregnancyInfectionYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_presentPregnancyOtherDetails"], "when": {"item": "c_presentPregnancyOtherYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_medicalHistorySurgeryDetails"], "when": {"item": "c_medicalHistorySurgeryYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_medicalHistoryAnestheticComplicationsDetails"],
+      "when": {"item": "c_medicalHistoryAnestheticComplicationsYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_medicalHistoryNeuroDetails"], "when": {"item": "c_medicalHistoryNeuroYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_medicalHistoryRespDetails"], "when": {"item": "c_medicalHistoryRespYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_medicalHistoryAbdoDetails"], "when": {"item": "c_medicalHistoryAbdoYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_medicalHistoryGyneDetails"], "when": {"item": "c_medicalHistoryGyneYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_medicalHistoryOtherDetails"], "when": {"item": "c_medicalHistoryOtherYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_medicalHistoryHematologyDetails"],
+      "when": {"item": "c_medicalHistoryHematologyYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_lifestyleDietDetails"], "when": {"item": "c_lifestyleDietYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_lifestyleExerciseDetails"], "when": {"item": "c_lifestyleExerciseYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_lifestyleFinancialDetails"], "when": {"item": "c_lifestyleFinancialYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_lifestyleHousingDetails"], "when": {"item": "c_lifestyleHousingYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_lifestyleTransportationDetails"],
+      "when": {"item": "c_lifestyleTransportationYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_lifestyleSafetyDetails"], "when": {"item": "c_lifestyleSafetyYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_lifestyleRelationshipsDetails"],
+      "when": {"item": "c_lifestyleRelationshipsYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_lifestyleOtherDetails"], "when": {"item": "c_lifestyleOtherYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_familyHistoryAnestheticCompDetails"],
+      "when": {"item": "c_familyHistoryAnestheticCompYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_familyHistoryHypertensionDetails"],
+      "when": {"item": "c_familyHistoryHypertensionYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_familyHistoryThromboembolicDetails"],
+      "when": {"item": "c_familyHistoryThromboembolicYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_familyHistoryDiabetesDetails"], "when": {"item": "c_familyHistoryDiabetesYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["t_familyHistoryMentalHealthDetails"],
+      "when": {"item": "c_familyHistoryMentalHealthYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_familyHistorySubstanceUseDetails"],
+      "when": {"item": "c_familyHistorySubstanceUseYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_familyHistoryOtherDetails"], "when": {"item": "c_familyHistoryOtherYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": [
+        "c_presentPregnancyARTOvaStim",
+        "c_presentPregnancyARTIUIOnly",
+        "c_presentPregnancyARTOvaStimIUI",
+        "c_presentPregnancyARTIVF",
+        "c_presentPregnancyARTICSI",
+        "c_presentPregnancyARTOther"
+      ],
+      "when": {"item": "c_presentPregnancyARTYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyARTIVFDetails"],
+      "when": {"and": [{"item": "c_presentPregnancyARTYes"}, {"item": "c_presentPregnancyARTIVF"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyARTICSIDetails"],
+      "when": {"and": [{"item": "c_presentPregnancyARTYes"}, {"item": "c_presentPregnancyARTICSI"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_presentPregnancyARTOtherDetails"],
+      "when": {"and": [{"item": "c_presentPregnancyARTYes"}, {"item": "c_presentPregnancyARTOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_familyHistoryInheritedConditionsMother", "t_familyHistoryInheritedConditionsFather"],
+      "when": {"item": "c_familyHistoryInheritedConditionsYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["c_medicalHistoryCVHypert", "c_medicalHistoryCVPrevHypert", "c_medicalHistoryCVOther"],
+      "when": {"item": "c_medicalHistoryCVYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_medicalHistoryCVOtherDetails"],
+      "when": {"and": [{"item": "c_medicalHistoryCVYes"}, {"item": "c_medicalHistoryCVOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": [
+        "c_medicalHistoryEndocrineT1DM",
+        "c_medicalHistoryEndocrineT2DM",
+        "c_medicalHistoryEndocrinePrevGDM",
+        "c_medicalHistoryEndocrineThyroid",
+        "c_medicalHistoryEndocrineOther"
+      ],
+      "when": {"item": "c_medicalHistoryEndocrineYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_medicalHistoryEndocrineOtherDetails"],
+      "when": {"and": [{"item": "c_medicalHistoryEndocrineYes"}, {"item": "c_medicalHistoryEndocrineOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": [
+        "c_medicalHistoryMHAnxiety",
+        "c_medicalHistoryMHDepression",
+        "c_medicalHistoryMHPrevPPD",
+        "c_medicalHistoryMHBipolar",
+        "c_medicalHistoryMHEatingDisorder",
+        "c_medicalHistoryMHSubstanceUse",
+        "c_medicalHistoryMHOther"
+      ],
+      "when": {"item": "c_medicalHistoryMentalYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["c_medicalHistoryMHMethadone", "c_medicalHistoryMHSuboxone"],
+      "when": {"and": [{"item": "c_medicalHistoryMentalYes"}, {"item": "c_medicalHistoryMHSubstanceUse"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_medicalHistoryMHOtherDetails"],
+      "when": {"and": [{"item": "c_medicalHistoryMentalYes"}, {"item": "c_medicalHistoryMHOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["c_medicalHistoryIDVaricella", "c_medicalHistoryIDHSV", "c_medicalHistoryIDOther"],
+      "when": {"item": "c_medicalHistoryInfectiousYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_medicalHistoryIDOtherDetails"],
+      "when": {"and": [{"item": "c_medicalHistoryInfectiousYes"}, {"item": "c_medicalHistoryIDOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["d_medicalHistoryImmunizationsFluDate"],
+      "when": {"and": [{"item": "c_medicalHistoryImmunizationsYes"}, {"item": "c_medicalHistoryImmunizationsFlu"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["d_medicalHistoryImmunizationsTDAPDate"],
+      "when": {"and": [{"item": "c_medicalHistoryImmunizationsYes"}, {"item": "c_medicalHistoryImmunizationsTDAP"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_medicalHistoryImmunizationsOtherDetails"],
+      "when": {"and": [{"item": "c_medicalHistoryImmunizationsYes"}, {"item": "c_medicalHistoryImmunizationsOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["c_medicalHistoryImmunizationsTDAP", "c_medicalHistoryImmunizationsOther", "c_medicalHistoryImmunizationsFlu"],
+      "when": {"item": "c_medicalHistoryImmunizationsYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["c_lifestyleGenderViolPartner", "c_lifestyleGenderViolNonPartner"],
+      "when": {"item": "c_lifestyleGenderViolYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_substance3MoAlcoholNumDrinks", "c_substance3MoAlcohol4DrinksNo", "c_substance3MoAlcohol4DrinksYes"],
+      "when": {"item": "c_substance3MoAlcoholYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_substancePregAlcoholNumDrinks", "c_substancePregAlcohol4DrinksNo", "c_substancePregAlcohol4DrinksYes"],
+      "when": {"item": "c_substancePregAlcoholYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["d_substanceQuitAlcoholDate"], "when": {"item": "c_substanceQuitAlcoholYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_substance3MoTobaccoNumCig"], "when": {"item": "c_substance3MoTobaccoYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_substancePregTobaccoNumCig"], "when": {"item": "c_substancePregTobaccoYes"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["d_substanceQuitTobaccoDate"], "when": {"item": "c_substanceQuitTobaccoYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": [
+        "c_substance3MoCannabisCBDOnlyNo",
+        "c_substance3MoCannabisCBDOnlyYes",
+        "t_substance3MoCannabisNumUsed",
+        "c_substance3MoCannabisSmoke",
+        "c_substance3MoCannabisVapo",
+        "c_substance3MoCannabisEdi",
+        "c_substance3MoCannabisOther"
+      ],
+      "when": {"item": "c_substance3MoCannabisYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": [
+        "c_substancePregCannabisCBDOnlyNo",
+        "c_substancePregCannabisCBDOnlyYes",
+        "t_substancePregCannabisNumUsed",
+        "c_substancePregCannabisSmoke",
+        "c_substancePregCannabisVapo",
+        "c_substancePregCannabisEdi",
+        "c_substancePregCannabisOther"
+      ],
+      "when": {"item": "c_substancePregCannabisYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["d_substanceQuitCannabisDate"], "when": {"item": "c_substanceQuitCannabisYes"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": [
+        "c_substanceOthersCocaine",
+        "c_substanceOthersOpioids",
+        "c_substanceOthersMeth",
+        "c_substanceOthersIVDrugs",
+        "c_substanceOthersPrescDrugs",
+        "c_substanceOthersOther"
+      ],
+      "when": {"item": "c_substanceOthersYes"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": ["t_substanceOthersOtherDetails"],
+      "when": {"and": [{"item": "c_substanceOthersYes"}, {"item": "c_substanceOthersOther"}]},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_initialExamSkinOtherDetails"], "when": {"item": "c_initialExamSkinOther"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": ["c_indIdentStatus", "c_indIdentNonStatus", "c_indIdentLiveOnReserve", "c_indIdentLiveOffReserve", "c_indIdentLiveOnOffReserve"],
+      "when": {"item": "c_indIdentFirstNations"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["t_allergies"], "when": {"not": {"item": "c_allergiesNone"}}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["t_prenatalGeneticOtherDetails"], "when": {"item": "c_prenatalGeneticOther"}, "effect": "enable", "otherwise": "clear"},
+    {
+      "items": [
+        "c_prenatalGeneticSIPS",
+        "c_prenatalGeneticIPS",
+        "c_prenatalGeneticQuad",
+        "c_prenatalGeneticCVS",
+        "t_prenatalGeneticResults",
+        "c_prenatalGeneticNIPTMSP",
+        "c_prenatalGeneticNIPTSelf",
+        "c_prenatalGeneticOther",
+        "c_prenatalGeneticAmnio"
+      ],
+      "when": {"not": {"item": "c_prenatalGeneticDeclined"}},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": [
+        "d_edinburgDate",
+        "t_edinburgGA",
+        "t_edinburgTotalScore",
+        "t_edinburgAnxietySubscore",
+        "t_edinburgSelfharmSubscore",
+        "t_edinburgFollowup"
+      ],
+      "when": {"not": {"item": "c_edinburgDeclined"}},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["mt_attMedications"], "when": {"item": "c_attMedications"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["mt_attAllergies"], "when": {"item": "c_attAllergies"}, "effect": "enable", "otherwise": "clear"},
+    {"items": ["mt_attAdditionalInfo"], "when": {"item": "c_attAdditionalInfo"}, "effect": "enable", "otherwise": "clear"}
+  ],
+  "commands": {
+    "chooseEthnicity": {
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Select Ethnicity",
+          "multiple": true,
+          "selected": {"split": [{"replace": [{"item": "t_ethnicity"}, ", ", ","]}, ","]},
+          "as": "chosen",
+          "options": [
+            {"label": "Indigenous/Aboriginal", "value": "Indigenous/Aboriginal"},
+            {"label": "European-Western (eg. English, Italian)", "value": "European-Western"},
+            {"label": "European-Eastern (eg. Russian, Polish)", "value": "European-Eastern"},
+            {"label": "Asian-East (eg. Chinese, Japanese, Korean)", "value": "Asian-East"},
+            {"label": "Asian-South (eg. Indian, Pakistani, Sri Lankan)", "value": "Asian-South"},
+            {"label": "Asian-South East (eg. Malaysian, Filipino)", "value": "Asian-South East"},
+            {"label": "Middle Eastern (eg. Iranian, Lebanese)", "value": "Middle Eastern"},
+            {"label": "African", "value": "African"},
+            {"label": "Caribbean", "value": "Caribbean"},
+            {"label": "Latin American (eg. Argentinian, Chilean)", "value": "Latin American"},
+            {"label": "Do not know", "value": "Do not know"},
+            {"label": "Prefer not to answer", "value": "Prefer not to answer"}
+          ]
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "t_ethnicity",
+              "value": {
+                "join": [
+                  ",",
+                  {"var": "chosen"},
+                  {
+                    "split": [
+                      {
+                        "replace": [
+                          {
+                            "replace": [
+                              {
+                                "replace": [
+                                  {
+                                    "replace": [
+                                      {
+                                        "replace": [
+                                          {
+                                            "replace": [
+                                              {
+                                                "replace": [
+                                                  {
+                                                    "replace": [
+                                                      {
+                                                        "replace": [
+                                                          {
+                                                            "replace": [
+                                                              {
+                                                                "replace": [
+                                                                  {
+                                                                    "replace": [
+                                                                      {
+                                                                        "concat": [",", {"replace": [{"item": "t_ethnicity"}, ", ", ","]}, ","]
+                                                                      },
+                                                                      ",Indigenous/Aboriginal,",
+                                                                      ","
+                                                                    ]
+                                                                  },
+                                                                  ",European-Western,",
+                                                                  ","
+                                                                ]
+                                                              },
+                                                              ",European-Eastern,",
+                                                              ","
+                                                            ]
+                                                          },
+                                                          ",Asian-East,",
+                                                          ","
+                                                        ]
+                                                      },
+                                                      ",Asian-South,",
+                                                      ","
+                                                    ]
+                                                  },
+                                                  ",Asian-South East,",
+                                                  ","
+                                                ]
+                                              },
+                                              ",Middle Eastern,",
+                                              ","
+                                            ]
+                                          },
+                                          ",African,",
+                                          ","
+                                        ]
+                                      },
+                                      ",Caribbean,",
+                                      ","
+                                    ]
+                                  },
+                                  ",Latin American,",
+                                  ","
+                                ]
+                              },
+                              ",Do not know,",
+                              ","
+                            ]
+                          },
+                          ",Prefer not to answer,",
+                          ","
+                        ]
+                      },
+                      ","
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fatherIsPartner": {
+      "steps": [
+        {"do": "alert", "when": {"missing": {"item": "t_partnerName"}}, "message": "Enter the name of the partner first.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [{"item": "t_biologicalFatherName", "value": {"if": [{"derived": "fatherIsPartner"}, null, {"item": "t_partnerName"}]}}]
+        }
+      ]
+    },
+    "allCPresentpregnancyartno": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_presentPregnancyARTNo", "value": true},
+            {"item": "c_presentPregnancyBleedingNo", "value": true},
+            {"item": "c_presentPregnancyNauseaNo", "value": true},
+            {"item": "c_presentPregnancyTravelNo", "value": true},
+            {"item": "c_presentPregnancyInfectionNo", "value": true},
+            {"item": "c_presentPregnancyOtherNo", "value": true}
+          ]
+        }
+      ]
+    },
+    "allCMedicalhistorysurgeryno": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_medicalHistorySurgeryNo", "value": true},
+            {"item": "c_medicalHistoryAnestheticComplicationsNo", "value": true},
+            {"item": "c_medicalHistoryNeuroNo", "value": true},
+            {"item": "c_medicalHistoryRespNo", "value": true},
+            {"item": "c_medicalHistoryCVNo", "value": true},
+            {"item": "c_medicalHistoryAbdoNo", "value": true},
+            {"item": "c_medicalHistoryGyneNo", "value": true},
+            {"item": "c_medicalHistoryHematologyNo", "value": true},
+            {"item": "c_medicalHistoryEndocrineNo", "value": true},
+            {"item": "c_medicalHistoryMentalNo", "value": true},
+            {"item": "c_medicalHistoryInfectiousNo", "value": true},
+            {"item": "c_medicalHistoryImmunizationsNo", "value": true},
+            {"item": "c_medicalHistoryOtherNo", "value": true}
+          ]
+        }
+      ]
+    },
+    "allCLifestyledietno": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_lifestyleDietNo", "value": true},
+            {"item": "c_lifestyleExerciseNo", "value": true},
+            {"item": "c_lifestyleFinancialNo", "value": true},
+            {"item": "c_lifestyleHousingNo", "value": true},
+            {"item": "c_lifestyleTransportationNo", "value": true},
+            {"item": "c_lifestyleSafetyNo", "value": true},
+            {"item": "c_lifestyleGenderViolNo", "value": true},
+            {"item": "c_lifestyleRelationshipsNo", "value": true},
+            {"item": "c_lifestyleOtherNo", "value": true}
+          ]
+        }
+      ]
+    },
+    "allCFamilyhistoryanestheticcompno": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_familyHistoryAnestheticCompNo", "value": true},
+            {"item": "c_familyHistoryHypertensionNo", "value": true},
+            {"item": "c_familyHistoryThromboembolicNo", "value": true},
+            {"item": "c_familyHistoryDiabetesNo", "value": true},
+            {"item": "c_familyHistoryMentalHealthNo", "value": true},
+            {"item": "c_familyHistorySubstanceUseNo", "value": true},
+            {"item": "c_familyHistoryInheritedConditionsNo", "value": true},
+            {"item": "c_familyHistoryOtherNo", "value": true}
+          ]
+        }
+      ]
+    },
+    "allCInitialexamheadnorm": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_initialExamHeadNorm", "value": true},
+            {"item": "c_initialExamBreastsNorm", "value": true},
+            {"item": "c_initialExamHeartNorm", "value": true},
+            {"item": "c_initialExamAbdomenNorm", "value": true},
+            {"item": "c_initialExamMusculoNorm", "value": true}
+          ]
+        }
+      ]
+    },
+    "allCInitialexamskinnorm": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "c_initialExamSkinNorm", "value": true},
+            {"item": "c_initialExamPelvicNorm", "value": true},
+            {"item": "c_initialExamOtherNorm", "value": true}
+          ]
+        }
+      ]
+    },
+    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "pages": "ask", "save": "never"}]},
+    "addMedications": {
+      "steps": [
+        {"do": "invoke", "operation": "medications", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attMedications",
+              "value": {"join": ["\n", {"item": "mt_attMedications"}, {"each": [{"var": "found"}, {"var": "row", "field": "instructions"}]}]}
+            }
+          ]
+        }
+      ]
+    },
+    "addLongTermMedications": {
+      "steps": [
+        {"do": "invoke", "operation": "longTermMedications", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attMedications",
+              "value": {"join": ["\n", {"item": "mt_attMedications"}, {"each": [{"var": "found"}, {"var": "row", "field": "instructions"}]}]}
+            }
+          ]
+        }
+      ]
+    },
+    "addOtherMeds": {
+      "steps": [
+        {"do": "invoke", "operation": "otherMedications", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attMedications",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attMedications"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addAllergies": {
+      "steps": [
+        {"do": "invoke", "operation": "allergies", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAllergies",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAllergies"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "concat": [
+                          {"var": "row", "field": "description"},
+                          {
+                            "if": [
+                              {"answered": {"var": "row", "field": "reaction"}},
+                              {"concat": [" Reaction: ", {"var": "row", "field": "reaction"}]},
+                              null
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addSocialHistory": {
+      "steps": [
+        {"do": "invoke", "operation": "socialHistory", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addFamilyHistory": {
+      "steps": [
+        {"do": "invoke", "operation": "familyHistory", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addMedicalHistory": {
+      "steps": [
+        {"do": "invoke", "operation": "medicalHistory", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addOngoingConcerns": {
+      "steps": [
+        {"do": "invoke", "operation": "ongoingConcerns", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addReminders": {
+      "steps": [
+        {"do": "invoke", "operation": "reminders", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "addRiskFactors": {
+      "steps": [
+        {"do": "invoke", "operation": "riskFactors", "as": "found"},
+        {"do": "alert", "when": {"eq": [{"countRows": {"var": "found"}}, 0]}, "message": "The chart has no such entry.", "stop": true},
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "mt_attAdditionalInfo",
+              "value": {
+                "join": [
+                  "\n",
+                  {"item": "mt_attAdditionalInfo"},
+                  {
+                    "each": [
+                      {"var": "found"},
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"answered": {"fact": "user.setting.consultation_req_paste_fmt"}},
+                              {"ne": [{"lower": {"fact": "user.setting.consultation_req_paste_fmt"}}, "single"]}
+                            ]
+                          },
+                          {"var": "row", "field": "text"},
+                          {"join": [" ", {"split": [{"join": [" ", {"lines": {"var": "row", "field": "text"}}]}, " "]}]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateInitialExamBMI": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"and": [{"gt": [{"number": {"item": "t_initialExamHT"}}, 0]}, {"gt": [{"number": {"item": "t_initialExamWT"}}, 0]}]}},
+          "message": "Please enter a valid Height and Pre-preg. Wt before calculating BMI.",
+          "stop": true
+        },
+        {"do": "calculate", "items": ["t_initialExamBMI"]}
+      ]
+    },
+    "calculateAgeAtEDD": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"or": [{"missing": {"item": "d_confirmedEDD"}}, {"missing": {"toDate": [{"item": "t_patientDOB"}, "day-first"]}}]},
+          "message": {
+            "value": {
+              "if": [
+                {"missing": {"item": "d_confirmedEDD"}},
+                "Please enter 'Confirmed EDD' in Section 12 of Part 2 (Page 1) before calculating the 'Age at EDD'.",
+                "The date of birth is not complete, so the age cannot be calculated. Correct it in the chart."
+              ]
+            }
+          },
+          "stop": true
+        },
+        {"do": "calculate", "items": ["t_ageAtEDD"]}
+      ]
+    },
+    "calculateEDDByLMP": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"missing": {"item": "d_LMP"}},
+          "message": "Please enter a valid 'LMP' in Section 3 before calculating the 'EDD by LMP'.",
+          "stop": true
+        },
+        {"do": "calculate", "items": ["d_EDDByLMP"]}
+      ]
+    },
+    "gestation": {
+      "arguments": {"due": "item", "day": "item", "answer": "item", "dueName": "text", "dayName": "text", "answerName": "text"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"or": [{"missing": {"var": "due"}}, {"missing": {"var": "day"}}]},
+          "stop": true,
+          "message": {
+            "value": {
+              "concat": [
+                "Please enter valid dates for '",
+                {"var": "dayName"},
+                "' and '",
+                {"var": "dueName"},
+                "' before calculating the '",
+                {"var": "answerName"},
+                "'."
+              ]
+            }
+          }
+        },
+        {
+          "do": "alert",
+          "when": {"lt": [{"sub": [280, {"days": [{"var": "day"}, {"var": "due"}]}]}, 0]},
+          "stop": true,
+          "message": {
+            "value": {"concat": ["'", {"var": "dayName"}, "' is before the first day of this pregnancy. Check it and '", {"var": "dueName"}, "'."]}
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "answer"},
+              "value": {
+                "concat": [
+                  {"text": {"idiv": [{"sub": [280, {"days": [{"var": "day"}, {"var": "due"}]}]}, 7]}},
+                  "w/",
+                  {"text": {"mod": [{"sub": [280, {"days": [{"var": "day"}, {"var": "due"}]}]}, 7]}},
+                  "d"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "referMedications": {
+      "steps": [
+        {"do": "assign", "assign": [{"item": "t_medications", "value": "See attached page for medications."}]},
+        {"do": "alert", "message": "Click on the attachments link at the top of this page to add and customize a list of medications."}
+      ]
+    },
+    "referAllergies": {
+      "steps": [
+        {"do": "assign", "assign": [{"item": "t_allergies", "value": "See attached page for allergies."}]},
+        {"do": "alert", "message": "Click on the attachments link at the top of this page to add and customize a list of allergies."}
+      ]
+    },
+    "measurement": {
+      "arguments": {"answer": "item", "kind": "text"},
+      "steps": [
+        {"do": "invoke", "operation": "measurements", "as": "found"},
+        {
+          "do": "choose",
+          "title": "What do you want to do?",
+          "as": "wish",
+          "options": [
+            {"label": "Use a measurement of the chart", "value": "take"},
+            {"label": "Save the value of the form in the chart", "value": "keep"}
+          ]
+        },
+        {
+          "do": "choose",
+          "when": {"eq": [{"var": "wish"}, "take"]},
+          "title": "Measurements",
+          "from": {"where": [{"var": "found"}, {"eq": [{"var": "row", "field": "type"}, {"var": "kind"}]}]},
+          "label": {
+            "join": [
+              " ",
+              {"var": "row", "field": "value"},
+              {"var": "row", "field": "instruction"},
+              {"concat": ["(", {"text": {"var": "row", "field": "date"}}, ")"]}
+            ]
+          },
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "when": {"eq": [{"var": "wish"}, "take"]},
+          "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen", "field": "value"}}]
+        },
+        {"do": "stop", "when": {"eq": [{"var": "wish"}, "take"]}},
+        {"do": "alert", "when": {"missing": {"var": "answer"}}, "message": "Enter the value in the form first.", "stop": true},
+        {
+          "do": "confirm",
+          "message": {
+            "value": {"concat": ["Save ", {"var": "kind"}, " ", {"var": "answer"}, " in the chart of this patient, with the date of today?"]}
+          }
+        },
+        {
+          "do": "invoke",
+          "operation": "newMeasurement",
+          "input": {"type": {"var": "kind"}, "value": {"var": "answer"}, "date": {"fact": "today"}}
+        }
+      ]
+    },
+    "toKilograms": {
+      "arguments": {"weight": "item"},
+      "steps": [
+        {"do": "alert", "when": {"missing": {"var": "weight"}}, "message": "Enter a value in pounds.", "stop": true},
+        {"do": "stop", "when": {"missing": {"number": {"var": "weight"}}}},
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"var": "weight"},
+                " pounds to ",
+                {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}},
+                "kg?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "weight"}, "value": {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}}}]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["t_initialExamBMI"], "command": {"name": "calculateInitialExamBMI", "with": {}}},
+    {"on": "doubleClick", "items": ["t_ageAtEDD"], "command": {"name": "calculateAgeAtEDD", "with": {}}},
+    {"on": "doubleClick", "items": ["d_EDDByLMP"], "command": {"name": "calculateEDDByLMP", "with": {}}},
+    {
+      "on": "doubleClick",
+      "items": ["t_GAByUS"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_EDDByUS",
+          "day": "d_datingUS",
+          "answer": "t_GAByUS",
+          "dueName": "EDD by US",
+          "dayName": "Dating US",
+          "answerName": "GA by US"
+        }
+      }
+    },
+    {"on": "doubleClick", "items": ["t_medications"], "command": {"name": "referMedications", "with": {}}},
+    {"on": "doubleClick", "items": ["t_allergies"], "command": {"name": "referAllergies", "with": {}}},
+    {
+      "on": "doubleClick",
+      "items": ["t_initialExamBP"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamBP", "kind": "BP"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_initialExamHR"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamHR", "kind": "HR"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_initialExamHT"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamHT", "kind": "HT"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_initialExamWT"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamWT", "kind": "WT"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_edinburgGA"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_edinburgDate",
+          "answer": "t_edinburgGA",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "14. Edinburgh - Date",
+          "answerName": "14. Edinburgh - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_imagingGA1"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate1",
+          "answer": "t_imagingGA1",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_imagingGA2"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate2",
+          "answer": "t_imagingGA2",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_imagingGA3"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate3",
+          "answer": "t_imagingGA3",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_imagingGA4"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate4",
+          "answer": "t_imagingGA4",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA1"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate1",
+          "answer": "t_prenatalVisitGA1",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 1 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 1 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA2"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate2",
+          "answer": "t_prenatalVisitGA2",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 2 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 2 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA3"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate3",
+          "answer": "t_prenatalVisitGA3",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 3 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 3 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA4"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate4",
+          "answer": "t_prenatalVisitGA4",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 4 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 4 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA5"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate5",
+          "answer": "t_prenatalVisitGA5",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 5 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 5 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA6"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate6",
+          "answer": "t_prenatalVisitGA6",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 6 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 6 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA7"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate7",
+          "answer": "t_prenatalVisitGA7",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 7 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 7 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA8"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate8",
+          "answer": "t_prenatalVisitGA8",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 8 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 8 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA9"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate9",
+          "answer": "t_prenatalVisitGA9",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 9 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 9 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA10"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate10",
+          "answer": "t_prenatalVisitGA10",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 10 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 10 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA11"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate11",
+          "answer": "t_prenatalVisitGA11",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 11 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 11 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA12"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate12",
+          "answer": "t_prenatalVisitGA12",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 12 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 12 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA13"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate13",
+          "answer": "t_prenatalVisitGA13",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 13 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 13 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA14"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate14",
+          "answer": "t_prenatalVisitGA14",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 14 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 14 - GA"
+        }
+      }
+    },
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt1"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt1"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt2"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt2"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt3"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt3"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt4"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt4"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt5"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt5"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt6"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt6"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt7"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt7"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt8"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt8"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt9"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt9"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt10"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt10"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt11"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt11"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt12"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt12"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt13"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt13"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt14"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt14"}}},
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA15"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate15",
+          "answer": "t_prenatalVisitGA15",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 15 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 15 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA16"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate16",
+          "answer": "t_prenatalVisitGA16",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 16 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 16 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA17"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate17",
+          "answer": "t_prenatalVisitGA17",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 17 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 17 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA18"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate18",
+          "answer": "t_prenatalVisitGA18",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 18 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 18 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA19"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate19",
+          "answer": "t_prenatalVisitGA19",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 19 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 19 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA20"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate20",
+          "answer": "t_prenatalVisitGA20",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 20 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 20 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA21"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate21",
+          "answer": "t_prenatalVisitGA21",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 21 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 21 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA22"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate22",
+          "answer": "t_prenatalVisitGA22",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 22 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 22 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA23"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate23",
+          "answer": "t_prenatalVisitGA23",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 23 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 23 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA24"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate24",
+          "answer": "t_prenatalVisitGA24",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 24 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 24 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA25"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate25",
+          "answer": "t_prenatalVisitGA25",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 25 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 25 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA26"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate26",
+          "answer": "t_prenatalVisitGA26",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 26 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 26 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA27"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate27",
+          "answer": "t_prenatalVisitGA27",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 27 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 27 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA28"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate28",
+          "answer": "t_prenatalVisitGA28",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 28 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 28 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA29"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate29",
+          "answer": "t_prenatalVisitGA29",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 29 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 29 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA30"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate30",
+          "answer": "t_prenatalVisitGA30",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 30 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 30 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA31"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate31",
+          "answer": "t_prenatalVisitGA31",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 31 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 31 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA32"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate32",
+          "answer": "t_prenatalVisitGA32",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 32 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 32 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA33"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate33",
+          "answer": "t_prenatalVisitGA33",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 33 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 33 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA34"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate34",
+          "answer": "t_prenatalVisitGA34",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 34 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 34 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA35"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate35",
+          "answer": "t_prenatalVisitGA35",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 35 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 35 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA36"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate36",
+          "answer": "t_prenatalVisitGA36",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 36 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 36 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA37"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate37",
+          "answer": "t_prenatalVisitGA37",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 37 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 37 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA38"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate38",
+          "answer": "t_prenatalVisitGA38",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 38 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 38 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA39"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate39",
+          "answer": "t_prenatalVisitGA39",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 39 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 39 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA40"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate40",
+          "answer": "t_prenatalVisitGA40",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 40 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 40 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA41"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate41",
+          "answer": "t_prenatalVisitGA41",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 41 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 41 - GA"
+        }
+      }
+    },
+    {
+      "on": "doubleClick",
+      "items": ["t_prenatalVisitGA42"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate42",
+          "answer": "t_prenatalVisitGA42",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 42 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 42 - GA"
+        }
+      }
+    },
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt15"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt15"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt16"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt16"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt17"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt17"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt18"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt18"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt19"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt19"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt20"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt20"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt21"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt21"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt22"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt22"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt23"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt23"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt24"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt24"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt25"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt25"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt26"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt26"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt27"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt27"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt28"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt28"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt29"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt29"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt30"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt30"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt31"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt31"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt32"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt32"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt33"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt33"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt34"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt34"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt35"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt35"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt36"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt36"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt37"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt37"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt38"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt38"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt39"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt39"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt40"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt40"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt41"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt41"}}},
+    {"on": "doubleClick", "items": ["t_prenatalVisitWt42"], "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt42"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["t_initialExamBMI"], "command": {"name": "calculateInitialExamBMI", "with": {}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["t_ageAtEDD"], "command": {"name": "calculateAgeAtEDD", "with": {}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["d_EDDByLMP"], "command": {"name": "calculateEDDByLMP", "with": {}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_GAByUS"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_EDDByUS",
+          "day": "d_datingUS",
+          "answer": "t_GAByUS",
+          "dueName": "EDD by US",
+          "dayName": "Dating US",
+          "answerName": "GA by US"
+        }
+      }
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["t_medications"], "command": {"name": "referMedications", "with": {}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["t_allergies"], "command": {"name": "referAllergies", "with": {}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_initialExamBP"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamBP", "kind": "BP"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_initialExamHR"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamHR", "kind": "HR"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_initialExamHT"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamHT", "kind": "HT"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_initialExamWT"],
+      "command": {"name": "measurement", "with": {"answer": "t_initialExamWT", "kind": "WT"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_edinburgGA"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_edinburgDate",
+          "answer": "t_edinburgGA",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "14. Edinburgh - Date",
+          "answerName": "14. Edinburgh - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_imagingGA1"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate1",
+          "answer": "t_imagingGA1",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_imagingGA2"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate2",
+          "answer": "t_imagingGA2",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_imagingGA3"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate3",
+          "answer": "t_imagingGA3",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_imagingGA4"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_imagingDate4",
+          "answer": "t_imagingGA4",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "US/Imaging Line Date",
+          "answerName": "US/Imaging Line GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA1"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate1",
+          "answer": "t_prenatalVisitGA1",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 1 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 1 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA2"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate2",
+          "answer": "t_prenatalVisitGA2",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 2 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 2 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA3"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate3",
+          "answer": "t_prenatalVisitGA3",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 3 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 3 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA4"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate4",
+          "answer": "t_prenatalVisitGA4",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 4 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 4 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA5"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate5",
+          "answer": "t_prenatalVisitGA5",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 5 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 5 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA6"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate6",
+          "answer": "t_prenatalVisitGA6",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 6 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 6 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA7"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate7",
+          "answer": "t_prenatalVisitGA7",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 7 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 7 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA8"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate8",
+          "answer": "t_prenatalVisitGA8",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 8 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 8 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA9"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate9",
+          "answer": "t_prenatalVisitGA9",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 9 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 9 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA10"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate10",
+          "answer": "t_prenatalVisitGA10",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 10 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 10 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA11"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate11",
+          "answer": "t_prenatalVisitGA11",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 11 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 11 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA12"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate12",
+          "answer": "t_prenatalVisitGA12",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 12 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 12 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA13"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate13",
+          "answer": "t_prenatalVisitGA13",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 13 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 13 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA14"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate14",
+          "answer": "t_prenatalVisitGA14",
+          "dueName": "Section 12 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 14 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 14 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt1"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt1"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt2"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt2"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt3"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt3"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt4"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt4"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt5"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt5"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt6"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt6"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt7"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt7"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt8"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt8"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt9"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt9"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt10"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt10"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt11"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt11"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt12"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt12"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt13"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt13"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt14"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt14"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA15"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate15",
+          "answer": "t_prenatalVisitGA15",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 15 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 15 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA16"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate16",
+          "answer": "t_prenatalVisitGA16",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 16 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 16 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA17"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate17",
+          "answer": "t_prenatalVisitGA17",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 17 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 17 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA18"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate18",
+          "answer": "t_prenatalVisitGA18",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 18 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 18 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA19"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate19",
+          "answer": "t_prenatalVisitGA19",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 19 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 19 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA20"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate20",
+          "answer": "t_prenatalVisitGA20",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 20 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 20 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA21"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate21",
+          "answer": "t_prenatalVisitGA21",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 21 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 21 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA22"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate22",
+          "answer": "t_prenatalVisitGA22",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 22 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 22 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA23"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate23",
+          "answer": "t_prenatalVisitGA23",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 23 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 23 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA24"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate24",
+          "answer": "t_prenatalVisitGA24",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 24 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 24 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA25"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate25",
+          "answer": "t_prenatalVisitGA25",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 25 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 25 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA26"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate26",
+          "answer": "t_prenatalVisitGA26",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 26 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 26 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA27"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate27",
+          "answer": "t_prenatalVisitGA27",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 27 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 27 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA28"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate28",
+          "answer": "t_prenatalVisitGA28",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 28 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 28 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA29"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate29",
+          "answer": "t_prenatalVisitGA29",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 29 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 29 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA30"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate30",
+          "answer": "t_prenatalVisitGA30",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 30 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 30 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA31"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate31",
+          "answer": "t_prenatalVisitGA31",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 31 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 31 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA32"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate32",
+          "answer": "t_prenatalVisitGA32",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 32 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 32 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA33"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate33",
+          "answer": "t_prenatalVisitGA33",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 33 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 33 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA34"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate34",
+          "answer": "t_prenatalVisitGA34",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 34 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 34 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA35"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate35",
+          "answer": "t_prenatalVisitGA35",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 35 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 35 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA36"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate36",
+          "answer": "t_prenatalVisitGA36",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 36 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 36 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA37"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate37",
+          "answer": "t_prenatalVisitGA37",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 37 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 37 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA38"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate38",
+          "answer": "t_prenatalVisitGA38",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 38 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 38 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA39"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate39",
+          "answer": "t_prenatalVisitGA39",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 39 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 39 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA40"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate40",
+          "answer": "t_prenatalVisitGA40",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 40 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 40 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA41"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate41",
+          "answer": "t_prenatalVisitGA41",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 41 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 41 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitGA42"],
+      "command": {
+        "name": "gestation",
+        "with": {
+          "due": "d_confirmedEDD",
+          "day": "d_prenatalVisitDate42",
+          "answer": "t_prenatalVisitGA42",
+          "dueName": "Section 16 - Confirmed EDD",
+          "dayName": "17. Prenatal Visit Line 42 - Visit Date",
+          "answerName": "17. Prenatal Visit Line 42 - GA"
+        }
+      }
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt15"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt15"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt16"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt16"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt17"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt17"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt18"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt18"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt19"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt19"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt20"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt20"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt21"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt21"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt22"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt22"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt23"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt23"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt24"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt24"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt25"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt25"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt26"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt26"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt27"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt27"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt28"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt28"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt29"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt29"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt30"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt30"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt31"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt31"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt32"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt32"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt33"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt33"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt34"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt34"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt35"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt35"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt36"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt36"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt37"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt37"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt38"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt38"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt39"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt39"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt40"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt40"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt41"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt41"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["t_prenatalVisitWt42"],
+      "command": {"name": "toKilograms", "with": {"weight": "t_prenatalVisitWt42"}}
+    }
+  ],
+  "operations": {
+    "medications": {
+      "operation": "medication.list@1",
+      "load": "demand",
+      "unavailable": "The medications could not be read. Nothing was added.",
+      "input": {"scope": "current", "inEffect": true, "capitals": true}
+    },
+    "longTermMedications": {
+      "operation": "medication.list@1",
+      "load": "demand",
+      "unavailable": "The medications could not be read. Nothing was added.",
+      "input": {"scope": "longTerm", "inEffect": true, "capitals": true}
+    },
+    "otherMedications": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["OMeds"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "allergies": {
+      "operation": "allergy.list@1",
+      "load": "demand",
+      "input": {"capitals": true},
+      "unavailable": "The allergies could not be read. Nothing was added."
+    },
+    "socialHistory": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["SocHistory"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "familyHistory": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["FamHistory"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "medicalHistory": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["MedHistory"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "ongoingConcerns": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["Concerns"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "reminders": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["Reminders"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "riskFactors": {
+      "operation": "note.byIssue@1",
+      "load": "demand",
+      "input": {"issues": ["RiskFactors"]},
+      "unavailable": "The notes could not be read. Nothing was added."
+    },
+    "measurements": {
+      "operation": "measurement.history@1",
+      "load": "demand",
+      "input": {"types": ["BP", "HR", "HT", "WT"]},
+      "unavailable": "The measurements of the chart could not be read. Type the value."
+    },
+    "newMeasurement": {
+      "operation": "measurement.append@1",
+      "load": "demand",
+      "unavailable": "The measurement was not saved in the chart. The form keeps its value."
+    }
+  }
+}

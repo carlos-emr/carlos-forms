@@ -1,6 +1,41 @@
 {
   "format": 1,
-  "prefill": [{"item": "dob", "value": {"fact": "patient.birthDate"}}, {"item": "sex", "value": {"fact": "patient.sex"}}],
+  "prefill": [
+    {"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"},
+    {
+      "item": "dob",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "sex", "value": {"fact": "patient.sex"}, "overflow": "cut"}
+  ],
   "choices": [
     {"members": ["healthEx", "healthVG", "healthG", "healthF", "healthP"], "relation": "exclusive"},
     {"members": ["stayInHospNo", "stayInHosp1", "stayInHosp2Or3", "stayInHospMore3"], "relation": "exclusive"},
@@ -54,8 +89,18 @@
       "severity": "confirm",
       "on": ["complete"],
       "scope": "always",
-      "items": ["sex", "healthEx"],
+      "items": ["healthEx"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

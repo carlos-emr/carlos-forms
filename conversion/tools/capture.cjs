@@ -7,14 +7,36 @@
 const {readFileSync, writeFileSync, mkdirSync} = require('node:fs');
 const {join} = require('node:path');
 const {launchBrowser, payloads, mount} = require('./oldview.cjs');
+const special = require('./special.cjs');
 const collect = readFileSync(join(__dirname, 'collect.js'), 'utf8').replace("'use strict';", '');
+const IGNORED = '#sheet > section[hidden], .native-counter, .native-counter-summary, .native-note-slot';
 const states = [
     {name: 'disabled', from: ':disabled', to: ':enabled'},
     {name: 'hover', from: ':hover', to: ':not(:hover)'},
     {name: 'focus', from: ':focus', to: ':not(:focus)'}
 ];
 
+async function photograph(page, shot, roots, ignore) {
+    await page.emulateMedia({media: 'screen'});
+    shot.screen = await page.evaluate(options => window.collectSheet(options), {roots, ignore, states});
+    await page.emulateMedia({media: 'print'});
+    shot.print = await page.evaluate(options => window.collectSheet(options), {roots, ignore, states: []});
+    return shot;
+}
+
+async function captureSpecial(browser, job) {
+    const pages = [];
+    for (const {open, index, payload} of special.screens(job)) {
+        const {page} = await open(browser);
+        await page.evaluate(collect + '\nwindow.collectSheet = collectSheet;');
+        pages.push(await photograph(page, {index, mode: payload.context.geometry?.navigation?.mode, spread: false}, ['#sheet'], IGNORED));
+        await page.close();
+    }
+    return pages;
+}
+
 async function captureLayout(browser, job) {
+    if (job.controller) return captureSpecial(browser, job);
     const pages = [];
     const screens = payloads(job, true);
     for (const [number, payload] of screens.entries()) {
@@ -28,12 +50,7 @@ async function captureLayout(browser, job) {
             if (mode !== 'spread' && !payload.context.pageNumber && count > 1) await page.evaluate(i => window.__view.select(i), index);
             const roots = ['#sheet'];
             if (!payload.context.pageNumber || mode === 'rows') roots.push('nav#pages:not([hidden])');
-            const ignore = '#sheet > section[hidden], .native-counter, .native-counter-summary, .native-note-slot';
-            const shot = {index, mode, spread: mode === 'spread'};
-            shot.screen = await page.evaluate(options => window.collectSheet(options), {roots, ignore, states});
-            await page.emulateMedia({media: 'print'});
-            shot.print = await page.evaluate(options => window.collectSheet(options), {roots, ignore, states: []});
-            pages.push(shot);
+            pages.push(await photograph(page, {index, mode, spread: mode === 'spread'}, roots, IGNORED));
             if (mode === 'spread') break;
         }
         await page.close();
@@ -48,7 +65,6 @@ async function main() {
     const browser = await launchBrowser({});
     let failed = 0;
     for (const job of jobs) {
-        if (job.controller) continue;
         const start = Date.now();
         try {
             const pages = await captureLayout(browser, job);

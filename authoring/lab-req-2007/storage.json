@@ -1,7 +1,7 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "lab-req-2007",
+  "source": "formLabReq07",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
@@ -127,14 +127,17 @@
     "patientBirthDay": {"column": "patientBirthDay"},
     "patientLastName": {"column": "patientLastName", "unset": "blank"},
     "patientFirstName": {"column": "patientFirstName", "unset": "blank"},
-    "m_fecalOccultBlood": {"column": "m_fecalOccultBlood", "cleared": "zero"},
-    "o_otherTests16": {"column": "o_otherTests16"},
-    "o_otherTests15": {"column": "o_otherTests15"},
-    "o_otherTests14": {"column": "o_otherTests14"},
-    "o_otherTests13": {"column": "o_otherTests13"},
-    "o_otherTests12": {"column": "o_otherTests12"},
-    "o_otherTests11": {"column": "o_otherTests11"}
+    "m_fecalOccultBlood": {"column": "m_fecalOccultBlood", "cleared": "zero"}
   },
-  "retained": [{"column": "form_class", "label": "Form class", "default": "0"}, {"column": "submit", "label": "Submit", "default": "0"}],
+  "retained": [
+    {"column": "form_class", "label": "Name of the original form class", "group": "details", "default": "0"},
+    {"column": "submit", "label": "Command of the original page", "group": "details", "default": "0"},
+    {"column": "o_otherTests16", "label": "Other tests, line 16"},
+    {"column": "o_otherTests15", "label": "Other tests, line 15"},
+    {"column": "o_otherTests14", "label": "Other tests, line 14"},
+    {"column": "o_otherTests13", "label": "Other tests, line 13"},
+    {"column": "o_otherTests12", "label": "Other tests, line 12"},
+    {"column": "o_otherTests11", "label": "Other tests, line 11"}
+  ],
   "xmlArchive": true
 }

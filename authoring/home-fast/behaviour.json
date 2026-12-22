@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "choices": [
     {"members": ["floor1Y", "floor1N"], "relation": "exclusive"},
     {"members": ["floor2Y", "floor2N"], "relation": "exclusive"},
@@ -31,10 +32,15 @@
     {
       "id": "page-1-complete",
       "valid": {
-        "ge": [{"count": {"items": ["floor1Y", "floor1N", "floor2Y", "floor2N", "floor3Y", "floor3N", "floor4Y", "floor4N", "floor4NA"]}}, 4]
+        "or": [
+          {"eq": [{"record": "page"}, "page-5"]},
+          {
+            "ge": [{"count": {"items": ["floor1Y", "floor1N", "floor2Y", "floor2N", "floor3Y", "floor3N", "floor4Y", "floor4N", "floor4NA"]}}, 4]
+          }
+        ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["floor1Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -42,31 +48,36 @@
     {
       "id": "page-2-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-5"]},
           {
-            "count": {
-              "items": [
-                "furniture5Y",
-                "furniture5N",
-                "furniture5NA",
-                "furniture6Y",
-                "furniture6N",
-                "furniture6NA",
-                "lighting7Y",
-                "lighting7N",
-                "lighting8Y",
-                "lighting8N",
-                "lighting9Y",
-                "lighting9N",
-                "lighting9NA"
-              ]
-            }
-          },
-          5
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "furniture5Y",
+                    "furniture5N",
+                    "furniture5NA",
+                    "furniture6Y",
+                    "furniture6N",
+                    "furniture6NA",
+                    "lighting7Y",
+                    "lighting7N",
+                    "lighting8Y",
+                    "lighting8N",
+                    "lighting9Y",
+                    "lighting9N",
+                    "lighting9NA"
+                  ]
+                }
+              },
+              5
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["furniture5Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -74,33 +85,38 @@
     {
       "id": "page-3-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-5"]},
           {
-            "count": {
-              "items": [
-                "bathroom10Y",
-                "bathroom10N",
-                "bathroom10NA",
-                "bathroom11Y",
-                "bathroom11N",
-                "bathroom11NA",
-                "bathroom12Y",
-                "bathroom12N",
-                "bathroom12NA",
-                "bathroom13Y",
-                "bathroom13N",
-                "bathroom14Y",
-                "bathroom14N",
-                "bathroom15Y",
-                "bathroom15N"
-              ]
-            }
-          },
-          6
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "bathroom10Y",
+                    "bathroom10N",
+                    "bathroom10NA",
+                    "bathroom11Y",
+                    "bathroom11N",
+                    "bathroom11NA",
+                    "bathroom12Y",
+                    "bathroom12N",
+                    "bathroom12NA",
+                    "bathroom13Y",
+                    "bathroom13N",
+                    "bathroom14Y",
+                    "bathroom14N",
+                    "bathroom15Y",
+                    "bathroom15N"
+                  ]
+                }
+              },
+              6
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["bathroom10Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -108,31 +124,36 @@
     {
       "id": "page-4-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-5"]},
           {
-            "count": {
-              "items": [
-                "storage16Y",
-                "storage16N",
-                "storage17Y",
-                "storage17N",
-                "stairway18Y",
-                "stairway18N",
-                "stairway18NA",
-                "stairway19Y",
-                "stairway19N",
-                "stairway19NA",
-                "stairway20Y",
-                "stairway20N",
-                "stairway20NA"
-              ]
-            }
-          },
-          5
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "storage16Y",
+                    "storage16N",
+                    "storage17Y",
+                    "storage17N",
+                    "stairway18Y",
+                    "stairway18N",
+                    "stairway18NA",
+                    "stairway19Y",
+                    "stairway19N",
+                    "stairway19NA",
+                    "stairway20Y",
+                    "stairway20N",
+                    "stairway20NA"
+                  ]
+                }
+              },
+              5
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["storage16Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -164,10 +185,20 @@
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["complete"],
       "scope": "always",
       "items": ["stairway21Y"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

@@ -15,25 +15,12 @@
     }
   },
   "styles": [
-    {"select": "div", "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "margin-left": "auto", "text-align": "right"}},
+    {"select": "div", "set": {"font-family": "Arial, sans-serif"}},
     {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
     {"select": "small", "set": {"font-size": "x-small"}},
     {"select": "table", "set": {"border-spacing": "0"}},
     {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
     {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
-    {
-      "select": ".actions-shaded",
-      "set": {
-        "gap": "4.46px",
-        "padding": "6px 3px",
-        "width": "100%",
-        "align-items": "center",
-        "background-color": "#bbbbbb",
-        "box-sizing": "border-box",
-        "font-family": "Arial, sans-serif",
-        "max-width": "940px"
-      }
-    },
     {"select": ".b-bold", "set": {"font-weight": "bolder"}},
     {
       "select": ".provider",
@@ -68,6 +55,22 @@
       }
     },
     {
+      "select": ".actions",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "max-width": "940px"
+      }
+    },
+    {
+      "select": ".record-pages",
+      "set": {"font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "margin-left": "auto", "text-align": "right"}
+    },
+    {
       "select": ".date-tool",
       "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
     },
@@ -97,7 +100,12 @@
     {"select": ".cell-right", "set": {"text-align": "right"}},
     {"select": ".head-left", "set": {"text-align": "left"}},
     {"select": ".row-center", "set": {"text-align": "center"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".site-value", "set": {"background-color": "#ccccff"}}
   ],
   "navigation": {"style": "custom", "show": "one"},
   "actions": {"placement": "none", "items": []},
@@ -460,9 +468,9 @@
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
-            {"kind": "button", "command": "printPage1", "label": "Print", "classes": ["button"]},
+            {"kind": "button", "command": "printPage1", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
@@ -474,7 +482,6 @@
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "Part2 (pg.1)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 },
@@ -483,14 +490,15 @@
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-3"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "Part2 (pg.2)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 },
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         },
         {
           "kind": "element",
@@ -680,13 +688,7 @@
                                         "EDD dd/mm/yyyy ",
                                         {"kind": "field", "item": "pg1_eddByDate"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_eddByDate",
-                                          "label": "Set EDD dd/mm/yyyy",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_eddByDate", "classes": ["date-tool"]}
                                       ]
                                     },
                                     {
@@ -790,7 +792,12 @@
                                       "items": [
                                         "HOSPITAL NAME",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "field", "item": "c_hospitalName", "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "field",
+                                          "item": "c_hospitalName",
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["site-value"]}]
+                                        }
                                       ]
                                     },
                                     {
@@ -798,12 +805,65 @@
                                       "tag": "td",
                                       "items": [
                                         "DATE ",
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_formDate", "classes": ["date-tool"]},
+                                        " ",
                                         {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_formDate",
-                                          "label": "Set Date",
-                                          "classes": ["date-tool"]
+                                          "kind": "button",
+                                          "command": "refreshChart",
+                                          "label": "Synchronize",
+                                          "appearance": "link",
+                                          "when": {
+                                            "not": {
+                                              "and": [
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_surname"}, {"fact": "patient.lastName"}]},
+                                                    {"and": [{"missing": {"item": "c_surname"}}, {"missing": {"fact": "patient.lastName"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_givenName"}, {"fact": "patient.firstName"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_givenName"}}, {"missing": {"fact": "patient.firstName"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_address"}, {"fact": "patient.address"}]},
+                                                    {"and": [{"missing": {"item": "c_address"}}, {"missing": {"fact": "patient.address"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_city"}, {"fact": "patient.city"}]},
+                                                    {"and": [{"missing": {"item": "c_city"}}, {"missing": {"fact": "patient.city"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_province"}, {"fact": "patient.province"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_province"}}, {"missing": {"fact": "patient.province"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_postal"}, {"fact": "patient.postal"}]},
+                                                    {"and": [{"missing": {"item": "c_postal"}}, {"missing": {"fact": "patient.postal"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phone"}, {"fact": "patient.phone"}]},
+                                                    {"and": [{"missing": {"item": "c_phone"}}, {"missing": {"fact": "patient.phone"}}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          }
                                         },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_formDate"}
@@ -820,7 +880,7 @@
                                       "tag": "td",
                                       "attributes": {"width": "55%"},
                                       "items": [
-                                        "SURNAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.surname"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_surname", "classes": ["entry-wide"]}
                                       ]
@@ -829,7 +889,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "GIVEN NAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.givenName"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_givenName", "classes": ["entry-wide"]}
                                       ]
@@ -844,7 +904,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "ADDRESS",
+                                        {"kind": "text", "text": {"text": "bcnewborn.address"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_address", "classes": ["entry-wide"]},
                                         " ",
@@ -860,7 +920,7 @@
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
                                       "items": [
-                                        "PHONE NUMBER",
+                                        {"kind": "text", "text": {"text": "bcnewborn.phoneNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_phone", "classes": ["entry-wide"]}
                                       ]
@@ -884,7 +944,7 @@
                                             {
                                               "kind": "button",
                                               "command": {"name": "choosePractitioner", "with": {"target": "c_phyMid"}},
-                                              "label": "PHYSICIAN / MIDWIFE NAME",
+                                              "label": {"text": "bcnewborn.physicianMidwifeName"},
                                               "classes": ["provider"]
                                             }
                                           ]
@@ -1177,17 +1237,14 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
                                       "items": [
-                                        "BIRTHDATE ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.birthdate"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_delRomBirthDay"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_delRomBirthDay",
-                                          "label": "Set BIRTHDATE",
-                                          "classes": ["date-tool-2"]
-                                        },
-                                        " TIME ",
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_delRomBirthDay", "classes": ["date-tool-2"]},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcnewborn.time"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_delRomBirthTime"}
                                       ]
                                     }
@@ -1201,13 +1258,17 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "50%"},
-                                      "items": ["DELIVERY TYPE", {"kind": "element", "tag": "br"}, {"kind": "field", "item": "pg1_delRomDelType"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.deliveryType"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "pg1_delRomDelType"}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "NEWBORN HOSPITAL #",
+                                        {"kind": "text", "text": {"text": "bcnewborn.newbornHospitalNo"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_delRomHospNo", "classes": ["entry-wide"]}
                                       ]
@@ -1223,7 +1284,8 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
                                       "items": [
-                                        "IDENTIFIED AT BIRTH BY: ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.identifiedAtBirthBy"}},
+                                        {"kind": "text", "text": ": "},
                                         {"kind": "field", "item": "pg1_delRomBirthBy"},
                                         {"kind": "element", "tag": "br"},
                                         "Signature: ",
@@ -1248,7 +1310,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "VOIDED",
+                                        {"kind": "text", "text": {"text": "bcnewborn.voided"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_delRomVoidN"},
                                         " No     ",
@@ -1260,7 +1322,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "PASSED MECONIUM",
+                                        {"kind": "text", "text": {"text": "bcnewborn.passedMeconium"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_delRomPassN"},
                                         " No     ",
@@ -1340,10 +1402,13 @@
                                         {"kind": "field", "item": "pg1_routProEyeOther"},
                                         " Other: ",
                                         {"kind": "field", "item": "pg1_routProEyeOtherSpec"},
-                                        " Time: ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcnewborn.time"}},
+                                        {"kind": "text", "text": ": "},
                                         {"kind": "field", "item": "pg1_routProEyeTime"},
                                         {"kind": "element", "tag": "br"},
-                                        "Signature ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_routProEyeSig"},
                                         " RN/RM"
                                       ]
@@ -1366,7 +1431,8 @@
                                         " PO        Time: ",
                                         {"kind": "field", "item": "pg1_routProVitTime"},
                                         {"kind": "element", "tag": "br"},
-                                        "Signature ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "pg1_routProVitSig"},
                                         " RN/RM"
                                       ]
@@ -1901,7 +1967,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": ["COMMENTS: ", {"kind": "field", "item": "pg1_ResComment"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.comments"}},
+                                        {"kind": "text", "text": ": "},
+                                        {"kind": "field", "item": "pg1_ResComment"}
+                                      ]
                                     }
                                   ]
                                 }
@@ -1926,17 +1996,32 @@
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["SIGNATURE ", {"kind": "field", "item": "pg1_ResSig1"}, " RM/RN"]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_ResSig1"},
+                                        " RM/RN"
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["SIGNATURE ", {"kind": "field", "item": "pg1_ResSig2"}, " RM/RN"]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_ResSig2"},
+                                        " RM/RN"
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["SIGNATURE ", {"kind": "field", "item": "pg1_ResSig3"}, " MD"]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "pg1_ResSig3"},
+                                        " MD"
+                                      ]
                                     }
                                   ]
                                 }
@@ -2064,7 +2149,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "19%"},
-                                                      "items": ["1. GENERAL APPEARANCE"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.generalAppearance"}}]
                                                     },
                                                     {
                                                       "kind": "element",
@@ -2090,7 +2175,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "COMMENTS",
+                                                        {"kind": "text", "text": {"text": "bcnewborn.comments"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "pg1_phy1Comm"}
                                                       ],
@@ -2155,7 +2240,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["2. SKIN"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "15%"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.skin"}}]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2225,7 +2315,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["3. HEAD"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "15%"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.head"}}]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2276,7 +2371,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["4. EENT"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "15%"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.eent"}}]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2338,7 +2438,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "15%"},
-                                                      "items": ["5. RESPIRATORY"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.respiratory"}}]
                                                     },
                                                     {
                                                       "kind": "element",
@@ -2406,7 +2506,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["6. CVS"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "15%"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.cvs"}}]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2474,7 +2579,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "15%"},
-                                                      "items": ["7. ABDOMEN"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.abdomen"}}]
                                                     },
                                                     {
                                                       "kind": "element",
@@ -2546,7 +2651,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "15%"},
-                                                      "items": ["8. UMBILICAL CORD"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.umbilicalCord"}}]
                                                     },
                                                     {
                                                       "kind": "element",
@@ -2800,7 +2905,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "15%"}, "items": ["12. OTHER"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"width": "15%"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.other"}}]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2868,13 +2978,7 @@
                                       "attributes": {"width": "20%"},
                                       "items": [
                                         "DATE ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_Date",
-                                          "label": "Set DATE",
-                                          "classes": ["date-tool-2"]
-                                        },
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_Date", "classes": ["date-tool-2"]},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_Date"}
                                       ]
@@ -2883,12 +2987,21 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "10%"},
-                                      "items": ["TIME", {"kind": "element", "tag": "br"}, {"kind": "field", "item": "pg1_Time"}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.time"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "pg1_Time"}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["SIGNATURE", {"kind": "element", "tag": "br"}, {"kind": "field", "item": "pg1_Signature"}, " MD/RM"]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "field", "item": "pg1_Signature"},
+                                        " MD/RM"
+                                      ]
                                     }
                                   ]
                                 }
@@ -2910,36 +3023,38 @@
           "kind": "element",
           "tag": "div",
           "items": [
-            {"kind": "button", "command": "save"},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
-            {"kind": "button", "command": "exit"},
-            {"kind": "button", "command": "printPage1", "label": "Print"},
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "printPage1", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": ["Edit:"], "classes": ["b-bold"]},
                 {"kind": "element", "tag": "span", "items": ["Part1"]},
                 " | ",
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "Part2 (pg.1)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 },
                 " | ",
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-3"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "Part2 (pg.2)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 },
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         }
       ]
     },
@@ -2952,9 +3067,9 @@
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
-            {"kind": "button", "command": "printPage2", "label": "Print", "classes": ["button"]},
+            {"kind": "button", "command": "printPage2", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
@@ -2975,14 +3090,15 @@
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-3"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "Part2 (pg.2)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 },
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         },
         {
           "kind": "element",
@@ -3070,13 +3186,7 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date1"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date1",
-                                          "label": "Set Date PKU. TSH. GALACTOSEMIA",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date1", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     }
@@ -3093,13 +3203,7 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date2"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date2",
-                                          "label": "Set Date POSITIVE MATERNAL HBsAg STATUS",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date2", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -3121,20 +3225,19 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date3"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date3",
-                                          "label": "Set Date HBIG Given",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date3", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["   ", {"kind": "field", "item": "ar2_9Test3"}, " HBIG Given"]
+                                      "items": [
+                                        "   ",
+                                        {"kind": "field", "item": "ar2_9Test3"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcnewborn.hbigGiven"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -3149,20 +3252,19 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date4"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date4",
-                                          "label": "Set Date Hepatitis B Vaccine Given",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date4", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["   ", {"kind": "field", "item": "ar2_9Test4"}, " Hepatitis B Vaccine Given"]
+                                      "items": [
+                                        "   ",
+                                        {"kind": "field", "item": "ar2_9Test4"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcnewborn.hepatitisBVaccineGiven"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -3177,13 +3279,7 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date5"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date5",
-                                          "label": "Set Date POSITIVE MATERNAL HIV STATUS",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date5", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -3205,13 +3301,7 @@
                                       "items": [
                                         {"kind": "field", "item": "ar2_9Date6"},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date6",
-                                          "label": "Set Date OTHER",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date6", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -3248,20 +3338,80 @@
                                       "items": [
                                         "HOSPITAL NAME",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "mirror", "item": "c_hospitalName", "editable": true, "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "mirror",
+                                          "item": "c_hospitalName",
+                                          "editable": true,
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["site-value"]}]
+                                        }
                                       ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "DATE ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.date"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_formDate", "classes": ["date-tool"]},
+                                        " ",
                                         {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg2_formDate",
-                                          "label": "Set Date",
-                                          "classes": ["date-tool"]
+                                          "kind": "button",
+                                          "command": "refreshChart",
+                                          "label": "Synchronize",
+                                          "appearance": "link",
+                                          "when": {
+                                            "not": {
+                                              "and": [
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_surname"}, {"fact": "patient.lastName"}]},
+                                                    {"and": [{"missing": {"item": "c_surname"}}, {"missing": {"fact": "patient.lastName"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_givenName"}, {"fact": "patient.firstName"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_givenName"}}, {"missing": {"fact": "patient.firstName"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_address"}, {"fact": "patient.address"}]},
+                                                    {"and": [{"missing": {"item": "c_address"}}, {"missing": {"fact": "patient.address"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_city"}, {"fact": "patient.city"}]},
+                                                    {"and": [{"missing": {"item": "c_city"}}, {"missing": {"fact": "patient.city"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_province"}, {"fact": "patient.province"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_province"}}, {"missing": {"fact": "patient.province"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_postal"}, {"fact": "patient.postal"}]},
+                                                    {"and": [{"missing": {"item": "c_postal"}}, {"missing": {"fact": "patient.postal"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phone"}, {"fact": "patient.phone"}]},
+                                                    {"and": [{"missing": {"item": "c_phone"}}, {"missing": {"fact": "patient.phone"}}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          }
                                         },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg2_formDate", "classes": ["entry-wide"]}
@@ -3278,7 +3428,7 @@
                                       "tag": "td",
                                       "attributes": {"width": "55%"},
                                       "items": [
-                                        "SURNAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.surname"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_surname", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -3287,7 +3437,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "GIVEN NAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.givenName"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_givenName", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -3302,7 +3452,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "ADDRESS",
+                                        {"kind": "text", "text": {"text": "bcnewborn.address"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_address", "editable": true, "classes": ["entry-wide"]},
                                         " ",
@@ -3318,7 +3468,7 @@
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
                                       "items": [
-                                        "PHONE NUMBER",
+                                        {"kind": "text", "text": {"text": "bcnewborn.phoneNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_phone", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -3334,7 +3484,11 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
                                       "items": [
-                                        {"kind": "element", "tag": "span", "items": ["PHYSICIAN / MIDWIFE NAME"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "text", "text": {"text": "bcnewborn.physicianMidwifeName"}}]
+                                        },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_phyMid", "editable": true, "classes": ["entry-wide"]}
                                       ],
@@ -3378,7 +3532,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "80%"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["PROBLEM LIST"]}]
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bcnewborn.problemList"}}]}]
                     },
                     {
                       "kind": "element",
@@ -3398,13 +3552,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10Date1"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date1",
-                          "label": "Set Problem 1 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3416,13 +3564,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10DateRes1"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes1",
-                          "label": "Set Problem 1 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     }
@@ -3439,13 +3581,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10Date2"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date2",
-                          "label": "Set Problem 2 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date2", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3457,13 +3593,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10DateRes2"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes2",
-                          "label": "Set Problem 2 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes2", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     }
@@ -3480,13 +3610,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10Date3"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date3",
-                          "label": "Set Problem 3 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3498,13 +3622,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_10DateRes3"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes3",
-                          "label": "Set Problem 3 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     }
@@ -3534,7 +3652,11 @@
                       "attributes": {"width": "10%"},
                       "items": [{"kind": "element", "tag": "b", "items": ["11."]}, " Date"]
                     },
-                    {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "b", "items": ["PROGRESS NOTES"]}]}
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bcnewborn.progressNotes"}}]}]
+                    }
                   ]
                 },
                 {
@@ -3548,13 +3670,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date1"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date1",
-                          "label": "Set Progress note 1 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3572,13 +3688,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date2"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date2",
-                          "label": "Set Progress note 2 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date2", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3596,13 +3706,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date3"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date3",
-                          "label": "Set Progress note 3 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3620,13 +3724,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date4"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date4",
-                          "label": "Set Progress note 4 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date4", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3644,13 +3742,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date5"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date5",
-                          "label": "Set Progress note 5 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date5", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3668,13 +3760,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date6"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date6",
-                          "label": "Set Progress note 6 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date6", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3692,13 +3778,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date7"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date7",
-                          "label": "Set Progress note 7 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date7", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3716,13 +3796,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date8"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date8",
-                          "label": "Set Progress note 8 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date8", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3740,13 +3814,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date9"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date9",
-                          "label": "Set Progress note 9 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date9", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3764,13 +3832,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date10"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date10",
-                          "label": "Set Progress note 10 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date10", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3788,13 +3850,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date11"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date11",
-                          "label": "Set Progress note 11 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date11", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3812,13 +3868,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date12"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date12",
-                          "label": "Set Progress note 12 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date12", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3836,13 +3886,7 @@
                       "items": [
                         {"kind": "field", "item": "pg2_11Date13"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg2_11Date13",
-                          "label": "Set Progress note 13 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg2_11Date13", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -3894,13 +3938,7 @@
                       "items": [
                         {"kind": "field", "item": "ar2_12Date"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_12Date",
-                          "label": "Set Circumcision date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_12Date", "classes": ["date-tool"]}
                       ]
                     },
                     {
@@ -3933,7 +3971,12 @@
                         {
                           "kind": "element",
                           "tag": "span",
-                          "items": ["SIGNATURE ", {"kind": "field", "item": "ar2_12Signature"}, " MD"],
+                          "items": [
+                            {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "ar2_12Signature"},
+                            " MD"
+                          ],
                           "classes": ["text-sized-3"]
                         }
                       ],
@@ -4009,7 +4052,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_13ExamDate",
-                                                          "label": "Set Discharge examination date",
                                                           "classes": ["date-tool-2"]
                                                         }
                                                       ]
@@ -4019,7 +4061,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "18%", "nowrap": "nowrap"},
                                                       "items": [
-                                                        "WEIGHT",
+                                                        {"kind": "text", "text": {"text": "bcnewborn.weight"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "ar2_13Weight"},
                                                         "g"
@@ -4030,7 +4072,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "HEAD CIRCUMFERENCE",
+                                                        {"kind": "text", "text": {"text": "bcnewborn.headCircumference"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "ar2_13HeadLen"},
                                                         "cm"
@@ -4051,7 +4093,12 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["1. GENERAL APPEARANCE"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "20%"},
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.generalAppearance"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -4068,7 +4115,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "COMMENTS",
+                                        {"kind": "text", "text": {"text": "bcnewborn.comments"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "ar2_13Comment1", "classes": ["entry-wide"]}
                                       ]
@@ -4079,7 +4126,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["2. SKIN"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.skin"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal2"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal2"}]},
                                     {
@@ -4093,7 +4140,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["3. HEAD"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.head"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal3"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal3"}]},
                                     {
@@ -4107,7 +4154,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["4. EENT"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.eent"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal4"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal4"}]},
                                     {
@@ -4121,7 +4168,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["5. RESPIRATORY"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.respiratory"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal5"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal5"}]},
                                     {
@@ -4135,7 +4182,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["6. CVS"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.cvs"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal6"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal6"}]},
                                     {
@@ -4149,7 +4196,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["7. ABDOMEN"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.abdomen"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal7"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal7"}]},
                                     {
@@ -4163,7 +4210,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["8. UMBILICAL CORD"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.umbilicalCord"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal8"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal8"}]},
                                     {
@@ -4177,7 +4228,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["9. GENITO-RECTAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.genitorectal"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal9"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal9"}]},
                                     {
@@ -4191,7 +4246,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["10. MUSCULO-SKELETAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.musculoskeletal"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal10"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal10"}]},
                                     {
@@ -4205,7 +4264,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["11. NEURO-LOGICAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.neurological"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal11"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal11"}]},
                                     {
@@ -4219,7 +4282,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["12. OTHER"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.other"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Normal12"}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_13Abnormal12"}]},
                                     {
@@ -4253,18 +4316,24 @@
                       "tag": "td",
                       "attributes": {"colspan": "2"},
                       "items": [
-                        "PROBLEMS REQUIRING FOLLOWUP",
+                        {"kind": "text", "text": {"text": "bcnewborn.problemsRequiringFollowup"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ar2_14Problem"},
-                        " FEEDING: ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.feeding"}},
+                        {"kind": "text", "text": ": "},
                         {"kind": "field", "item": "ar2_14Breast"},
-                        " BREAST    ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.breast"}},
+                        {"kind": "text", "text": "    "},
                         {"kind": "field", "item": "ar2_14VitD"},
-                        " VIT. D",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.vitD"}},
                         {"kind": "element", "tag": "br"},
                         "             ",
                         {"kind": "field", "item": "ar2_14Formula"},
-                        " FORMULA"
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.formula"}}
                       ]
                     }
                   ]
@@ -4281,13 +4350,16 @@
                         {"kind": "element", "tag": "b", "items": ["15. DISCHARGED"]},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ar2_15Home"},
-                        " HOME",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.home"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ar2_15Adoption"},
-                        " ADOPTION",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.adoption"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ar2_15Foster"},
-                        " FOSTER HOME",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.fosterHome"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "ar2_15OtherHosp"},
                         " ",
@@ -4335,7 +4407,12 @@
                                       "attributes": {"width": "2%"},
                                       "items": [{"kind": "field", "item": "ar2_16FamPhy"}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "60%"}, "items": ["FAMILY PHYSICIAN"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "60%"},
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.familyPhysician"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16FamPhyWhen"}]}
                                   ]
                                 },
@@ -4344,7 +4421,7 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16Midwife"}]},
-                                    {"kind": "element", "tag": "td", "items": ["MIDWIFE"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.midwife"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16MidwifeWhen"}]}
                                   ]
                                 },
@@ -4353,7 +4430,11 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16Pediat"}]},
-                                    {"kind": "element", "tag": "td", "items": ["PEDIATRICIAN"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.pediatrician"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16PediatWhen"}]}
                                   ]
                                 },
@@ -4362,7 +4443,11 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16OtherConsul"}]},
-                                    {"kind": "element", "tag": "td", "items": ["OTHER CONSULTANT"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.otherConsultant"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16OtherConsulWhen"}]}
                                   ]
                                 },
@@ -4371,7 +4456,11 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16ComNurse"}]},
-                                    {"kind": "element", "tag": "td", "items": ["COMMUNITY HEALTH NURSE"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.communityHealthNurse"}}]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16ComNurseWhen"}]}
                                   ]
                                 },
@@ -4380,7 +4469,7 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16Ministry"}]},
-                                    {"kind": "element", "tag": "td", "items": ["MINISTRY FOR"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.ministryFor"}}]},
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "ar2_16MinistryWhen"}]}
                                   ]
                                 },
@@ -4393,7 +4482,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": ["CHILDREN AND FAMILY DEVELOPMENT"]
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.childrenAndFamilyDevelopment"}}]
                                     }
                                   ]
                                 }
@@ -4429,7 +4518,12 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "40%"},
-                      "items": ["SIGNATURE", {"kind": "element", "tag": "br"}, {"kind": "field", "item": "pg2_Signature"}, " MD/RM"]
+                      "items": [
+                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "pg2_Signature"},
+                        " MD/RM"
+                      ]
                     },
                     {
                       "kind": "element",
@@ -4452,17 +4546,23 @@
           "kind": "element",
           "tag": "div",
           "items": [
-            {"kind": "button", "command": "save"},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
-            {"kind": "button", "command": "exit"},
-            {"kind": "button", "command": "printPage2", "label": "Print"},
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "printPage2", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": ["Edit:"], "classes": ["b-bold"]},
                 " ",
-                {"kind": "button", "command": {"name": "page", "with": {"page": "page-1"}}, "label": "Part1", "appearance": "link"},
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-1"}},
+                  "label": "Part1",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
                 " | ",
                 {"kind": "element", "tag": "span", "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}]},
                 " | ",
@@ -4470,13 +4570,15 @@
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-3"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}],
-                  "label": "Part2 (pg.2)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 },
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         }
       ]
     },
@@ -4489,9 +4591,9 @@
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
-            {"kind": "button", "command": "printPage3", "label": "Print", "classes": ["button"]},
+            {"kind": "button", "command": "printPage3", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
@@ -4510,16 +4612,17 @@
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "Part2 (pg.1)",
                   "appearance": "link",
                   "classes": ["record-link"]
                 },
                 " | ",
                 {"kind": "element", "tag": "span", "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}]},
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         },
         {
           "kind": "element",
@@ -4607,13 +4710,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date1", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date1",
-                                          "label": "Set Date PKU. TSH. GALACTOSEMIA",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date1", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     }
@@ -4630,13 +4727,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date2", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date2",
-                                          "label": "Set Date POSITIVE MATERNAL HBsAg STATUS",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date2", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -4658,20 +4749,19 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date3", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date3",
-                                          "label": "Set Date HBIG Given",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date3", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["   ", {"kind": "mirror", "item": "ar2_9Test3", "editable": true}, " HBIG Given"]
+                                      "items": [
+                                        "   ",
+                                        {"kind": "mirror", "item": "ar2_9Test3", "editable": true},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcnewborn.hbigGiven"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -4686,13 +4776,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date4", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date4",
-                                          "label": "Set Date HEPATITIS B VACCINE GIVEN",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date4", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -4714,13 +4798,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date5", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date5",
-                                          "label": "Set Date POSITIVE MATERNAL HIV STATUS",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date5", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -4742,13 +4820,7 @@
                                       "items": [
                                         {"kind": "mirror", "item": "ar2_9Date6", "editable": true},
                                         " ",
-                                        {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "ar2_9Date6",
-                                          "label": "Set Date OTHER",
-                                          "classes": ["date-tool"]
-                                        }
+                                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_9Date6", "classes": ["date-tool"]}
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -4789,20 +4861,80 @@
                                       "items": [
                                         "HOSPITAL NAME",
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "mirror", "item": "c_hospitalName", "editable": true, "classes": ["entry-wide"]}
+                                        {
+                                          "kind": "mirror",
+                                          "item": "c_hospitalName",
+                                          "editable": true,
+                                          "classes": ["entry-wide"],
+                                          "styleWhen": [{"when": {"answered": {"fact": "site.setting.BCAR_hospital"}}, "classes": ["site-value"]}]
+                                        }
                                       ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "DATE ",
+                                        {"kind": "text", "text": {"text": "bcnewborn.date"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_formDate", "classes": ["date-tool"]},
+                                        " ",
                                         {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg3_formDate",
-                                          "label": "Set Date",
-                                          "classes": ["date-tool"]
+                                          "kind": "button",
+                                          "command": "refreshChart",
+                                          "label": "Synchronize",
+                                          "appearance": "link",
+                                          "when": {
+                                            "not": {
+                                              "and": [
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_surname"}, {"fact": "patient.lastName"}]},
+                                                    {"and": [{"missing": {"item": "c_surname"}}, {"missing": {"fact": "patient.lastName"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_givenName"}, {"fact": "patient.firstName"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_givenName"}}, {"missing": {"fact": "patient.firstName"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_address"}, {"fact": "patient.address"}]},
+                                                    {"and": [{"missing": {"item": "c_address"}}, {"missing": {"fact": "patient.address"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_city"}, {"fact": "patient.city"}]},
+                                                    {"and": [{"missing": {"item": "c_city"}}, {"missing": {"fact": "patient.city"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_province"}, {"fact": "patient.province"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_province"}}, {"missing": {"fact": "patient.province"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_postal"}, {"fact": "patient.postal"}]},
+                                                    {"and": [{"missing": {"item": "c_postal"}}, {"missing": {"fact": "patient.postal"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phone"}, {"fact": "patient.phone"}]},
+                                                    {"and": [{"missing": {"item": "c_phone"}}, {"missing": {"fact": "patient.phone"}}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          }
                                         },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg3_formDate", "classes": ["entry-wide"]}
@@ -4819,7 +4951,7 @@
                                       "tag": "td",
                                       "attributes": {"width": "55%"},
                                       "items": [
-                                        "SURNAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.surname"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_surname", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -4828,7 +4960,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "GIVEN NAME",
+                                        {"kind": "text", "text": {"text": "bcnewborn.givenName"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_givenName", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -4843,7 +4975,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "ADDRESS",
+                                        {"kind": "text", "text": {"text": "bcnewborn.address"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_address", "editable": true, "classes": ["entry-wide"]},
                                         " ",
@@ -4859,7 +4991,7 @@
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
                                       "items": [
-                                        "PHONE NUMBER",
+                                        {"kind": "text", "text": {"text": "bcnewborn.phoneNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_phone", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -4875,7 +5007,11 @@
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
                                       "items": [
-                                        {"kind": "element", "tag": "span", "items": ["PHYSICIAN / MIDWIFE NAME"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "text", "text": {"text": "bcnewborn.physicianMidwifeName"}}]
+                                        },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "c_phyMid", "editable": true, "classes": ["entry-wide"]}
                                       ],
@@ -4919,7 +5055,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "80%"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["PROBLEM LIST"]}]
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bcnewborn.problemList"}}]}]
                     },
                     {
                       "kind": "element",
@@ -4939,13 +5075,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10Date1", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date1",
-                          "label": "Set Problem 1 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -4961,13 +5091,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10DateRes1", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes1",
-                          "label": "Set Problem 1 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     }
@@ -4984,13 +5108,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10Date2", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date2",
-                          "label": "Set Problem 2 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date2", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5007,13 +5125,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10DateRes2", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes2",
-                          "label": "Set Problem 2 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes2", "classes": ["date-tool"]}
                       ]
                     }
                   ]
@@ -5029,13 +5141,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10Date3", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10Date3",
-                          "label": "Set Problem 3 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10Date3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5051,13 +5157,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_10DateRes3", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_10DateRes3",
-                          "label": "Set Problem 3 resolution date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_10DateRes3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     }
@@ -5087,7 +5187,11 @@
                       "attributes": {"width": "10%"},
                       "items": [{"kind": "element", "tag": "b", "items": ["11."]}, " Date"]
                     },
-                    {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "b", "items": ["PROGRESS NOTES"]}]}
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bcnewborn.progressNotes"}}]}]
+                    }
                   ]
                 },
                 {
@@ -5101,13 +5205,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date1"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date1",
-                          "label": "Set Progress note 1 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date1", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5125,13 +5223,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date2"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date2",
-                          "label": "Set Progress note 2 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date2", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5149,13 +5241,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date3"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date3",
-                          "label": "Set Progress note 3 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date3", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5173,13 +5259,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date4"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date4",
-                          "label": "Set Progress note 4 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date4", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5197,13 +5277,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date5"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date5",
-                          "label": "Set Progress note 5 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date5", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5221,13 +5295,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date6"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date6",
-                          "label": "Set Progress note 6 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date6", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5245,13 +5313,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date7"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date7",
-                          "label": "Set Progress note 7 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date7", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5269,13 +5331,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date8"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date8",
-                          "label": "Set Progress note 8 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date8", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5293,13 +5349,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date9"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date9",
-                          "label": "Set Progress note 9 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date9", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5317,13 +5367,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date10"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date10",
-                          "label": "Set Progress note 10 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date10", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5341,13 +5385,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date11"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date11",
-                          "label": "Set Progress note 11 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date11", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5365,13 +5403,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date12"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date12",
-                          "label": "Set Progress note 12 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date12", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5389,13 +5421,7 @@
                       "items": [
                         {"kind": "field", "item": "pg3_11Date13"},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "pg3_11Date13",
-                          "label": "Set Progress note 13 date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "pg3_11Date13", "classes": ["date-tool"]}
                       ],
                       "classes": ["cell"]
                     },
@@ -5451,13 +5477,7 @@
                       "items": [
                         {"kind": "mirror", "item": "ar2_12Date", "editable": true},
                         " ",
-                        {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "ar2_12Date",
-                          "label": "Set Circumcision date",
-                          "classes": ["date-tool"]
-                        }
+                        {"kind": "icon", "icon": "calendar", "calendar": "ar2_12Date", "classes": ["date-tool"]}
                       ]
                     },
                     {
@@ -5490,7 +5510,12 @@
                         {
                           "kind": "element",
                           "tag": "span",
-                          "items": ["SIGNATURE ", {"kind": "mirror", "item": "ar2_12Signature", "editable": true}, " MD"],
+                          "items": [
+                            {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "mirror", "item": "ar2_12Signature", "editable": true},
+                            " MD"
+                          ],
                           "classes": ["text-sized-3"]
                         }
                       ],
@@ -5566,7 +5591,6 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "ar2_13ExamDate",
-                                                          "label": "Set Discharge examination date",
                                                           "classes": ["date-tool-2"]
                                                         }
                                                       ]
@@ -5576,7 +5600,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "18%", "nowrap": "nowrap"},
                                                       "items": [
-                                                        "WEIGHT",
+                                                        {"kind": "text", "text": {"text": "bcnewborn.weight"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "mirror", "item": "ar2_13Weight", "editable": true},
                                                         "g"
@@ -5587,7 +5611,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "HEAD CIRCUMFERENCE",
+                                                        {"kind": "text", "text": {"text": "bcnewborn.headCircumference"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "mirror", "item": "ar2_13HeadLen", "editable": true},
                                                         "cm"
@@ -5608,7 +5632,12 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["1. GENERAL APPEARANCE"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "20%"},
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.generalAppearance"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5633,7 +5662,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "COMMENTS",
+                                        {"kind": "text", "text": {"text": "bcnewborn.comments"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "mirror", "item": "ar2_13Comment1", "editable": true, "classes": ["entry-wide"]}
                                       ]
@@ -5644,7 +5673,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["2. SKIN"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.skin"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5666,7 +5695,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["3. HEAD"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.head"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5688,7 +5717,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["4. EENT"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.eent"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5710,7 +5739,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["5. RESPIRATORY"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.respiratory"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5754,7 +5783,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["7. ABDOMEN"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.abdomen"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5776,7 +5805,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["8. UMBILICAL CORD"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.umbilicalCord"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5798,7 +5831,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["9. GENITO-RECTAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.genitorectal"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5820,7 +5857,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["10. MUSCULO-SKELETAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.musculoskeletal"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5842,7 +5883,11 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["11. NEURO-LOGICAL"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.neurological"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5864,7 +5909,7 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["12. OTHER"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.other"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -5910,18 +5955,24 @@
                       "tag": "td",
                       "attributes": {"colspan": "2"},
                       "items": [
-                        "PROBLEMS REQUIRING FOLLOWUP",
+                        {"kind": "text", "text": {"text": "bcnewborn.problemsRequiringFollowup"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "mirror", "item": "ar2_14Problem", "editable": true},
-                        " FEEDING: ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.feeding"}},
+                        {"kind": "text", "text": ": "},
                         {"kind": "mirror", "item": "ar2_14Breast", "editable": true},
-                        " BREAST    ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.breast"}},
+                        {"kind": "text", "text": "    "},
                         {"kind": "mirror", "item": "ar2_14VitD", "editable": true},
-                        " VIT. D",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.vitD"}},
                         {"kind": "element", "tag": "br"},
                         "             ",
                         {"kind": "mirror", "item": "ar2_14Formula", "editable": true},
-                        " FORMULA"
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.formula"}}
                       ]
                     }
                   ]
@@ -5938,13 +5989,16 @@
                         {"kind": "element", "tag": "b", "items": ["15. DISCHARGED"]},
                         {"kind": "element", "tag": "br"},
                         {"kind": "mirror", "item": "ar2_15Home", "editable": true},
-                        " HOME",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.home"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "mirror", "item": "ar2_15Adoption", "editable": true},
-                        " ADOPTION",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.adoption"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "mirror", "item": "ar2_15Foster", "editable": true},
-                        " FOSTER HOME",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcnewborn.fosterHome"}},
                         {"kind": "element", "tag": "br"},
                         {"kind": "mirror", "item": "ar2_15OtherHosp", "editable": true},
                         " ",
@@ -5992,7 +6046,12 @@
                                       "attributes": {"width": "2%"},
                                       "items": [{"kind": "mirror", "item": "ar2_16FamPhy", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "attributes": {"width": "60%"}, "items": ["FAMILY PHYSICIAN"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "60%"},
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.familyPhysician"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6009,7 +6068,7 @@
                                       "tag": "td",
                                       "items": [{"kind": "mirror", "item": "ar2_16Midwife", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["MIDWIFE"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.midwife"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6026,7 +6085,11 @@
                                       "tag": "td",
                                       "items": [{"kind": "mirror", "item": "ar2_16Pediat", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["PEDIATRICIAN"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.pediatrician"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6043,7 +6106,11 @@
                                       "tag": "td",
                                       "items": [{"kind": "mirror", "item": "ar2_16OtherConsul", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["OTHER CONSULTANT"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.otherConsultant"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6060,7 +6127,11 @@
                                       "tag": "td",
                                       "items": [{"kind": "mirror", "item": "ar2_16ComNurse", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["COMMUNITY HEALTH NURSE"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.communityHealthNurse"}}]
+                                    },
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6077,7 +6148,7 @@
                                       "tag": "td",
                                       "items": [{"kind": "mirror", "item": "ar2_16Ministry", "editable": true}]
                                     },
-                                    {"kind": "element", "tag": "td", "items": ["MINISTRY FOR"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "bcnewborn.ministryFor"}}]},
                                     {
                                       "kind": "element",
                                       "tag": "td",
@@ -6094,7 +6165,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": ["CHILDREN AND FAMILY DEVELOPMENT"]
+                                      "items": [{"kind": "text", "text": {"text": "bcnewborn.childrenAndFamilyDevelopment"}}]
                                     }
                                   ]
                                 }
@@ -6130,7 +6201,12 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "40%"},
-                      "items": ["SIGNATURE", {"kind": "element", "tag": "br"}, {"kind": "field", "item": "pg3_Signature"}, " MD/RM"]
+                      "items": [
+                        {"kind": "text", "text": {"text": "bcnewborn.signature"}},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "field", "item": "pg3_Signature"},
+                        " MD/RM"
+                      ]
                     },
                     {
                       "kind": "element",
@@ -6153,31 +6229,39 @@
           "kind": "element",
           "tag": "div",
           "items": [
-            {"kind": "button", "command": "save"},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit"},
-            {"kind": "button", "command": "exit"},
-            {"kind": "button", "command": "printPage3", "label": "Print"},
+            {"kind": "button", "command": "save", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+            {"kind": "button", "command": "exit", "classes": ["button"]},
+            {"kind": "button", "command": "printPage3", "label": {"text": "global.btnPrint"}, "classes": ["button"]},
             {
               "kind": "element",
               "tag": "div",
               "items": [
-                {"kind": "element", "tag": "b", "items": ["Edit:"]},
+                {"kind": "element", "tag": "b", "items": ["Edit:"], "classes": ["b-bold"]},
                 " ",
-                {"kind": "button", "command": {"name": "page", "with": {"page": "page-1"}}, "label": "Part1", "appearance": "link"},
+                {
+                  "kind": "button",
+                  "command": {"name": "page", "with": {"page": "page-1"}},
+                  "label": "Part1",
+                  "appearance": "link",
+                  "classes": ["record-link"]
+                },
                 " | ",
                 {
                   "kind": "button",
                   "command": {"name": "page", "with": {"page": "page-2"}},
                   "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.1)"]}],
-                  "label": "Part2 (pg.1)",
-                  "appearance": "link"
+                  "appearance": "link",
+                  "classes": ["record-link"]
                 },
                 " | ",
                 {"kind": "element", "tag": "span", "items": ["Part2 ", {"kind": "element", "tag": "small", "items": ["(pg.2)"]}]},
                 " |"
-              ]
+              ],
+              "classes": ["record-pages"]
             }
-          ]
+          ],
+          "classes": ["actions"]
         }
       ]
     }

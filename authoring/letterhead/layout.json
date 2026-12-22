@@ -24,17 +24,37 @@
     {"select": ".referral:disabled", "set": {"color": "#555555", "cursor": "not-allowed", "text-decoration": "none"}},
     {"select": ".button", "set": {"width": "auto"}},
     {"select": ".center", "set": {"text-align": "center"}},
+    {
+      "select": ".date-tool-date-label",
+      "set": {
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "Arial, Helvetica, sans-serif",
+        "font-size": "smaller",
+        "text-decoration": "underline"
+      }
+    },
     {"select": "input[type=text].underlined", "set": {"width": "90%"}},
     {"select": ".table-ruled", "set": {"border-style": "solid", "border-width": "1px"}},
     {"select": ".cell-right", "set": {"text-align": "right"}},
     {"select": ".cell-left", "set": {"text-align": "left"}},
-    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-wide", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".referral", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool-date-label", "set": {"display": "none"}, "media": "print"},
+    {"select": ".notice", "set": {"display": "none"}, "media": "print"},
+    {"select": "textarea.letter", "set": {"border-color": "black", "border-style": "dotted"}},
+    {"select": "textarea.letter", "set": {"border": "0"}, "media": "print"}
   ],
   "actions": {
     "placement": "bottom",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -48,7 +68,7 @@
     "cl_address2": {"control": "readout"},
     "cl_fax": {"control": "readout"},
     "consultTime": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
-    "billingreferral_no": {"control": "readout"},
+    "billingreferral_no": {"control": "hidden", "group": "details"},
     "t_address1": {"rows": 3, "autoGrow": true},
     "comments": {"rows": 3, "autoGrow": true}
   },
@@ -128,6 +148,36 @@
         {
           "kind": "element",
           "tag": "div",
+          "classes": ["notice"],
+          "attributes": {"role": "note"},
+          "when": {"and": [{"eq": [{"result": "referring", "field": "warning"}, "sharedNumber"]}, {"missing": {"item": "t_name"}}]},
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "value": {
+                  "concat": [
+                    "More than one specialist in the directory has the referral number of the referring doctor in the chart, ",
+                    {"fact": "patient.familyDoctor.number"},
+                    ". Choose the right one with \"Search #\"."
+                  ]
+                }
+              }
+            }
+          ],
+          "style": {
+            "border": "1px solid #b45f06",
+            "background-color": "#fff4e5",
+            "padding": "4px 8px",
+            "margin": "4px 0",
+            "font-family": "Arial, Helvetica, sans-serif",
+            "font-size": "13px",
+            "text-align": "start"
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
           "items": [
             {
               "kind": "element",
@@ -176,16 +226,7 @@
                                               "icon": "calendar",
                                               "calendar": "consultTime",
                                               "label": "Select Date",
-                                              "style": {
-                                                "border": "0",
-                                                "color": "#0000ee",
-                                                "cursor": "pointer",
-                                                "padding": "0",
-                                                "background-color": "transparent",
-                                                "font-family": "Arial, Helvetica, sans-serif",
-                                                "font-size": "smaller",
-                                                "text-decoration": "underline"
-                                              }
+                                              "classes": ["date-tool-date-label"]
                                             }
                                           ],
                                           "classes": ["cell-left"]
@@ -203,7 +244,7 @@
                                           "items": [
                                             {"kind": "field", "item": "t_name", "style": {"width": "80%"}},
                                             " ",
-                                            {"kind": "field", "item": "billingreferral_no", "classes": ["referral"]}
+                                            {"kind": "button", "command": "findSpecialist", "label": "Search #", "classes": ["referral"]}
                                           ],
                                           "classes": ["cell-left"]
                                         }
@@ -298,7 +339,7 @@
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_name"}],
+                                          "items": [{"kind": "field", "item": "p_name", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -311,7 +352,7 @@
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_address1"}],
+                                          "items": [{"kind": "field", "item": "p_address1", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -324,7 +365,7 @@
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_address2"}],
+                                          "items": [{"kind": "field", "item": "p_address2", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -337,7 +378,7 @@
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_phone"}],
+                                          "items": [{"kind": "field", "item": "p_phone", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -346,11 +387,16 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Birthdate:"], "classes": ["cell-left"]},
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_birthdate"}],
+                                          "items": [{"kind": "text", "text": {"text": "consultant.birthdate"}}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_birthdate", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -359,11 +405,16 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Health Card No:"], "classes": ["cell-left"]},
                                         {
                                           "kind": "element",
                                           "tag": "td",
-                                          "items": [{"kind": "field", "item": "p_healthcard"}],
+                                          "items": [{"kind": "text", "text": {"text": "consultant.healthCardNo"}}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_healthcard", "style": {"width": "99%"}}],
                                           "classes": ["cell-left"]
                                         }
                                       ]
@@ -393,16 +444,12 @@
             {
               "kind": "field",
               "item": "comments",
-              "style": {
-                "display": "block",
-                "width": "100%",
-                "border-color": "black",
-                "border-style": "dotted",
-                "font-family": "Arial, Helvetica, sans-serif"
-              }
+              "style": {"display": "block", "width": "100%", "font-family": "Arial, Helvetica, sans-serif"},
+              "classes": ["letter"]
             }
           ]
-        }
+        },
+        {"kind": "field", "item": "billingreferral_no"}
       ]
     }
   ]

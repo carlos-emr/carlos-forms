@@ -21,13 +21,15 @@
       }
     },
     {"select": ".button", "set": {"width": "100px"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
     ],
@@ -426,7 +428,7 @@
                       "tag": "td",
                       "attributes": {"height": "40"},
                       "items": [
-                        "a) have perviously received treatment for mental disorder of an ongoing or recurring nature that, when not treated, is of a nature or quality that likely will result in"
+                        "a) have previously received treatment for mental disorder of an ongoing or recurring nature that, when not treated, is of a nature or quality that likely will result in"
                       ]
                     }
                   ]
@@ -545,7 +547,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"height": "40"},
-                      "items": ["d) given your history of mental disorder and current mental or physical condition, your are likely to"]
+                      "items": ["d) given your history of mental disorder and current mental or physical condition, you are likely to"]
                     }
                   ]
                 },
@@ -675,7 +677,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"height": "40"},
-                      "items": ["You have the right to retain and instruct a lawyer without dely."]
+                      "items": ["You have the right to retain and instruct a lawyer without delay."]
                     }
                   ]
                 },

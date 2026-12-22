@@ -39,13 +39,15 @@
     {"select": ".code", "set": {"font-size": "7pt", "padding-bottom": "0", "white-space": "nowrap"}},
     {"select": ".code-2", "set": {"font-size": "7pt", "padding-bottom": "0"}},
     {"select": ".rose-header", "set": {"background-color": "#cd9b9b", "padding-bottom": "2px", "padding-top": "2px"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
     ],
@@ -58,70 +60,79 @@
     "clinicCity": {"control": "readout"},
     "clinicPC": {"control": "readout"},
     "practitionerNo": {"control": "readout"},
-    "ohip": {"control": "checkbox", "label": "ohip"},
-    "thirdParty": {"control": "checkbox", "label": "third Party"},
-    "wcb": {"control": "checkbox", "label": "wcb"},
-    "aci": {"label": "aci"},
+    "ohip": {"control": "checkbox", "label": "OHIP/Insured"},
+    "thirdParty": {"control": "checkbox", "label": "Third Party/Uninsured"},
+    "wcb": {"control": "checkbox", "label": "WCB"},
+    "aci": {"label": "Additional Clinical Information"},
     "patientName": {"control": "readout"},
     "healthNumber": {"control": "readout"},
     "province": {"control": "readout"},
     "patientAddress": {"control": "readout"},
     "version": {"control": "readout"},
-    "orn": {"size": 12, "label": "orn"},
+    "orn": {"size": 12, "label": "Other Registration Number"},
     "patientCity": {"control": "readout"},
     "birthDate": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
     "phoneNumber": {"control": "readout"},
     "patientPC": {"control": "readout"},
-    "paymentProgram": {"size": 10, "label": "payment Program"},
+    "paymentProgram": {"size": 10, "label": "Payment Program"},
     "sex": {"control": "readout"},
-    "b_glucose": {"control": "checkbox", "label": "b glucose"},
-    "b_creatine": {"control": "checkbox", "label": "b creatine"},
-    "b_uricAcid": {"control": "checkbox", "label": "b uric Acid"},
-    "b_sodium": {"control": "checkbox", "label": "b sodium"},
-    "b_potassium": {"control": "checkbox", "label": "b potassium"},
-    "b_chloride": {"control": "checkbox", "label": "b chloride"},
-    "b_ast": {"control": "checkbox", "label": "b ast"},
-    "b_alkPhosphate": {"control": "checkbox", "label": "b alk Phosphate"},
-    "b_bilirubin": {"control": "checkbox", "label": "b bilirubin"},
-    "b_cholesterol": {"control": "checkbox", "label": "b cholesterol"},
-    "b_triglyceride": {"control": "checkbox", "label": "b triglyceride"},
-    "b_urinalysis": {"control": "checkbox", "label": "b urinalysis"},
-    "v_acuteHepatitis": {"control": "checkbox", "label": "v acute Hepatitis"},
-    "v_chronicHepatitis": {"control": "checkbox", "label": "v chronic Hepatitis"},
-    "v_immune": {"control": "checkbox", "label": "v immune"},
-    "v_hepA": {"label": "v hep A"},
-    "v_hepB": {"label": "v hep B"},
-    "formDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "form Date"},
-    "h_bloodFilmExam": {"control": "checkbox", "label": "h blood Film Exam"},
-    "h_hemoglobin": {"control": "checkbox", "label": "h hemoglobin"},
-    "h_wcbCount": {"control": "checkbox", "label": "h wcb Count"},
-    "h_hematocrit": {"control": "checkbox", "label": "h hematocrit"},
-    "h_prothrombTime": {"control": "checkbox", "label": "h prothromb Time"},
-    "h_otherC": {"control": "checkbox", "label": "h other C"},
-    "h_other": {"label": "h other"},
-    "i_pregnancyTest": {"control": "checkbox", "label": "i pregnancy Test"},
-    "i_heterophile": {"control": "checkbox", "label": "i heterophile"},
-    "i_rubella": {"control": "checkbox", "label": "i rubella"},
-    "i_prenatal": {"control": "checkbox", "label": "i prenatal"},
-    "i_repeatPrenatal": {"control": "checkbox", "label": "i repeat Prenatal"},
-    "i_prenatalHepatitisB": {"control": "checkbox", "label": "i prenatal Hepatitis B"},
-    "i_vdrl": {"control": "checkbox", "label": "i vdrl"},
-    "i_otherC": {"control": "checkbox", "label": "i other C"},
-    "i_other": {"label": "i other"},
-    "m_cervicalVaginal": {"control": "checkbox", "label": "m cervical Vaginal"},
-    "m_sputum": {"control": "checkbox", "label": "m sputum"},
-    "m_throat": {"control": "checkbox", "label": "m throat"},
-    "m_urine": {"control": "checkbox", "label": "m urine"},
-    "m_stoolCulture": {"control": "checkbox", "label": "m stool Culture"},
-    "m_otherSwabs": {"control": "checkbox", "label": "m other Swabs"},
-    "m_other": {"label": "m other"},
-    "otherTest": {"label": "other Test"}
+    "b_glucose": {"control": "checkbox", "label": "Glucose"},
+    "b_creatine": {"control": "checkbox", "label": "Creatinine"},
+    "b_uricAcid": {"control": "checkbox", "label": "Uric Acid"},
+    "b_sodium": {"control": "checkbox", "label": "Sodium"},
+    "b_potassium": {"control": "checkbox", "label": "Potassium"},
+    "b_chloride": {"control": "checkbox", "label": "Chloride"},
+    "b_ast": {"control": "checkbox", "label": "AST (SGOT)"},
+    "b_alkPhosphate": {"control": "checkbox", "label": "Alk. Phosphate"},
+    "b_bilirubin": {"control": "checkbox", "label": "Bilirubin"},
+    "b_cholesterol": {"control": "checkbox", "label": "Cholesterol"},
+    "b_triglyceride": {"control": "checkbox", "label": "Triglyceride"},
+    "b_urinalysis": {"control": "checkbox", "label": "Urinalysis (chemical)"},
+    "v_acuteHepatitis": {"control": "checkbox", "label": "Acute hepatitis"},
+    "v_chronicHepatitis": {"control": "checkbox", "label": "Chronic hepatitis"},
+    "v_immune": {"control": "checkbox", "label": "Immune status / prev. exposure"},
+    "v_hepA": {"label": "Immune status: Hepatitis A"},
+    "v_hepB": {"label": "Immune status: Hepatitis B"},
+    "formDate": {"size": 10, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "Date of the signature"},
+    "h_bloodFilmExam": {"control": "checkbox", "label": "Blood Film Exam"},
+    "h_hemoglobin": {"control": "checkbox", "label": "Hemoglobin"},
+    "h_wcbCount": {"control": "checkbox", "label": "W.B.C. count"},
+    "h_hematocrit": {"control": "checkbox", "label": "Hematocrit"},
+    "h_prothrombTime": {"control": "checkbox", "label": "Prothromb. time"},
+    "h_otherC": {"control": "checkbox", "label": "Hematology: other test"},
+    "h_other": {"label": "Hematology: name of the other test"},
+    "i_pregnancyTest": {"control": "checkbox", "label": "Pregnancy Test"},
+    "i_heterophile": {"control": "checkbox", "label": "Heterophile antibodies screen"},
+    "i_rubella": {"control": "checkbox", "label": "Rubella"},
+    "i_prenatal": {"control": "checkbox", "label": "Prenatal: ABO, RhD, antibody screen"},
+    "i_repeatPrenatal": {"control": "checkbox", "label": "Repeat Prenatal antibodies"},
+    "i_prenatalHepatitisB": {"control": "checkbox", "label": "Prenatal Hepatitis B"},
+    "i_vdrl": {"control": "checkbox", "label": "VDRL"},
+    "i_otherC": {"control": "checkbox", "label": "Immunology: other test"},
+    "i_other": {"label": "Immunology: name of the other test"},
+    "m_cervicalVaginal": {"control": "checkbox", "label": "Cervical, vaginal"},
+    "m_sputum": {"control": "checkbox", "label": "Sputum"},
+    "m_throat": {"control": "checkbox", "label": "Throat"},
+    "m_urine": {"control": "checkbox", "label": "Urine"},
+    "m_stoolCulture": {"control": "checkbox", "label": "Stool culture"},
+    "m_otherSwabs": {"control": "checkbox", "label": "Other Swabs"},
+    "m_other": {"label": "Other Swabs: name"},
+    "otherTest": {"label": "Other tests, one per line"}
   },
   "pages": [
     {
       "id": "page-1",
       "label": "Laboratory Requisition",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"eq": [{"result": "practitioner", "field": "siteWarning"}, "siteSettingIncomplete"]},
+          "items": [
+            "The settings of this site name only one of the two, the clinician or the number, for requisitions (lab_req_provider, lab_req_billing_no). Neither of them was used."
+          ]
+        },
         {
           "kind": "element",
           "tag": "div",
@@ -135,6 +146,454 @@
           "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
           "when": {"eq": [{"result": "practitioner", "field": "warning"}, "noNumber"]},
           "items": ["Neither you nor the patient’s practitioner has a practitioner number. The order has no number."]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"and": [{"record": "isNew"}, {"answered": {"parameter": "labType"}}, {"eq": [{"countRows": [{"result": "preset"}]}, 0]}]},
+          "items": [{"kind": "text", "text": {"text": "preset.unknown", "with": {"name": {"parameter": "labType"}}}}]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "preset"},
+              {
+                "and": [
+                  {
+                    "in": [
+                      {"var": "row", "field": "question"},
+                      [
+                        "ohip",
+                        "thirdParty",
+                        "wcb",
+                        "aci",
+                        "orn",
+                        "paymentProgram",
+                        "b_glucose",
+                        "b_creatine",
+                        "b_uricAcid",
+                        "b_sodium",
+                        "b_potassium",
+                        "b_chloride",
+                        "b_ast",
+                        "b_alkPhosphate",
+                        "b_bilirubin",
+                        "b_cholesterol",
+                        "b_triglyceride",
+                        "b_urinalysis",
+                        "v_acuteHepatitis",
+                        "v_chronicHepatitis",
+                        "v_immune",
+                        "v_hepA",
+                        "v_hepB",
+                        "h_bloodFilmExam",
+                        "h_hemoglobin",
+                        "h_wcbCount",
+                        "h_hematocrit",
+                        "h_prothrombTime",
+                        "h_otherC",
+                        "h_other",
+                        "i_pregnancyTest",
+                        "i_heterophile",
+                        "i_rubella",
+                        "i_prenatal",
+                        "i_repeatPrenatal",
+                        "i_prenatalHepatitisB",
+                        "i_vdrl",
+                        "i_otherC",
+                        "i_other",
+                        "m_cervicalVaginal",
+                        "m_sputum",
+                        "m_throat",
+                        "m_urine",
+                        "m_stoolCulture",
+                        "m_otherSwabs",
+                        "m_other",
+                        "otherTest"
+                      ]
+                    ]
+                  },
+                  {"eq": [{"var": "row", "field": "issue"}, "conflict"]}
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "preset.conflict",
+                    "with": {
+                      "name": {"parameter": "labType"},
+                      "question": {
+                        "map": [
+                          {"var": "row", "field": "question"},
+                          {
+                            "ohip": "OHIP/Insured",
+                            "thirdParty": "Third Party/Uninsured",
+                            "wcb": "WCB",
+                            "aci": "Additional Clinical Information",
+                            "orn": "Other Registration Number",
+                            "paymentProgram": "Payment Program",
+                            "b_glucose": "Glucose",
+                            "b_creatine": "Creatinine",
+                            "b_uricAcid": "Uric Acid",
+                            "b_sodium": "Sodium",
+                            "b_potassium": "Potassium",
+                            "b_chloride": "Chloride",
+                            "b_ast": "AST (SGOT)",
+                            "b_alkPhosphate": "Alk. Phosphate",
+                            "b_bilirubin": "Bilirubin",
+                            "b_cholesterol": "Cholesterol",
+                            "b_triglyceride": "Triglyceride",
+                            "b_urinalysis": "Urinalysis (chemical)",
+                            "v_acuteHepatitis": "Acute hepatitis",
+                            "v_chronicHepatitis": "Chronic hepatitis",
+                            "v_immune": "Immune status / prev. exposure",
+                            "v_hepA": "Immune status: Hepatitis A",
+                            "v_hepB": "Immune status: Hepatitis B",
+                            "h_bloodFilmExam": "Blood Film Exam",
+                            "h_hemoglobin": "Hemoglobin",
+                            "h_wcbCount": "W.B.C. count",
+                            "h_hematocrit": "Hematocrit",
+                            "h_prothrombTime": "Prothromb. time",
+                            "h_otherC": "Hematology: other test",
+                            "h_other": "Hematology: name of the other test",
+                            "i_pregnancyTest": "Pregnancy Test",
+                            "i_heterophile": "Heterophile antibodies screen",
+                            "i_rubella": "Rubella",
+                            "i_prenatal": "Prenatal: ABO, RhD, antibody screen",
+                            "i_repeatPrenatal": "Repeat Prenatal antibodies",
+                            "i_prenatalHepatitisB": "Prenatal Hepatitis B",
+                            "i_vdrl": "VDRL",
+                            "i_otherC": "Immunology: other test",
+                            "i_other": "Immunology: name of the other test",
+                            "m_cervicalVaginal": "Cervical, vaginal",
+                            "m_sputum": "Sputum",
+                            "m_throat": "Throat",
+                            "m_urine": "Urine",
+                            "m_stoolCulture": "Stool culture",
+                            "m_otherSwabs": "Other Swabs",
+                            "m_other": "Other Swabs: name",
+                            "otherTest": "Other tests, one per line"
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      },
+                      "values": {"join": [" / ", {"var": "row", "field": "values"}]}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "preset"},
+              {
+                "and": [
+                  {
+                    "in": [
+                      {"var": "row", "field": "question"},
+                      [
+                        "ohip",
+                        "thirdParty",
+                        "wcb",
+                        "b_glucose",
+                        "b_creatine",
+                        "b_uricAcid",
+                        "b_sodium",
+                        "b_potassium",
+                        "b_chloride",
+                        "b_ast",
+                        "b_alkPhosphate",
+                        "b_bilirubin",
+                        "b_cholesterol",
+                        "b_triglyceride",
+                        "b_urinalysis",
+                        "v_acuteHepatitis",
+                        "v_chronicHepatitis",
+                        "v_immune",
+                        "h_bloodFilmExam",
+                        "h_hemoglobin",
+                        "h_wcbCount",
+                        "h_hematocrit",
+                        "h_prothrombTime",
+                        "h_otherC",
+                        "i_pregnancyTest",
+                        "i_heterophile",
+                        "i_rubella",
+                        "i_prenatal",
+                        "i_repeatPrenatal",
+                        "i_prenatalHepatitisB",
+                        "i_vdrl",
+                        "i_otherC",
+                        "m_cervicalVaginal",
+                        "m_sputum",
+                        "m_throat",
+                        "m_urine",
+                        "m_stoolCulture",
+                        "m_otherSwabs"
+                      ]
+                    ]
+                  },
+                  {"answered": {"var": "row", "field": "value"}},
+                  {
+                    "not": {
+                      "in": [
+                        {"lower": {"var": "row", "field": "value"}},
+                        ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+                      ]
+                    }
+                  },
+                  {"not": {"eq": [{"var": "row", "field": "checked"}, false]}}
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "preset.unclear",
+                    "with": {
+                      "name": {"parameter": "labType"},
+                      "question": {
+                        "map": [
+                          {"var": "row", "field": "question"},
+                          {
+                            "ohip": "OHIP/Insured",
+                            "thirdParty": "Third Party/Uninsured",
+                            "wcb": "WCB",
+                            "aci": "Additional Clinical Information",
+                            "orn": "Other Registration Number",
+                            "paymentProgram": "Payment Program",
+                            "b_glucose": "Glucose",
+                            "b_creatine": "Creatinine",
+                            "b_uricAcid": "Uric Acid",
+                            "b_sodium": "Sodium",
+                            "b_potassium": "Potassium",
+                            "b_chloride": "Chloride",
+                            "b_ast": "AST (SGOT)",
+                            "b_alkPhosphate": "Alk. Phosphate",
+                            "b_bilirubin": "Bilirubin",
+                            "b_cholesterol": "Cholesterol",
+                            "b_triglyceride": "Triglyceride",
+                            "b_urinalysis": "Urinalysis (chemical)",
+                            "v_acuteHepatitis": "Acute hepatitis",
+                            "v_chronicHepatitis": "Chronic hepatitis",
+                            "v_immune": "Immune status / prev. exposure",
+                            "v_hepA": "Immune status: Hepatitis A",
+                            "v_hepB": "Immune status: Hepatitis B",
+                            "h_bloodFilmExam": "Blood Film Exam",
+                            "h_hemoglobin": "Hemoglobin",
+                            "h_wcbCount": "W.B.C. count",
+                            "h_hematocrit": "Hematocrit",
+                            "h_prothrombTime": "Prothromb. time",
+                            "h_otherC": "Hematology: other test",
+                            "h_other": "Hematology: name of the other test",
+                            "i_pregnancyTest": "Pregnancy Test",
+                            "i_heterophile": "Heterophile antibodies screen",
+                            "i_rubella": "Rubella",
+                            "i_prenatal": "Prenatal: ABO, RhD, antibody screen",
+                            "i_repeatPrenatal": "Repeat Prenatal antibodies",
+                            "i_prenatalHepatitisB": "Prenatal Hepatitis B",
+                            "i_vdrl": "VDRL",
+                            "i_otherC": "Immunology: other test",
+                            "i_other": "Immunology: name of the other test",
+                            "m_cervicalVaginal": "Cervical, vaginal",
+                            "m_sputum": "Sputum",
+                            "m_throat": "Throat",
+                            "m_urine": "Urine",
+                            "m_stoolCulture": "Stool culture",
+                            "m_otherSwabs": "Other Swabs",
+                            "m_other": "Other Swabs: name",
+                            "otherTest": "Other tests, one per line"
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      },
+                      "value": {"var": "row", "field": "value"}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "preset"},
+                      {
+                        "not": {
+                          "in": [
+                            {"var": "row", "field": "question"},
+                            [
+                              "ohip",
+                              "thirdParty",
+                              "wcb",
+                              "aci",
+                              "orn",
+                              "paymentProgram",
+                              "b_glucose",
+                              "b_creatine",
+                              "b_uricAcid",
+                              "b_sodium",
+                              "b_potassium",
+                              "b_chloride",
+                              "b_ast",
+                              "b_alkPhosphate",
+                              "b_bilirubin",
+                              "b_cholesterol",
+                              "b_triglyceride",
+                              "b_urinalysis",
+                              "v_acuteHepatitis",
+                              "v_chronicHepatitis",
+                              "v_immune",
+                              "v_hepA",
+                              "v_hepB",
+                              "h_bloodFilmExam",
+                              "h_hemoglobin",
+                              "h_wcbCount",
+                              "h_hematocrit",
+                              "h_prothrombTime",
+                              "h_otherC",
+                              "h_other",
+                              "i_pregnancyTest",
+                              "i_heterophile",
+                              "i_rubella",
+                              "i_prenatal",
+                              "i_repeatPrenatal",
+                              "i_prenatalHepatitisB",
+                              "i_vdrl",
+                              "i_otherC",
+                              "i_other",
+                              "m_cervicalVaginal",
+                              "m_sputum",
+                              "m_throat",
+                              "m_urine",
+                              "m_stoolCulture",
+                              "m_otherSwabs",
+                              "m_other",
+                              "otherTest"
+                            ]
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "preset.strange",
+                "with": {
+                  "name": {"parameter": "labType"},
+                  "questions": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "preset"},
+                              {
+                                "not": {
+                                  "in": [
+                                    {"var": "row", "field": "question"},
+                                    [
+                                      "ohip",
+                                      "thirdParty",
+                                      "wcb",
+                                      "aci",
+                                      "orn",
+                                      "paymentProgram",
+                                      "b_glucose",
+                                      "b_creatine",
+                                      "b_uricAcid",
+                                      "b_sodium",
+                                      "b_potassium",
+                                      "b_chloride",
+                                      "b_ast",
+                                      "b_alkPhosphate",
+                                      "b_bilirubin",
+                                      "b_cholesterol",
+                                      "b_triglyceride",
+                                      "b_urinalysis",
+                                      "v_acuteHepatitis",
+                                      "v_chronicHepatitis",
+                                      "v_immune",
+                                      "v_hepA",
+                                      "v_hepB",
+                                      "h_bloodFilmExam",
+                                      "h_hemoglobin",
+                                      "h_wcbCount",
+                                      "h_hematocrit",
+                                      "h_prothrombTime",
+                                      "h_otherC",
+                                      "h_other",
+                                      "i_pregnancyTest",
+                                      "i_heterophile",
+                                      "i_rubella",
+                                      "i_prenatal",
+                                      "i_repeatPrenatal",
+                                      "i_prenatalHepatitisB",
+                                      "i_vdrl",
+                                      "i_otherC",
+                                      "i_other",
+                                      "m_cervicalVaginal",
+                                      "m_sputum",
+                                      "m_throat",
+                                      "m_urine",
+                                      "m_stoolCulture",
+                                      "m_otherSwabs",
+                                      "m_other",
+                                      "otherTest"
+                                    ]
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
         },
         {
           "kind": "element",
@@ -203,7 +662,7 @@
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "provName"},
                                         {"kind": "element", "tag": "br"},
-                                        {"kind": "value", "value": {"fact": "clinic.name"}},
+                                        {"kind": "value", "value": {"fact": "clinic.name"}, "when": {"record": "isNew"}},
                                         " ",
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "clinicAddress"},
@@ -213,7 +672,7 @@
                                         {
                                           "kind": "value",
                                           "value": {"concat": [" ,", {"fact": "clinic.province"}]},
-                                          "when": {"answered": {"fact": "clinic.province"}}
+                                          "when": {"and": [{"record": "isNew"}, {"answered": {"fact": "clinic.province"}}]}
                                         },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "clinicPC"},
@@ -1186,7 +1645,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"nowrap": "nowrap"},
-                                                      "items": ["W.C.B. count"],
+                                                      "items": ["W.B.C. count"],
                                                       "classes": ["cell-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]},
@@ -1357,7 +1816,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "small",
-                                                          "items": ["ABO, RhD, anitbody screen (titre and ident. if positive"],
+                                                          "items": ["ABO, RhD, antibody screen (titre and ident. if positive)"],
                                                           "style": {"font-size": "smaller", "line-height": "normal"}
                                                         }
                                                       ],

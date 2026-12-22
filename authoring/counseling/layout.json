@@ -20,20 +20,23 @@
     {"select": "input[type=text].underlined", "set": {"border": "0", "width": "100%", "font-size": "13px", "text-decoration": "underline"}},
     {"select": ".cell-right", "set": {"text-align": "right"}},
     {"select": ".cell-left", "set": {"text-align": "left"}},
-    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-wide", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".screen-only", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "bottom",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
-      {"kind": "button", "command": "printForm", "label": "Print PDF", "classes": ["button"]}
+      {"kind": "button", "command": "printForm", "label": {"text": "global.printPdf"}, "classes": ["button"]}
     ],
     "classes": ["actions-wide"]
   },
   "controls": {
-    "visitCreated": {"date": {"order": "day-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "visitCreated": {"date": {"order": "day-first", "separator": "/"}},
     "cl_name": {"control": "readout"},
     "cl_address1": {"control": "readout"},
     "cl_phone": {"control": "readout"},
@@ -49,13 +52,8 @@
         {
           "kind": "element",
           "tag": "div",
-          "items": [
-            {
-              "kind": "element",
-              "tag": "p",
-              "items": ["This date field must be formatted as seen (DD/MM/YYYY). You may change the date, but do not change the formatting."]
-            }
-          ]
+          "items": [{"kind": "element", "tag": "p", "items": [{"kind": "text", "text": {"text": "counseling.dateNote"}}]}],
+          "classes": ["screen-only"]
         },
         " ",
         {"kind": "field", "item": "visitCreated"},
@@ -67,7 +65,7 @@
             {
               "kind": "element",
               "tag": "div",
-              "items": [{"kind": "element", "tag": "b", "items": ["Counseling Note"]}],
+              "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "counseling.note"}}]}],
               "classes": ["center-sans"]
             }
           ],
@@ -109,7 +107,11 @@
                         {
                           "kind": "element",
                           "tag": "td",
-                          "items": ["Phone: ", {"kind": "field", "item": "cl_phone"}],
+                          "items": [
+                            {"kind": "text", "text": {"text": "global.phoneLabel"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "cl_phone"}
+                          ],
                           "classes": ["cell-right"]
                         }
                       ]
@@ -119,7 +121,16 @@
                       "tag": "tr",
                       "items": [
                         {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cl_address2"}]},
-                        {"kind": "element", "tag": "td", "items": ["Fax: ", {"kind": "field", "item": "cl_fax"}], "classes": ["cell-right"]}
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {"kind": "text", "text": {"text": "global.faxLabel"}},
+                            {"kind": "text", "text": " "},
+                            {"kind": "field", "item": "cl_fax"}
+                          ],
+                          "classes": ["cell-right"]
+                        }
                       ]
                     }
                   ]
@@ -169,7 +180,7 @@
                                           "kind": "element",
                                           "tag": "td",
                                           "attributes": {"width": "40%"},
-                                          "items": ["Patient:"],
+                                          "items": [{"kind": "text", "text": {"text": "global.patientLabel"}}],
                                           "classes": ["cell-left"]
                                         },
                                         {
@@ -184,7 +195,12 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Address:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "global.addressLabel"}}],
+                                          "classes": ["cell-left"]
+                                        },
                                         {
                                           "kind": "element",
                                           "tag": "td",
@@ -210,7 +226,12 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Phone:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "global.phoneLabel"}}],
+                                          "classes": ["cell-left"]
+                                        },
                                         {
                                           "kind": "element",
                                           "tag": "td",
@@ -223,7 +244,12 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Birthdate:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "global.birthdateLabel"}}],
+                                          "classes": ["cell-left"]
+                                        },
                                         {
                                           "kind": "element",
                                           "tag": "td",
@@ -236,7 +262,12 @@
                                       "kind": "element",
                                       "tag": "tr",
                                       "items": [
-                                        {"kind": "element", "tag": "td", "items": ["Health Card No:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "global.healthCardLabel"}}],
+                                          "classes": ["cell-left"]
+                                        },
                                         {
                                           "kind": "element",
                                           "tag": "td",

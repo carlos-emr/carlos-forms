@@ -26,14 +26,16 @@
     {"select": ".text", "set": {"line-height": "normal"}},
     {"select": ".ivory", "set": {"background-color": "ivory"}},
     {"select": ".mint", "set": {"background-color": "#99ff99"}},
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
     {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
     {"select": ".break-before", "set": {"break-before": "page"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "formAlpha.btnSaveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -104,7 +106,7 @@
                         {
                           "kind": "element",
                           "tag": "span",
-                          "items": ["ANTENATAL PSYCHOSOCIAL HEALTH ASSESSMENT (ALPHA)"],
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.msgAlpha"}}],
                           "style": {"color": "white", "font-family": "Arial, Helvetica, sans-serif", "line-height": "normal"}
                         }
                       ],
@@ -132,7 +134,11 @@
                   "kind": "element",
                   "tag": "tr",
                   "items": [
-                    {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "b", "items": ["FAMILY FACTORS"]}]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgFamilyFactors"}}]}]
+                    },
                     {"kind": "element", "tag": "td", "style": {"text-align": "right"}}
                   ],
                   "classes": ["mint"]
@@ -146,7 +152,7 @@
                       "tag": "td",
                       "attributes": {"width": "50%"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Social support (CA, WA, PD)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formSocialSupport"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -155,7 +161,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How does your partner/family feel about your pregnancy?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFamilyFeel"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -169,7 +175,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Who will be helping you when you go home with your baby?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFormWhoHelp"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -188,7 +194,11 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Recent stressful life events (CA, WA, PD, PI)"]},
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formRecentStressfulEvents"}}]
+                        },
                         {
                           "kind": "element",
                           "tag": "li",
@@ -197,7 +207,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["What life changes have you experienced this year?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgLifeChanges"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -211,7 +221,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["What changes are you planning during this pregnancy?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgPlanningChanges"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -230,7 +240,7 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Couple's relationship (CD, PD, WA, CA)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formCoupleRelationship"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -239,7 +249,18 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How would you describe your relationship with your partner?"],
+                              "items": [
+                                {
+                                  "kind": "text",
+                                  "text": {"text": "formAlpha.msgRelationship.printed"},
+                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                },
+                                {
+                                  "kind": "text",
+                                  "text": {"text": "formAlpha.msgRelationship"},
+                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                }
+                              ],
                               "classes": ["text"]
                             }
                           ],
@@ -253,7 +274,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["What do you think your relationship will be like after the birth?"]
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgRelationshipAfterBirth"}}]
                             },
                             {"kind": "element", "tag": "br"}
                           ]
@@ -271,7 +292,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"colspan": "2"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["MATERNAL FACTORS"]}]
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgMaternalFactors"}}]}]
                     }
                   ],
                   "classes": ["mint"]
@@ -285,7 +306,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Prenatal care (late onset) (WA)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formPrenatal"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -294,7 +315,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["First prenatal visit in third trimester? (check records)"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgPrenatalVisit"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -314,13 +335,33 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Prenatal education (refusal or quit) (CA)"]},
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [
+                            {
+                              "kind": "text",
+                              "text": {"text": "formAlpha.formPrenatalEducation.printed"},
+                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                            },
+                            {
+                              "kind": "text",
+                              "text": {"text": "formAlpha.formPrenatalEducation"},
+                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                            }
+                          ]
+                        },
                         {
                           "kind": "element",
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["What are your plans for prenatal classes? "], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgPrenatalPlans"}}, {"kind": "text", "text": " "}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         }
@@ -338,7 +379,11 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Feelings toward pregnancy after 20 weeks (CA, WA) "]},
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formFeelingsTowardpregnancy"}}, {"kind": "text", "text": " "}]
+                        },
                         {
                           "kind": "element",
                           "tag": "li",
@@ -347,7 +392,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How did you feel when you just found out you were pregnant?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFellPregnant"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -358,7 +403,12 @@
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["How do you feel about it now?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFellAboutpregnant"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         }
@@ -376,13 +426,22 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Relationship with parents in childhood (CA)"]},
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formRelationshipWithParents"}}]
+                        },
                         {
                           "kind": "element",
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["How did you get along with your parents?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgRelationshipWithParents"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         },
@@ -391,7 +450,12 @@
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["Did you feel loved by your parents?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgLovedByParents"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         }
@@ -409,7 +473,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Self esteem (CA, WA)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formSelfEsteem"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -418,7 +482,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["What concerns do you have about becoming/being a mother?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgSelfEsteemConcerns"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -438,13 +502,18 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["History of psychiatric/emotional problems (CA, WA, PD)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formEmotionalProblems"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["Have you ever had emotional problems?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgEmotioanlProblems"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         },
@@ -456,7 +525,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Have you ever seen a psychiatrist or therapist?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgPsychiatrist"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -476,7 +545,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Depression in this pregnancy (PD)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formDepression"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -485,7 +554,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How has your mood been during this pregnancy? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgMood"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -504,7 +573,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"valign": "top", "colspan": "2"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["SUBSTANCE USE"]}]
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgSubstanceUse"}}]}]
                     }
                   ],
                   "classes": ["mint"]
@@ -518,7 +587,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Alcohol/drug abuse (WA, CA)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formAlcohol"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -527,7 +596,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How many drinks of alcohol do you have per week?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgDrinksPerWeek"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -541,7 +610,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Are there times when you drink more than that?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgTimesDrinkMore"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -555,7 +624,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Do you or your partner use recreational drugs?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgDrugsUse"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -569,7 +638,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Do you or your partner have a problem with alcohol or drugs?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgPartnerAlcoholAndDrugs"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -584,15 +653,18 @@
                               "kind": "element",
                               "tag": "span",
                               "items": [
-                                "Consider CAGE (",
-                                {"kind": "element", "tag": "b", "items": ["C"]},
-                                "ut down, ",
-                                {"kind": "element", "tag": "b", "items": ["A"]},
-                                "nnoyed, ",
-                                {"kind": "element", "tag": "b", "items": ["G"]},
-                                "uilty, ",
-                                {"kind": "element", "tag": "b", "items": ["E"]},
-                                "ye opener)"
+                                {"kind": "text", "text": {"text": "formAlpha.msgCAGE"}},
+                                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgCAGE.2"}}]},
+                                {"kind": "text", "text": {"text": "formAlpha.msgCAGE.3"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgCAGE.4"}}]},
+                                {"kind": "text", "text": {"text": "formAlpha.msgCAGE.5"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgCAGE.6"}}]},
+                                {"kind": "text", "text": {"text": "formAlpha.msgCAGE.7"}},
+                                {"kind": "text", "text": " "},
+                                {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgCAGE.8"}}]},
+                                {"kind": "text", "text": {"text": "formAlpha.msgCAGE.9"}}
                               ],
                               "classes": ["text"]
                             }
@@ -612,7 +684,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"valign": "top", "colspan": "2"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["FAMILY VIOLENCE"]}]
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgFamilyViolence"}}]}]
                     }
                   ],
                   "classes": ["mint"]
@@ -630,9 +702,9 @@
                           "kind": "element",
                           "tag": "b",
                           "items": [
-                            "Woman or partner experienced or witnessed abuse",
+                            {"kind": "text", "text": {"text": "formAlpha.msgAbuse"}},
                             {"kind": "element", "tag": "br"},
-                            "(physical, emotional, sexual) (CA, WA)"
+                            {"kind": "text", "text": {"text": "formAlpha.msgAbuse.2"}}
                           ]
                         },
                         {
@@ -643,7 +715,18 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How would you describe your relationship with your partner?"],
+                              "items": [
+                                {
+                                  "kind": "text",
+                                  "text": {"text": "formAlpha.msgRelationship.corrected"},
+                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                },
+                                {
+                                  "kind": "text",
+                                  "text": {"text": "formAlpha.msgRelationship"},
+                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                }
+                              ],
                               "classes": ["text"]
                             }
                           ],
@@ -657,7 +740,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Did your father ever scare or hurt your mother?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFatherViolence"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -668,7 +751,12 @@
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["Did your parents ever scare or hurt you?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgParentsViolence"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         },
@@ -677,7 +765,12 @@
                           "tag": "li",
                           "items": [
                             {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["Were you ever sexually abused as a child?"], "classes": ["text"]}
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgAbusedAsAChild"}}],
+                              "classes": ["text"]
+                            }
                           ],
                           "classes": ["li"]
                         }
@@ -695,7 +788,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Current or past woman abuse (WA, CA, PD)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formWomanAbuse"}}]},
                         {"kind": "element", "tag": "br"},
                         {
                           "kind": "element",
@@ -705,7 +798,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How do you and your partner solve arguments? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgSolveArguments"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -719,7 +812,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Do you ever feel frightened by what your partner says or does? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgFeelFrightened"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -733,7 +826,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Have you ever been hit/pushed/slapped by a partner?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgBeenHit"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -747,7 +840,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Has your partner ever humiliated you or psychologically abused you in other ways? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgHumiliated"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -761,7 +854,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Have you ever been forced to have sex against your will? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgForcedSex"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -781,7 +874,7 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Previous child abuse by woman or partner (CA)"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formPreviousChildAbuse"}}]},
                         {
                           "kind": "element",
                           "tag": "li",
@@ -790,7 +883,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Do you/your partner have children not living with you? If so, why? "],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgDistantChild"}}, {"kind": "text", "text": " "}],
                               "classes": ["text"]
                             }
                           ],
@@ -805,9 +898,10 @@
                               "kind": "element",
                               "tag": "span",
                               "items": [
-                                "Have you ever had involvement with a child protection agency",
+                                {"kind": "text", "text": {"text": "formAlpha.msgChildProtectionAgency"}},
                                 {"kind": "element", "tag": "br"},
-                                "(ie Children's Aid Society)? "
+                                {"kind": "text", "text": {"text": "formAlpha.msgChildProtectionAgency.2"}},
+                                {"kind": "text", "text": " "}
                               ],
                               "classes": ["text"]
                             }
@@ -829,15 +923,10 @@
                       "tag": "td",
                       "attributes": {"valign": "top"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["Child discipline (CA) "]},
                         {
                           "kind": "element",
-                          "tag": "li",
-                          "items": [
-                            {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
-                            {"kind": "element", "tag": "span", "items": ["How were you disciplined as a child?"], "classes": ["text"]}
-                          ],
-                          "classes": ["li"]
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formChildDiscipline"}}, {"kind": "text", "text": " "}]
                         },
                         {
                           "kind": "element",
@@ -847,7 +936,7 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How do you think you will discipline your child?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgDiscilinedMother"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -861,7 +950,21 @@
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["How do you deal with your kids at home when they misbehave?"],
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgHowWillDiscipline"}}],
+                              "classes": ["text"]
+                            }
+                          ],
+                          "classes": ["li"]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "li",
+                          "items": [
+                            {"kind": "element", "tag": "span", "style": {"font-size": "16px", "line-height": "normal"}},
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [{"kind": "text", "text": {"text": "formAlpha.msgMisbehave"}}],
                               "classes": ["text"]
                             }
                           ],
@@ -895,7 +998,7 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"colspan": "6"},
-                      "items": [{"kind": "element", "tag": "b", "items": ["FOLLOW-UP PLAN"]}],
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.msgFollowUp"}}]}],
                       "style": {"text-align": "center"}
                     }
                   ],
@@ -906,11 +1009,11 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "provCounselling"}]},
-                    {"kind": "element", "tag": "td", "items": ["Supportive counselling by provider"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formCounselling"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "homecare"}]},
-                    {"kind": "element", "tag": "td", "items": ["Homecare"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formHomecare"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "assaultedWomen"}]},
-                    {"kind": "element", "tag": "td", "items": ["Assaulted women's helpline / shelter / counselling"]}
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formAssaultedWomen"}}]}
                   ]
                 },
                 {
@@ -918,11 +1021,11 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "addAppts"}]},
-                    {"kind": "element", "tag": "td", "items": ["Additional prenatal appointments"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.form"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "parentingClasses"}]},
-                    {"kind": "element", "tag": "td", "items": ["Parenting classes / parents' support group"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formParentingClasses"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "legalAdvice"}]},
-                    {"kind": "element", "tag": "td", "items": ["Legal advice"]}
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formLegalAdvise"}}]}
                   ]
                 },
                 {
@@ -930,11 +1033,11 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "postpartumAppts"}]},
-                    {"kind": "element", "tag": "td", "items": ["Additional postpartum appointments"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formPospartumAppointments"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "addictPrograms"}]},
-                    {"kind": "element", "tag": "td", "items": ["Addiction treatment programs"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formAddictionTreatment"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cas"}]},
-                    {"kind": "element", "tag": "td", "items": ["Children's Aid Society"]}
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formChildrenAid"}}]}
                   ]
                 },
                 {
@@ -942,15 +1045,20 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "babyVisits"}]},
-                    {"kind": "element", "tag": "td", "items": ["Additional well baby visits"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formBabyVisits"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "quitSmoking"}]},
-                    {"kind": "element", "tag": "td", "items": ["Smoking cessation resources"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formSmokingCessation"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "other1"}]},
                     {
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "label", "for": "other1Name", "items": ["Other:"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "other1Name",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formOther"}}, {"kind": "text", "text": ":"}]
+                        },
                         {"kind": "field", "item": "other1Name"}
                       ]
                     }
@@ -961,15 +1069,20 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "publicHealth"}]},
-                    {"kind": "element", "tag": "td", "items": ["Public Health referral"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formPublicHealth"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "socialWorker"}]},
-                    {"kind": "element", "tag": "td", "items": ["Social Worker"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formSocialWorker"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "other2"}]},
                     {
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "label", "for": "other2Name", "items": ["Other:"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "other2Name",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formOther"}}, {"kind": "text", "text": ":"}]
+                        },
                         {"kind": "field", "item": "other2Name"}
                       ]
                     }
@@ -980,15 +1093,35 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "prenatalEdu"}]},
-                    {"kind": "element", "tag": "td", "items": ["Prenatal education (refusal or quit) (CA)"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "text",
+                          "text": {"text": "formAlpha.formPrenatalEducation.corrected"},
+                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                        },
+                        {
+                          "kind": "text",
+                          "text": {"text": "formAlpha.formPrenatalEducation"},
+                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                        }
+                      ]
+                    },
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "psych"}]},
-                    {"kind": "element", "tag": "td", "items": ["Psychologist / Psychiatrist"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formPsychologist"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "other3"}]},
                     {
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "label", "for": "other3Name", "items": ["Other:"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "other3Name",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formOther"}}, {"kind": "text", "text": ":"}]
+                        },
                         {"kind": "field", "item": "other3Name"}
                       ]
                     }
@@ -999,15 +1132,20 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "nutritionist"}]},
-                    {"kind": "element", "tag": "td", "items": ["Nutritionist"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formNutrucionist"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "therapist"}]},
-                    {"kind": "element", "tag": "td", "items": ["Psychotherapist / marital / family therapist"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formFamilyTherapist"}}]},
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "other4"}]},
                     {
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "label", "for": "other4Name", "items": ["Other:"]},
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "other4Name",
+                          "items": [{"kind": "text", "text": {"text": "formAlpha.formOther"}}, {"kind": "text", "text": ":"}]
+                        },
                         {"kind": "field", "item": "other4Name"}
                       ]
                     }
@@ -1018,7 +1156,7 @@
                   "tag": "tr",
                   "items": [
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "resources"}]},
-                    {"kind": "element", "tag": "td", "items": ["Community resources / mothers' group"]},
+                    {"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formAlpha.formMothersGroup"}}]},
                     {"kind": "element", "tag": "td", "items": [" "]},
                     {"kind": "element", "tag": "td", "items": [" "]},
                     {"kind": "element", "tag": "td", "items": [" "]},
@@ -1048,7 +1186,7 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["COMMENTS"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formAlpha.formComments"}}]},
                         ":",
                         {"kind": "element", "tag": "br"},
                         {"kind": "field", "item": "comments"}

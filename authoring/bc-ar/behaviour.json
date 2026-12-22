@@ -1,26 +1,654 @@
 {
   "format": 1,
   "prefill": [
-    {"item": "c_address", "value": {"fact": "patient.address"}},
-    {"item": "c_city", "value": {"fact": "patient.city"}},
-    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
-    {"item": "c_phn", "value": {"fact": "patient.hin"}},
-    {"item": "c_phone", "value": {"fact": "patient.phone"}},
-    {"item": "c_postal", "value": {"fact": "patient.postal"}},
-    {"item": "c_province", "value": {"upper": {"fact": "patient.province"}}},
-    {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+    {"item": "c_address", "value": {"fact": "patient.address"}, "overflow": "refuse"},
+    {"item": "c_city", "value": {"fact": "patient.city"}, "overflow": "refuse"},
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}, "overflow": "refuse"},
+    {"item": "c_phn", "value": {"fact": "patient.hin"}, "overflow": "refuse"},
+    {"item": "c_phone", "value": {"fact": "patient.phone"}, "overflow": "refuse"},
+    {"item": "c_postal", "value": {"fact": "patient.postal"}, "overflow": "refuse"},
+    {"item": "c_province", "value": {"fact": "patient.province"}, "overflow": "refuse"},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}, "overflow": "refuse"},
     {"item": "pg1_contrMethod", "value": "nothing"},
-    {"item": "pg1_dateOfBirth", "value": {"fact": "patient.birthDate"}},
+    {
+      "item": "pg1_dateOfBirth",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
     {"item": "pg1_famPhy", "value": {"fact": "patient.familyDoctor.name"}},
     {"item": "pg1_formDate", "value": {"fact": "today"}},
-    {"item": "pg1_moName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
+    {"item": "pg1_moName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}},
     {"item": "pg2_formDate", "value": {"fact": "today"}},
     {"item": "pg3_formDate", "value": {"fact": "today"}}
+  ],
+  "chartRefresh": {
+    "mode": "command",
+    "items": [
+      {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+      {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+      {"item": "c_address", "value": {"fact": "patient.address"}},
+      {"item": "c_city", "value": {"fact": "patient.city"}},
+      {"item": "c_province", "value": {"fact": "patient.province"}},
+      {"item": "c_postal", "value": {"fact": "patient.postal"}},
+      {"item": "c_phone", "value": {"fact": "patient.phone"}},
+      {"item": "c_phn", "value": {"fact": "patient.hin"}}
+    ]
+  },
+  "calculations": [
+    {"item": "pg1_eddByDate", "value": {"addDays": [{"item": "pg1_lmp"}, 280]}, "mode": "command", "override": "allowed", "missing": "keep"},
+    {
+      "item": "c_ppBMI",
+      "value": {
+        "if": [
+          {
+            "le": [
+              {
+                "length": {
+                  "text": {
+                    "round": [
+                      {
+                        "div": [
+                          {"number": {"item": "c_ppWt"}},
+                          {"mul": [{"div": [{"number": {"item": "c_ppHt"}}, 100]}, {"div": [{"number": {"item": "c_ppHt"}}, 100]}]}
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                }
+              },
+              5
+            ]
+          },
+          {
+            "text": {
+              "round": [
+                {
+                  "div": [
+                    {"number": {"item": "c_ppWt"}},
+                    {"mul": [{"div": [{"number": {"item": "c_ppHt"}}, 100]}, {"div": [{"number": {"item": "c_ppHt"}}, 100]}]}
+                  ]
+                },
+                1
+              ]
+            }
+          },
+          null
+        ]
+      },
+      "mode": "command",
+      "override": "allowed",
+      "missing": "keep"
+    }
+  ],
+  "checks": [
+    {
+      "id": "number-pg2-ht1",
+      "items": ["pg2_ht1"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht1"}}, {"consistsOf": [{"item": "pg2_ht1"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 1: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht1"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht2",
+      "items": ["pg2_ht2"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht2"}}, {"consistsOf": [{"item": "pg2_ht2"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 2: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht2"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht3",
+      "items": ["pg2_ht3"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht3"}}, {"consistsOf": [{"item": "pg2_ht3"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 3: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht3"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht4",
+      "items": ["pg2_ht4"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht4"}}, {"consistsOf": [{"item": "pg2_ht4"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 4: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht4"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht5",
+      "items": ["pg2_ht5"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht5"}}, {"consistsOf": [{"item": "pg2_ht5"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 5: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht5"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht6",
+      "items": ["pg2_ht6"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht6"}}, {"consistsOf": [{"item": "pg2_ht6"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 6: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht6"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht7",
+      "items": ["pg2_ht7"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht7"}}, {"consistsOf": [{"item": "pg2_ht7"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 7: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht7"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht8",
+      "items": ["pg2_ht8"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht8"}}, {"consistsOf": [{"item": "pg2_ht8"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 8: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht8"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht9",
+      "items": ["pg2_ht9"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht9"}}, {"consistsOf": [{"item": "pg2_ht9"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 2, visit 9: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg2_ht9"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht10",
+      "items": ["pg2_ht10"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht10"}}, {"consistsOf": [{"item": "pg2_ht10"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 10: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht10"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht11",
+      "items": ["pg2_ht11"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht11"}}, {"consistsOf": [{"item": "pg2_ht11"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 11: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht11"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht12",
+      "items": ["pg2_ht12"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht12"}}, {"consistsOf": [{"item": "pg2_ht12"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 12: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht12"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht13",
+      "items": ["pg2_ht13"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht13"}}, {"consistsOf": [{"item": "pg2_ht13"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 13: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht13"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht14",
+      "items": ["pg2_ht14"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht14"}}, {"consistsOf": [{"item": "pg2_ht14"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 14: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht14"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht15",
+      "items": ["pg2_ht15"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht15"}}, {"consistsOf": [{"item": "pg2_ht15"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 15: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht15"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht16",
+      "items": ["pg2_ht16"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht16"}}, {"consistsOf": [{"item": "pg2_ht16"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 16: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht16"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg2-ht17",
+      "items": ["pg2_ht17"],
+      "valid": {"or": [{"missing": {"item": "pg2_ht17"}}, {"consistsOf": [{"item": "pg2_ht17"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 2, visit 17: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg2_ht17"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht1",
+      "items": ["pg3_ht1"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht1"}}, {"consistsOf": [{"item": "pg3_ht1"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 1: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht1"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht2",
+      "items": ["pg3_ht2"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht2"}}, {"consistsOf": [{"item": "pg3_ht2"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 2: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht2"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht3",
+      "items": ["pg3_ht3"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht3"}}, {"consistsOf": [{"item": "pg3_ht3"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 3: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht3"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht4",
+      "items": ["pg3_ht4"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht4"}}, {"consistsOf": [{"item": "pg3_ht4"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 4: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht4"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht5",
+      "items": ["pg3_ht5"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht5"}}, {"consistsOf": [{"item": "pg3_ht5"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 5: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht5"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht6",
+      "items": ["pg3_ht6"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht6"}}, {"consistsOf": [{"item": "pg3_ht6"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 6: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht6"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht7",
+      "items": ["pg3_ht7"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht7"}}, {"consistsOf": [{"item": "pg3_ht7"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 7: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht7"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht8",
+      "items": ["pg3_ht8"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht8"}}, {"consistsOf": [{"item": "pg3_ht8"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 8: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht8"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht9",
+      "items": ["pg3_ht9"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht9"}}, {"consistsOf": [{"item": "pg3_ht9"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": ["Page 3, visit 9: fundal height (cm)", " takes only digits and a decimal point. \"", {"item": "pg3_ht9"}, "\" was not accepted."]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht10",
+      "items": ["pg3_ht10"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht10"}}, {"consistsOf": [{"item": "pg3_ht10"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 10: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht10"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht11",
+      "items": ["pg3_ht11"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht11"}}, {"consistsOf": [{"item": "pg3_ht11"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 11: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht11"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht12",
+      "items": ["pg3_ht12"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht12"}}, {"consistsOf": [{"item": "pg3_ht12"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 12: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht12"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht13",
+      "items": ["pg3_ht13"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht13"}}, {"consistsOf": [{"item": "pg3_ht13"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 13: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht13"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht14",
+      "items": ["pg3_ht14"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht14"}}, {"consistsOf": [{"item": "pg3_ht14"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 14: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht14"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht15",
+      "items": ["pg3_ht15"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht15"}}, {"consistsOf": [{"item": "pg3_ht15"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 15: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht15"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht16",
+      "items": ["pg3_ht16"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht16"}}, {"consistsOf": [{"item": "pg3_ht16"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 16: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht16"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    },
+    {
+      "id": "number-pg3-ht17",
+      "items": ["pg3_ht17"],
+      "valid": {"or": [{"missing": {"item": "pg3_ht17"}}, {"consistsOf": [{"item": "pg3_ht17"}, "0123456789."]}]},
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "message": {
+        "value": {
+          "concat": [
+            "Page 3, visit 17: fundal height (cm)",
+            " takes only digits and a decimal point. \"",
+            {"item": "pg3_ht17"},
+            "\" was not accepted."
+          ]
+        }
+      }
+    }
   ],
   "commands": {
     "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
     "printRisk": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "risk", "save": "never"}]},
     "instruction": {"readOnly": true, "steps": [{"do": "alert", "message": "Double click shaded fields for drop down or calculation."}]},
+    "openPart2": {
+      "arguments": {"page": "text"},
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "ar2_lmpDate", "value": {"item": "pg1_lmp"}, "ifEmpty": true, "when": {"answered": {"item": "pg1_lmp"}}},
+            {"item": "ar2_age", "value": {"item": "pg1_ageAtEDD"}, "ifEmpty": true, "when": {"answered": {"item": "pg1_ageAtEDD"}}}
+          ]
+        },
+        {"do": "page", "page": {"var": "page"}}
+      ]
+    },
     "choosePractitioner": {
       "arguments": {"target": "item"},
       "steps": [
@@ -54,7 +682,986 @@
       ]
     },
     "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]},
-    "setToday": {"arguments": {"date": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"fact": "today"}}]}]}
+    "setToday": {"arguments": {"date": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"fact": "today"}}]}]},
+    "calculateEddByDates": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"missing": {"item": "pg1_lmp"}},
+          "message": "The LMP holds no valid date (dd/mm/yyyy), so the EDD by Dates was not calculated.",
+          "stop": true
+        },
+        {"do": "calculate", "items": ["pg1_eddByDate"]}
+      ]
+    },
+    "gestation": {
+      "arguments": {"answer": "item", "day": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"missing": {"item": "c_EDD"}},
+          "message": "The EDD holds no valid date (dd/mm/yyyy), so the gestational age was not calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"missing": {"var": "day"}},
+          "message": "The date of this visit holds no valid date (dd/mm/yyyy), so the gestational age was not calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"lt": [{"sub": [280, {"days": [{"var": "day"}, {"item": "c_EDD"}]}]}, 0]},
+          "message": "This visit is before the first day of the pregnancy. Check the date of the visit and the EDD.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "answer"},
+              "value": {
+                "concat": [
+                  {"text": {"idiv": [{"sub": [280, {"days": [{"var": "day"}, {"item": "c_EDD"}]}]}, 7]}},
+                  "w+",
+                  {"text": {"mod": [{"sub": [280, {"days": [{"var": "day"}, {"item": "c_EDD"}]}]}, 7]}}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "toKilograms": {
+      "arguments": {"weight": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"or": [{"missing": {"number": {"var": "weight"}}}, {"not": {"consistsOf": [{"var": "weight"}, "0123456789."]}}]},
+          "message": "Enter the weight in pounds, with digits and one decimal point only, before converting it to kilograms.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"gt": [{"length": {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}}}, 5]},
+          "message": {
+            "value": {
+              "concat": [
+                "The result does not fit into this box: ",
+                {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}},
+                ". Check the weight."
+              ]
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"var": "weight"},
+                " pounds to ",
+                {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}},
+                "kg?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "weight"}, "value": {"text": {"round": [{"mul": [{"number": {"var": "weight"}}, 0.4536]}, 1]}}}]
+        }
+      ]
+    },
+    "toCentimetres": {
+      "arguments": {"height": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "consistsOf": [
+                        {
+                          "if": [
+                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                            {"var": "height"}
+                          ]
+                        },
+                        "0123456789.'"
+                      ]
+                    },
+                    {
+                      "contains": [
+                        {
+                          "if": [
+                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                            {"var": "height"}
+                          ]
+                        },
+                        "'"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "if": [
+                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                            {"var": "height"}
+                          ]
+                        },
+                        {
+                          "concat": [
+                            {
+                              "at": [
+                                {
+                                  "split": [
+                                    {
+                                      "if": [
+                                        {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                        {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                        {"var": "height"}
+                                      ]
+                                    },
+                                    "'"
+                                  ]
+                                },
+                                0
+                              ]
+                            },
+                            "'",
+                            {
+                              "at": [
+                                {
+                                  "split": [
+                                    {
+                                      "if": [
+                                        {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                        {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                        {"var": "height"}
+                                      ]
+                                    },
+                                    "'"
+                                  ]
+                                },
+                                1
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {
+                            "mul": [
+                              {
+                                "number": {
+                                  "at": [
+                                    {
+                                      "split": [
+                                        {
+                                          "if": [
+                                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                            {"var": "height"}
+                                          ]
+                                        },
+                                        "'"
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                }
+                              },
+                              30.48
+                            ]
+                          },
+                          {
+                            "mul": [
+                              {
+                                "if": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]
+                                                      },
+                                                      {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                      {"var": "height"}
+                                                    ]
+                                                  },
+                                                  "'"
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "'"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0,
+                                  {
+                                    "number": {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "if": [
+                                                {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                                {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                {"var": "height"}
+                                              ]
+                                            },
+                                            "'"
+                                          ]
+                                        },
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "message": "Enter the height in feet and inches, for example 5'6\", before converting it to centimetres.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {
+                            "mul": [
+                              {
+                                "number": {
+                                  "at": [
+                                    {
+                                      "split": [
+                                        {
+                                          "if": [
+                                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                            {"var": "height"}
+                                          ]
+                                        },
+                                        "'"
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                }
+                              },
+                              30.48
+                            ]
+                          },
+                          {
+                            "mul": [
+                              {
+                                "if": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]
+                                                      },
+                                                      {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                      {"var": "height"}
+                                                    ]
+                                                  },
+                                                  "'"
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "'"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0,
+                                  {
+                                    "number": {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "if": [
+                                                {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                                {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                {"var": "height"}
+                                              ]
+                                            },
+                                            "'"
+                                          ]
+                                        },
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                }
+              },
+              5
+            ]
+          },
+          "message": {
+            "value": {
+              "concat": [
+                "The result does not fit into this box: ",
+                {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {
+                            "mul": [
+                              {
+                                "number": {
+                                  "at": [
+                                    {
+                                      "split": [
+                                        {
+                                          "if": [
+                                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                            {"var": "height"}
+                                          ]
+                                        },
+                                        "'"
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                }
+                              },
+                              30.48
+                            ]
+                          },
+                          {
+                            "mul": [
+                              {
+                                "if": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]
+                                                      },
+                                                      {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                      {"var": "height"}
+                                                    ]
+                                                  },
+                                                  "'"
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "'"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0,
+                                  {
+                                    "number": {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "if": [
+                                                {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                                {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                {"var": "height"}
+                                              ]
+                                            },
+                                            "'"
+                                          ]
+                                        },
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                },
+                ". Check the height."
+              ]
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {
+                  "text": {
+                    "number": {
+                      "at": [
+                        {
+                          "split": [
+                            {
+                              "if": [
+                                {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                {"var": "height"}
+                              ]
+                            },
+                            "'"
+                          ]
+                        },
+                        0
+                      ]
+                    }
+                  }
+                },
+                " feet ",
+                {
+                  "text": {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "if": [
+                              {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                              {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                              {"var": "height"}
+                            ]
+                          },
+                          {
+                            "concat": [
+                              {
+                                "at": [
+                                  {
+                                    "split": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      "'"
+                                    ]
+                                  },
+                                  0
+                                ]
+                              },
+                              "'"
+                            ]
+                          }
+                        ]
+                      },
+                      0,
+                      {
+                        "number": {
+                          "at": [
+                            {
+                              "split": [
+                                {
+                                  "if": [
+                                    {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                    {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                    {"var": "height"}
+                                  ]
+                                },
+                                "'"
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                " inch(es) to ",
+                {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {
+                            "mul": [
+                              {
+                                "number": {
+                                  "at": [
+                                    {
+                                      "split": [
+                                        {
+                                          "if": [
+                                            {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                            {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                            {"var": "height"}
+                                          ]
+                                        },
+                                        "'"
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                }
+                              },
+                              30.48
+                            ]
+                          },
+                          {
+                            "mul": [
+                              {
+                                "if": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      {
+                                        "concat": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]
+                                                      },
+                                                      {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                      {"var": "height"}
+                                                    ]
+                                                  },
+                                                  "'"
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "'"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0,
+                                  {
+                                    "number": {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "if": [
+                                                {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                                {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                {"var": "height"}
+                                              ]
+                                            },
+                                            "'"
+                                          ]
+                                        },
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                },
+                "cm?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "height"},
+              "value": {
+                "text": {
+                  "round": [
+                    {
+                      "add": [
+                        {
+                          "mul": [
+                            {
+                              "number": {
+                                "at": [
+                                  {
+                                    "split": [
+                                      {
+                                        "if": [
+                                          {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                          {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                          {"var": "height"}
+                                        ]
+                                      },
+                                      "'"
+                                    ]
+                                  },
+                                  0
+                                ]
+                              }
+                            },
+                            30.48
+                          ]
+                        },
+                        {
+                          "mul": [
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    {
+                                      "if": [
+                                        {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                        {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                        {"var": "height"}
+                                      ]
+                                    },
+                                    {
+                                      "concat": [
+                                        {
+                                          "at": [
+                                            {
+                                              "split": [
+                                                {
+                                                  "if": [
+                                                    {
+                                                      "eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]
+                                                    },
+                                                    {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                                    {"var": "height"}
+                                                  ]
+                                                },
+                                                "'"
+                                              ]
+                                            },
+                                            0
+                                          ]
+                                        },
+                                        "'"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                0,
+                                {
+                                  "number": {
+                                    "at": [
+                                      {
+                                        "split": [
+                                          {
+                                            "if": [
+                                              {"eq": [{"slice": [{"var": "height"}, {"sub": [{"length": {"var": "height"}}, 1]}]}, "\""]},
+                                              {"slice": [{"var": "height"}, 0, {"sub": [{"length": {"var": "height"}}, 1]}]},
+                                              {"var": "height"}
+                                            ]
+                                          },
+                                          "'"
+                                        ]
+                                      },
+                                      1
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            2.54
+                          ]
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateBmi": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"and": [{"gt": [{"number": {"item": "c_ppWt"}}, 0]}, {"gt": [{"div": [{"number": {"item": "c_ppHt"}}, 100]}, 0]}]}},
+          "message": "Please input a valid weight and height (units must be metric)",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "round": [
+                      {
+                        "div": [
+                          {"number": {"item": "c_ppWt"}},
+                          {"mul": [{"div": [{"number": {"item": "c_ppHt"}}, 100]}, {"div": [{"number": {"item": "c_ppHt"}}, 100]}]}
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                }
+              },
+              5
+            ]
+          },
+          "message": {
+            "value": {
+              "concat": [
+                "The result does not fit into this box: ",
+                {
+                  "text": {
+                    "round": [
+                      {
+                        "div": [
+                          {"number": {"item": "c_ppWt"}},
+                          {"mul": [{"div": [{"number": {"item": "c_ppHt"}}, 100]}, {"div": [{"number": {"item": "c_ppHt"}}, 100]}]}
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                },
+                ". Check weight and height."
+              ]
+            }
+          },
+          "stop": true
+        },
+        {"do": "calculate", "items": ["c_ppBMI"]}
+      ]
+    },
+    "writeHospital": {
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [{"item": "c_hospital", "value": {"fact": "site.setting.BCAR_hospital"}}],
+          "when": {"answered": {"fact": "site.setting.BCAR_hospital"}}
+        }
+      ]
+    },
+    "chooseOrigin": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Ethnic origin",
+          "options": [
+            "Caucasian",
+            "Black",
+            "South Asian",
+            "Pakistani",
+            "Sri Lankan",
+            "Japanese",
+            "Filipino",
+            "Chinese",
+            "Vietnamese",
+            "Hispanic",
+            "First Nations",
+            "Jewish",
+            "Other"
+          ],
+          "selected": {"var": "answer"},
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "chooseLanguage": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Language preferred",
+          "options": ["English", "French", "Mandarin", "Cantonese", "Hindi", "Punjabi", "Pushtu", "Spanish", "Tagalog", "Urdu"],
+          "selected": {"var": "answer"},
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "chooseBirth": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Type of birth",
+          "options": ["SVD", "C-section", "Vacuum", "Forceps", "Vacuum and Forceps", "Forceps Trial and C-section"],
+          "selected": {"var": "answer"},
+          "as": "chosen"
+        },
+        {
+          "do": "alert",
+          "when": {"gt": [{"length": {"var": "chosen"}}, 15]},
+          "message": {
+            "value": {
+              "concat": ["\"", {"var": "chosen"}, "\" is longer than the 15 characters that this record can keep here. Type a shorter form."]
+            }
+          },
+          "stop": true
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "chooseBirthPlace": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {"do": "choose", "title": "Intended place of birth", "options": ["hospital", "home"], "selected": {"var": "answer"}, "as": "chosen"},
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "chooseUrine": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {"do": "choose", "title": "Urine", "options": ["-", "+", "++", "+++", "++++"], "selected": {"var": "answer"}, "as": "chosen"},
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "choosePosition": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Presentation and position",
+          "options": ["ceph", "breech", "transv"],
+          "selected": {"var": "answer"},
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "chooseGroupB": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {"do": "choose", "title": "GBS screen: result", "options": ["pos", "neg"], "selected": {"var": "answer"}, "as": "chosen"},
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen"}}]}
+      ]
+    },
+    "writeWell": {"arguments": {"answer": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "answer"}, "value": "A&W"}]}]},
+    "writeNothingAbnormal": {"arguments": {"answer": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "answer"}, "value": "NAD"}]}]},
+    "copyToPart2": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"and": [{"in": [{"record": "page"}, ["page-2"]]}, {"not": {"record": "isReadOnly"}}]},
+          "assign": [
+            {"item": "ar2_lmpDate", "value": {"item": "pg1_lmp"}, "ifEmpty": true, "when": {"answered": {"item": "pg1_lmp"}}},
+            {"item": "ar2_age", "value": {"item": "pg1_ageAtEDD"}, "ifEmpty": true, "when": {"answered": {"item": "pg1_ageAtEDD"}}}
+          ]
+        }
+      ]
+    }
   },
   "events": [
     {"on": "doubleClick", "items": ["pg2_date1"], "command": {"name": "setToday", "with": {"date": "pg2_date1"}}},
@@ -90,14 +1697,661 @@
     {"on": "doubleClick", "items": ["pg3_date14"], "command": {"name": "setToday", "with": {"date": "pg3_date14"}}},
     {"on": "doubleClick", "items": ["pg3_date15"], "command": {"name": "setToday", "with": {"date": "pg3_date15"}}},
     {"on": "doubleClick", "items": ["pg3_date16"], "command": {"name": "setToday", "with": {"date": "pg3_date16"}}},
-    {"on": "doubleClick", "items": ["pg3_date17"], "command": {"name": "setToday", "with": {"date": "pg3_date17"}}}
+    {"on": "doubleClick", "items": ["pg3_date17"], "command": {"name": "setToday", "with": {"date": "pg3_date17"}}},
+    {"on": "doubleClick", "items": ["pg1_eddByDate"], "command": "calculateEddByDates"},
+    {"on": "doubleClick", "items": ["pg2_gest1"], "command": {"name": "gestation", "with": {"answer": "pg2_gest1", "day": "pg2_date1"}}},
+    {"on": "doubleClick", "items": ["pg2_gest2"], "command": {"name": "gestation", "with": {"answer": "pg2_gest2", "day": "pg2_date2"}}},
+    {"on": "doubleClick", "items": ["pg2_gest3"], "command": {"name": "gestation", "with": {"answer": "pg2_gest3", "day": "pg2_date3"}}},
+    {"on": "doubleClick", "items": ["pg2_gest4"], "command": {"name": "gestation", "with": {"answer": "pg2_gest4", "day": "pg2_date4"}}},
+    {"on": "doubleClick", "items": ["pg2_gest5"], "command": {"name": "gestation", "with": {"answer": "pg2_gest5", "day": "pg2_date5"}}},
+    {"on": "doubleClick", "items": ["pg2_gest6"], "command": {"name": "gestation", "with": {"answer": "pg2_gest6", "day": "pg2_date6"}}},
+    {"on": "doubleClick", "items": ["pg2_gest7"], "command": {"name": "gestation", "with": {"answer": "pg2_gest7", "day": "pg2_date7"}}},
+    {"on": "doubleClick", "items": ["pg2_gest8"], "command": {"name": "gestation", "with": {"answer": "pg2_gest8", "day": "pg2_date8"}}},
+    {"on": "doubleClick", "items": ["pg2_gest9"], "command": {"name": "gestation", "with": {"answer": "pg2_gest9", "day": "pg2_date9"}}},
+    {"on": "doubleClick", "items": ["pg2_gest10"], "command": {"name": "gestation", "with": {"answer": "pg2_gest10", "day": "pg2_date10"}}},
+    {"on": "doubleClick", "items": ["pg2_gest11"], "command": {"name": "gestation", "with": {"answer": "pg2_gest11", "day": "pg2_date11"}}},
+    {"on": "doubleClick", "items": ["pg2_gest12"], "command": {"name": "gestation", "with": {"answer": "pg2_gest12", "day": "pg2_date12"}}},
+    {"on": "doubleClick", "items": ["pg2_gest13"], "command": {"name": "gestation", "with": {"answer": "pg2_gest13", "day": "pg2_date13"}}},
+    {"on": "doubleClick", "items": ["pg2_gest14"], "command": {"name": "gestation", "with": {"answer": "pg2_gest14", "day": "pg2_date14"}}},
+    {"on": "doubleClick", "items": ["pg2_gest15"], "command": {"name": "gestation", "with": {"answer": "pg2_gest15", "day": "pg2_date15"}}},
+    {"on": "doubleClick", "items": ["pg2_gest16"], "command": {"name": "gestation", "with": {"answer": "pg2_gest16", "day": "pg2_date16"}}},
+    {"on": "doubleClick", "items": ["pg2_gest17"], "command": {"name": "gestation", "with": {"answer": "pg2_gest17", "day": "pg2_date17"}}},
+    {"on": "doubleClick", "items": ["pg3_gest1"], "command": {"name": "gestation", "with": {"answer": "pg3_gest1", "day": "pg3_date1"}}},
+    {"on": "doubleClick", "items": ["pg3_gest2"], "command": {"name": "gestation", "with": {"answer": "pg3_gest2", "day": "pg3_date2"}}},
+    {"on": "doubleClick", "items": ["pg3_gest3"], "command": {"name": "gestation", "with": {"answer": "pg3_gest3", "day": "pg3_date3"}}},
+    {"on": "doubleClick", "items": ["pg3_gest4"], "command": {"name": "gestation", "with": {"answer": "pg3_gest4", "day": "pg3_date4"}}},
+    {"on": "doubleClick", "items": ["pg3_gest5"], "command": {"name": "gestation", "with": {"answer": "pg3_gest5", "day": "pg3_date5"}}},
+    {"on": "doubleClick", "items": ["pg3_gest6"], "command": {"name": "gestation", "with": {"answer": "pg3_gest6", "day": "pg3_date6"}}},
+    {"on": "doubleClick", "items": ["pg3_gest7"], "command": {"name": "gestation", "with": {"answer": "pg3_gest7", "day": "pg3_date7"}}},
+    {"on": "doubleClick", "items": ["pg3_gest8"], "command": {"name": "gestation", "with": {"answer": "pg3_gest8", "day": "pg3_date8"}}},
+    {"on": "doubleClick", "items": ["pg3_gest9"], "command": {"name": "gestation", "with": {"answer": "pg3_gest9", "day": "pg3_date9"}}},
+    {"on": "doubleClick", "items": ["pg3_gest10"], "command": {"name": "gestation", "with": {"answer": "pg3_gest10", "day": "pg3_date10"}}},
+    {"on": "doubleClick", "items": ["pg3_gest11"], "command": {"name": "gestation", "with": {"answer": "pg3_gest11", "day": "pg3_date11"}}},
+    {"on": "doubleClick", "items": ["pg3_gest12"], "command": {"name": "gestation", "with": {"answer": "pg3_gest12", "day": "pg3_date12"}}},
+    {"on": "doubleClick", "items": ["pg3_gest13"], "command": {"name": "gestation", "with": {"answer": "pg3_gest13", "day": "pg3_date13"}}},
+    {"on": "doubleClick", "items": ["pg3_gest14"], "command": {"name": "gestation", "with": {"answer": "pg3_gest14", "day": "pg3_date14"}}},
+    {"on": "doubleClick", "items": ["pg3_gest15"], "command": {"name": "gestation", "with": {"answer": "pg3_gest15", "day": "pg3_date15"}}},
+    {"on": "doubleClick", "items": ["pg3_gest16"], "command": {"name": "gestation", "with": {"answer": "pg3_gest16", "day": "pg3_date16"}}},
+    {"on": "doubleClick", "items": ["pg3_gest17"], "command": {"name": "gestation", "with": {"answer": "pg3_gest17", "day": "pg3_date17"}}},
+    {"on": "doubleClick", "items": ["c_ppWt"], "command": {"name": "toKilograms", "with": {"weight": "c_ppWt"}}},
+    {"on": "doubleClick", "items": ["pg2_wt1"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt1"}}},
+    {"on": "doubleClick", "items": ["pg2_wt2"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt2"}}},
+    {"on": "doubleClick", "items": ["pg2_wt3"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt3"}}},
+    {"on": "doubleClick", "items": ["pg2_wt4"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt4"}}},
+    {"on": "doubleClick", "items": ["pg2_wt5"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt5"}}},
+    {"on": "doubleClick", "items": ["pg2_wt6"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt6"}}},
+    {"on": "doubleClick", "items": ["pg2_wt7"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt7"}}},
+    {"on": "doubleClick", "items": ["pg2_wt8"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt8"}}},
+    {"on": "doubleClick", "items": ["pg2_wt9"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt9"}}},
+    {"on": "doubleClick", "items": ["pg2_wt10"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt10"}}},
+    {"on": "doubleClick", "items": ["pg2_wt11"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt11"}}},
+    {"on": "doubleClick", "items": ["pg2_wt12"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt12"}}},
+    {"on": "doubleClick", "items": ["pg2_wt13"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt13"}}},
+    {"on": "doubleClick", "items": ["pg2_wt14"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt14"}}},
+    {"on": "doubleClick", "items": ["pg2_wt15"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt15"}}},
+    {"on": "doubleClick", "items": ["pg2_wt16"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt16"}}},
+    {"on": "doubleClick", "items": ["pg2_wt17"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt17"}}},
+    {"on": "doubleClick", "items": ["pg3_wt1"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt1"}}},
+    {"on": "doubleClick", "items": ["pg3_wt2"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt2"}}},
+    {"on": "doubleClick", "items": ["pg3_wt3"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt3"}}},
+    {"on": "doubleClick", "items": ["pg3_wt4"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt4"}}},
+    {"on": "doubleClick", "items": ["pg3_wt5"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt5"}}},
+    {"on": "doubleClick", "items": ["pg3_wt6"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt6"}}},
+    {"on": "doubleClick", "items": ["pg3_wt7"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt7"}}},
+    {"on": "doubleClick", "items": ["pg3_wt8"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt8"}}},
+    {"on": "doubleClick", "items": ["pg3_wt9"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt9"}}},
+    {"on": "doubleClick", "items": ["pg3_wt10"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt10"}}},
+    {"on": "doubleClick", "items": ["pg3_wt11"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt11"}}},
+    {"on": "doubleClick", "items": ["pg3_wt12"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt12"}}},
+    {"on": "doubleClick", "items": ["pg3_wt13"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt13"}}},
+    {"on": "doubleClick", "items": ["pg3_wt14"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt14"}}},
+    {"on": "doubleClick", "items": ["pg3_wt15"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt15"}}},
+    {"on": "doubleClick", "items": ["pg3_wt16"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt16"}}},
+    {"on": "doubleClick", "items": ["pg3_wt17"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt17"}}},
+    {"on": "doubleClick", "items": ["c_ppHt"], "command": {"name": "toCentimetres", "with": {"height": "c_ppHt"}}},
+    {"on": "doubleClick", "items": ["c_ppBMI"], "command": "calculateBmi"},
+    {"on": "doubleClick", "items": ["c_hospital"], "command": "writeHospital"},
+    {"on": "doubleClick", "items": ["pg1_ethOrig"], "command": {"name": "chooseOrigin", "with": {"answer": "pg1_ethOrig"}}},
+    {"on": "doubleClick", "items": ["pg1_faEthOrig"], "command": {"name": "chooseOrigin", "with": {"answer": "pg1_faEthOrig"}}},
+    {"on": "doubleClick", "items": ["pg1_langPref"], "command": {"name": "chooseLanguage", "with": {"answer": "pg1_langPref"}}},
+    {"on": "doubleClick", "items": ["pg1_deliType1"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType1"}}},
+    {"on": "doubleClick", "items": ["pg1_deliType2"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType2"}}},
+    {"on": "doubleClick", "items": ["pg1_deliType3"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType3"}}},
+    {"on": "doubleClick", "items": ["pg1_deliType4"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType4"}}},
+    {"on": "doubleClick", "items": ["pg1_deliType5"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType5"}}},
+    {"on": "doubleClick", "items": ["ar2_inBirthPlace"], "command": {"name": "chooseBirthPlace", "with": {"answer": "ar2_inBirthPlace"}}},
+    {"on": "doubleClick", "items": ["pg2_urine1"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine1"}}},
+    {"on": "doubleClick", "items": ["pg2_urine2"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine2"}}},
+    {"on": "doubleClick", "items": ["pg2_urine3"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine3"}}},
+    {"on": "doubleClick", "items": ["pg2_urine4"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine4"}}},
+    {"on": "doubleClick", "items": ["pg2_urine5"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine5"}}},
+    {"on": "doubleClick", "items": ["pg2_urine6"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine6"}}},
+    {"on": "doubleClick", "items": ["pg2_urine7"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine7"}}},
+    {"on": "doubleClick", "items": ["pg2_urine8"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine8"}}},
+    {"on": "doubleClick", "items": ["pg2_urine9"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine9"}}},
+    {"on": "doubleClick", "items": ["pg2_urine10"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine10"}}},
+    {"on": "doubleClick", "items": ["pg2_urine11"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine11"}}},
+    {"on": "doubleClick", "items": ["pg2_urine12"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine12"}}},
+    {"on": "doubleClick", "items": ["pg2_urine13"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine13"}}},
+    {"on": "doubleClick", "items": ["pg2_urine14"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine14"}}},
+    {"on": "doubleClick", "items": ["pg2_urine15"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine15"}}},
+    {"on": "doubleClick", "items": ["pg2_urine16"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine16"}}},
+    {"on": "doubleClick", "items": ["pg2_urine17"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine17"}}},
+    {"on": "doubleClick", "items": ["pg3_urine1"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine1"}}},
+    {"on": "doubleClick", "items": ["pg3_urine2"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine2"}}},
+    {"on": "doubleClick", "items": ["pg3_urine3"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine3"}}},
+    {"on": "doubleClick", "items": ["pg3_urine4"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine4"}}},
+    {"on": "doubleClick", "items": ["pg3_urine5"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine5"}}},
+    {"on": "doubleClick", "items": ["pg3_urine6"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine6"}}},
+    {"on": "doubleClick", "items": ["pg3_urine7"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine7"}}},
+    {"on": "doubleClick", "items": ["pg3_urine8"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine8"}}},
+    {"on": "doubleClick", "items": ["pg3_urine9"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine9"}}},
+    {"on": "doubleClick", "items": ["pg3_urine10"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine10"}}},
+    {"on": "doubleClick", "items": ["pg3_urine11"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine11"}}},
+    {"on": "doubleClick", "items": ["pg3_urine12"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine12"}}},
+    {"on": "doubleClick", "items": ["pg3_urine13"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine13"}}},
+    {"on": "doubleClick", "items": ["pg3_urine14"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine14"}}},
+    {"on": "doubleClick", "items": ["pg3_urine15"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine15"}}},
+    {"on": "doubleClick", "items": ["pg3_urine16"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine16"}}},
+    {"on": "doubleClick", "items": ["pg3_urine17"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine17"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG1"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG1"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG2"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG2"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG3"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG3"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG4"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG4"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG5"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG5"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG6"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG6"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG7"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG7"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG8"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG8"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG9"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG9"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG10"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG10"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG11"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG11"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG12"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG12"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG13"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG13"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG14"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG14"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG15"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG15"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG16"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG16"}}},
+    {"on": "doubleClick", "items": ["pg2_urineG17"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG17"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG1"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG1"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG2"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG2"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG3"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG3"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG4"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG4"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG5"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG5"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG6"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG6"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG7"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG7"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG8"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG8"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG9"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG9"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG10"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG10"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG11"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG11"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG12"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG12"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG13"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG13"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG14"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG14"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG15"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG15"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG16"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG16"}}},
+    {"on": "doubleClick", "items": ["pg3_urineG17"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG17"}}},
+    {"on": "doubleClick", "items": ["pg2_pos1"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos1"}}},
+    {"on": "doubleClick", "items": ["pg2_pos2"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos2"}}},
+    {"on": "doubleClick", "items": ["pg2_pos3"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos3"}}},
+    {"on": "doubleClick", "items": ["pg2_pos4"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos4"}}},
+    {"on": "doubleClick", "items": ["pg2_pos5"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos5"}}},
+    {"on": "doubleClick", "items": ["pg2_pos6"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos6"}}},
+    {"on": "doubleClick", "items": ["pg2_pos7"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos7"}}},
+    {"on": "doubleClick", "items": ["pg2_pos8"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos8"}}},
+    {"on": "doubleClick", "items": ["pg2_pos9"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos9"}}},
+    {"on": "doubleClick", "items": ["pg2_pos10"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos10"}}},
+    {"on": "doubleClick", "items": ["pg2_pos11"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos11"}}},
+    {"on": "doubleClick", "items": ["pg2_pos12"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos12"}}},
+    {"on": "doubleClick", "items": ["pg2_pos13"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos13"}}},
+    {"on": "doubleClick", "items": ["pg2_pos14"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos14"}}},
+    {"on": "doubleClick", "items": ["pg2_pos15"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos15"}}},
+    {"on": "doubleClick", "items": ["pg2_pos16"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos16"}}},
+    {"on": "doubleClick", "items": ["pg2_pos17"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos17"}}},
+    {"on": "doubleClick", "items": ["pg3_pos1"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos1"}}},
+    {"on": "doubleClick", "items": ["pg3_pos2"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos2"}}},
+    {"on": "doubleClick", "items": ["pg3_pos3"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos3"}}},
+    {"on": "doubleClick", "items": ["pg3_pos4"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos4"}}},
+    {"on": "doubleClick", "items": ["pg3_pos5"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos5"}}},
+    {"on": "doubleClick", "items": ["pg3_pos6"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos6"}}},
+    {"on": "doubleClick", "items": ["pg3_pos7"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos7"}}},
+    {"on": "doubleClick", "items": ["pg3_pos8"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos8"}}},
+    {"on": "doubleClick", "items": ["pg3_pos9"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos9"}}},
+    {"on": "doubleClick", "items": ["pg3_pos10"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos10"}}},
+    {"on": "doubleClick", "items": ["pg3_pos11"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos11"}}},
+    {"on": "doubleClick", "items": ["pg3_pos12"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos12"}}},
+    {"on": "doubleClick", "items": ["pg3_pos13"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos13"}}},
+    {"on": "doubleClick", "items": ["pg3_pos14"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos14"}}},
+    {"on": "doubleClick", "items": ["pg3_pos15"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos15"}}},
+    {"on": "doubleClick", "items": ["pg3_pos16"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos16"}}},
+    {"on": "doubleClick", "items": ["pg3_pos17"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos17"}}},
+    {"on": "doubleClick", "items": ["ar2_labGBSRes"], "command": {"name": "chooseGroupB", "with": {"answer": "ar2_labGBSRes"}}},
+    {"on": "doubleClick", "items": ["pg1_presHealth1"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth1"}}},
+    {"on": "doubleClick", "items": ["pg1_presHealth2"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth2"}}},
+    {"on": "doubleClick", "items": ["pg1_presHealth3"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth3"}}},
+    {"on": "doubleClick", "items": ["pg1_presHealth4"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth4"}}},
+    {"on": "doubleClick", "items": ["pg1_presHealth5"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth5"}}},
+    {"on": "doubleClick", "items": ["pg1_headNeck"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_headNeck"}}},
+    {"on": "doubleClick", "items": ["pg1_muscSpine"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_muscSpine"}}},
+    {"on": "doubleClick", "items": ["pg1_breaNipp"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_breaNipp"}}},
+    {"on": "doubleClick", "items": ["pg1_variSkin"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_variSkin"}}},
+    {"on": "doubleClick", "items": ["pg1_heartLung"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_heartLung"}}},
+    {"on": "doubleClick", "items": ["pg1_pelvic"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_pelvic"}}},
+    {"on": "doubleClick", "items": ["pg1_abdomen"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_abdomen"}}},
+    {"on": "doubleClick", "items": ["pg1_swabsCerv"], "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_swabsCerv"}}},
+    {"on": "open", "command": "copyToPart2"},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date1"], "command": {"name": "setToday", "with": {"date": "pg2_date1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date2"], "command": {"name": "setToday", "with": {"date": "pg2_date2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date3"], "command": {"name": "setToday", "with": {"date": "pg2_date3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date4"], "command": {"name": "setToday", "with": {"date": "pg2_date4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date5"], "command": {"name": "setToday", "with": {"date": "pg2_date5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date6"], "command": {"name": "setToday", "with": {"date": "pg2_date6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date7"], "command": {"name": "setToday", "with": {"date": "pg2_date7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date8"], "command": {"name": "setToday", "with": {"date": "pg2_date8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date9"], "command": {"name": "setToday", "with": {"date": "pg2_date9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date10"], "command": {"name": "setToday", "with": {"date": "pg2_date10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date11"], "command": {"name": "setToday", "with": {"date": "pg2_date11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date12"], "command": {"name": "setToday", "with": {"date": "pg2_date12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date13"], "command": {"name": "setToday", "with": {"date": "pg2_date13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date14"], "command": {"name": "setToday", "with": {"date": "pg2_date14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date15"], "command": {"name": "setToday", "with": {"date": "pg2_date15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date16"], "command": {"name": "setToday", "with": {"date": "pg2_date16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_date17"], "command": {"name": "setToday", "with": {"date": "pg2_date17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date1"], "command": {"name": "setToday", "with": {"date": "pg3_date1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date2"], "command": {"name": "setToday", "with": {"date": "pg3_date2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date3"], "command": {"name": "setToday", "with": {"date": "pg3_date3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date4"], "command": {"name": "setToday", "with": {"date": "pg3_date4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date5"], "command": {"name": "setToday", "with": {"date": "pg3_date5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date6"], "command": {"name": "setToday", "with": {"date": "pg3_date6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date7"], "command": {"name": "setToday", "with": {"date": "pg3_date7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date8"], "command": {"name": "setToday", "with": {"date": "pg3_date8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date9"], "command": {"name": "setToday", "with": {"date": "pg3_date9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date10"], "command": {"name": "setToday", "with": {"date": "pg3_date10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date11"], "command": {"name": "setToday", "with": {"date": "pg3_date11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date12"], "command": {"name": "setToday", "with": {"date": "pg3_date12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date13"], "command": {"name": "setToday", "with": {"date": "pg3_date13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date14"], "command": {"name": "setToday", "with": {"date": "pg3_date14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date15"], "command": {"name": "setToday", "with": {"date": "pg3_date15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date16"], "command": {"name": "setToday", "with": {"date": "pg3_date16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_date17"], "command": {"name": "setToday", "with": {"date": "pg3_date17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_eddByDate"], "command": "calculateEddByDates"},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest1"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest1", "day": "pg2_date1"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest2"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest2", "day": "pg2_date2"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest3"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest3", "day": "pg2_date3"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest4"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest4", "day": "pg2_date4"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest5"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest5", "day": "pg2_date5"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest6"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest6", "day": "pg2_date6"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest7"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest7", "day": "pg2_date7"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest8"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest8", "day": "pg2_date8"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest9"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest9", "day": "pg2_date9"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest10"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest10", "day": "pg2_date10"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest11"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest11", "day": "pg2_date11"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest12"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest12", "day": "pg2_date12"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest13"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest13", "day": "pg2_date13"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest14"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest14", "day": "pg2_date14"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest15"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest15", "day": "pg2_date15"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest16"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest16", "day": "pg2_date16"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg2_gest17"],
+      "command": {"name": "gestation", "with": {"answer": "pg2_gest17", "day": "pg2_date17"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest1"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest1", "day": "pg3_date1"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest2"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest2", "day": "pg3_date2"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest3"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest3", "day": "pg3_date3"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest4"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest4", "day": "pg3_date4"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest5"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest5", "day": "pg3_date5"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest6"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest6", "day": "pg3_date6"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest7"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest7", "day": "pg3_date7"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest8"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest8", "day": "pg3_date8"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest9"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest9", "day": "pg3_date9"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest10"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest10", "day": "pg3_date10"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest11"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest11", "day": "pg3_date11"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest12"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest12", "day": "pg3_date12"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest13"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest13", "day": "pg3_date13"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest14"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest14", "day": "pg3_date14"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest15"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest15", "day": "pg3_date15"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest16"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest16", "day": "pg3_date16"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg3_gest17"],
+      "command": {"name": "gestation", "with": {"answer": "pg3_gest17", "day": "pg3_date17"}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["c_ppWt"], "command": {"name": "toKilograms", "with": {"weight": "c_ppWt"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt1"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt2"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt3"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt4"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt5"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt6"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt7"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt8"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt9"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt10"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt11"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt12"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt13"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt14"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt15"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt16"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_wt17"], "command": {"name": "toKilograms", "with": {"weight": "pg2_wt17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt1"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt2"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt3"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt4"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt5"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt6"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt7"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt8"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt9"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt10"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt11"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt12"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt13"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt14"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt15"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt16"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_wt17"], "command": {"name": "toKilograms", "with": {"weight": "pg3_wt17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["c_ppHt"], "command": {"name": "toCentimetres", "with": {"height": "c_ppHt"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["c_ppBMI"], "command": "calculateBmi"},
+    {"on": "key", "key": "Alt+Enter", "items": ["c_hospital"], "command": "writeHospital"},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_ethOrig"], "command": {"name": "chooseOrigin", "with": {"answer": "pg1_ethOrig"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_faEthOrig"], "command": {"name": "chooseOrigin", "with": {"answer": "pg1_faEthOrig"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_langPref"], "command": {"name": "chooseLanguage", "with": {"answer": "pg1_langPref"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_deliType1"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_deliType2"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_deliType3"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_deliType4"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_deliType5"], "command": {"name": "chooseBirth", "with": {"answer": "pg1_deliType5"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["ar2_inBirthPlace"],
+      "command": {"name": "chooseBirthPlace", "with": {"answer": "ar2_inBirthPlace"}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine1"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine2"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine3"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine4"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine5"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine6"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine7"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine8"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine9"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine10"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine11"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine12"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine13"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine14"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine15"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine16"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urine17"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urine17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine1"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine2"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine3"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine4"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine5"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine6"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine7"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine8"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine9"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine10"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine11"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine12"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine13"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine14"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine15"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine16"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urine17"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urine17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG1"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG2"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG3"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG4"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG5"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG6"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG7"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG8"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG9"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG10"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG11"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG12"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG13"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG14"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG15"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG16"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_urineG17"], "command": {"name": "chooseUrine", "with": {"answer": "pg2_urineG17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG1"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG2"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG3"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG4"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG5"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG6"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG7"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG8"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG9"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG10"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG11"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG12"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG13"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG14"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG15"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG16"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_urineG17"], "command": {"name": "chooseUrine", "with": {"answer": "pg3_urineG17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos1"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos2"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos3"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos4"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos5"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos6"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos7"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos8"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos9"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos10"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos11"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos12"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos13"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos14"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos15"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos16"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg2_pos17"], "command": {"name": "choosePosition", "with": {"answer": "pg2_pos17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos1"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos2"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos3"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos4"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos5"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos6"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos7"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos8"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos9"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos10"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos11"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos12"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos13"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos14"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos15"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos16"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg3_pos17"], "command": {"name": "choosePosition", "with": {"answer": "pg3_pos17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["ar2_labGBSRes"], "command": {"name": "chooseGroupB", "with": {"answer": "ar2_labGBSRes"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_presHealth1"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_presHealth2"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_presHealth3"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_presHealth4"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["pg1_presHealth5"], "command": {"name": "writeWell", "with": {"answer": "pg1_presHealth5"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_headNeck"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_headNeck"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_muscSpine"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_muscSpine"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_breaNipp"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_breaNipp"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_variSkin"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_variSkin"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_heartLung"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_heartLung"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_pelvic"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_pelvic"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_abdomen"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_abdomen"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["pg1_swabsCerv"],
+      "command": {"name": "writeNothingAbnormal", "with": {"answer": "pg1_swabsCerv"}}
+    }
   ],
   "operations": {
     "practitioners": {
       "operation": "directory.provider@1",
-      "input": {"active": true},
       "load": "demand",
-      "unavailable": "The list of practitioners is not available. Type the name."
+      "unavailable": "The list of practitioners is not available. Type the name.",
+      "input": {"active": true, "withNumber": ["ohipNumber", "rmaNumber", "billingNumber", "hsoNumber"]}
     }
-  }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

@@ -38,13 +38,15 @@
     {"select": ".cell-wide-10", "set": {"padding": "5px", "width": "210px"}},
     {"select": ".cell-wide-11", "set": {"padding": "10px", "width": "100px"}},
     {"select": ".cell-wide-12", "set": {"padding": "5px", "width": "250px"}},
-    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-wide", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
     ],

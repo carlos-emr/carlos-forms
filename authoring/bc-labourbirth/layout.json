@@ -52,6 +52,10 @@
     {"select": ".button", "set": {"width": "100px"}},
     {
       "select": ".date-tool",
+      "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
+    },
+    {
+      "select": ".date-tool-2",
       "set": {
         "border": "0",
         "cursor": "pointer",
@@ -73,15 +77,19 @@
     {"select": ".cell-right", "set": {"text-align": "right"}},
     {"select": ".cell-center", "set": {"text-align": "center"}},
     {"select": ".head-left", "set": {"text-align": "left"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool-2", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
-      {"kind": "button", "command": "printForm", "label": "Print", "classes": ["button"]}
+      {"kind": "button", "command": "printForm", "label": {"text": "global.btnPrint"}, "classes": ["button"]}
     ],
     "classes": ["actions-shaded"]
   },
@@ -331,7 +339,7 @@
                                     {
                                       "kind": "element",
                                       "tag": "th",
-                                      "items": ["VIEW PAGE: British Columbia Labour and Birth Summary Record"]
+                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.recordTitle"}}]
                                     }
                                   ]
                                 }
@@ -352,7 +360,14 @@
                                 {
                                   "kind": "element",
                                   "tag": "tr",
-                                  "items": [{"kind": "element", "tag": "th", "items": ["1. IDENTIFICATION"], "classes": ["head-left"]}]
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "th",
+                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.sectionIdentification"}}],
+                                      "classes": ["head-left"]
+                                    }
+                                  ]
                                 },
                                 {
                                   "kind": "element",
@@ -380,7 +395,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "40%", "rowspan": "2", "valign": "top"},
                                                       "items": [
-                                                        "NEWBORN ID NUMBER",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.newbornIdNumber"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "c_newBornID", "classes": ["entry-wide"]}
                                                       ]
@@ -389,7 +404,11 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "20%", "valign": "top"},
-                                                      "items": [{"kind": "field", "item": "singleton"}, " Singleton"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "singleton"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.singleton"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
@@ -397,10 +416,12 @@
                                                       "attributes": {"valign": "top"},
                                                       "items": [
                                                         {"kind": "field", "item": "twinA"},
-                                                        " Twin A",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.twinA"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "twinB"},
-                                                        " Twin B"
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.twinB"}}
                                                       ]
                                                     },
                                                     {
@@ -408,13 +429,16 @@
                                                       "tag": "td",
                                                       "items": [
                                                         {"kind": "field", "item": "tripletA"},
-                                                        " Triplet A",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.tripletA"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "tripletB"},
-                                                        " Triplet B",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.tripletB"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "tripletC"},
-                                                        " Triplet C"
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.tripletC"}}
                                                       ]
                                                     }
                                                   ]
@@ -428,9 +452,11 @@
                                                       "tag": "td",
                                                       "attributes": {"colspan": "3"},
                                                       "items": [
-                                                        "Gest. Age:",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.gestAge"}},
                                                         {"kind": "field", "item": "gestAge"},
-                                                        " wks. ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.weeksShort"}},
+                                                        {"kind": "text", "text": " "},
                                                         {"kind": "field", "item": "gestWks"}
                                                       ]
                                                     }
@@ -516,18 +542,64 @@
                                       "attributes": {"width": "55%"},
                                       "items": [
                                         "DATE ",
+                                        {"kind": "icon", "icon": "calendar", "calendar": "pg1_formDate", "classes": ["date-tool"]},
+                                        " ",
                                         {
-                                          "kind": "icon",
-                                          "icon": "calendar",
-                                          "calendar": "pg1_formDate",
-                                          "label": "Set DATE",
-                                          "style": {
-                                            "border": "0",
-                                            "cursor": "pointer",
-                                            "padding": "0",
-                                            "background-color": "transparent",
-                                            "font-family": "inherit",
-                                            "line-height": "0"
+                                          "kind": "button",
+                                          "command": "refreshChart",
+                                          "label": "Synchronize",
+                                          "appearance": "link",
+                                          "when": {
+                                            "not": {
+                                              "and": [
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_surname"}, {"fact": "patient.lastName"}]},
+                                                    {"and": [{"missing": {"item": "c_surname"}}, {"missing": {"fact": "patient.lastName"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_givenName"}, {"fact": "patient.firstName"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_givenName"}}, {"missing": {"fact": "patient.firstName"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_address"}, {"fact": "patient.address"}]},
+                                                    {"and": [{"missing": {"item": "c_address"}}, {"missing": {"fact": "patient.address"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_city"}, {"fact": "patient.city"}]},
+                                                    {"and": [{"missing": {"item": "c_city"}}, {"missing": {"fact": "patient.city"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_province"}, {"fact": "patient.province"}]},
+                                                    {
+                                                      "and": [{"missing": {"item": "c_province"}}, {"missing": {"fact": "patient.province"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_postal"}, {"fact": "patient.postal"}]},
+                                                    {"and": [{"missing": {"item": "c_postal"}}, {"missing": {"fact": "patient.postal"}}]}
+                                                  ]
+                                                },
+                                                {
+                                                  "or": [
+                                                    {"eq": [{"item": "c_phone"}, {"fact": "patient.phone"}]},
+                                                    {"and": [{"missing": {"item": "c_phone"}}, {"missing": {"fact": "patient.phone"}}]}
+                                                  ]
+                                                }
+                                              ]
+                                            }
                                           }
                                         },
                                         {"kind": "element", "tag": "br"},
@@ -538,7 +610,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "MOTHER'S I.D. NUMBER",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.motherIdNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "pg1_motherID", "classes": ["entry-wide"]}
                                       ]
@@ -553,7 +625,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "SURNAME",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.surname"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_surname", "classes": ["entry-wide"]}
                                       ]
@@ -562,7 +634,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "GIVEN NAME",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.givenName"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_givenName", "classes": ["entry-wide"]}
                                       ]
@@ -577,7 +649,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "ADDRESS",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.address"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_address", "classes": ["entry-wide"]},
                                         " ",
@@ -593,7 +665,7 @@
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
                                       "items": [
-                                        "PHONE NUMBER",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.phoneNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_phone", "classes": ["entry-wide"]}
                                       ]
@@ -608,7 +680,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        "PERSONAL HEALTH NUMBER",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.personalHealthNumber"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "c_phn", "classes": ["entry-wide"]}
                                       ]
@@ -662,7 +734,14 @@
                 {
                   "kind": "element",
                   "tag": "tr",
-                  "items": [{"kind": "element", "tag": "th", "items": ["2. LABOUR"], "classes": ["head-left"]}]
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.sectionLabour"}}],
+                      "classes": ["head-left"]
+                    }
+                  ]
                 },
                 {
                   "kind": "element",
@@ -696,13 +775,21 @@
                                           "items": [
                                             " ",
                                             {"kind": "field", "item": "labSpontaneous1"},
-                                            " SPONTANEOUS   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.spontaneous"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labAugmented1"},
-                                            " AUGMENTED:   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.augmented"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labArm1"},
-                                            " ARM   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.arm"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labOxytocin1"},
-                                            " OXYTOCIN   "
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.oxytocin"}},
+                                            {"kind": "text", "text": "   "}
                                           ],
                                           "classes": ["text-sized-2"]
                                         }
@@ -717,7 +804,13 @@
                                         {
                                           "kind": "element",
                                           "tag": "span",
-                                          "items": [" ", {"kind": "field", "item": "labOtherChk1"}, " OTHER: "],
+                                          "items": [
+                                            " ",
+                                            {"kind": "field", "item": "labOtherChk1"},
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                            {"kind": "text", "text": " "}
+                                          ],
                                           "classes": ["text-sized-2"]
                                         }
                                       ],
@@ -733,7 +826,14 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"nowrap": "nowrap"},
-                                      "items": [{"kind": "element", "tag": "span", "items": ["  INDICATION"], "classes": ["text-sized-2"]}],
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [{"kind": "text", "text": "  "}, {"kind": "text", "text": {"text": "bcbirthsummo.indication"}}],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ],
                                       "classes": ["cell"]
                                     },
                                     {
@@ -759,15 +859,23 @@
                                           "items": [
                                             " ",
                                             {"kind": "field", "item": "labInduced2"},
-                                            " INDUCED   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.induced"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labArm2"},
-                                            " ARM:   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.armColon"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labFoley2"},
                                             " FOLEY   ",
                                             {"kind": "field", "item": "labProstaglandin2"},
-                                            " PROSTAGLANDIN   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.prostaglandin"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labOxytocin2"},
-                                            " OXYTOCIN   "
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.oxytocin"}},
+                                            {"kind": "text", "text": "   "}
                                           ],
                                           "classes": ["text-sized"]
                                         }
@@ -781,7 +889,16 @@
                                       "items": [
                                         {"kind": "field", "item": "labOtherChk2"},
                                         " ",
-                                        {"kind": "element", "tag": "span", "items": [" OTHER: "], "classes": ["text-sized-2"]}
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                            {"kind": "text", "text": " "}
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
                                       ],
                                       "classes": ["cell"]
                                     },
@@ -793,7 +910,18 @@
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": [{"kind": "element", "tag": "span", "items": ["  INDICATION "], "classes": ["text-sized-2"]}]
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "span",
+                                          "items": [
+                                            {"kind": "text", "text": "  "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.indication"}},
+                                            {"kind": "text", "text": " "}
+                                          ],
+                                          "classes": ["text-sized-2"]
+                                        }
+                                      ]
                                     },
                                     {
                                       "kind": "element",
@@ -840,16 +968,28 @@
                                           "tag": "span",
                                           "items": [
                                             " ",
-                                            {"kind": "element", "tag": "b", "items": ["MEMBRANE RUPTURE:"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "b",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.membraneRupture"}}]
+                                            },
                                             " ",
                                             {"kind": "field", "item": "labMemRupSpont"},
-                                            " SPONTANEOUS   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.spontaneous"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labMemRupObv"},
-                                            " OBVIOUS   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.obvious"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labMemRupQuer"},
-                                            " QUERIED   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.queried"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labMemRupConf"},
-                                            " CONFIRMED   "
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.confirmed"}},
+                                            {"kind": "text", "text": "   "}
                                           ],
                                           "classes": ["text-sized-2"]
                                         }
@@ -870,16 +1010,29 @@
                                           "tag": "span",
                                           "items": [
                                             " ",
-                                            {"kind": "element", "tag": "b", "items": ["AMNIOTIC FLUID:"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "b",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.amnioticFluid"}}]
+                                            },
                                             " ",
                                             {"kind": "field", "item": "labAmnFluClear"},
-                                            " CLEAR   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.clear"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labAmnFluBloody"},
-                                            " BLOODY   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.bloody"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labAmnFluMeco"},
-                                            " MECONIUM   TIME MECONIUM NOTED",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.meconium"}},
+                                            {"kind": "text", "text": "   "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.timeMeconiumNoted"}},
                                             {"kind": "field", "item": "labAmnFluTimeMeco"},
-                                            " HRS. "
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.hoursShort"}},
+                                            {"kind": "text", "text": " "}
                                           ],
                                           "classes": ["text-sized-2"]
                                         }
@@ -925,21 +1078,37 @@
                                           "tag": "span",
                                           "items": [
                                             " ",
-                                            {"kind": "element", "tag": "b", "items": ["FETAL SURVEILLANCE:"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "b",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.fetalSurveillance"}}]
+                                            },
                                             " ",
                                             {"kind": "field", "item": "labInterAusc"},
-                                            " INTERMITTENT AUSCULTATION   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.intermittentAuscultation"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labExtEfm"},
-                                            " EXTERNAL EFM   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.externalEfm"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labFetalEcg"},
-                                            " FETAL ECG   ",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.fetalEcg"}},
+                                            {"kind": "text", "text": "   "},
                                             {"kind": "field", "item": "labIupc"},
                                             " IUPC",
                                             {"kind": "element", "tag": "br"},
-                                            {"kind": "element", "tag": "b", "items": ["FETAL BLOOD SAMPLING:"]},
-                                            " NO. OF TIMES",
+                                            {
+                                              "kind": "element",
+                                              "tag": "b",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.fetalBloodSampling"}}]
+                                            },
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.noOfTimes"}},
                                             {"kind": "field", "item": "labFetalBldNo"},
-                                            " LOWEST: pH",
+                                            {"kind": "text", "text": " "},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.lowestPh"}},
                                             {"kind": "field", "item": "labFetalBldPh"},
                                             " B.E. ",
                                             {"kind": "field", "item": "labFetalBldBe"},
@@ -954,13 +1123,29 @@
                                       "tag": "td",
                                       "attributes": {"width": "30%"},
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["INTRAPARTUM ANTIBIOTICS:"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.intrapartumAntibiotics"}}]
+                                        },
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "labIntAntibioN"},
-                                        " No   ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "global.no"}},
+                                        {"kind": "text", "text": "   "},
                                         {"kind": "field", "item": "labIntAntibioY"},
-                                        " Yes ",
-                                        {"kind": "element", "tag": "i", "items": ["(specify)"]},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "global.yes"}},
+                                        {"kind": "text", "text": " "},
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": [
+                                            {"kind": "text", "text": "("},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.specify"}},
+                                            {"kind": "text", "text": ")"}
+                                          ]
+                                        },
                                         ": ",
                                         {"kind": "field", "item": "labIntAntibio"}
                                       ]
@@ -1019,7 +1204,14 @@
                                         {
                                           "kind": "element",
                                           "tag": "b",
-                                          "items": [{"kind": "element", "tag": "div", "items": ["3. DELIVERY"], "style": {"font-size": "10pt"}}]
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "div",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.sectionDelivery"}}],
+                                              "style": {"font-size": "10pt"}
+                                            }
+                                          ]
                                         }
                                       ]
                                     }
@@ -1035,10 +1227,12 @@
                                       "attributes": {"colspan": "4", "nowrap": "nowrap"},
                                       "items": [
                                         {"kind": "field", "item": "delSvd"},
-                                        " SVD  FETAL POSITION IN LABOUR: FETAL POSITION IN LABOUR: ",
+                                        " SVD  FETAL POSITION IN LABOUR: ",
                                         {"kind": "field", "item": "delFetalPosLab"},
                                         {"kind": "element", "tag": "br"},
-                                        "        FETAL POSITION AT DELIVERY:    ",
+                                        {"kind": "text", "text": "        "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.fetalPositionAtDelivery"}},
+                                        {"kind": "text", "text": "    "},
                                         {"kind": "field", "item": "delFetalPosDel"}
                                       ],
                                       "classes": ["cell"]
@@ -1053,7 +1247,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
-                                      "items": [{"kind": "field", "item": "delAssiDel"}, " ASSISTED DELIVERY:"]
+                                      "items": [
+                                        {"kind": "field", "item": "delAssiDel"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.assistedDelivery"}}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
@@ -1061,10 +1259,12 @@
                                       "attributes": {"valign": "top"},
                                       "items": [
                                         {"kind": "field", "item": "delVacuum"},
-                                        " VACUUM",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.vacuum"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delForceps"},
-                                        " FORCEPS"
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.forceps"}}
                                       ]
                                     },
                                     {
@@ -1076,10 +1276,12 @@
                                         " OUTLET",
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delLow"},
-                                        " LOW",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.low"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delMid"},
-                                        " MID"
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.mid"}}
                                       ]
                                     },
                                     {
@@ -1088,13 +1290,16 @@
                                       "attributes": {"valign": "top"},
                                       "items": [
                                         {"kind": "field", "item": "delEasy"},
-                                        " EASY",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.easy"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delModDiff"},
-                                        " MOD. DIFFICULT",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.modDifficult"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delDiff"},
-                                        " DIFFICULT"
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.difficult"}}
                                       ]
                                     }
                                   ]
@@ -1108,7 +1313,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": [{"kind": "field", "item": "delForcRot"}, " FORCEPS ROTATION"]
+                                      "items": [
+                                        {"kind": "field", "item": "delForcRot"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.forcepsRotation"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -1119,18 +1328,30 @@
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": [{"kind": "field", "item": "delVBACAttep"}, " VBAC ATTEMPTED"]
+                                      "items": [
+                                        {"kind": "field", "item": "delVBACAttep"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.vbacAttempted"}}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": [{"kind": "field", "item": "delVBACDecl"}, " VBAC DECLINED"]
+                                      "items": [
+                                        {"kind": "field", "item": "delVBACDecl"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.vbacDeclined"}}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": [{"kind": "field", "item": "delNotCandi"}, " NOT A CANDIDATE"]
+                                      "items": [
+                                        {"kind": "field", "item": "delNotCandi"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.notCandidate"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -1144,12 +1365,30 @@
                                       "attributes": {"colspan": "2"},
                                       "items": [
                                         {"kind": "field", "item": "delCesSect"},
-                                        " CESARIAN SECTION # ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.cesarianSection"}},
+                                        {"kind": "text", "text": " "},
                                         {"kind": "field", "item": "delCesSectNo"}
                                       ]
                                     },
-                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPrim"}, " PRIMARY"]},
-                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delElect"}, " ELECTIVE"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "delPrim"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.primary"}}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "delElect"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.elective"}}
+                                      ]
+                                    }
                                   ]
                                 },
                                 {
@@ -1157,8 +1396,24 @@
                                   "tag": "tr",
                                   "items": [
                                     {"kind": "element", "tag": "td", "attributes": {"colspan": "2"}},
-                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delRepeat"}, " REPEAT"]},
-                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delEmergy"}, " EMERGENCY"]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "delRepeat"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.repeat"}}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "field", "item": "delEmergy"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.emergency"}}
+                                      ]
+                                    }
                                   ]
                                 },
                                 {
@@ -1170,7 +1425,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": [{"kind": "field", "item": "delLowTranInc"}, " LOW TRANSVERSE INCISION"]
+                                      "items": [
+                                        {"kind": "field", "item": "delLowTranInc"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.lowTransverseIncision"}}
+                                      ]
                                     }
                                   ]
                                 },
@@ -1185,8 +1444,14 @@
                                       "attributes": {"colspan": "2"},
                                       "items": [
                                         {"kind": "field", "item": "delOther"},
-                                        " OTHER: (",
-                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                        {"kind": "text", "text": " ("},
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.specify"}}]
+                                        },
                                         ") ",
                                         {"kind": "field", "item": "delOtherSpec"}
                                       ]
@@ -1201,7 +1466,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"valign": "top"},
-                                      "items": [{"kind": "field", "item": "delBreech"}, " BREECH"]
+                                      "items": [
+                                        {"kind": "field", "item": "delBreech"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.breech"}}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
@@ -1209,16 +1478,20 @@
                                       "attributes": {"colspan": "2", "valign": "top"},
                                       "items": [
                                         {"kind": "field", "item": "delFrank"},
-                                        " FRANK",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.frank"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delComplete"},
-                                        " COMPLETE",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.complete"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delIncomplete"},
-                                        " INCOMPLETE",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.incomplete"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delFootling"},
-                                        " FOOTLING",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.footling"}},
                                         {"kind": "element", "tag": "br"}
                                       ]
                                     },
@@ -1228,19 +1501,24 @@
                                       "attributes": {"valign": "top"},
                                       "items": [
                                         {"kind": "field", "item": "delSpont"},
-                                        " SPONTANEOUS",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.spontaneous"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delAssit"},
-                                        " ASSISTED",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.assisted"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delForHead"},
-                                        " FORCEPS TO HEAD",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.forcepsToHead"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delExtracted"},
-                                        " EXTRACTED",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.extracted"}},
                                         {"kind": "element", "tag": "br"},
                                         {"kind": "field", "item": "delVersion"},
-                                        " VERSION"
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.version"}}
                                       ]
                                     }
                                   ]
@@ -1255,8 +1533,14 @@
                                       "attributes": {"colspan": "4", "valign": "top"},
                                       "items": [
                                         {"kind": "field", "item": "delOtherPres"},
-                                        " OTHER PRESENTATION (",
-                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.otherPresentation"}},
+                                        {"kind": "text", "text": " ("},
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.specify"}}]
+                                        },
                                         ") ",
                                         {"kind": "field", "item": "delOtherPresSpec"}
                                       ]
@@ -1310,7 +1594,13 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "3"},
-                                                      "items": [{"kind": "element", "tag": "b", "items": ["ANALGESIA/ANESTHESIA"]}]
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.analgesiaAnesthesia"}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1322,19 +1612,31 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "33%"},
-                                                      "items": [{"kind": "field", "item": "delAnaNone"}, " NONE"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaNone"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.none"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "33%"},
-                                                      "items": [{"kind": "field", "item": "delAnaNarcotics"}, " NARCOTICS"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaNarcotics"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.narcotics"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "33%"},
-                                                      "items": [{"kind": "field", "item": "delAnaEpidu"}, " EPIDURAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaEpidu"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.epidural"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1350,12 +1652,20 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delAnaLocal"}, " LOCAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaLocal"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.local"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delAnaSpinal"}, " SPINAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaSpinal"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.spinal"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1366,17 +1676,29 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delAnaCSE"}, " CSE"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaCSE"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.cse"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delAnaPudendal"}, " PUDENDAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaPudendal"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.pudendal"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delAnaGen"}, " GENERAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delAnaGen"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.general"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1390,8 +1712,14 @@
                                                       "attributes": {"colspan": "3"},
                                                       "items": [
                                                         {"kind": "field", "item": "delAnaOther"},
-                                                        " OTHER: (",
-                                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                                        {"kind": "text", "text": " ("},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "i",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.specify"}}]
+                                                        },
                                                         ") ",
                                                         {"kind": "field", "item": "delAnaOtherSpec"}
                                                       ]
@@ -1425,7 +1753,13 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "element", "tag": "b", "items": ["OXYTOCIN POSTPARTUM"]}]
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.oxytocinPostpartum"}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1440,7 +1774,9 @@
                                                         {"kind": "field", "item": "delOxyIV"},
                                                         " IV ",
                                                         {"kind": "field", "item": "delOxyIM"},
-                                                        " IM DOSE(S) ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.imDoses"}},
+                                                        {"kind": "text", "text": " "},
                                                         {"kind": "field", "item": "delOxyIMDose"}
                                                       ]
                                                     }
@@ -1455,8 +1791,14 @@
                                                       "tag": "td",
                                                       "items": [
                                                         {"kind": "field", "item": "delOxyOther"},
-                                                        " OTHER: (",
-                                                        {"kind": "element", "tag": "i", "items": ["specify"]},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                                        {"kind": "text", "text": " ("},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "i",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.specify"}}]
+                                                        },
                                                         ") ",
                                                         {"kind": "field", "item": "delOxyOtherSpec"}
                                                       ]
@@ -1470,7 +1812,11 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["SIGNATURE ", {"kind": "field", "item": "delOxySign"}]
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.signature"}},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "field", "item": "delOxySign"}
+                                                      ]
                                                     }
                                                   ]
                                                 }
@@ -1509,7 +1855,13 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "4"},
-                                                      "items": [{"kind": "element", "tag": "b", "items": ["PLACENTA AND CORD"]}]
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.placentaAndCord"}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1522,21 +1874,37 @@
                                                       "tag": "td",
                                                       "items": [
                                                         {"kind": "field", "item": "delPlaSpont"},
-                                                        " SPONTANEOUS   ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.spontaneous"}},
+                                                        {"kind": "text", "text": "   "},
                                                         {"kind": "field", "item": "delPlaAssis"},
-                                                        " ASSISTED"
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.assisted"}}
                                                       ]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["COMPLETE"], "classes": ["cell-right"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaCompN"}, " No"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.complete"}}],
+                                                      "classes": ["cell-right"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaCompY"}, " Yes"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaCompN"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.no"}}
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaCompY"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.yes"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1548,9 +1916,18 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": [{"kind": "field", "item": "delPlaManOper"}, " MANUAL/OPERATIVE REMOVAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaManOper"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.manualOperativeRemoval"}}
+                                                      ]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["CORD VESSELS"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.cordVessels"}}],
+                                                      "classes": ["cell-right"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPla2"}, " 2"]},
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "delPla3"}, " 3"]}
                                                   ]
@@ -1563,23 +1940,31 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": ["ABNORMALITIES:"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.abnormalities"}}]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["CORD GASES SENT"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.cordGasesSent"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaCGSN"}, " No"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaCGSN"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.no"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaCGSY"}, " Yes"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaCGSY"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.yes"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1596,18 +1981,26 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["PLACENTA SENT TO PATHOLOGY"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.placentaSentToPathology"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaPSPN"}, " No"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaPSPN"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.no"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPlaPSPY"}, " Yes"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPlaPSPY"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.yes"}}
+                                                      ]
                                                     }
                                                   ]
                                                 }
@@ -1646,7 +2039,13 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": [{"kind": "element", "tag": "b", "items": ["PERINEUM/VAGINA/CERVIX"]}]
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.perineumVaginaCervix"}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1660,10 +2059,12 @@
                                                       "attributes": {"colspan": "2"},
                                                       "items": [
                                                         {"kind": "field", "item": "delPerIntact"},
-                                                        " INTACT",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.intact"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "delPerLaceration"},
-                                                        " LACERATION",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.laceration"}},
                                                         {"kind": "element", "tag": "br"},
                                                         "    ",
                                                         {"kind": "field", "item": "delPer1"},
@@ -1676,10 +2077,13 @@
                                                         " 4th",
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "delPerCerTear"},
-                                                        " CERVICAL TEAR",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.cervicalTear"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "delPerOthTrau"},
-                                                        " OTHER TRAUMA ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.otherTrauma"}},
+                                                        {"kind": "text", "text": " "},
                                                         {"kind": "field", "item": "delPerOthTrauSpec"}
                                                       ]
                                                     }
@@ -1692,12 +2096,20 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPerEpisio"}, " EPISIOTOMY"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPerEpisio"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.episiotomy"}}
+                                                      ]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPerMidline"}, " MIDLINE"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPerMidline"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.midline"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1709,7 +2121,11 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "field", "item": "delPerMedio"}, " MEDIOLATERAL"]
+                                                      "items": [
+                                                        {"kind": "field", "item": "delPerMedio"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.mediolateral"}}
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1721,7 +2137,13 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": ["Sutured by: ", {"kind": "field", "item": "delPerSutu"}, " MD/RM"]
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.suturedBy"}},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "field", "item": "delPerSutu"},
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.mdRm"}}
+                                                      ]
                                                     }
                                                   ]
                                                 }
@@ -1753,7 +2175,13 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": [{"kind": "element", "tag": "b", "items": ["ESTIMATED BLOOD LOSS"]}]
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.estimatedBloodLoss"}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 },
@@ -1768,20 +2196,30 @@
                                                         {"kind": "field", "item": "delEstBld1"},
                                                         " <500 cc    ",
                                                         {"kind": "field", "item": "delEstBld2"},
-                                                        " <500-1000 cc    ",
+                                                        " 500-1000 cc    ",
                                                         {"kind": "field", "item": "delEstBld3"},
                                                         " >1000 cc",
                                                         {"kind": "element", "tag": "br"},
-                                                        "BLOOD TRANSFUSION",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.bloodTransfusion"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "delEstBldN"},
-                                                        " No ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.no"}},
+                                                        {"kind": "text", "text": " "},
                                                         {"kind": "field", "item": "delEstBldY"},
-                                                        " Yes    No. of units ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "global.yes"}},
+                                                        {"kind": "text", "text": "    "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.noOfUnits"}},
+                                                        {"kind": "text", "text": " "},
                                                         {"kind": "field", "item": "delEstBldUnit"},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "delEstBldOther"},
-                                                        " OTHER: (specify): ",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                                        {"kind": "text", "text": " ("},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.specify"}},
+                                                        {"kind": "text", "text": "): "},
                                                         {"kind": "field", "item": "delEstBldOtherSpec"}
                                                       ]
                                                     }
@@ -1897,7 +2335,13 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": [{"kind": "element", "tag": "b", "items": ["INDICATION FOR OPERATIVE DELIVERY:"]}]
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.indicationForOperativeDelivery"}}]
+                                        }
+                                      ]
                                     }
                                   ]
                                 },
@@ -1909,12 +2353,20 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "50%"},
-                                      "items": ["PRINCIPAL ", {"kind": "field", "item": "delIndPrinc", "classes": ["entry-wide"]}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.principal"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "delIndPrinc", "classes": ["entry-wide"]}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
-                                      "items": ["OTHER: ", {"kind": "field", "item": "delIndOther", "classes": ["entry-wide"]}]
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "delIndOther", "classes": ["entry-wide"]}
+                                      ]
                                     }
                                   ]
                                 }
@@ -1970,7 +2422,13 @@
                                         {
                                           "kind": "element",
                                           "tag": "b",
-                                          "items": [{"kind": "element", "tag": "div", "items": ["4. BIRTH AND NEWBORN"]}]
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "div",
+                                              "items": [{"kind": "text", "text": {"text": "bcbirthsummo.sectionBirthAndNewborn"}}]
+                                            }
+                                          ]
                                         }
                                       ]
                                     }
@@ -2002,7 +2460,7 @@
                                                       "kind": "element",
                                                       "tag": "th",
                                                       "attributes": {"colspan": "3"},
-                                                      "items": ["TIME SUMMARY"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.timeSummary"}}]
                                                     }
                                                   ]
                                                 },
@@ -2015,9 +2473,13 @@
                                                       "kind": "element",
                                                       "tag": "th",
                                                       "attributes": {"width": "30%", "valign": "top"},
-                                                      "items": ["HOURS:MINS"]
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.hoursMins"}}]
                                                     },
-                                                    {"kind": "element", "tag": "th", "items": ["DAY/MONTH/YEAR"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.dayMonthYear"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -2027,7 +2489,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["MEMBRANES RUPTURED"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.membranesRuptured"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
@@ -2045,8 +2507,7 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birTimeDate1",
-                                                          "label": "Set MEMBRANES RUPTURED DAY/MONTH/YEAR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         }
                                                       ]
                                                     }
@@ -2059,7 +2520,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["1st STAGE STARTED"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.firstStageStarted"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
@@ -2077,8 +2538,7 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birTimeDate2",
-                                                          "label": "Set 1st STAGE STARTED DAY/MONTH/YEAR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         }
                                                       ]
                                                     }
@@ -2091,7 +2551,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["2nd STAGE STARTED"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.secondStageStarted"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
@@ -2109,8 +2569,7 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birTimeDate3",
-                                                          "label": "Set 2nd STAGE STARTED DAY/MONTH/YEAR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         }
                                                       ]
                                                     }
@@ -2123,7 +2582,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["NEWBORN DELIVERED"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.newbornDelivered"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
@@ -2141,8 +2600,7 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birTimeDate4",
-                                                          "label": "Set NEWBORN DELIVERED DAY/MONTH/YEAR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         }
                                                       ]
                                                     }
@@ -2155,7 +2613,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["PLACENTA DELIVERED"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.placentaDelivered"}}],
                                                       "classes": ["cell-right"]
                                                     },
                                                     {
@@ -2173,8 +2631,7 @@
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birTimeDate5",
-                                                          "label": "Set PLACENTA DELIVERED DAY/MONTH/YEAR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         }
                                                       ]
                                                     }
@@ -2203,22 +2660,42 @@
                                                 {
                                                   "kind": "element",
                                                   "tag": "tr",
-                                                  "items": [{"kind": "element", "tag": "th", "attributes": {"colspan": "3"}, "items": ["DURATION"]}]
-                                                },
-                                                {
-                                                  "kind": "element",
-                                                  "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "attributes": {"width": "33%"}},
-                                                    {"kind": "element", "tag": "th", "items": ["HRS."]},
-                                                    {"kind": "element", "tag": "th", "items": ["MINS"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "attributes": {"colspan": "3"},
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.duration"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["1st STAGE"], "classes": ["cell-right"]},
+                                                    {"kind": "element", "tag": "td", "attributes": {"width": "33%"}},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.hoursShort"}}]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "th",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.mins"}}]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.firstStage"}}],
+                                                      "classes": ["cell-right"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2238,7 +2715,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["2nd STAGE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.secondStage"}}],
+                                                      "classes": ["cell-right"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2258,7 +2740,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["3rd STAGE"], "classes": ["cell-right"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.thirdStage"}}],
+                                                      "classes": ["cell-right"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -2282,10 +2769,14 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2", "rowspan": "2"},
-                                                      "items": ["DURATION OF RUPTURED MEMBRANES"],
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.durationOfRupturedMembranes"}}],
                                                       "classes": ["cell-right"]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["HRS."]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.hoursShort"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -2344,13 +2835,16 @@
                                                       "attributes": {"width": "20%", "rowspan": "2", "nowrap": "nowrap"},
                                                       "items": [
                                                         {"kind": "field", "item": "birMale"},
-                                                        " MALE",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.male"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birFemale"},
-                                                        " FEMALE",
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.female"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birAmbiguous"},
-                                                        " AMBIGUOUS"
+                                                        {"kind": "text", "text": " "},
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.ambiguous"}}
                                                       ],
                                                       "classes": ["cell"]
                                                     },
@@ -2360,7 +2854,15 @@
                                                       "attributes": {"width": "33%", "colspan": "3"},
                                                       "items": [
                                                         "APGAR ",
-                                                        {"kind": "element", "tag": "i", "items": ["(see criteria on Newborn Record)"]}
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "i",
+                                                          "items": [
+                                                            {"kind": "text", "text": "("},
+                                                            {"kind": "text", "text": {"text": "bcbirthsummo.seeCriteriaOnNewbornRecord"}},
+                                                            {"kind": "text", "text": ")"}
+                                                          ]
+                                                        }
                                                       ]
                                                     },
                                                     {
@@ -2368,7 +2870,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "10%", "rowspan": "2", "nowrap": "nowrap"},
                                                       "items": [
-                                                        "WEIGHT (g)",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.weightGrams"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birWeight", "classes": ["entry-wide"]}
                                                       ],
@@ -2379,16 +2881,20 @@
                                                       "tag": "td",
                                                       "attributes": {"rowspan": "2"},
                                                       "items": [
-                                                        {"kind": "element", "tag": "b", "items": ["STILLBIRTH"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "b",
+                                                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.stillbirth"}}]
+                                                        },
                                                         " (dd/mm/yyyy)",
                                                         {"kind": "element", "tag": "br"},
-                                                        "Last FHR ",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.lastFhr"}},
+                                                        {"kind": "text", "text": " "},
                                                         {
                                                           "kind": "icon",
                                                           "icon": "calendar",
                                                           "calendar": "birFHR",
-                                                          "label": "Set Last FHR",
-                                                          "classes": ["date-tool"]
+                                                          "classes": ["date-tool-2"]
                                                         },
                                                         " ",
                                                         {"kind": "field", "item": "birFHR"}
@@ -2406,7 +2912,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "10%"},
                                                       "items": [
-                                                        "at 1 min.",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.at1Min"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birApgar1"}
                                                       ]
@@ -2416,7 +2922,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "10%"},
                                                       "items": [
-                                                        "at 5 min.",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.at5Min"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birApgar5"}
                                                       ]
@@ -2426,7 +2932,7 @@
                                                       "tag": "td",
                                                       "attributes": {"width": "20%"},
                                                       "items": [
-                                                        "at 10 min.",
+                                                        {"kind": "text", "text": {"text": "bcbirthsummo.at10Min"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "field", "item": "birApgar10"}
                                                       ]
@@ -2470,7 +2976,7 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"width": "10%"},
-                                      "items": ["DELIVERED BY:", {"kind": "element", "tag": "br"}]
+                                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.deliveredBy"}}, {"kind": "element", "tag": "br"}]
                                     },
                                     {
                                       "kind": "element",
@@ -2491,12 +2997,26 @@
                                         {"kind": "field", "item": "birDelMD"},
                                         " MD   ",
                                         {"kind": "field", "item": "birDelRM"},
-                                        " RM   ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.rm"}},
+                                        {"kind": "text", "text": "   "},
                                         {"kind": "field", "item": "birDelRN"},
-                                        " RN   ",
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.rn"}},
+                                        {"kind": "text", "text": "   "},
                                         {"kind": "field", "item": "birDelOther"},
-                                        " OTHER: ",
-                                        {"kind": "element", "tag": "i", "items": ["(specify):"]},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                        {"kind": "text", "text": " "},
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": [
+                                            {"kind": "text", "text": "("},
+                                            {"kind": "text", "text": {"text": "bcbirthsummo.specify"}},
+                                            {"kind": "text", "text": "):"}
+                                          ]
+                                        },
                                         " ",
                                         {"kind": "field", "item": "birDelOtherSpec"}
                                       ]
@@ -2507,7 +3027,15 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["MD/RMS", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.mdRms"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.present"}}
+                                      ]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birMDPres"}]}
                                   ]
                                 },
@@ -2515,7 +3043,15 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["NURSES", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.nurses"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.present"}}
+                                      ]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birNurPres"}]}
                                   ]
                                 },
@@ -2523,7 +3059,15 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["OTHERS", {"kind": "element", "tag": "br"}, "PRESENT:"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.others"}},
+                                        {"kind": "element", "tag": "br"},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.present"}}
+                                      ]
+                                    },
                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "birOtherPres"}]}
                                   ]
                                 }
@@ -2559,10 +3103,18 @@
                       "tag": "td",
                       "attributes": {"width": "60%"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["COMMENTS ON LABOUR AND BIRTH:"]},
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "bcbirthsummo.commentsOnLabourAndBirth"}}]
+                        },
                         " ",
                         {"kind": "field", "item": "comLabNormal"},
-                        " NORMAL   IF NOT (SPECIFY): ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.normal"}},
+                        {"kind": "text", "text": "   "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.ifNotSpecify"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "comLabNormalSpec"}
                       ]
                     },
@@ -2570,13 +3122,19 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        "PLACE OF BIRTH: ",
+                        {"kind": "text", "text": {"text": "bcbirthsummo.placeOfBirth"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "field", "item": "comLabPlaHosp"},
-                        " HOSPITAL   ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.hospital"}},
+                        {"kind": "text", "text": "   "},
                         {"kind": "field", "item": "comLabPlaHome"},
-                        " HOME    ",
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.home"}},
+                        {"kind": "text", "text": "    "},
                         {"kind": "field", "item": "comLabPlaTran"},
-                        " TRANSFER IN LABOUR"
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.transferInLabour"}}
                       ]
                     }
                   ]
@@ -2610,24 +3168,35 @@
                       "tag": "td",
                       "attributes": {"colspan": "2", "nowrap": "nowrap"},
                       "items": [
-                        {"kind": "element", "tag": "b", "items": ["CONSULT TO:"]},
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "bcbirthsummo.consultTo"}}]},
                         " ",
                         {"kind": "field", "item": "consultTo"},
                         "  | ADMISSION ",
                         {"kind": "field", "item": "admisDateTime"},
                         " ",
                         {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "admisDateTime",
+                          "kind": "button",
+                          "command": {"name": "enterMoment", "with": {"moment": "admisDateTime"}},
                           "label": "Set Admission date and time",
-                          "classes": ["date-tool"]
+                          "appearance": "plain",
+                          "items": [{"kind": "icon", "icon": "calendar"}],
+                          "classes": ["date-tool-2"]
                         }
                       ],
                       "classes": ["cell"]
                     },
-                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["SIGNATURE"]},
-                    {"kind": "element", "tag": "td", "attributes": {"width": "20%"}, "items": ["SIGNATURE"]}
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "20%"},
+                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.signature"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "20%"},
+                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.signature"}}]
+                    }
                   ]
                 },
                 {
@@ -2638,7 +3207,11 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"width": "15%"},
-                      "items": [{"kind": "field", "item": "conObste"}, " OBSTETRICIAN"]
+                      "items": [
+                        {"kind": "field", "item": "conObste"},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.obstetrician"}}
+                      ]
                     },
                     {
                       "kind": "element",
@@ -2649,11 +3222,12 @@
                         {"kind": "field", "item": "dischargeDateTime"},
                         " ",
                         {
-                          "kind": "icon",
-                          "icon": "calendar",
-                          "calendar": "dischargeDateTime",
+                          "kind": "button",
+                          "command": {"name": "enterMoment", "with": {"moment": "dischargeDateTime"}},
                           "label": "Set Discharge date and time",
-                          "classes": ["date-tool"]
+                          "appearance": "plain",
+                          "items": [{"kind": "icon", "icon": "calendar"}],
+                          "classes": ["date-tool-2"]
                         },
                         " | PP LOS ",
                         {
@@ -2662,7 +3236,8 @@
                           "attributes": {"title": "Double-click or press Alt+Enter to calculate the elapsed time."},
                           "classes": ["calculated"]
                         },
-                        " HRS."
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.hoursShort"}}
                       ]
                     },
                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "conRmSignat", "classes": ["entry-wide"]}]},
@@ -2673,7 +3248,15 @@
                   "kind": "element",
                   "tag": "tr",
                   "items": [
-                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "conFamPhy"}, " FAMILY PHYSICIAN"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "field", "item": "conFamPhy"},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.familyPhysician"}}
+                      ]
+                    },
                     {
                       "kind": "element",
                       "tag": "td",
@@ -2696,14 +3279,21 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"nowrap": "nowrap"},
-                                      "items": [{"kind": "field", "item": "conOther"}, " OTHER: ", {"kind": "field", "item": "conOtherTxt"}]
+                                      "items": [
+                                        {"kind": "field", "item": "conOther"},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.other"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "conOtherTxt"}
+                                      ]
                                     },
                                     {
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"nowrap": "nowrap"},
                                       "items": [
-                                        "L.O.S. ",
+                                        {"kind": "text", "text": {"text": "bcbirthsummo.los"}},
+                                        {"kind": "text", "text": " "},
                                         {
                                           "kind": "field",
                                           "item": "conLos",
@@ -2723,8 +3313,18 @@
                       ],
                       "classes": ["cell"]
                     },
-                    {"kind": "element", "tag": "td", "items": ["RM/RN"], "classes": ["cell-right"]},
-                    {"kind": "element", "tag": "td", "items": ["MD/RM"], "classes": ["cell-right"]}
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.rmRn"}}],
+                      "classes": ["cell-right"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [{"kind": "text", "text": {"text": "bcbirthsummo.mdRm"}}],
+                      "classes": ["cell-right"]
+                    }
                   ]
                 }
               ]
@@ -2749,9 +3349,11 @@
                       "kind": "element",
                       "tag": "td",
                       "items": [
-                        "HLTH 1588 Rev. 02/03 Prepared by the B.C Reproductive Care Program",
+                        {"kind": "text", "text": {"text": "bcbirthsummo.footer"}},
                         {"kind": "element", "tag": "br"},
-                        "* Date format: ",
+                        {"kind": "text", "text": "* "},
+                        {"kind": "text", "text": {"text": "bcbirthsummo.dateFormatNote"}},
+                        {"kind": "text", "text": " "},
                         {"kind": "element", "tag": "span", "items": ["(dd/mm/yyyy)"]}
                       ]
                     }

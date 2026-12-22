@@ -123,4 +123,4 @@ async function mount(browser, payload, {marks = false, viewport = {width: 1280, 
     if (media !== 'screen') await page.emulateMedia({media});
     return {page, errors};
 }
-module.exports = {engine, lib, launchBrowser, payloads, mount, existsSync};
+module.exports = {engine, lib, launchBrowser, payloads, mount, existsSync, exposed, instrument};

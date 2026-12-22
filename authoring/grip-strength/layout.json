@@ -10,19 +10,22 @@
     {"select": ".cell-top", "set": {"vertical-align": "top"}},
     {"select": ".has-text", "set": {"text-align": "center"}},
     {"select": ".head", "set": {"line-height": "0"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
     {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
     {"select": ".study-id", "set": {"position": "relative", "top": "0", "margin-left": "-0.46px"}, "media": "screen"}
   ],
   "actions": {"placement": "none", "items": []},
   "controls": {
-    "dom1": {"label": {"text": "gripStrength.dominantLimb.name"}},
-    "nonDom1": {"label": {"text": "gripStrength.nonDominantLimb.name"}},
-    "dom2": {"label": {"text": "gripStrength.dominantLimb.name"}},
-    "nonDom2": {"label": {"text": "gripStrength.nonDominantLimb.name"}},
-    "dom3": {"label": {"text": "gripStrength.dominantLimb.name"}},
-    "nonDom3": {"label": {"text": "gripStrength.nonDominantLimb.name"}},
-    "domAvg": {"label": {"text": "gripStrength.dominantLimb.name"}},
-    "nonDomAvg": {"label": {"text": "gripStrength.nonDominantLimb.name"}}
+    "dom1": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name"}},
+    "nonDom1": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name"}},
+    "dom2": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name2"}},
+    "nonDom2": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name2"}},
+    "dom3": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name3"}},
+    "nonDom3": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name3"}},
+    "domAvg": {"number": {"accept": "text"}, "label": {"text": "gripStrength.dominantLimb.name4"}},
+    "nonDomAvg": {"number": {"accept": "text"}, "label": {"text": "gripStrength.nonDominantLimb.name4"}},
+    "studyID": {"control": "hidden", "group": "details"}
   },
   "pages": [
     {
@@ -255,13 +258,17 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
                             {"kind": "button", "command": "exit", "classes": ["button"]},
                             {"kind": "button", "command": "print", "classes": ["button"]},
                             {
                               "kind": "element",
                               "tag": "span",
-                              "items": ["Study ID:", " ", {"kind": "value", "value": {"fact": "enrolment.studyId"}}],
+                              "items": [
+                                {"kind": "text", "text": {"text": "gripStrength.studyId"}},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ],
                               "classes": ["study-id"]
                             }
                           ],
@@ -285,7 +292,8 @@
             }
           ],
           "style": {"color": "black", "width": "740px"}
-        }
+        },
+        {"kind": "field", "item": "studyID"}
       ],
       "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
     }

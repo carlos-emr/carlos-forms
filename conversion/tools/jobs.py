@@ -5,6 +5,8 @@
 import json
 import os
 
+# Words for visits of one build of OSCAR 19. No record says which build saved it, so the words could never be shown.
+UNREACHABLE = {'history-5036.json'}
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(HERE + '/local.json', encoding='utf-8') as file:
     LOCAL = json.load(file)
@@ -25,6 +27,8 @@ def layouts(path):
                 return f'{path}/assets/{name}'
     yield '', f'{path}/form.json', {r: part(r, '') for r in ('geometry', 'presentation', 'screen')}
     for name in sorted(have):
+        if name in UNREACHABLE:
+            continue
         if name.startswith('history-') or name in ('numeric-pages.json',):
             suffix = '-' + name[len('history-'):-5] if name.startswith('history-') else '-numeric'
             yield suffix, f'{path}/assets/{name}', {r: part(r, suffix) for r in ('geometry', 'presentation', 'screen')}

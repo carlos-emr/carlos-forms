@@ -75,6 +75,8 @@ def build(layout, behaviour):
         out['parameters'] = {name: {'type': 'text', 'values': sorted(values)} for name, values in parameters.items()}
     out['history'] = {'sources': [layout.source]}
     behaviour.registration(out)
+    # Original pages that the lists of CARLOS do not have, with the page of the package that shows the same part.
+    paths.extend({'path': f'/form/{name}', **target} for name, target in layout.override.get('addresses', {}).items())
     return out
 
 

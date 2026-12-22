@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "choices": [
     {"members": ["seenDoctorY", "seenDoctorN"], "relation": "exclusive"},
     {"members": ["otherProviderY", "otherProviderN"], "relation": "exclusive"},
@@ -12,63 +13,61 @@
     {
       "id": "page-1-complete",
       "valid": {
-        "and": [
-          {"ge": [{"count": {"items": ["seenDoctorY", "seenDoctorN", "otherProviderY", "otherProviderN"]}}, 2]},
+        "or": [
+          {"eq": [{"record": "page"}, "page-3"]},
           {
-            "ge": [
+            "and": [
+              {"ge": [{"count": {"items": ["seenDoctorY", "seenDoctorN", "otherProviderY", "otherProviderN"]}}, 2]},
               {
-                "add": [
+                "ge": [
                   {
-                    "count": {
-                      "items": [
-                        "familyPhyVisits",
-                        "specialistVisits",
-                        "visitNurse",
-                        "homeMaker",
-                        "physiotherapist",
-                        "therapist",
-                        "psychologist",
-                        "socialWorker",
-                        "supportGroup",
-                        "mealOnWheels",
-                        "other",
-                        "paidServiceHour1",
-                        "paidServiceCost1",
-                        "paidServiceHour2",
-                        "paidServiceCost2",
-                        "paidServiceHour3",
-                        "paidServiceCost3"
-                      ]
-                    }
+                    "count": [
+                      {"answered": {"item": "familyPhyVisits"}},
+                      {"answered": {"item": "specialistVisits"}},
+                      {"answered": {"item": "visitNurse"}},
+                      {"answered": {"item": "homeMaker"}},
+                      {"answered": {"item": "physiotherapist"}},
+                      {"answered": {"item": "therapist"}},
+                      {"answered": {"item": "psychologist"}},
+                      {"answered": {"item": "socialWorker"}},
+                      {"answered": {"item": "supportGroup"}},
+                      {"answered": {"item": "mealOnWheels"}}
+                    ]
                   },
-                  {"count": {"items": ["paidService1", "paidService2", "paidService3"]}}
+                  8
                 ]
-              },
-              8
+              }
             ]
           }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
-      "items": ["familyPhyVisits", "seenDoctorY"],
+      "items": ["seenDoctorY", "familyPhyVisits"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-2-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-3"]},
           {
-            "count": {"items": ["plannedHospN", "plannedHospY", "nursingHomeN", "nursingHomeY", "emergencyN", "emergencyY", "walkinN", "walkinY"]}
-          },
-          4
+            "ge": [
+              {
+                "count": {
+                  "items": ["plannedHospN", "plannedHospY", "nursingHomeN", "nursingHomeY", "emergencyN", "emergencyY", "walkinN", "walkinY"]
+                }
+              },
+              4
+            ]
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
-      "items": ["plannedHospAdmitted", "plannedHospN"],
+      "items": ["plannedHospN"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
@@ -99,7 +98,7 @@
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["complete"],
       "scope": "always",
       "items": ["employed"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -114,9 +113,9 @@
       },
       "items": ["paidServiceCost1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage"],
       "scope": "edited",
-      "message": "Enter a value between 0 and 9999."
+      "message": "The highlighted field(s) is(are) out of Range!"
     },
     {
       "id": "paidServiceCost2-range",
@@ -128,9 +127,9 @@
       },
       "items": ["paidServiceCost2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage"],
       "scope": "edited",
-      "message": "Enter a value between 0 and 9999."
+      "message": "The highlighted field(s) is(are) out of Range!"
     },
     {
       "id": "paidServiceCost3-range",
@@ -142,9 +141,9 @@
       },
       "items": ["paidServiceCost3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage"],
       "scope": "edited",
-      "message": "Enter a value between 0 and 9999."
+      "message": "The highlighted field(s) is(are) out of Range!"
     }
   ],
   "commands": {
@@ -157,5 +156,15 @@
     {"on": "change", "items": ["paidServiceCost1"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost1"}}},
     {"on": "change", "items": ["paidServiceCost2"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost2"}}},
     {"on": "change", "items": ["paidServiceCost3"], "command": {"name": "roundAmount", "with": {"amount": "paidServiceCost3"}}}
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

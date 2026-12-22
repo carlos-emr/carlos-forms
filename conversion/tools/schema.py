@@ -37,3 +37,8 @@ def table(name):
             if actual.lower() == name.lower():
                 found[province] = (actual, columns)
     return found
+
+
+def names(name):
+    """Every column of the table in any province, in lower case: the pages and the database do not always agree in case."""
+    return {column.lower() for _, columns in table(name).values() for column in columns}

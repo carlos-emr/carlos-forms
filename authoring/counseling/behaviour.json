@@ -1,17 +1,55 @@
 {
   "format": 1,
   "prefill": [
-    {"item": "cl_address1", "value": {"fact": "clinic.address"}},
-    {"item": "cl_address2", "value": {"fact": "clinic.city"}},
-    {"item": "cl_fax", "value": {"fact": "clinic.fax"}},
-    {"item": "cl_name", "value": {"fact": "clinic.name"}},
-    {"item": "cl_phone", "value": {"fact": "clinic.phone"}},
-    {"item": "p_address1", "value": {"concat": [{"fact": "patient.address"}, ", ", {"fact": "patient.city"}]}},
-    {"item": "p_address2", "value": {"concat": [{"upper": {"fact": "patient.province"}}, ", ", {"fact": "patient.postal"}]}},
-    {"item": "p_birthdate", "value": {"format": [{"fact": "patient.birthDate"}, "yyyy-MM-dd"]}},
+    {"item": "cl_address1", "value": {"fact": "clinic.address"}, "overflow": "cut"},
+    {"item": "cl_address2", "value": {"fact": "clinic.city"}, "overflow": "cut"},
+    {"item": "cl_fax", "value": {"fact": "clinic.fax"}, "overflow": "cut"},
+    {
+      "item": "cl_name",
+      "value": {"fact": "clinic.name"},
+      "overflow": "cut",
+      "missing": "CARLOS has no name of the clinic. Ask an administrator to enter it before this form is printed or sent."
+    },
+    {"item": "cl_phone", "value": {"fact": "clinic.phone"}, "overflow": "cut"},
+    {"item": "p_address1", "value": {"join": [", ", {"fact": "patient.address"}, {"fact": "patient.city"}]}},
+    {"item": "p_address2", "value": {"join": [", ", {"fact": "patient.province"}, {"fact": "patient.postal"}]}},
+    {
+      "item": "p_birthdate",
+      "value": {"format": [{"fact": "patient.birthDate"}, "yyyy-MM-dd"]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
     {"item": "p_healthcard", "value": {"fact": "patient.hin"}},
-    {"item": "p_name", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}},
-    {"item": "p_phone", "value": {"fact": "patient.phone"}}
+    {"item": "p_name", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}},
+    {"item": "p_phone", "value": {"fact": "patient.phone"}},
+    {"item": "visitCreated", "value": {"fact": "today"}}
   ],
-  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}}
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

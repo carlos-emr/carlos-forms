@@ -1,30 +1,43 @@
 {
   "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
   "calculations": [
     {
       "item": "exerScore",
-      "value": {"text": {"round": [{"mean": {"items": ["ex1", "ex2", "ex3"]}}, 2]}},
+      "value": {"if": [{"ge": [{"count": {"items": ["ex1", "ex2", "ex3"]}}, 2]}, {"fixed": [{"mean": {"items": ["ex1", "ex2", "ex3"]}}, 2]}, null]},
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "diseaseScore",
-      "value": {"text": {"round": [{"mean": {"items": ["disease1"]}}, 2]}},
+      "value": {"if": [{"ge": [{"count": {"items": ["disease1"]}}, 1]}, {"fixed": [{"mean": {"items": ["disease1"]}}, 2]}, null]},
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "helpScore",
-      "value": {"text": {"round": [{"mean": {"items": ["help1", "help2", "help3", "help4"]}}, 2]}},
+      "value": {
+        "if": [
+          {"ge": [{"count": {"items": ["help1", "help2", "help3", "help4"]}}, 3]},
+          {"fixed": [{"mean": {"items": ["help1", "help2", "help3", "help4"]}}, 2]},
+          null
+        ]
+      },
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "commScore",
-      "value": {"text": {"round": [{"mean": {"items": ["communicateWithPhy1", "communicateWithPhy2", "communicateWithPhy3"]}}, 2]}},
+      "value": {
+        "if": [
+          {"ge": [{"count": {"items": ["communicateWithPhy1", "communicateWithPhy2", "communicateWithPhy3"]}}, 2]},
+          {"fixed": [{"mean": {"items": ["communicateWithPhy1", "communicateWithPhy2", "communicateWithPhy3"]}}, 2]},
+          null
+        ]
+      },
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
@@ -32,7 +45,11 @@
     {
       "item": "manDiseaseScore",
       "value": {
-        "text": {"round": [{"mean": {"items": ["manageDisease1", "manageDisease2", "manageDisease3", "manageDisease4", "manageDisease5"]}}, 2]}
+        "if": [
+          {"ge": [{"count": {"items": ["manageDisease1", "manageDisease2", "manageDisease3", "manageDisease4", "manageDisease5"]}}, 3]},
+          {"fixed": [{"mean": {"items": ["manageDisease1", "manageDisease2", "manageDisease3", "manageDisease4", "manageDisease5"]}}, 2]},
+          null
+        ]
       },
       "mode": "automatic",
       "override": "locked",
@@ -40,21 +57,27 @@
     },
     {
       "item": "choresScore",
-      "value": {"text": {"round": [{"mean": {"items": ["doChore1", "doChore2", "doChore3"]}}, 2]}},
+      "value": {
+        "if": [
+          {"ge": [{"count": {"items": ["doChore1", "doChore2", "doChore3"]}}, 2]},
+          {"fixed": [{"mean": {"items": ["doChore1", "doChore2", "doChore3"]}}, 2]},
+          null
+        ]
+      },
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "socialScore",
-      "value": {"text": {"round": [{"mean": {"items": ["social1", "social2"]}}, 2]}},
+      "value": {"if": [{"ge": [{"count": {"items": ["social1", "social2"]}}, 1]}, {"fixed": [{"mean": {"items": ["social1", "social2"]}}, 2]}, null]},
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
     },
     {
       "item": "breathScore",
-      "value": {"text": {"round": [{"mean": {"items": ["shortBreath1"]}}, 2]}},
+      "value": {"if": [{"ge": [{"count": {"items": ["shortBreath1"]}}, 1]}, {"fixed": [{"mean": {"items": ["shortBreath1"]}}, 2]}, null]},
       "mode": "automatic",
       "override": "locked",
       "missing": "blank"
@@ -62,7 +85,13 @@
     {
       "item": "manSymScore",
       "value": {
-        "text": {"round": [{"mean": {"items": ["manageSymptoms1", "manageSymptoms2", "manageSymptoms3", "manageSymptoms4", "manageSymptoms5"]}}, 2]}
+        "if": [
+          {"ge": [{"count": {"items": ["manageSymptoms1", "manageSymptoms2", "manageSymptoms3", "manageSymptoms4", "manageSymptoms5"]}}, 3]},
+          {
+            "fixed": [{"mean": {"items": ["manageSymptoms1", "manageSymptoms2", "manageSymptoms3", "manageSymptoms4", "manageSymptoms5"]}}, 2]
+          },
+          null
+        ]
       },
       "mode": "automatic",
       "override": "locked",
@@ -71,14 +100,29 @@
     {
       "item": "manDprScore",
       "value": {
-        "text": {
-          "round": [
-            {
-              "mean": {"items": ["controlDepress1", "controlDepress2", "controlDepress3", "controlDepress4", "controlDepress5", "controlDepress6"]}
-            },
-            2
-          ]
-        }
+        "if": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": ["controlDepress1", "controlDepress2", "controlDepress3", "controlDepress4", "controlDepress5", "controlDepress6"]
+                }
+              },
+              4
+            ]
+          },
+          {
+            "fixed": [
+              {
+                "mean": {
+                  "items": ["controlDepress1", "controlDepress2", "controlDepress3", "controlDepress4", "controlDepress5", "controlDepress6"]
+                }
+              },
+              2
+            ]
+          },
+          null
+        ]
       },
       "mode": "automatic",
       "override": "locked",
@@ -88,18 +132,55 @@
   "checks": [
     {
       "id": "page-1-complete",
-      "valid": {"ge": [{"add": [{"count": {"items": ["ex1", "ex2", "ex3", "disease1"]}}, {"count": {"items": ["exerScore", "diseaseScore"]}}]}, 6]},
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "ex1"}},
+                  {"answered": {"item": "ex2"}},
+                  {"answered": {"item": "ex3"}},
+                  {"answered": {"item": "exerScore"}},
+                  {"answered": {"item": "disease1"}},
+                  {"answered": {"item": "diseaseScore"}}
+                ]
+              },
+              6
+            ]
+          }
+        ]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["ex1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-2-complete",
-      "valid": {"ge": [{"add": [{"count": {"items": ["help1", "help2", "help3", "help4"]}}, {"count": {"items": ["helpScore"]}}]}, 5]},
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "help1"}},
+                  {"answered": {"item": "help2"}},
+                  {"answered": {"item": "help3"}},
+                  {"answered": {"item": "help4"}},
+                  {"answered": {"item": "helpScore"}}
+                ]
+              },
+              5
+            ]
+          }
+        ]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["help1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -107,18 +188,25 @@
     {
       "id": "page-3-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
           {
-            "add": [
-              {"count": {"items": ["communicateWithPhy1", "communicateWithPhy2", "communicateWithPhy3"]}},
-              {"count": {"items": ["commScore"]}}
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "communicateWithPhy1"}},
+                  {"answered": {"item": "communicateWithPhy2"}},
+                  {"answered": {"item": "communicateWithPhy3"}},
+                  {"answered": {"item": "commScore"}}
+                ]
+              },
+              4
             ]
-          },
-          4
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["communicateWithPhy1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -126,27 +214,53 @@
     {
       "id": "page-4-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
           {
-            "add": [
-              {"count": {"items": ["manageDisease1", "manageDisease2", "manageDisease3", "manageDisease4", "manageDisease5"]}},
-              {"count": {"items": ["manDiseaseScore"]}}
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "manageDisease1"}},
+                  {"answered": {"item": "manageDisease2"}},
+                  {"answered": {"item": "manageDisease3"}},
+                  {"answered": {"item": "manageDisease4"}},
+                  {"answered": {"item": "manageDisease5"}},
+                  {"answered": {"item": "manDiseaseScore"}}
+                ]
+              },
+              6
             ]
-          },
-          6
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["manageDisease1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
     },
     {
       "id": "page-5-complete",
-      "valid": {"ge": [{"add": [{"count": {"items": ["doChore1", "doChore2", "doChore3"]}}, {"count": {"items": ["choresScore"]}}]}, 4]},
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "doChore1"}},
+                  {"answered": {"item": "doChore2"}},
+                  {"answered": {"item": "doChore3"}},
+                  {"answered": {"item": "choresScore"}}
+                ]
+              },
+              4
+            ]
+          }
+        ]
+      },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["doChore1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -154,10 +268,26 @@
     {
       "id": "page-6-complete",
       "valid": {
-        "ge": [{"add": [{"count": {"items": ["social1", "social2", "shortBreath1"]}}, {"count": {"items": ["socialScore", "breathScore"]}}]}, 5]
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "social1"}},
+                  {"answered": {"item": "social2"}},
+                  {"answered": {"item": "socialScore"}},
+                  {"answered": {"item": "shortBreath1"}},
+                  {"answered": {"item": "breathScore"}}
+                ]
+              },
+              5
+            ]
+          }
+        ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["social1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -165,18 +295,27 @@
     {
       "id": "page-7-complete",
       "valid": {
-        "ge": [
+        "or": [
+          {"eq": [{"record": "page"}, "page-8"]},
           {
-            "add": [
-              {"count": {"items": ["manageSymptoms1", "manageSymptoms2", "manageSymptoms3", "manageSymptoms4", "manageSymptoms5"]}},
-              {"count": {"items": ["manSymScore"]}}
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "manageSymptoms1"}},
+                  {"answered": {"item": "manageSymptoms2"}},
+                  {"answered": {"item": "manageSymptoms3"}},
+                  {"answered": {"item": "manageSymptoms4"}},
+                  {"answered": {"item": "manageSymptoms5"}},
+                  {"answered": {"item": "manSymScore"}}
+                ]
+              },
+              6
             ]
-          },
-          6
+          }
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["manageSymptoms1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -186,20 +325,21 @@
       "valid": {
         "ge": [
           {
-            "add": [
-              {
-                "count": {
-                  "items": ["controlDepress1", "controlDepress2", "controlDepress3", "controlDepress4", "controlDepress5", "controlDepress6"]
-                }
-              },
-              {"count": {"items": ["manDprScore"]}}
+            "count": [
+              {"answered": {"item": "controlDepress1"}},
+              {"answered": {"item": "controlDepress2"}},
+              {"answered": {"item": "controlDepress3"}},
+              {"answered": {"item": "controlDepress4"}},
+              {"answered": {"item": "controlDepress5"}},
+              {"answered": {"item": "controlDepress6"}},
+              {"answered": {"item": "manDprScore"}}
             ]
           },
           7
         ]
       },
       "severity": "confirm",
-      "on": ["leavePage", "complete"],
+      "on": ["nextPage", "complete"],
       "scope": "always",
       "items": ["controlDepress1"],
       "message": "You have not filled in all the question(s). Are you sure you want to continue?"
@@ -209,7 +349,7 @@
       "valid": {"or": [{"missing": {"item": "ex1"}}, {"and": [{"ge": [{"item": "ex1"}, 1]}, {"le": [{"item": "ex1"}, 10]}]}]},
       "items": ["ex1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -218,7 +358,7 @@
       "valid": {"or": [{"missing": {"item": "ex2"}}, {"and": [{"ge": [{"item": "ex2"}, 1]}, {"le": [{"item": "ex2"}, 10]}]}]},
       "items": ["ex2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -227,7 +367,7 @@
       "valid": {"or": [{"missing": {"item": "ex3"}}, {"and": [{"ge": [{"item": "ex3"}, 1]}, {"le": [{"item": "ex3"}, 10]}]}]},
       "items": ["ex3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -236,7 +376,7 @@
       "valid": {"or": [{"missing": {"item": "disease1"}}, {"and": [{"ge": [{"item": "disease1"}, 1]}, {"le": [{"item": "disease1"}, 10]}]}]},
       "items": ["disease1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -245,7 +385,7 @@
       "valid": {"or": [{"missing": {"item": "help1"}}, {"and": [{"ge": [{"item": "help1"}, 1]}, {"le": [{"item": "help1"}, 10]}]}]},
       "items": ["help1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -254,7 +394,7 @@
       "valid": {"or": [{"missing": {"item": "help2"}}, {"and": [{"ge": [{"item": "help2"}, 1]}, {"le": [{"item": "help2"}, 10]}]}]},
       "items": ["help2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -263,7 +403,7 @@
       "valid": {"or": [{"missing": {"item": "help3"}}, {"and": [{"ge": [{"item": "help3"}, 1]}, {"le": [{"item": "help3"}, 10]}]}]},
       "items": ["help3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -272,7 +412,7 @@
       "valid": {"or": [{"missing": {"item": "help4"}}, {"and": [{"ge": [{"item": "help4"}, 1]}, {"le": [{"item": "help4"}, 10]}]}]},
       "items": ["help4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -286,7 +426,7 @@
       },
       "items": ["communicateWithPhy1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -300,7 +440,7 @@
       },
       "items": ["communicateWithPhy2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -314,7 +454,7 @@
       },
       "items": ["communicateWithPhy3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -328,7 +468,7 @@
       },
       "items": ["manageDisease1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -342,7 +482,7 @@
       },
       "items": ["manageDisease2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -356,7 +496,7 @@
       },
       "items": ["manageDisease3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -370,7 +510,7 @@
       },
       "items": ["manageDisease4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -384,7 +524,7 @@
       },
       "items": ["manageDisease5"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -393,7 +533,7 @@
       "valid": {"or": [{"missing": {"item": "doChore1"}}, {"and": [{"ge": [{"item": "doChore1"}, 1]}, {"le": [{"item": "doChore1"}, 10]}]}]},
       "items": ["doChore1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -402,7 +542,7 @@
       "valid": {"or": [{"missing": {"item": "doChore2"}}, {"and": [{"ge": [{"item": "doChore2"}, 1]}, {"le": [{"item": "doChore2"}, 10]}]}]},
       "items": ["doChore2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -411,7 +551,7 @@
       "valid": {"or": [{"missing": {"item": "doChore3"}}, {"and": [{"ge": [{"item": "doChore3"}, 1]}, {"le": [{"item": "doChore3"}, 10]}]}]},
       "items": ["doChore3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -420,7 +560,7 @@
       "valid": {"or": [{"missing": {"item": "social1"}}, {"and": [{"ge": [{"item": "social1"}, 1]}, {"le": [{"item": "social1"}, 10]}]}]},
       "items": ["social1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -429,7 +569,7 @@
       "valid": {"or": [{"missing": {"item": "social2"}}, {"and": [{"ge": [{"item": "social2"}, 1]}, {"le": [{"item": "social2"}, 10]}]}]},
       "items": ["social2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -440,7 +580,7 @@
       },
       "items": ["shortBreath1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -454,7 +594,7 @@
       },
       "items": ["manageSymptoms1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -468,7 +608,7 @@
       },
       "items": ["manageSymptoms2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -482,7 +622,7 @@
       },
       "items": ["manageSymptoms3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -496,7 +636,7 @@
       },
       "items": ["manageSymptoms4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -510,7 +650,7 @@
       },
       "items": ["manageSymptoms5"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -524,7 +664,7 @@
       },
       "items": ["controlDepress1"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -538,7 +678,7 @@
       },
       "items": ["controlDepress2"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -552,7 +692,7 @@
       },
       "items": ["controlDepress3"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -566,7 +706,7 @@
       },
       "items": ["controlDepress4"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -580,7 +720,7 @@
       },
       "items": ["controlDepress5"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     },
@@ -594,9 +734,19 @@
       },
       "items": ["controlDepress6"],
       "severity": "error",
-      "on": ["leavePage", "save"],
+      "on": ["nextPage", "save"],
       "scope": "edited",
       "message": "Enter a value between 1 and 10."
     }
-  ]
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

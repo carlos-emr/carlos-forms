@@ -22,14 +22,16 @@
             {"concat": [{"text": {"age": [{"fact": "patient.birthDate"}, {"fact": "today"}, "days"]}}, " days"]}
           ]
         ]
-      }
+      },
+      "overflow": "cut"
     },
     {"item": "formDate", "value": {"fact": "today"}},
-    {"item": "pName", "value": {"concat": [{"fact": "patient.lastName"}, ", ", {"fact": "patient.firstName"}]}}
+    {"item": "pName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"}
   ],
   "commands": {
     "openPlanner": {"readOnly": true, "steps": [{"do": "open", "link": "planner"}]},
     "openConsultation": {"readOnly": true, "steps": [{"do": "open", "link": "consultation"}]}
   },
-  "links": {"planner": {"to": "planner.annual"}, "consultation": {"to": "consultation.new"}}
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {"planner": {"to": "prevention.planner"}, "consultation": {"to": "consultation.new"}}
 }

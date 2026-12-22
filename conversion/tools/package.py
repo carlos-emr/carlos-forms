@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """One package of the previous format with everything the conversion needs: its files, the captured screens and the facts dumped from Java."""
 import copy
+import glob
 import html
 import json
 import os
@@ -24,15 +25,24 @@ def read(path, default=None):
         return json.load(file)
 
 
+def own(kind, form, default):
+    """What people wrote for one form in overrides/ or corrections/, here or beside the forms of one repository. Copies of this directory under build/ are not read."""
+    return next((read(path) for path in (f'{HERE}/{kind}/{form}.json', *sorted(glob.glob(f'{HERE}/*/conversion/{kind}/{form}.json'))) if os.path.exists(path)), default)
+
+
 LOCAL = read(HERE + '/local.json')  # where the other parts are on this machine, see README.md
 sys.path.insert(0, LOCAL['packer'])
 from pack import pretty  # noqa: E402  the packer's own writer keeps the files as an author would see them
+import corrections  # noqa: E402  it reads with the functions above
 
 
 def write(path, value):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as file:
+    # A test or another run that reads the file at this moment finds the old one or the new one, never half of it.
+    part = f'{path}.{os.getpid()}'
+    with open(part, 'w', encoding='utf-8') as file:
         file.write(pretty(value))
+    os.replace(part, path)
 
 
 JOBS = {job['name']: job for job in read(BUILD + '/jobs.json')}
@@ -55,12 +65,12 @@ class Layout:
         self.capabilities = read(self.path + '/assets/capabilities.json', {})
         self.manifest = read(self.path + '/manifest.json')
         self.rows = ROWS.get(self.id)
-        self.override = read(f'{HERE}/overrides/{self.id}.json', {})
+        self.override = own('overrides', self.id, {})
 
     @property
     def source(self):
-        """Key of the historical source in the inventory."""
-        return self.id if self.id[0].isalpha() else 'form-' + self.id
+        """Key of the source in the site inventory: the name of the table of the records, as migration 104 registers it."""
+        return self.storage['parent']['table']
 
     @cached_property
     def reports(self):
@@ -69,8 +79,20 @@ class Layout:
 
     @cached_property
     def printed(self):
-        """Stored columns that the paper form prints although today's form does not ask them, with their type."""
-        return {} if self.suffix else read(f'{HERE}/reports/{self.id}/profile.json', {}).get('extra', {})
+        """Stored columns that the paper form prints although today's form does not ask them, with their type if the report tools know it."""
+        if self.suffix or not self.reports:
+            return {}
+        import schema  # it needs the paths of this module
+        known, named, columns = read(f'{HERE}/reports/{self.id}/profile.json', {}).get('extra', {}), [], schema.names(self.storage['parent']['table'])
+
+        def collect(value):
+            for key, child in value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ():
+                if key == 'item' and isinstance(child, str):
+                    named.append(child)
+                elif key != 'unplaced':
+                    collect(child)
+        collect(self.reports)
+        return {name: known.get(name) for name in dict.fromkeys(named) if name not in self.questions and name.lower() in columns}
 
     def write_reports(self, root, names):
         """
@@ -85,7 +107,15 @@ class Layout:
             if isinstance(value, dict):
                 return {key: names.get(child, child) if key == 'item' and isinstance(child, str) else renamed(child) for key, child in value.items()}
             return [renamed(child) for child in value] if isinstance(value, list) else value
-        write(root + '/reports.json', renamed(self.reports))
+        reports = renamed(self.reports)
+        moved = {names[name] for name in self.printed if name in names}
+        asked = {question['id'] for page in read(root + '/form.json')['pages'] for item in page.get('items', []) for question in [item, *item.get('items', [])]}
+        for report in reports['reports'].values():
+            # A column without a question is kept with the record and needs no word about the paper.
+            report['unplaced'] = [entry for entry in report.get('unplaced', []) if entry.get('item') in asked and entry['item'] not in moved]
+            if not report['unplaced']:
+                del report['unplaced']
+        write(root + '/reports.json', corrections.Corrections(self.id).paper(reports))
         if os.path.isdir(f'{HERE}/reports/{self.id}/assets'):
             shutil.copytree(f'{HERE}/reports/{self.id}/assets', root + '/media', dirs_exist_ok=True)
 

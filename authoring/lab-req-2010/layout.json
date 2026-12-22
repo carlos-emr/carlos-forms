@@ -141,6 +141,8 @@
     {"select": ".indent-divider-2", "set": {"font-size": "11px", "text-align": "center"}},
     {"select": ".box-2", "set": {"border-right": "1px solid #bebebe", "padding-left": "0", "text-align": "center"}},
     {"select": ".indent-3", "set": {"font-size": "11px"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "none"}, "media": "print"},
     {"select": ".actions", "set": {"display": "flex"}, "media": "screen"}
   ],
   "actions": {"placement": "none", "items": []},
@@ -151,15 +153,15 @@
     "clinicCity": {"control": "readout"},
     "clinicPC": {"control": "readout"},
     "practitionerNo": {"control": "readout"},
-    "ohip": {"control": "checkbox", "label": "ohip"},
-    "thirdParty": {"control": "checkbox", "label": "third Party"},
-    "wcb": {"control": "checkbox", "label": "wcb"},
-    "aci": {"label": "aci"},
-    "copy2clinician": {"control": "checkbox", "label": "copy2clinician"},
-    "copyLname": {"label": "copy Lname"},
-    "copyFname": {"label": "copy Fname"},
-    "copyAddress": {"label": "copy Address"},
-    "clinicianContactUrgent": {"label": "clinician Contact Urgent"},
+    "ohip": {"control": "checkbox", "label": "OHIP/Insured"},
+    "thirdParty": {"control": "checkbox", "label": "Third Party/Uninsured"},
+    "wcb": {"control": "checkbox", "label": "WCB"},
+    "aci": {"label": "Additional Clinical Information"},
+    "copy2clinician": {"control": "checkbox", "label": "Copy to: Clinician/Practitioner"},
+    "copyLname": {"label": "Copy to: last name"},
+    "copyFname": {"label": "Copy to: first name"},
+    "copyAddress": {"label": "Copy to: address"},
+    "clinicianContactUrgent": {"label": "Clinician/Practitioner's Contact Number for Urgent Results"},
     "patientName": {"control": "readout"},
     "healthNumber": {"control": "readout"},
     "version": {"control": "readout"},
@@ -167,119 +169,120 @@
     "patientAddress": {"control": "readout"},
     "patientCity": {"control": "readout"},
     "patientPC": {"control": "readout"},
-    "patientChartNo": {"control": "readout"},
+    "patientChartNo": {"control": "hidden", "label": "Chart number as saved", "group": "details"},
     "birthDate": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
-    "oprn": {"label": "oprn"},
+    "oprn": {"label": "Other Provincial Registration Number"},
     "sex": {"control": "readout"},
     "phoneNumber": {"control": "readout"},
-    "b_glucose": {"control": "checkbox", "label": "b glucose"},
-    "b_glucose_random": {"control": "checkbox", "label": "b glucose random"},
-    "b_glucose_fasting": {"control": "checkbox", "label": "b glucose fasting"},
-    "b_hba1c": {"control": "checkbox", "label": "b hba1c"},
-    "b_tsh": {"control": "checkbox", "label": "b tsh"},
-    "b_creatinine": {"control": "checkbox", "label": "b creatinine"},
-    "b_uricAcid": {"control": "checkbox", "label": "b uric Acid"},
-    "b_sodium": {"control": "checkbox", "label": "b sodium"},
-    "b_potassium": {"control": "checkbox", "label": "b potassium"},
-    "b_chloride": {"control": "checkbox", "label": "b chloride"},
-    "b_ck": {"control": "checkbox", "label": "b ck"},
-    "b_alt": {"control": "checkbox", "label": "b alt"},
-    "b_alkPhosphatase": {"control": "checkbox", "label": "b alk Phosphatase"},
-    "b_bilirubin": {"control": "checkbox", "label": "b bilirubin"},
-    "b_albumin": {"control": "checkbox", "label": "b albumin"},
-    "b_lipidAssessment": {"control": "checkbox", "label": "b lipid Assessment"},
-    "b_vitaminB12": {"control": "checkbox", "label": "b vitamin B12"},
-    "b_ferritin": {"control": "checkbox", "label": "b ferritin"},
-    "b_acRatioUrine": {"control": "checkbox", "label": "b ac Ratio Urine"},
-    "b_urinalysis": {"control": "checkbox", "label": "b urinalysis"},
-    "b_neonatalBilirubin": {"control": "checkbox", "label": "b neonatal Bilirubin"},
-    "b_childsAgeDays": {"label": "b childs Age Days"},
-    "b_childsAgeHours": {"label": "b childs Age Hours"},
-    "b_cliniciansTelNo": {"label": "b clinicians Tel No"},
-    "b_patientsTelNo": {"label": "b patients Tel No"},
-    "b_therapeuticDrugMonitoring": {"control": "checkbox", "label": "b therapeutic Drug Monitoring"},
-    "b_nameDrug1": {"label": "b name Drug1"},
-    "b_nameDrug2": {"label": "b name Drug2"},
-    "b_timeCollected1": {"label": "b time Collected1"},
-    "b_timeCollected2": {"label": "b time Collected2"},
-    "b_timeLastDose1": {"label": "b time Last Dose1"},
-    "b_timeLastDose2": {"label": "b time Last Dose2"},
-    "b_timeNextDose1": {"label": "b time Next Dose1"},
-    "b_timeNextDose2": {"label": "b time Next Dose2"},
-    "b_dateSigned": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "b date Signed"},
-    "h_cbc": {"control": "checkbox", "label": "h cbc"},
-    "h_prothrombinTime": {"control": "checkbox", "label": "h prothrombin Time"},
-    "i_pregnancyTest": {"control": "checkbox", "label": "i pregnancy Test"},
-    "i_mononucleosisScreen": {"control": "checkbox", "label": "i mononucleosis Screen"},
-    "i_rubella": {"control": "checkbox", "label": "i rubella"},
-    "i_prenatal": {"control": "checkbox", "label": "i prenatal"},
-    "i_repeatPrenatalAntibodies": {"control": "checkbox", "label": "i repeat Prenatal Antibodies"},
-    "m_cervical": {"control": "checkbox", "label": "m cervical"},
-    "m_vaginal": {"control": "checkbox", "label": "m vaginal"},
-    "m_vaginalRectal": {"control": "checkbox", "label": "m vaginal Rectal"},
-    "m_chlamydia": {"control": "checkbox", "label": "m chlamydia"},
-    "m_chlamydiaSource": {"label": "m chlamydia Source"},
-    "m_gc": {"control": "checkbox", "label": "m gc"},
-    "m_gcSource": {"label": "m gc Source"},
-    "m_sputum": {"control": "checkbox", "label": "m sputum"},
-    "m_throat": {"control": "checkbox", "label": "m throat"},
-    "m_wound": {"control": "checkbox", "label": "m wound"},
-    "m_woundSource": {"label": "m wound Source"},
-    "m_urine": {"control": "checkbox", "label": "m urine"},
-    "m_stoolCulture": {"control": "checkbox", "label": "m stool Culture"},
-    "m_stoolOvaParasites": {"control": "checkbox", "label": "m stool Ova Parasites"},
-    "m_otherSwabsPus": {"control": "checkbox", "label": "m other Swabs Pus"},
-    "m_otherSwabsSource": {"label": "m other Swabs Source"},
-    "m_blank": {"control": "checkbox", "label": "m blank"},
-    "m_blankText": {"label": "m blank Text"},
-    "m_specimenCollectionTime": {"label": "m specimen Collection Time"},
-    "v_acuteHepatitis": {"control": "checkbox", "label": "v acute Hepatitis"},
-    "v_chronicHepatitis": {"control": "checkbox", "label": "v chronic Hepatitis"},
-    "v_immuneStatus": {"control": "checkbox", "label": "v immune Status"},
-    "v_immune_HepatitisA": {"control": "checkbox", "label": "v immune Hepatitis A"},
-    "v_immune_HepatitisB": {"control": "checkbox", "label": "v immune Hepatitis B"},
-    "v_immune_HepatitisC": {"control": "checkbox", "label": "v immune Hepatitis C"},
-    "psa_free": {"control": "checkbox", "label": "psa free"},
-    "psa_total": {"control": "checkbox", "label": "psa total"},
-    "psa_uninsured": {"control": "checkbox", "label": "psa uninsured"},
-    "psa_insured": {"control": "checkbox", "label": "psa insured"},
-    "vitd_uninsured": {"control": "checkbox", "label": "vitd uninsured"},
-    "vitd_insured": {"control": "checkbox", "label": "vitd insured"},
-    "o_otherTests1": {"label": "o other Tests1"},
-    "o_otherTests2": {"label": "o other Tests2"},
-    "o_otherTests3": {"label": "o other Tests3"},
-    "o_otherTests4": {"label": "o other Tests4"},
-    "o_otherTests5": {"label": "o other Tests5"},
-    "o_otherTests6": {"label": "o other Tests6"},
-    "o_otherTests7": {"label": "o other Tests7"},
-    "o_otherTests8": {"label": "o other Tests8"},
-    "o_otherTests9": {"label": "o other Tests9"},
-    "o_specimenCollectionDate": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "o specimen Collection Date"},
-    "fobt_nonCCC": {"control": "checkbox", "label": "fobt non CCC"},
-    "fobt_CCC": {"control": "checkbox", "label": "fobt CCC"},
-    "letterhead": {"label": "letterhead"},
-    "provName": {"control": "hidden"},
-    "male": {"control": "hidden"},
-    "female": {"control": "hidden"},
-    "patientBirthYear": {"control": "hidden"},
-    "patientBirthMth": {"control": "hidden"},
-    "patientBirthDay": {"control": "hidden"},
-    "patientLastName": {"control": "hidden"},
-    "patientFirstName": {"control": "hidden"},
-    "o_otherTests16": {"control": "hidden"},
-    "o_otherTests15": {"control": "hidden"},
-    "o_otherTests14": {"control": "hidden"},
-    "o_otherTests13": {"control": "hidden"},
-    "o_otherTests12": {"control": "hidden"},
-    "o_otherTests11": {"control": "hidden"},
-    "o_otherTests10": {"control": "hidden"},
-    "m_fecalOccultBlood": {"control": "hidden"}
+    "b_glucose": {"control": "checkbox", "label": "Glucose"},
+    "b_glucose_random": {"control": "checkbox", "label": "Glucose: random"},
+    "b_glucose_fasting": {"control": "checkbox", "label": "Glucose: fasting"},
+    "b_hba1c": {"control": "checkbox", "label": "HbA1C"},
+    "b_tsh": {"control": "checkbox", "label": "TSH"},
+    "b_creatinine": {"control": "checkbox", "label": "Creatinine (eGFR)"},
+    "b_uricAcid": {"control": "checkbox", "label": "Uric Acid"},
+    "b_sodium": {"control": "checkbox", "label": "Sodium"},
+    "b_potassium": {"control": "checkbox", "label": "Potassium"},
+    "b_chloride": {"control": "checkbox", "label": "Chloride"},
+    "b_ck": {"control": "checkbox", "label": "CK"},
+    "b_alt": {"control": "checkbox", "label": "ALT"},
+    "b_alkPhosphatase": {"control": "checkbox", "label": "Alk. Phosphatase"},
+    "b_bilirubin": {"control": "checkbox", "label": "Bilirubin"},
+    "b_albumin": {"control": "checkbox", "label": "Albumin"},
+    "b_lipidAssessment": {"control": "checkbox", "label": "Lipid Assessment (includes Cholesterol, HDL-C, Triglycerides, calculated LDL-C & …"},
+    "b_vitaminB12": {"control": "checkbox", "label": "Vitamin B12"},
+    "b_ferritin": {"control": "checkbox", "label": "Ferritin"},
+    "b_acRatioUrine": {"control": "checkbox", "label": "Albumin/Creatinine Ratio, Urine"},
+    "b_urinalysis": {"control": "checkbox", "label": "Urinalysis (Chemical)"},
+    "b_neonatalBilirubin": {"control": "checkbox", "label": "Neonatal Bilirubin"},
+    "b_childsAgeDays": {"label": "Child's Age: days"},
+    "b_childsAgeHours": {"label": "Child's Age: hours"},
+    "b_cliniciansTelNo": {"label": "Clinician/Practitioner's tel. no"},
+    "b_patientsTelNo": {"label": "Patient's 24 hr telephone no"},
+    "b_therapeuticDrugMonitoring": {"control": "checkbox", "label": "Therapeutic Drug Monitoring"},
+    "b_nameDrug1": {"label": "Name of Drug #1"},
+    "b_nameDrug2": {"label": "Name of Drug #2"},
+    "b_timeCollected1": {"label": "Time Collected #1"},
+    "b_timeCollected2": {"label": "Time Collected #2"},
+    "b_timeLastDose1": {"label": "Time of Last Dose #1"},
+    "b_timeLastDose2": {"label": "Time of Last Dose #2"},
+    "b_timeNextDose1": {"label": "Time of Next Dose #1"},
+    "b_timeNextDose2": {"label": "Time of Next Dose #2"},
+    "b_dateSigned": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "Signature Date"},
+    "h_cbc": {"control": "checkbox", "label": "CBC"},
+    "h_prothrombinTime": {"control": "checkbox", "label": "Prothrombin Time (INR)"},
+    "i_pregnancyTest": {"control": "checkbox", "label": "Pregnancy Test (Urine)"},
+    "i_mononucleosisScreen": {"control": "checkbox", "label": "Mononucleosis Screen"},
+    "i_rubella": {"control": "checkbox", "label": "Rubella"},
+    "i_prenatal": {"control": "checkbox", "label": "Prenatal: ABO, RhD, Antibody Screen (titre and ident. if positive)"},
+    "i_repeatPrenatalAntibodies": {"control": "checkbox", "label": "Repeat Prenatal Antibodies"},
+    "m_cervical": {"control": "checkbox", "label": "Cervical"},
+    "m_vaginal": {"control": "checkbox", "label": "Vaginal"},
+    "m_vaginalRectal": {"control": "checkbox", "label": "Vaginal / Rectal - Group B Strep"},
+    "m_chlamydia": {"control": "checkbox", "label": "Chlamydia"},
+    "m_chlamydiaSource": {"label": "Chlamydia: source"},
+    "m_gc": {"control": "checkbox", "label": "GC"},
+    "m_gcSource": {"label": "GC: source"},
+    "m_sputum": {"control": "checkbox", "label": "Sputum"},
+    "m_throat": {"control": "checkbox", "label": "Throat"},
+    "m_wound": {"control": "checkbox", "label": "Wound"},
+    "m_woundSource": {"label": "Wound: source"},
+    "m_urine": {"control": "checkbox", "label": "Urine"},
+    "m_stoolCulture": {"control": "checkbox", "label": "Stool Culture"},
+    "m_stoolOvaParasites": {"control": "checkbox", "label": "Stool Ova & Parasites"},
+    "m_otherSwabsPus": {"control": "checkbox", "label": "Other Swabs / Pus"},
+    "m_otherSwabsSource": {"label": "Other Swabs / Pus: source"},
+    "m_blank": {"control": "checkbox", "label": "Microbiology: other test"},
+    "m_blankText": {"label": "Microbiology: name of the other test"},
+    "m_specimenCollectionTime": {"label": "Specimen Collection Time"},
+    "v_acuteHepatitis": {"control": "checkbox", "label": "Acute Hepatitis"},
+    "v_chronicHepatitis": {"control": "checkbox", "label": "Chronic Hepatitis"},
+    "v_immuneStatus": {"control": "checkbox", "label": "Immune Status / Previous Exposure"},
+    "v_immune_HepatitisA": {"control": "checkbox", "label": "Immune status: Hepatitis A"},
+    "v_immune_HepatitisB": {"control": "checkbox", "label": "Immune status: Hepatitis B"},
+    "v_immune_HepatitisC": {"control": "checkbox", "label": "Immune status: Hepatitis C"},
+    "psa_free": {"control": "checkbox", "label": "Free PSA"},
+    "psa_total": {"control": "checkbox", "label": "Total PSA"},
+    "psa_uninsured": {"control": "checkbox", "label": "PSA: Screening purposes - Uninsured test"},
+    "psa_insured": {"control": "checkbox", "label": "PSA: Meets OHIP eligibility criteria - Insured test"},
+    "vitd_uninsured": {"control": "checkbox", "label": "Vitamin D: Uninsured - Patient responsible for payment"},
+    "vitd_insured": {"control": "checkbox", "label": "Vitamin D: Insured - Meets OHIP eligibility criteria"},
+    "o_otherTests1": {"label": "Other Tests, line 1"},
+    "o_otherTests2": {"label": "Other Tests, line 2"},
+    "o_otherTests3": {"label": "Other Tests, line 3"},
+    "o_otherTests4": {"label": "Other Tests, line 4"},
+    "o_otherTests5": {"label": "Other Tests, line 5"},
+    "o_otherTests6": {"label": "Other Tests, line 6"},
+    "o_otherTests7": {"label": "Other Tests, line 7"},
+    "o_otherTests8": {"label": "Other Tests, line 8"},
+    "o_otherTests9": {"label": "Other Tests, line 9"},
+    "o_specimenCollectionDate": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}, "label": "Specimen Collection Date"},
+    "fobt_nonCCC": {"control": "checkbox", "label": "FOBT (non CCC)"},
+    "fobt_CCC": {"control": "checkbox", "label": "ColonCancerCheck FOBT (CCC) no other test can be ordered on this form"},
+    "letterhead": {"control": "hidden", "label": "Letterhead (number of the provider or program, -1 for the clinic)", "group": "details"},
+    "provName": {"control": "hidden", "label": "Practitioner of the patient", "group": "details"},
+    "male": {"control": "hidden", "default": false, "label": "Sex of the patient: male", "group": "details"},
+    "female": {"control": "hidden", "default": false, "label": "Sex of the patient: female", "group": "details"},
+    "patientBirthYear": {"control": "hidden", "label": "Year of birth", "group": "details"},
+    "patientBirthMth": {"control": "hidden", "label": "Month of birth", "group": "details"},
+    "patientBirthDay": {"control": "hidden", "label": "Day of birth", "group": "details"},
+    "patientLastName": {"control": "hidden", "label": "Last name", "group": "details"},
+    "patientFirstName": {"control": "hidden", "label": "First name", "group": "details"}
   },
   "pages": [
     {
       "id": "page-1",
       "label": "Laboratory Requisition",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"eq": [{"result": "practitioner", "field": "siteWarning"}, "siteSettingIncomplete"]},
+          "items": [
+            "The settings of this site name only one of the two, the clinician or the number, for requisitions (lab_req_provider, lab_req_billing_no). Neither of them was used."
+          ]
+        },
         {
           "kind": "element",
           "tag": "div",
@@ -292,17 +295,821 @@
           "tag": "div",
           "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
           "when": {"eq": [{"result": "practitioner", "field": "warning"}, "noNumber"]},
-          "items": ["Neither you nor the patient’s practitioner has a practitioner number. The order has no number."]
+          "items": ["Neither you nor the patient’s practitioner has a practitioner number. The order names no clinician and has no number."]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "and": [
+              {"record": "isNew"},
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "preset"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "question"}, ["psa_uninsured", "psa_insured"]]},
+                              {
+                                "or": [
+                                  {"eq": [{"var": "row", "field": "issue"}, "conflict"]},
+                                  {
+                                    "and": [
+                                      {"answered": {"var": "row", "field": "value"}},
+                                      {"not": {"eq": [{"var": "row", "field": "checked"}, false]}}
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {"not": {"eq": [{"item": "psa_uninsured"}, true]}},
+              {"not": {"eq": [{"item": "psa_insured"}, true]}}
+            ]
+          },
+          "items": [{"kind": "text", "text": {"text": "preset.payment.psa", "with": {"name": {"parameter": "labType"}}}}]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "and": [
+              {"record": "isNew"},
+              {
+                "gt": [
+                  {
+                    "countRows": [
+                      {
+                        "where": [
+                          {"result": "preset"},
+                          {
+                            "and": [
+                              {"in": [{"var": "row", "field": "question"}, ["vitd_uninsured", "vitd_insured"]]},
+                              {
+                                "or": [
+                                  {"eq": [{"var": "row", "field": "issue"}, "conflict"]},
+                                  {
+                                    "and": [
+                                      {"answered": {"var": "row", "field": "value"}},
+                                      {"not": {"eq": [{"var": "row", "field": "checked"}, false]}}
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {"not": {"eq": [{"item": "vitd_uninsured"}, true]}},
+              {"not": {"eq": [{"item": "vitd_insured"}, true]}}
+            ]
+          },
+          "items": [{"kind": "text", "text": {"text": "preset.payment.vitd", "with": {"name": {"parameter": "labType"}}}}]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {"and": [{"record": "isNew"}, {"answered": {"parameter": "labType"}}, {"eq": [{"countRows": [{"result": "preset"}]}, 0]}]},
+          "items": [{"kind": "text", "text": {"text": "preset.unknown", "with": {"name": {"parameter": "labType"}}}}]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "preset"},
+              {
+                "and": [
+                  {
+                    "in": [
+                      {"var": "row", "field": "question"},
+                      [
+                        "ohip",
+                        "thirdParty",
+                        "wcb",
+                        "aci",
+                        "copy2clinician",
+                        "copyLname",
+                        "copyFname",
+                        "copyAddress",
+                        "clinicianContactUrgent",
+                        "oprn",
+                        "b_glucose",
+                        "b_glucose_random",
+                        "b_glucose_fasting",
+                        "b_hba1c",
+                        "b_tsh",
+                        "b_creatinine",
+                        "b_uricAcid",
+                        "b_sodium",
+                        "b_potassium",
+                        "b_chloride",
+                        "b_ck",
+                        "b_alt",
+                        "b_alkPhosphatase",
+                        "b_bilirubin",
+                        "b_albumin",
+                        "b_lipidAssessment",
+                        "b_vitaminB12",
+                        "b_ferritin",
+                        "b_acRatioUrine",
+                        "b_urinalysis",
+                        "b_neonatalBilirubin",
+                        "b_childsAgeDays",
+                        "b_childsAgeHours",
+                        "b_cliniciansTelNo",
+                        "b_patientsTelNo",
+                        "b_therapeuticDrugMonitoring",
+                        "b_nameDrug1",
+                        "b_nameDrug2",
+                        "b_timeCollected1",
+                        "b_timeCollected2",
+                        "b_timeLastDose1",
+                        "b_timeLastDose2",
+                        "b_timeNextDose1",
+                        "b_timeNextDose2",
+                        "h_cbc",
+                        "h_prothrombinTime",
+                        "i_pregnancyTest",
+                        "i_mononucleosisScreen",
+                        "i_rubella",
+                        "i_prenatal",
+                        "i_repeatPrenatalAntibodies",
+                        "m_cervical",
+                        "m_vaginal",
+                        "m_vaginalRectal",
+                        "m_chlamydia",
+                        "m_chlamydiaSource",
+                        "m_gc",
+                        "m_gcSource",
+                        "m_sputum",
+                        "m_throat",
+                        "m_wound",
+                        "m_woundSource",
+                        "m_urine",
+                        "m_stoolCulture",
+                        "m_stoolOvaParasites",
+                        "m_otherSwabsPus",
+                        "m_otherSwabsSource",
+                        "m_blank",
+                        "m_blankText",
+                        "m_specimenCollectionTime",
+                        "v_acuteHepatitis",
+                        "v_chronicHepatitis",
+                        "v_immuneStatus",
+                        "v_immune_HepatitisA",
+                        "v_immune_HepatitisB",
+                        "v_immune_HepatitisC",
+                        "psa_free",
+                        "psa_total",
+                        "o_otherTests1",
+                        "o_otherTests2",
+                        "o_otherTests3",
+                        "o_otherTests4",
+                        "o_otherTests5",
+                        "o_otherTests6",
+                        "o_otherTests7",
+                        "o_otherTests8",
+                        "o_otherTests9",
+                        "fobt_nonCCC",
+                        "fobt_CCC"
+                      ]
+                    ]
+                  },
+                  {"eq": [{"var": "row", "field": "issue"}, "conflict"]}
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "preset.conflict",
+                    "with": {
+                      "name": {"parameter": "labType"},
+                      "question": {
+                        "map": [
+                          {"var": "row", "field": "question"},
+                          {
+                            "ohip": "OHIP/Insured",
+                            "thirdParty": "Third Party/Uninsured",
+                            "wcb": "WCB",
+                            "aci": "Additional Clinical Information",
+                            "copy2clinician": "Copy to: Clinician/Practitioner",
+                            "copyLname": "Copy to: last name",
+                            "copyFname": "Copy to: first name",
+                            "copyAddress": "Copy to: address",
+                            "clinicianContactUrgent": "Clinician/Practitioner's Contact Number for Urgent Results",
+                            "oprn": "Other Provincial Registration Number",
+                            "b_glucose": "Glucose",
+                            "b_glucose_random": "Glucose: random",
+                            "b_glucose_fasting": "Glucose: fasting",
+                            "b_hba1c": "HbA1C",
+                            "b_tsh": "TSH",
+                            "b_creatinine": "Creatinine (eGFR)",
+                            "b_uricAcid": "Uric Acid",
+                            "b_sodium": "Sodium",
+                            "b_potassium": "Potassium",
+                            "b_chloride": "Chloride",
+                            "b_ck": "CK",
+                            "b_alt": "ALT",
+                            "b_alkPhosphatase": "Alk. Phosphatase",
+                            "b_bilirubin": "Bilirubin",
+                            "b_albumin": "Albumin",
+                            "b_lipidAssessment": "Lipid Assessment (includes Cholesterol, HDL-C, Triglycerides, calculated LDL-C & …",
+                            "b_vitaminB12": "Vitamin B12",
+                            "b_ferritin": "Ferritin",
+                            "b_acRatioUrine": "Albumin/Creatinine Ratio, Urine",
+                            "b_urinalysis": "Urinalysis (Chemical)",
+                            "b_neonatalBilirubin": "Neonatal Bilirubin",
+                            "b_childsAgeDays": "Child's Age: days",
+                            "b_childsAgeHours": "Child's Age: hours",
+                            "b_cliniciansTelNo": "Clinician/Practitioner's tel. no",
+                            "b_patientsTelNo": "Patient's 24 hr telephone no",
+                            "b_therapeuticDrugMonitoring": "Therapeutic Drug Monitoring",
+                            "b_nameDrug1": "Name of Drug #1",
+                            "b_nameDrug2": "Name of Drug #2",
+                            "b_timeCollected1": "Time Collected #1",
+                            "b_timeCollected2": "Time Collected #2",
+                            "b_timeLastDose1": "Time of Last Dose #1",
+                            "b_timeLastDose2": "Time of Last Dose #2",
+                            "b_timeNextDose1": "Time of Next Dose #1",
+                            "b_timeNextDose2": "Time of Next Dose #2",
+                            "h_cbc": "CBC",
+                            "h_prothrombinTime": "Prothrombin Time (INR)",
+                            "i_pregnancyTest": "Pregnancy Test (Urine)",
+                            "i_mononucleosisScreen": "Mononucleosis Screen",
+                            "i_rubella": "Rubella",
+                            "i_prenatal": "Prenatal: ABO, RhD, Antibody Screen (titre and ident. if positive)",
+                            "i_repeatPrenatalAntibodies": "Repeat Prenatal Antibodies",
+                            "m_cervical": "Cervical",
+                            "m_vaginal": "Vaginal",
+                            "m_vaginalRectal": "Vaginal / Rectal - Group B Strep",
+                            "m_chlamydia": "Chlamydia",
+                            "m_chlamydiaSource": "Chlamydia: source",
+                            "m_gc": "GC",
+                            "m_gcSource": "GC: source",
+                            "m_sputum": "Sputum",
+                            "m_throat": "Throat",
+                            "m_wound": "Wound",
+                            "m_woundSource": "Wound: source",
+                            "m_urine": "Urine",
+                            "m_stoolCulture": "Stool Culture",
+                            "m_stoolOvaParasites": "Stool Ova & Parasites",
+                            "m_otherSwabsPus": "Other Swabs / Pus",
+                            "m_otherSwabsSource": "Other Swabs / Pus: source",
+                            "m_blank": "Microbiology: other test",
+                            "m_blankText": "Microbiology: name of the other test",
+                            "m_specimenCollectionTime": "Specimen Collection Time",
+                            "v_acuteHepatitis": "Acute Hepatitis",
+                            "v_chronicHepatitis": "Chronic Hepatitis",
+                            "v_immuneStatus": "Immune Status / Previous Exposure",
+                            "v_immune_HepatitisA": "Immune status: Hepatitis A",
+                            "v_immune_HepatitisB": "Immune status: Hepatitis B",
+                            "v_immune_HepatitisC": "Immune status: Hepatitis C",
+                            "psa_free": "Free PSA",
+                            "psa_total": "Total PSA",
+                            "o_otherTests1": "Other Tests, line 1",
+                            "o_otherTests2": "Other Tests, line 2",
+                            "o_otherTests3": "Other Tests, line 3",
+                            "o_otherTests4": "Other Tests, line 4",
+                            "o_otherTests5": "Other Tests, line 5",
+                            "o_otherTests6": "Other Tests, line 6",
+                            "o_otherTests7": "Other Tests, line 7",
+                            "o_otherTests8": "Other Tests, line 8",
+                            "o_otherTests9": "Other Tests, line 9",
+                            "fobt_nonCCC": "FOBT (non CCC)",
+                            "fobt_CCC": "ColonCancerCheck FOBT (CCC) no other test can be ordered on this form"
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      },
+                      "values": {"join": [" / ", {"var": "row", "field": "values"}]}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "each",
+          "from": {
+            "where": [
+              {"result": "preset"},
+              {
+                "and": [
+                  {
+                    "in": [
+                      {"var": "row", "field": "question"},
+                      [
+                        "ohip",
+                        "thirdParty",
+                        "wcb",
+                        "copy2clinician",
+                        "b_glucose",
+                        "b_glucose_random",
+                        "b_glucose_fasting",
+                        "b_hba1c",
+                        "b_tsh",
+                        "b_creatinine",
+                        "b_uricAcid",
+                        "b_sodium",
+                        "b_potassium",
+                        "b_chloride",
+                        "b_ck",
+                        "b_alt",
+                        "b_alkPhosphatase",
+                        "b_bilirubin",
+                        "b_albumin",
+                        "b_lipidAssessment",
+                        "b_vitaminB12",
+                        "b_ferritin",
+                        "b_acRatioUrine",
+                        "b_urinalysis",
+                        "b_neonatalBilirubin",
+                        "b_therapeuticDrugMonitoring",
+                        "h_cbc",
+                        "h_prothrombinTime",
+                        "i_pregnancyTest",
+                        "i_mononucleosisScreen",
+                        "i_rubella",
+                        "i_prenatal",
+                        "i_repeatPrenatalAntibodies",
+                        "m_cervical",
+                        "m_vaginal",
+                        "m_vaginalRectal",
+                        "m_chlamydia",
+                        "m_gc",
+                        "m_sputum",
+                        "m_throat",
+                        "m_wound",
+                        "m_urine",
+                        "m_stoolCulture",
+                        "m_stoolOvaParasites",
+                        "m_otherSwabsPus",
+                        "m_blank",
+                        "v_acuteHepatitis",
+                        "v_chronicHepatitis",
+                        "v_immuneStatus",
+                        "v_immune_HepatitisA",
+                        "v_immune_HepatitisB",
+                        "v_immune_HepatitisC",
+                        "psa_free",
+                        "psa_total",
+                        "fobt_nonCCC",
+                        "fobt_CCC"
+                      ]
+                    ]
+                  },
+                  {"answered": {"var": "row", "field": "value"}},
+                  {
+                    "not": {
+                      "in": [
+                        {"lower": {"var": "row", "field": "value"}},
+                        ["checked", "checked='checked'", "checked=\"checked\"", "checked=checked"]
+                      ]
+                    }
+                  },
+                  {"not": {"eq": [{"var": "row", "field": "checked"}, false]}}
+                ]
+              }
+            ]
+          },
+          "as": "row",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+              "items": [
+                {
+                  "kind": "text",
+                  "text": {
+                    "text": "preset.unclear",
+                    "with": {
+                      "name": {"parameter": "labType"},
+                      "question": {
+                        "map": [
+                          {"var": "row", "field": "question"},
+                          {
+                            "ohip": "OHIP/Insured",
+                            "thirdParty": "Third Party/Uninsured",
+                            "wcb": "WCB",
+                            "aci": "Additional Clinical Information",
+                            "copy2clinician": "Copy to: Clinician/Practitioner",
+                            "copyLname": "Copy to: last name",
+                            "copyFname": "Copy to: first name",
+                            "copyAddress": "Copy to: address",
+                            "clinicianContactUrgent": "Clinician/Practitioner's Contact Number for Urgent Results",
+                            "oprn": "Other Provincial Registration Number",
+                            "b_glucose": "Glucose",
+                            "b_glucose_random": "Glucose: random",
+                            "b_glucose_fasting": "Glucose: fasting",
+                            "b_hba1c": "HbA1C",
+                            "b_tsh": "TSH",
+                            "b_creatinine": "Creatinine (eGFR)",
+                            "b_uricAcid": "Uric Acid",
+                            "b_sodium": "Sodium",
+                            "b_potassium": "Potassium",
+                            "b_chloride": "Chloride",
+                            "b_ck": "CK",
+                            "b_alt": "ALT",
+                            "b_alkPhosphatase": "Alk. Phosphatase",
+                            "b_bilirubin": "Bilirubin",
+                            "b_albumin": "Albumin",
+                            "b_lipidAssessment": "Lipid Assessment (includes Cholesterol, HDL-C, Triglycerides, calculated LDL-C & …",
+                            "b_vitaminB12": "Vitamin B12",
+                            "b_ferritin": "Ferritin",
+                            "b_acRatioUrine": "Albumin/Creatinine Ratio, Urine",
+                            "b_urinalysis": "Urinalysis (Chemical)",
+                            "b_neonatalBilirubin": "Neonatal Bilirubin",
+                            "b_childsAgeDays": "Child's Age: days",
+                            "b_childsAgeHours": "Child's Age: hours",
+                            "b_cliniciansTelNo": "Clinician/Practitioner's tel. no",
+                            "b_patientsTelNo": "Patient's 24 hr telephone no",
+                            "b_therapeuticDrugMonitoring": "Therapeutic Drug Monitoring",
+                            "b_nameDrug1": "Name of Drug #1",
+                            "b_nameDrug2": "Name of Drug #2",
+                            "b_timeCollected1": "Time Collected #1",
+                            "b_timeCollected2": "Time Collected #2",
+                            "b_timeLastDose1": "Time of Last Dose #1",
+                            "b_timeLastDose2": "Time of Last Dose #2",
+                            "b_timeNextDose1": "Time of Next Dose #1",
+                            "b_timeNextDose2": "Time of Next Dose #2",
+                            "h_cbc": "CBC",
+                            "h_prothrombinTime": "Prothrombin Time (INR)",
+                            "i_pregnancyTest": "Pregnancy Test (Urine)",
+                            "i_mononucleosisScreen": "Mononucleosis Screen",
+                            "i_rubella": "Rubella",
+                            "i_prenatal": "Prenatal: ABO, RhD, Antibody Screen (titre and ident. if positive)",
+                            "i_repeatPrenatalAntibodies": "Repeat Prenatal Antibodies",
+                            "m_cervical": "Cervical",
+                            "m_vaginal": "Vaginal",
+                            "m_vaginalRectal": "Vaginal / Rectal - Group B Strep",
+                            "m_chlamydia": "Chlamydia",
+                            "m_chlamydiaSource": "Chlamydia: source",
+                            "m_gc": "GC",
+                            "m_gcSource": "GC: source",
+                            "m_sputum": "Sputum",
+                            "m_throat": "Throat",
+                            "m_wound": "Wound",
+                            "m_woundSource": "Wound: source",
+                            "m_urine": "Urine",
+                            "m_stoolCulture": "Stool Culture",
+                            "m_stoolOvaParasites": "Stool Ova & Parasites",
+                            "m_otherSwabsPus": "Other Swabs / Pus",
+                            "m_otherSwabsSource": "Other Swabs / Pus: source",
+                            "m_blank": "Microbiology: other test",
+                            "m_blankText": "Microbiology: name of the other test",
+                            "m_specimenCollectionTime": "Specimen Collection Time",
+                            "v_acuteHepatitis": "Acute Hepatitis",
+                            "v_chronicHepatitis": "Chronic Hepatitis",
+                            "v_immuneStatus": "Immune Status / Previous Exposure",
+                            "v_immune_HepatitisA": "Immune status: Hepatitis A",
+                            "v_immune_HepatitisB": "Immune status: Hepatitis B",
+                            "v_immune_HepatitisC": "Immune status: Hepatitis C",
+                            "psa_free": "Free PSA",
+                            "psa_total": "Total PSA",
+                            "o_otherTests1": "Other Tests, line 1",
+                            "o_otherTests2": "Other Tests, line 2",
+                            "o_otherTests3": "Other Tests, line 3",
+                            "o_otherTests4": "Other Tests, line 4",
+                            "o_otherTests5": "Other Tests, line 5",
+                            "o_otherTests6": "Other Tests, line 6",
+                            "o_otherTests7": "Other Tests, line 7",
+                            "o_otherTests8": "Other Tests, line 8",
+                            "o_otherTests9": "Other Tests, line 9",
+                            "fobt_nonCCC": "FOBT (non CCC)",
+                            "fobt_CCC": "ColonCancerCheck FOBT (CCC) no other test can be ordered on this form"
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      },
+                      "value": {"var": "row", "field": "value"}
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {"border": "1px solid #b45f06", "background-color": "#fff4e5", "padding": "4px 8px", "margin": "4px 0"},
+          "when": {
+            "gt": [
+              {
+                "countRows": [
+                  {
+                    "where": [
+                      {"result": "preset"},
+                      {
+                        "not": {
+                          "in": [
+                            {"var": "row", "field": "question"},
+                            [
+                              "ohip",
+                              "thirdParty",
+                              "wcb",
+                              "aci",
+                              "copy2clinician",
+                              "copyLname",
+                              "copyFname",
+                              "copyAddress",
+                              "clinicianContactUrgent",
+                              "oprn",
+                              "b_glucose",
+                              "b_glucose_random",
+                              "b_glucose_fasting",
+                              "b_hba1c",
+                              "b_tsh",
+                              "b_creatinine",
+                              "b_uricAcid",
+                              "b_sodium",
+                              "b_potassium",
+                              "b_chloride",
+                              "b_ck",
+                              "b_alt",
+                              "b_alkPhosphatase",
+                              "b_bilirubin",
+                              "b_albumin",
+                              "b_lipidAssessment",
+                              "b_vitaminB12",
+                              "b_ferritin",
+                              "b_acRatioUrine",
+                              "b_urinalysis",
+                              "b_neonatalBilirubin",
+                              "b_childsAgeDays",
+                              "b_childsAgeHours",
+                              "b_cliniciansTelNo",
+                              "b_patientsTelNo",
+                              "b_therapeuticDrugMonitoring",
+                              "b_nameDrug1",
+                              "b_nameDrug2",
+                              "b_timeCollected1",
+                              "b_timeCollected2",
+                              "b_timeLastDose1",
+                              "b_timeLastDose2",
+                              "b_timeNextDose1",
+                              "b_timeNextDose2",
+                              "h_cbc",
+                              "h_prothrombinTime",
+                              "i_pregnancyTest",
+                              "i_mononucleosisScreen",
+                              "i_rubella",
+                              "i_prenatal",
+                              "i_repeatPrenatalAntibodies",
+                              "m_cervical",
+                              "m_vaginal",
+                              "m_vaginalRectal",
+                              "m_chlamydia",
+                              "m_chlamydiaSource",
+                              "m_gc",
+                              "m_gcSource",
+                              "m_sputum",
+                              "m_throat",
+                              "m_wound",
+                              "m_woundSource",
+                              "m_urine",
+                              "m_stoolCulture",
+                              "m_stoolOvaParasites",
+                              "m_otherSwabsPus",
+                              "m_otherSwabsSource",
+                              "m_blank",
+                              "m_blankText",
+                              "m_specimenCollectionTime",
+                              "v_acuteHepatitis",
+                              "v_chronicHepatitis",
+                              "v_immuneStatus",
+                              "v_immune_HepatitisA",
+                              "v_immune_HepatitisB",
+                              "v_immune_HepatitisC",
+                              "psa_free",
+                              "psa_total",
+                              "o_otherTests1",
+                              "o_otherTests2",
+                              "o_otherTests3",
+                              "o_otherTests4",
+                              "o_otherTests5",
+                              "o_otherTests6",
+                              "o_otherTests7",
+                              "o_otherTests8",
+                              "o_otherTests9",
+                              "fobt_nonCCC",
+                              "fobt_CCC",
+                              "psa_uninsured",
+                              "psa_insured",
+                              "vitd_uninsured",
+                              "vitd_insured"
+                            ]
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "text": "preset.strange",
+                "with": {
+                  "name": {"parameter": "labType"},
+                  "questions": {
+                    "join": [
+                      ", ",
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "preset"},
+                              {
+                                "not": {
+                                  "in": [
+                                    {"var": "row", "field": "question"},
+                                    [
+                                      "ohip",
+                                      "thirdParty",
+                                      "wcb",
+                                      "aci",
+                                      "copy2clinician",
+                                      "copyLname",
+                                      "copyFname",
+                                      "copyAddress",
+                                      "clinicianContactUrgent",
+                                      "oprn",
+                                      "b_glucose",
+                                      "b_glucose_random",
+                                      "b_glucose_fasting",
+                                      "b_hba1c",
+                                      "b_tsh",
+                                      "b_creatinine",
+                                      "b_uricAcid",
+                                      "b_sodium",
+                                      "b_potassium",
+                                      "b_chloride",
+                                      "b_ck",
+                                      "b_alt",
+                                      "b_alkPhosphatase",
+                                      "b_bilirubin",
+                                      "b_albumin",
+                                      "b_lipidAssessment",
+                                      "b_vitaminB12",
+                                      "b_ferritin",
+                                      "b_acRatioUrine",
+                                      "b_urinalysis",
+                                      "b_neonatalBilirubin",
+                                      "b_childsAgeDays",
+                                      "b_childsAgeHours",
+                                      "b_cliniciansTelNo",
+                                      "b_patientsTelNo",
+                                      "b_therapeuticDrugMonitoring",
+                                      "b_nameDrug1",
+                                      "b_nameDrug2",
+                                      "b_timeCollected1",
+                                      "b_timeCollected2",
+                                      "b_timeLastDose1",
+                                      "b_timeLastDose2",
+                                      "b_timeNextDose1",
+                                      "b_timeNextDose2",
+                                      "h_cbc",
+                                      "h_prothrombinTime",
+                                      "i_pregnancyTest",
+                                      "i_mononucleosisScreen",
+                                      "i_rubella",
+                                      "i_prenatal",
+                                      "i_repeatPrenatalAntibodies",
+                                      "m_cervical",
+                                      "m_vaginal",
+                                      "m_vaginalRectal",
+                                      "m_chlamydia",
+                                      "m_chlamydiaSource",
+                                      "m_gc",
+                                      "m_gcSource",
+                                      "m_sputum",
+                                      "m_throat",
+                                      "m_wound",
+                                      "m_woundSource",
+                                      "m_urine",
+                                      "m_stoolCulture",
+                                      "m_stoolOvaParasites",
+                                      "m_otherSwabsPus",
+                                      "m_otherSwabsSource",
+                                      "m_blank",
+                                      "m_blankText",
+                                      "m_specimenCollectionTime",
+                                      "v_acuteHepatitis",
+                                      "v_chronicHepatitis",
+                                      "v_immuneStatus",
+                                      "v_immune_HepatitisA",
+                                      "v_immune_HepatitisB",
+                                      "v_immune_HepatitisC",
+                                      "psa_free",
+                                      "psa_total",
+                                      "o_otherTests1",
+                                      "o_otherTests2",
+                                      "o_otherTests3",
+                                      "o_otherTests4",
+                                      "o_otherTests5",
+                                      "o_otherTests6",
+                                      "o_otherTests7",
+                                      "o_otherTests8",
+                                      "o_otherTests9",
+                                      "fobt_nonCCC",
+                                      "fobt_CCC",
+                                      "psa_uninsured",
+                                      "psa_insured",
+                                      "vitd_uninsured",
+                                      "vitd_insured"
+                                    ]
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "question"}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
         },
         {
           "kind": "element",
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
             {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]},
-            {"kind": "field", "item": "letterhead"}
+            {
+              "kind": "element",
+              "tag": "span",
+              "style": {"margin-left": "8px"},
+              "items": [
+                "Letterhead: ",
+                {
+                  "kind": "value",
+                  "value": {
+                    "if": [
+                      {"or": [{"missing": {"item": "letterhead"}}, {"eq": [{"item": "letterhead"}, "-1"]}]},
+                      {"first": [{"item": "clinicName"}, "Clinic"]},
+                      {
+                        "first": [
+                          {
+                            "at": [
+                              {
+                                "each": [
+                                  {"where": [{"result": "letterheads"}, {"eq": [{"var": "row", "field": "code"}, {"item": "letterhead"}]}]},
+                                  {"var": "row", "field": "name"}
+                                ]
+                              },
+                              0
+                            ]
+                          },
+                          {"item": "letterhead"}
+                        ]
+                      }
+                    ]
+                  }
+                },
+                " "
+              ]
+            },
+            {"kind": "button", "command": "chooseLetterhead", "label": "Change letterhead"}
           ],
           "classes": ["actions"]
         },
@@ -974,14 +1781,25 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Chart No."],
+                                                          "items": [{"kind": "text", "text": {"text": "form.labreq.patientChartNo"}}],
                                                           "classes": ["text-sized"]
                                                         },
                                                         {"kind": "element", "tag": "br"},
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": [{"kind": "field", "item": "patientChartNo"}],
+                                                          "items": [
+                                                            {
+                                                              "kind": "value",
+                                                              "value": {
+                                                                "if": [
+                                                                  {"record": "isNew"},
+                                                                  {"fact": "patient.chartNo"},
+                                                                  {"replace": [{"item": "patientChartNo"}, "Chart No.:", ""]}
+                                                                ]
+                                                              }
+                                                            }
+                                                          ],
                                                           "classes": ["text"]
                                                         }
                                                       ],
@@ -1129,6 +1947,386 @@
                                                         "padding-right": "2px",
                                                         "vertical-align": "top"
                                                       }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"answered": {"item": "birthDate"}},
+                                                      {
+                                                        "or": [
+                                                          {
+                                                            "and": [
+                                                              {"answered": {"trim": {"item": "patientBirthYear"}}},
+                                                              {
+                                                                "not": {
+                                                                  "eq": [
+                                                                    {"number": {"trim": {"item": "patientBirthYear"}}},
+                                                                    {"number": {"format": [{"item": "birthDate"}, "yyyy"]}}
+                                                                  ]
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "and": [
+                                                              {"answered": {"trim": {"item": "patientBirthMth"}}},
+                                                              {
+                                                                "not": {
+                                                                  "eq": [
+                                                                    {"number": {"trim": {"item": "patientBirthMth"}}},
+                                                                    {"number": {"format": [{"item": "birthDate"}, "MM"]}}
+                                                                  ]
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "and": [
+                                                              {"answered": {"trim": {"item": "patientBirthDay"}}},
+                                                              {
+                                                                "not": {
+                                                                  "eq": [
+                                                                    {"number": {"trim": {"item": "patientBirthDay"}}},
+                                                                    {"number": {"format": [{"item": "birthDate"}, "dd"]}}
+                                                                  ]
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {
+                                                                "text": "contradiction.birthDate",
+                                                                "with": {
+                                                                  "date": {"format": [{"item": "birthDate"}, "yyyy/MM/dd"]},
+                                                                  "boxes": {
+                                                                    "join": [
+                                                                      "/",
+                                                                      {"first": [{"trim": {"item": "patientBirthYear"}}, "–"]},
+                                                                      {"first": [{"trim": {"item": "patientBirthMth"}}, "–"]},
+                                                                      {"first": [{"trim": {"item": "patientBirthDay"}}, "–"]}
+                                                                    ]
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"missing": {"item": "birthDate"}},
+                                                      {
+                                                        "or": [
+                                                          {
+                                                            "missing": {
+                                                              "date": [
+                                                                {
+                                                                  "if": [
+                                                                    {"answered": {"trim": {"item": "patientBirthYear"}}},
+                                                                    {"number": {"trim": {"item": "patientBirthYear"}}},
+                                                                    2000
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "if": [
+                                                                    {"answered": {"trim": {"item": "patientBirthMth"}}},
+                                                                    {"number": {"trim": {"item": "patientBirthMth"}}},
+                                                                    1
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "if": [
+                                                                    {"answered": {"trim": {"item": "patientBirthDay"}}},
+                                                                    {"number": {"trim": {"item": "patientBirthDay"}}},
+                                                                    1
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          },
+                                                          {
+                                                            "lt": [
+                                                              {
+                                                                "if": [
+                                                                  {"answered": {"trim": {"item": "patientBirthYear"}}},
+                                                                  {"number": {"trim": {"item": "patientBirthYear"}}},
+                                                                  2000
+                                                                ]
+                                                              },
+                                                              1000
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {
+                                                                "text": "contradiction.birthParts",
+                                                                "with": {
+                                                                  "boxes": {
+                                                                    "join": [
+                                                                      "/",
+                                                                      {"first": [{"trim": {"item": "patientBirthYear"}}, "–"]},
+                                                                      {"first": [{"trim": {"item": "patientBirthMth"}}, "–"]},
+                                                                      {"first": [{"trim": {"item": "patientBirthDay"}}, "–"]}
+                                                                    ]
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {"and": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]},
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [{"kind": "text", "text": {"text": "contradiction.sex-both"}}]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"answered": {"item": "sex"}},
+                                                      {"eq": [{"item": "female"}, true]},
+                                                      {
+                                                        "not": {"and": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]}
+                                                      },
+                                                      {"not": {"startsWith": [{"lower": {"item": "sex"}}, "f"]}}
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "contradiction.sex-female", "with": {"sex": {"item": "sex"}}}
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"missing": {"item": "sex"}},
+                                                      {"eq": [{"item": "female"}, true]},
+                                                      {
+                                                        "not": {"and": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]}
+                                                      }
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [{"kind": "text", "text": {"text": "contradiction.sex-only-female"}}]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"answered": {"item": "sex"}},
+                                                      {"eq": [{"item": "male"}, true]},
+                                                      {
+                                                        "not": {"and": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]}
+                                                      },
+                                                      {"not": {"startsWith": [{"lower": {"item": "sex"}}, "m"]}}
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "contradiction.sex-male", "with": {"sex": {"item": "sex"}}}
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"missing": {"item": "sex"}},
+                                                      {"eq": [{"item": "male"}, true]},
+                                                      {
+                                                        "not": {"and": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]}
+                                                      }
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [{"kind": "text", "text": {"text": "contradiction.sex-only-male"}}]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "when": {
+                                                    "and": [
+                                                      {"answered": {"item": "sex"}},
+                                                      {
+                                                        "not": {"or": [{"eq": [{"item": "female"}, true]}, {"eq": [{"item": "male"}, true]}]}
+                                                      }
+                                                    ]
+                                                  },
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "attributes": {"colspan": "4"},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "div",
+                                                          "style": {
+                                                            "border": "1px solid #b45f06",
+                                                            "background-color": "#fff4e5",
+                                                            "padding": "4px 8px",
+                                                            "margin": "4px 0"
+                                                          },
+                                                          "items": [{"kind": "text", "text": {"text": "sex.none", "with": {"sex": {"item": "sex"}}}}]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 }
@@ -2007,7 +3205,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Prothrombin Time (INR)\""],
+                                                                      "items": ["Prothrombin Time (INR)"],
                                                                       "classes": ["indent-divider"]
                                                                     }
                                                                   ]
@@ -2769,9 +3967,127 @@
                                                                               "item": "psa_insured",
                                                                               "classes": ["entry-sized"]
                                                                             },
-                                                                            "Meets OHIP elibility criteria - Insured test"
+                                                                            "Meets OHIP eligibility criteria - Insured test"
                                                                           ],
                                                                           "style": {"margin-bottom": "0"}
+                                                                        },
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "span",
+                                                                          "style": {
+                                                                            "border": "1px solid #b45f06",
+                                                                            "background-color": "#fff4e5",
+                                                                            "padding": "4px 8px",
+                                                                            "margin": "4px 0",
+                                                                            "display": "block"
+                                                                          },
+                                                                          "when": {
+                                                                            "and": [
+                                                                              {
+                                                                                "and": [
+                                                                                  {
+                                                                                    "or": [
+                                                                                      {"eq": [{"item": "psa_total"}, true]},
+                                                                                      {"eq": [{"item": "psa_free"}, true]}
+                                                                                    ]
+                                                                                  },
+                                                                                  {
+                                                                                    "not": {
+                                                                                      "or": [
+                                                                                        {"eq": [{"item": "psa_insured"}, true]},
+                                                                                        {"eq": [{"item": "psa_uninsured"}, true]}
+                                                                                      ]
+                                                                                    }
+                                                                                  }
+                                                                                ]
+                                                                              },
+                                                                              {
+                                                                                "not": {
+                                                                                  "and": [
+                                                                                    {"record": "isNew"},
+                                                                                    {
+                                                                                      "gt": [
+                                                                                        {
+                                                                                          "countRows": [
+                                                                                            {
+                                                                                              "where": [
+                                                                                                {"result": "preset"},
+                                                                                                {
+                                                                                                  "and": [
+                                                                                                    {
+                                                                                                      "in": [
+                                                                                                        {"var": "row", "field": "question"},
+                                                                                                        ["psa_uninsured", "psa_insured"]
+                                                                                                      ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                      "or": [
+                                                                                                        {
+                                                                                                          "eq": [
+                                                                                                            {"var": "row", "field": "issue"},
+                                                                                                            "conflict"
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                          "and": [
+                                                                                                            {
+                                                                                                              "answered": {
+                                                                                                                "var": "row",
+                                                                                                                "field": "value"
+                                                                                                              }
+                                                                                                            },
+                                                                                                            {
+                                                                                                              "not": {
+                                                                                                                "eq": [
+                                                                                                                  {
+                                                                                                                    "var": "row",
+                                                                                                                    "field": "checked"
+                                                                                                                  },
+                                                                                                                  false
+                                                                                                                ]
+                                                                                                              }
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        },
+                                                                                        0
+                                                                                      ]
+                                                                                    },
+                                                                                    {"not": {"eq": [{"item": "psa_uninsured"}, true]}},
+                                                                                    {"not": {"eq": [{"item": "psa_insured"}, true]}}
+                                                                                  ]
+                                                                                }
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          "items": [
+                                                                            "Choose one: PSA is ordered without “Uninsured test” or “Insured test”."
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "span",
+                                                                          "style": {
+                                                                            "border": "1px solid #b45f06",
+                                                                            "background-color": "#fff4e5",
+                                                                            "padding": "4px 8px",
+                                                                            "margin": "4px 0",
+                                                                            "display": "block"
+                                                                          },
+                                                                          "when": {
+                                                                            "and": [
+                                                                              {"eq": [{"item": "psa_insured"}, true]},
+                                                                              {"eq": [{"item": "psa_uninsured"}, true]}
+                                                                            ]
+                                                                          },
+                                                                          "items": ["Choose only one. The order cannot be printed with both."]
                                                                         }
                                                                       ],
                                                                       "classes": ["indent-divider"]
@@ -2812,7 +4128,25 @@
                                                                           "item": "vitd_insured",
                                                                           "classes": ["entry-sized"]
                                                                         },
-                                                                        "Insured - Meets OHIP eligibility criteria: osteopenia; osteoporosis; rickets; renal disease; malabsorption syndromes; medications affecting vitamin D metabolism"
+                                                                        "Insured - Meets OHIP eligibility criteria: osteopenia; osteoporosis; rickets; renal disease; malabsorption syndromes; medications affecting vitamin D metabolism",
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "span",
+                                                                          "style": {
+                                                                            "border": "1px solid #b45f06",
+                                                                            "background-color": "#fff4e5",
+                                                                            "padding": "4px 8px",
+                                                                            "margin": "4px 0",
+                                                                            "display": "block"
+                                                                          },
+                                                                          "when": {
+                                                                            "and": [
+                                                                              {"eq": [{"item": "vitd_insured"}, true]},
+                                                                              {"eq": [{"item": "vitd_uninsured"}, true]}
+                                                                            ]
+                                                                          },
+                                                                          "items": ["Choose only one. The order cannot be printed with both."]
+                                                                        }
                                                                       ],
                                                                       "classes": ["indent-divider"]
                                                                     }
@@ -3240,7 +4574,7 @@
           "tag": "div",
           "items": [
             {"kind": "button", "command": "save", "classes": ["button"]},
-            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
             {"kind": "button", "command": "exit", "classes": ["button"]},
             {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
           ],
@@ -3254,14 +4588,8 @@
         {"kind": "field", "item": "patientBirthDay"},
         {"kind": "field", "item": "patientLastName"},
         {"kind": "field", "item": "patientFirstName"},
-        {"kind": "field", "item": "o_otherTests16"},
-        {"kind": "field", "item": "o_otherTests15"},
-        {"kind": "field", "item": "o_otherTests14"},
-        {"kind": "field", "item": "o_otherTests13"},
-        {"kind": "field", "item": "o_otherTests12"},
-        {"kind": "field", "item": "o_otherTests11"},
-        {"kind": "field", "item": "o_otherTests10"},
-        {"kind": "field", "item": "m_fecalOccultBlood"}
+        {"kind": "field", "item": "patientChartNo"},
+        {"kind": "field", "item": "letterhead"}
       ]
     }
   ]

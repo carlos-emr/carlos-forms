@@ -32,13 +32,15 @@
     {"select": ".cell-center", "set": {"text-align": "center"}},
     {"select": ".cell-center-2", "set": {"width": "12%", "text-align": "center", "vertical-align": "top"}},
     {"select": ".bold-2", "set": {"font-size": "12pt", "font-weight": "bold"}},
-    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
   ],
   "actions": {
     "placement": "both",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]}
     ],
@@ -49,17 +51,17 @@
     "age": {"control": "readout"},
     "sex": {"control": "readout"},
     "formDate": {"control": "readout", "date": {"order": "year-first", "separator": "/"}},
-    "o_date": {"size": 1},
-    "o_place": {"size": 1},
-    "r_objects": {"size": 1},
-    "a_serial": {"size": 1},
-    "re_name": {"size": 1},
-    "l_name": {"size": 1},
+    "o_date": {"size": 1, "label": {"text": "mmse.name.orientationDate"}},
+    "o_place": {"size": 1, "label": {"text": "mmse.name.orientationPlace"}},
+    "r_objects": {"size": 1, "label": {"text": "mmse.name.nameThreeObjects"}},
+    "a_serial": {"size": 1, "label": {"text": "mmse.name.serial7s"}},
+    "re_name": {"size": 1, "label": {"text": "mmse.name.recallThreeObjects"}},
+    "l_name": {"size": 1, "label": {"text": "mmse.name.namePencilWatch"}},
     "l_repeat": {"size": 1},
-    "l_follow": {"size": 1},
-    "l_read": {"size": 1},
-    "l_write": {"size": 1},
-    "l_copy": {"size": 1},
+    "l_follow": {"size": 1, "label": {"text": "mmse.name.threeStageCommand"}},
+    "l_read": {"size": 1, "label": {"text": "mmse.name.closeYourEyes"}},
+    "l_write": {"size": 1, "label": {"text": "mmse.name.writeSentence"}},
+    "l_copy": {"size": 1, "label": {"text": "mmse.name.copyDesign"}},
     "total": {"size": 1},
     "lc_alert": {"control": "checkbox"},
     "lc_drowsy": {"control": "checkbox"},
@@ -91,7 +93,14 @@
                       "kind": "element",
                       "tag": "td",
                       "attributes": {"colspan": "2"},
-                      "items": ["Mini-Mental State Examination"],
+                      "items": [
+                        {
+                          "kind": "text",
+                          "text": {"text": "mmse.heading.oscar19"},
+                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                        },
+                        {"kind": "text", "text": {"text": "mmse.heading"}, "when": {"record": "savedBefore", "release": "3.0.0"}}
+                      ],
                       "style": {"font-size": "12pt", "font-weight": "bold", "text-align": "center"}
                     }
                   ]
@@ -118,10 +127,26 @@
                                   "kind": "element",
                                   "tag": "tr",
                                   "items": [
-                                    {"kind": "element", "tag": "td", "items": ["Name: ", {"kind": "field", "item": "pName"}]},
-                                    {"kind": "element", "tag": "td", "items": ["Age: ", {"kind": "field", "item": "age"}]},
-                                    {"kind": "element", "tag": "td", "items": ["Sex: ", {"kind": "field", "item": "sex"}]},
-                                    {"kind": "element", "tag": "td", "items": ["Date: ", {"kind": "field", "item": "formDate"}]}
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "mmse.label.name"}}, ": ", {"kind": "field", "item": "pName"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "mmse.label.age"}}, ": ", {"kind": "field", "item": "age"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "mmse.label.sex"}}, ": ", {"kind": "field", "item": "sex"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "text", "text": {"text": "mmse.label.date"}}, ": ", {"kind": "field", "item": "formDate"}]
+                                    }
                                   ]
                                 }
                               ]
@@ -141,13 +166,13 @@
                     {
                       "kind": "element",
                       "tag": "td",
-                      "items": [{"kind": "element", "tag": "b", "items": ["Diagnosis"]}],
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "mmse.label.diagnosis"}}]}],
                       "classes": ["cell-center"]
                     },
                     {
                       "kind": "element",
                       "tag": "td",
-                      "items": [{"kind": "element", "tag": "b", "items": ["Medications"]}],
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "mmse.label.medications"}}]}],
                       "classes": ["cell-center"]
                     }
                   ]
@@ -200,13 +225,23 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Score"], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Max"], "classes": ["cell-center-2"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.score"}}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.max"}}],
+                                                      "classes": ["cell-center-2"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "100%"},
-                                                      "items": ["Orientation"],
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.orientation"}}],
                                                       "classes": ["bold-2"]
                                                     }
                                                   ]
@@ -226,7 +261,8 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Name: year, season, month, date, day",
+                                                        {"kind": "text", "text": {"text": "mmse.label.name"}},
+                                                        ": year, season, month, date, day",
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "element", "tag": "i", "items": ["(\"What is the year...?\")"]}
                                                       ]
@@ -248,7 +284,8 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Name: country, province, city, hospital, floor",
+                                                        {"kind": "text", "text": {"text": "mmse.label.name"}},
+                                                        ": country, province, city, hospital, floor",
                                                         {"kind": "element", "tag": "br"},
                                                         {"kind": "element", "tag": "i", "items": ["(\"Where are we? What country...?\")"]}
                                                       ]
@@ -261,7 +298,12 @@
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Registration"], "classes": ["bold-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.registration"}}],
+                                                      "classes": ["bold-2"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -279,9 +321,9 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Ask patient to repeat all 3.",
+                                                        {"kind": "text", "text": {"text": "mmse.nameThreeObjects"}},
                                                         {"kind": "element", "tag": "br"},
-                                                        "Ask patient to repeat all 3.",
+                                                        {"kind": "text", "text": {"text": "mmse.registrationInstructions"}},
                                                         {"kind": "element", "tag": "br"},
                                                         "Score 1 pt. for each right answer at first try.",
                                                         {"kind": "element", "tag": "br"},
@@ -299,7 +341,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Attention and Calculation"],
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.attentionCalculation"}}],
                                                       "classes": ["bold-2"]
                                                     }
                                                   ]
@@ -319,7 +361,16 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Serial 7s",
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.serial7s.oscar19"},
+                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                        },
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.serial7s"},
+                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                        },
                                                         {"kind": "element", "tag": "br"},
                                                         "Score 1 pt. for each right answer. Stop at 5.",
                                                         {"kind": "element", "tag": "br"},
@@ -356,7 +407,16 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Recall 3 objects",
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.recallThreeObjects.oscar19"},
+                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                        },
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.recallThreeObjects"},
+                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                        },
                                                         {"kind": "element", "tag": "br"},
                                                         "Score 1 pt. for each right answer."
                                                       ]
@@ -369,7 +429,12 @@
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Language Tests"], "classes": ["bold-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.languageTests"}}],
+                                                      "classes": ["bold-2"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -383,7 +448,11 @@
                                                       "classes": ["cell-center-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["2"], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Name: PENCIL, WATCH"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.label.name"}}, ": PENCIL, WATCH"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -400,7 +469,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Repeat: ", {"kind": "element", "tag": "i", "items": ["\"NO IFS AND OR BUTS\""]}]
+                                                      "items": ["Repeat: ", {"kind": "element", "tag": "i", "items": ["\"NO IFS, ANDS OR BUTS\""]}]
                                                     }
                                                   ]
                                                 },
@@ -419,7 +488,16 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "3-stage command",
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.threeStageCommand.oscar19"},
+                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                        },
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.threeStageCommand"},
+                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                        },
                                                         {"kind": "element", "tag": "br"},
                                                         {
                                                           "kind": "element",
@@ -445,7 +523,22 @@
                                                       "classes": ["cell-center-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Close your eyes"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.closeYourEyes.oscar19"},
+                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                        },
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.closeYourEyes"},
+                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                        }
+                                                      ]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -459,7 +552,11 @@
                                                       "classes": ["cell-center-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Write a sentence"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "mmse.writeSentence"}}]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -473,7 +570,22 @@
                                                       "classes": ["cell-center-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["1"], "classes": ["cell-center-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Copy design"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.copyDesign.oscar19"},
+                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                        },
+                                                        {
+                                                          "kind": "text",
+                                                          "text": {"text": "mmse.copyDesign"},
+                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                        }
+                                                      ]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -509,7 +621,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        "Level of consciousness",
+                                                        {"kind": "text", "text": {"text": "mmse.levelOfConsciousness"}},
                                                         {"kind": "element", "tag": "br"},
                                                         {
                                                           "kind": "element",
@@ -598,7 +710,13 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "u",
-                                                          "items": [{"kind": "element", "tag": "i", "items": ["Interpretation"]}]
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "i",
+                                                              "items": [{"kind": "text", "text": {"text": "mmse.interpretation"}}]
+                                                            }
+                                                          ]
                                                         }
                                                       ],
                                                       "classes": ["cell-center-2"]
@@ -646,7 +764,18 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Depression, cognitive loss"]
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "mmse.depressionCognitiveLoss.oscar19"},
+                                                                          "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                                        },
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "mmse.depressionCognitiveLoss"},
+                                                                          "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                                        }
+                                                                      ]
                                                                     }
                                                                   ]
                                                                 },
@@ -744,7 +873,12 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "items": [
-                                                        {"kind": "element", "tag": "span", "items": ["Registration"], "classes": ["bold"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "span",
+                                                          "items": [{"kind": "text", "text": {"text": "mmse.registration"}}],
+                                                          "classes": ["bold"]
+                                                        },
                                                         {"kind": "element", "tag": "br"},
                                                         "Ask the patient if you may test his/her memory. The first repetition determines the score. Repeat up to 6 times until all are learned. If after 6 trials they aren't learned, recall cannot be tested."
                                                       ]
@@ -762,7 +896,7 @@
                                                         {
                                                           "kind": "element",
                                                           "tag": "span",
-                                                          "items": ["Attention and Calculation"],
+                                                          "items": [{"kind": "text", "text": {"text": "mmse.attentionCalculation"}}],
                                                           "classes": ["bold"]
                                                         },
                                                         {"kind": "element", "tag": "br"},
@@ -865,7 +999,7 @@
                                                       "items": [
                                                         {"kind": "element", "tag": "span", "items": ["Copying:"], "classes": ["bold"]},
                                                         {"kind": "element", "tag": "br"},
-                                                        "Intersecting pentagons with 1\" sides are copied. All ten angles must be present and 2 must intersect to score 1 point. Ignore any tremor or notation."
+                                                        "Intersecting pentagons with 1\" sides are copied. All ten angles must be present and 2 must intersect to score 1 point. Ignore any tremor or rotation."
                                                       ]
                                                     }
                                                   ]

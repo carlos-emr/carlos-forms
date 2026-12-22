@@ -1,4 +1,8 @@
 {
   "format": 1,
-  "prefill": [{"item": "c_givenName", "value": {"fact": "patient.firstName"}}, {"item": "c_surname", "value": {"fact": "patient.lastName"}}]
+  "prefill": [
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}, "overflow": "cut"},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}, "overflow": "cut"}
+  ],
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
 }

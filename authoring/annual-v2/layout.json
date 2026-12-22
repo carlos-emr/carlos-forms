@@ -8,7 +8,8 @@
       "font-family": "Arial, Verdana, Tahoma, Helvetica, sans-serif",
       "font-size": "16px",
       "margin-bottom": "11.2px"
-    }
+    },
+    "print": {"pages": "current"}
   },
   "styles": [
     {
@@ -82,19 +83,27 @@
     {"select": ".cell-right-2", "set": {"font-size": "13px", "text-align": "right"}},
     {"select": ".note-wide", "set": {"height": "50px", "width": "350px"}},
     {"select": ".note-wide-2", "set": {"height": "300px", "width": "800px"}},
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
     {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
-    {"select": ".actions", "set": {"display": "flex"}, "media": "screen"}
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".notice", "set": {"display": "none"}, "media": "print"}
   ],
-  "navigation": {"style": "custom", "show": "one"},
+  "navigation": {
+    "style": "custom",
+    "show": "one",
+    "initial": {"first": [{"record": "page"}, {"if": [{"eq": [{"fact": "patient.sex"}, "F"]}, "page-1", "page-2"]}]}
+  },
   "actions": {
     "placement": "top",
     "items": [
       {"kind": "button", "command": "save", "classes": ["button"]},
-      {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "formFemaleAnnual.btnSaveExit"}, "classes": ["button"]},
       {"kind": "button", "command": "exit", "classes": ["button"]},
       {"kind": "button", "command": "print", "classes": ["button"]},
       {"kind": "button", "command": "openConsultation", "label": "Consult", "classes": ["button"]},
-      {"kind": "button", "command": "openPlanner", "label": "Annual Review Planner", "classes": ["planner"]}
+      {"kind": "button", "command": "openPlanner", "label": {"text": "formFemaleAnnual.btnAnnualReview"}, "classes": ["planner"]}
     ],
     "classes": ["actions-shaded"]
   },
@@ -235,8 +244,53 @@
   "pages": [
     {
       "id": "page-1",
-      "label": "Annual Health Review · 1",
+      "label": "Annual Female Health Review",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["notice"],
+          "attributes": {"role": "note"},
+          "when": {
+            "or": [
+              {
+                "or": [
+                  {"anyAnswered": [{"item": "examGenitalia"}, {"item": "toDoProstateCancer"}]},
+                  {"gt": [{"count": [{"item": "examGenitaliaN"}, {"item": "examGenitaliaAbN"}]}, 0]}
+                ]
+              },
+              {"not": {"eq": [{"fact": "patient.sex"}, "F"]}}
+            ]
+          },
+          "items": [
+            {
+              "kind": "element",
+              "tag": "span",
+              "when": {
+                "or": [
+                  {"anyAnswered": [{"item": "examGenitalia"}, {"item": "toDoProstateCancer"}]},
+                  {"gt": [{"count": [{"item": "examGenitaliaN"}, {"item": "examGenitaliaAbN"}]}, 0]}
+                ]
+              },
+              "items": ["This record also has answers in the Annual Male Health Review. "]
+            },
+            {
+              "kind": "button",
+              "command": {"name": "page", "with": {"page": "page-2"}},
+              "label": "Open the Annual Male Health Review",
+              "appearance": "link"
+            }
+          ],
+          "style": {
+            "border": "1px solid #b45f06",
+            "background-color": "#fff4e5",
+            "padding": "4px 8px",
+            "margin": "4px 0",
+            "font-family": "Arial, Helvetica, sans-serif",
+            "font-size": "13px",
+            "text-align": "start"
+          }
+        },
         {
           "kind": "element",
           "tag": "table",
@@ -277,7 +331,13 @@
                                             {
                                               "kind": "element",
                                               "tag": "i",
-                                              "items": [{"kind": "element", "tag": "b", "items": ["ANNUAL FEMALE HEALTH REVIEW"]}]
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "b",
+                                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.msgAnnualFemaleReview"}}]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
@@ -287,7 +347,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Name:"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formName"}}, {"kind": "text", "text": ":"}]
+                                        },
                                         " ",
                                         {"kind": "field", "item": "pName", "classes": ["small-text"]}
                                       ]
@@ -296,7 +360,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Age:"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formAge"}}, {"kind": "text", "text": ":"}]
+                                        },
                                         " ",
                                         {"kind": "field", "item": "age", "classes": ["small-text"]}
                                       ]
@@ -305,7 +373,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Date"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formDate"}}]
+                                        },
                                         {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]},
                                         ": ",
                                         {"kind": "field", "item": "formDate", "classes": ["small-text"]}
@@ -352,7 +424,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "field", "item": "pmhxPshxUpdated"}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "field", "item": "pmhxPshxUpdated"}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -365,7 +440,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "field", "item": "famHxUpdated"}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "field", "item": "famHxUpdated"}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -378,7 +456,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "field", "item": "socHxUpdated"}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "field", "item": "socHxUpdated"}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -390,13 +471,16 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Allergies & Drug Reactions"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formAllergies.oscar19"}}],
                                                       "classes": ["cell-sized"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "field", "item": "allergiesUpdated"}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "field", "item": "allergiesUpdated"}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -405,11 +489,19 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Medications"], "classes": ["cell-sized"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "field", "item": "medicationsUpdated"}],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formMedications.oscar19"}}],
+                                                      "classes": ["cell-sized"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "field", "item": "medicationsUpdated"}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -439,7 +531,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Weight*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formWeight.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight"}]}
                                                   ]
                                                 },
@@ -448,7 +545,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Height*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formHeight.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "height"}]}
                                                   ]
                                                 },
@@ -466,7 +568,15 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["LMP:"], "classes": ["cell-sized"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formLMP"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
+                                                      "classes": ["cell-sized"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "lmp"}]}
                                                   ]
                                                 },
@@ -475,7 +585,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["B.P*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formBP.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "BP"}]}
                                                   ]
                                                 },
@@ -529,7 +644,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "3", "nowrap": "nowrap"},
-                                                      "items": ["LIFESTYLE REVIEW:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.msgLifestyleReview.oscar19"}}],
                                                       "classes": ["bold-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": [" "]}
@@ -540,8 +655,18 @@
                                                   "tag": "tr",
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": [" "]},
-                                                    {"kind": "element", "tag": "td", "items": ["No"], "classes": ["bold-3"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Yes"], "classes": ["bold-3"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formNo"}}],
+                                                      "classes": ["bold-3"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.btnYes"}}],
+                                                      "classes": ["bold-3"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [" "]}
                                                   ]
                                                 },
@@ -549,7 +674,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Smoking*"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formSmoking.oscar19"}}],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -572,7 +702,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Alcohol*"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formAlcohol.oscar19"}}],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -618,7 +753,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["OTC/Illicit Drugs*"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formIllicitDrugs.oscar19"}}],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -644,7 +784,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Exercise/Sports:"],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formExercise"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
@@ -669,7 +812,15 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Nutrition:"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formNutrition"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -695,7 +846,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Dental Hygiene:"],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formDentalHygiene"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
@@ -724,7 +878,10 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"nowrap": "nowrap"},
-                                                      "items": ["Occupational Risks:"],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formOccupationalRisks"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
                                                       "classes": ["cell-sized-3"]
                                                     },
                                                     {
@@ -753,7 +910,10 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"nowrap": "nowrap"},
-                                                      "items": ["Foreign Travel (in last yr.):"],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formForeignTravel"}},
+                                                        {"kind": "text", "text": ":"}
+                                                      ],
                                                       "classes": ["cell-sized-3"]
                                                     },
                                                     {
@@ -782,7 +942,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"nowrap": "nowrap"},
-                                                      "items": ["Sexual Health/Relationships:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formSexualHealthRelationships"}}],
                                                       "classes": ["cell-sized-3"]
                                                     },
                                                     {
@@ -830,7 +990,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "4"},
-                                                      "items": ["Functional Inquiry*/Current Concerns:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formFunctionalInquiry"}}],
                                                       "classes": ["bold-3"]
                                                     }
                                                   ]
@@ -3129,7 +3289,12 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"width": "200"},
-                                                                      "items": ["1. Sexual Health:"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.sectionSexualHealth"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["bold"]
                                                                     },
                                                                     {"kind": "element", "tag": "td", "items": ["G"], "classes": ["bold"]},
@@ -3182,16 +3347,21 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Preconceptive Counselling (A):"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.preconceptiveCounselling"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Folate 0.4mg or 4 mg +ve Hx"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.folateHx"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Rubella"], "classes": ["cell-sized-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.rubella"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -3202,7 +3372,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Varicella Toxo"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.varicellaToxo"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-sized-2"]}
@@ -3274,7 +3444,12 @@
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": ["2. Obesity:"], "classes": ["bold"]},
                                                     {"kind": "element", "tag": "td", "items": ["BMI(>27)"], "classes": ["cell-sized-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Level B"], "classes": ["cell-right-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formAnnual.msgLevelB"}}],
+                                                      "classes": ["cell-right-2"]
+                                                    }
                                                   ]
                                                 }
                                               ]
@@ -3318,7 +3493,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"valign": "top"},
-                                                      "items": ["3.Cholesterol:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.cholesterol"}}],
                                                       "classes": ["bold"]
                                                     },
                                                     {
@@ -3341,7 +3516,12 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"colspan": "2"},
-                                                                      "items": ["F> 50 years or 2 +ve Risk Factors:"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.cholesterolRiskIntro"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3354,7 +3534,7 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"colspan": "2"},
-                                                                      "items": ["Risk Factors"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.riskFactors"}}],
                                                                       "classes": ["bold"]
                                                                     }
                                                                   ]
@@ -3366,13 +3546,13 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["CAD"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.cad"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     },
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["DM"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.dm"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3384,13 +3564,18 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["PVD"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.pvd"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     },
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Stig of inc lipids"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.stigOfIncLipids"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3402,13 +3587,13 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["CVD"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.cvd"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     },
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Fam hx CAD"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.famHxCad"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3421,7 +3606,12 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"colspan": "2"},
-                                                                      "items": ["Carotid disease"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.carotidDisease"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3434,7 +3624,12 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"colspan": "2"},
-                                                                      "items": ["Fam hx hypertension"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.famHxHypertension"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3492,11 +3687,16 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["4. Osteoporosis:"], "classes": ["bold"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["BMD age > 65 yes or 1 major or 2 minor RF's"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.osteoporosis"}}],
+                                                      "classes": ["bold"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.osteoporosisCriteria"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["Level A"], "classes": ["cell-right-2"]}
@@ -3539,25 +3739,10 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Major RF's"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.majorRfs"}}],
                                                                       "classes": ["bold"]
                                                                     }
                                                                   ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Compression #"]}]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Fragility # > 40 years"]}]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Fam Hx (hip#)"]}]
                                                                 },
                                                                 {
                                                                   "kind": "element",
@@ -3566,39 +3751,138 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Glucocorticoids > 3 months"]
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.compressionFx"}}]
                                                                     }
                                                                   ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Malabsorption"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.fragilityFxOver40"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Primary hyperthyroidism"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.famHxHipFx"}}]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Osteopenia on x-ray"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.glucocorticoidsOver3Months"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Menopause < 45 years"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.malabsorption"}}]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Inc. falls risk"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.primaryHyperthyroidism"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Hypogonadism"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.osteopeniaOnXray"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.menopauseUnder45"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.increasedFallsRisk"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.hypogonadism"}}]
+                                                                    }
+                                                                  ]
                                                                 }
                                                               ]
                                                             }
@@ -3627,7 +3911,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Minor RF's"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.minorRfs"}}],
                                                                       "classes": ["bold"]
                                                                     }
                                                                   ]
@@ -3639,79 +3923,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["RA"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["Clinical hyperthyroidism"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["Anticonvulsants"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["Wt < 57kg"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["Smoking"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["ETOH"],
-                                                                      "classes": ["cell-sized-2"]
-                                                                    }
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "kind": "element",
-                                                                  "tag": "tr",
-                                                                  "items": [
-                                                                    {
-                                                                      "kind": "element",
-                                                                      "tag": "td",
-                                                                      "items": ["Excessive caffine"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.ra"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3724,8 +3936,107 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "items": [
-                                                                        "Dec. dietary Ca",
-                                                                        {"kind": "element", "tag": "sup", "items": ["2+"]}
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.clinicalHyperthyroidism"}
+                                                                        }
+                                                                      ],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.anticonvulsants"}
+                                                                        }
+                                                                      ],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.wtUnder57kg"}}],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.smoking"}}],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.etoh"}}],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.excessiveCaffeine"}
+                                                                        }
+                                                                      ],
+                                                                      "classes": ["cell-sized-2"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.decreasedDietaryCalcium"}
+                                                                        },
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "sup",
+                                                                          "items": [
+                                                                            {
+                                                                              "kind": "text",
+                                                                              "text": {"text": "formFemaleAnnual.decreasedDietaryCalcium.2"}
+                                                                            }
+                                                                          ]
+                                                                        }
                                                                       ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
@@ -3759,7 +4070,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": ["Screening Frequencies:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.screeningFrequencies"}}],
                                                       "classes": ["cell-sized-2"]
                                                     }
                                                   ]
@@ -3778,9 +4089,17 @@
                                                         "q2 to 3 years for TC that increases bone mineral density slowly (calcitonin)",
                                                         {"kind": "element", "tag": "br"},
                                                         "Ca",
-                                                        {"kind": "element", "tag": "sup", "items": ["2+"]},
-                                                        " / Vit D req: Age > 50 yes Ca",
-                                                        {"kind": "element", "tag": "sup", "items": ["2+"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "sup",
+                                                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.decreasedDietaryCalcium.2"}}]
+                                                        },
+                                                        " / Vit D req: Age > 50 yrs Ca",
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "sup",
+                                                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.decreasedDietaryCalcium.2"}}]
+                                                        },
                                                         " 1500mg / Vit D 800 IU OD"
                                                       ],
                                                       "classes": ["cell-sized-2"]
@@ -3827,16 +4146,21 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"rowspan": "3", "valign": "top"},
-                                                      "items": ["5. PAPs:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.paps"}}],
                                                       "classes": ["bold"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["annual after becoming sexually active"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.papAnnualAfterSexuallyActive"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Level B"], "classes": ["cell-right-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formAnnual.msgLevelB"}}],
+                                                      "classes": ["cell-right-2"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -3847,7 +4171,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": ["if N X3 then q2 yr (B)"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.papIfNX3"}}],
                                                       "classes": ["cell-sized-2"]
                                                     }
                                                   ]
@@ -3860,7 +4184,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"colspan": "2"},
-                                                      "items": ["if 4 N in 10 yrs and no hx AbN, d/c screening age 70"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.papIf4N10Years"}}],
                                                       "classes": ["cell-sized-2"]
                                                     }
                                                   ]
@@ -3902,11 +4226,16 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["6.Mammogram:"], "classes": ["bold"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["age 50 - 69 yrs: q2 yrs"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.mammogram"}}],
+                                                      "classes": ["bold"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.mammogramAge50to69"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["Level A"], "classes": ["cell-right-2"]}
@@ -3946,7 +4275,14 @@
                                                 {
                                                   "kind": "element",
                                                   "tag": "tr",
-                                                  "items": [{"kind": "element", "tag": "td", "items": ["7. Colorectal CA:"], "classes": ["bold"]}]
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.colorectalCa"}}],
+                                                      "classes": ["bold"]
+                                                    }
+                                                  ]
                                                 },
                                                 {
                                                   "kind": "element",
@@ -3972,7 +4308,12 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["annual FOB age 50 yrs (A)"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.colorectalAnnualFob"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3984,7 +4325,12 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["sig or colonoscopy for high risk (B)"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.colorectalHighRiskSigColonoscopy"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -3996,7 +4342,12 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["genetic screening (B)"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.colorectalGeneticScreening"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -4022,7 +4373,14 @@
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["RF's"], "classes": ["bold"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.colorectalRfs"}}],
+                                                                      "classes": ["bold"]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
@@ -4043,7 +4401,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["polyps"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.polyps"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -4055,7 +4413,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Fam Hx colon Ca"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.famHxColonCa"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     },
                                                                     {"kind": "element", "tag": "td"}
@@ -4068,7 +4426,12 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Endometrial/Breast/Ovarian Ca"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.endometrialBreastOvarianCa"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -4121,14 +4484,19 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"rowspan": "4", "valign": "top"},
-                                                      "items": ["8. Elderly:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.elderly"}}],
                                                       "classes": ["bold"]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Falls (A)"], "classes": ["cell-sized-2"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Home Safety (C)"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.falls"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.homeSafety"}}],
                                                       "classes": ["cell-sized-2"]
                                                     }
                                                   ]
@@ -4137,16 +4505,18 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Vision (B)"], "classes": ["cell-sized-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Driving"], "classes": ["cell-sized-2"]}
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "element",
-                                                  "tag": "tr",
-                                                  "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Hearing (B)"], "classes": ["cell-sized-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["A-fib"], "classes": ["cell-sized-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.vision"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.driving"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    }
                                                   ]
                                                 },
                                                 {
@@ -4156,10 +4526,33 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Cognition (A)"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.hearing"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
-                                                    {"kind": "element", "tag": "td", "items": ["Abuse (C)"], "classes": ["cell-sized-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.afib"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "tr",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.cognition"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.abuse"}}],
+                                                      "classes": ["cell-sized-2"]
+                                                    }
                                                   ]
                                                 }
                                               ]
@@ -4201,7 +4594,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "200"},
-                                                      "items": ["9.Immunization"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.immunization"}}],
                                                       "classes": ["bold"]
                                                     },
                                                     {
@@ -4219,7 +4612,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Flu", {"kind": "field", "item": "immunizationFlu"}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.flu"}},
+                                                        {"kind": "field", "item": "immunizationFlu"}
+                                                      ],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
@@ -4267,7 +4663,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": ["Signature: ", {"kind": "field", "item": "signature", "classes": ["entry"]}],
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnual.signature"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "field", "item": "signature", "classes": ["entry"]}
+                                      ],
                                       "classes": ["cell-right"]
                                     }
                                   ]
@@ -4282,10 +4682,20 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                            {
+                              "kind": "button",
+                              "command": "saveExit",
+                              "label": {"text": "formFemaleAnnual.btnSaveExit"},
+                              "classes": ["button"]
+                            },
                             {"kind": "button", "command": "exit", "classes": ["button"]},
                             {"kind": "button", "command": "print", "classes": ["button"]},
-                            {"kind": "button", "command": "openPlanner", "label": "Annual Review Planner", "classes": ["planner"]}
+                            {
+                              "kind": "button",
+                              "command": "openPlanner",
+                              "label": {"text": "formFemaleAnnual.btnAnnualReview"},
+                              "classes": ["planner"]
+                            }
                           ],
                           "classes": ["actions"]
                         }
@@ -4302,8 +4712,105 @@
     },
     {
       "id": "page-2",
-      "label": "Annual Health Review · 2",
+      "label": "Annual Male Health Review",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["notice"],
+          "attributes": {"role": "note"},
+          "when": {
+            "or": [
+              {
+                "or": [
+                  {
+                    "anyAnswered": [
+                      {"item": "lmp"},
+                      {"item": "cx"},
+                      {"item": "bimanual"},
+                      {"item": "adnexa"},
+                      {"item": "pap"},
+                      {"item": "toDoPAPs"},
+                      {"item": "toDoMammogram"}
+                    ]
+                  },
+                  {
+                    "gt": [
+                      {
+                        "count": [
+                          {"item": "cxN"},
+                          {"item": "cxAbN"},
+                          {"item": "bimanualN"},
+                          {"item": "bimanualAbN"},
+                          {"item": "adnexaN"},
+                          {"item": "adnexaAbN"},
+                          {"item": "papN"},
+                          {"item": "papAbN"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {"not": {"eq": [{"fact": "patient.sex"}, "M"]}}
+            ]
+          },
+          "items": [
+            {
+              "kind": "element",
+              "tag": "span",
+              "when": {
+                "or": [
+                  {
+                    "anyAnswered": [
+                      {"item": "lmp"},
+                      {"item": "cx"},
+                      {"item": "bimanual"},
+                      {"item": "adnexa"},
+                      {"item": "pap"},
+                      {"item": "toDoPAPs"},
+                      {"item": "toDoMammogram"}
+                    ]
+                  },
+                  {
+                    "gt": [
+                      {
+                        "count": [
+                          {"item": "cxN"},
+                          {"item": "cxAbN"},
+                          {"item": "bimanualN"},
+                          {"item": "bimanualAbN"},
+                          {"item": "adnexaN"},
+                          {"item": "adnexaAbN"},
+                          {"item": "papN"},
+                          {"item": "papAbN"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              "items": ["This record also has answers in the Annual Female Health Review. "]
+            },
+            {
+              "kind": "button",
+              "command": {"name": "page", "with": {"page": "page-1"}},
+              "label": "Open the Annual Female Health Review",
+              "appearance": "link"
+            }
+          ],
+          "style": {
+            "border": "1px solid #b45f06",
+            "background-color": "#fff4e5",
+            "padding": "4px 8px",
+            "margin": "4px 0",
+            "font-family": "Arial, Helvetica, sans-serif",
+            "font-size": "13px",
+            "text-align": "start"
+          }
+        },
         {
           "kind": "element",
           "tag": "table",
@@ -4344,7 +4851,13 @@
                                             {
                                               "kind": "element",
                                               "tag": "i",
-                                              "items": [{"kind": "element", "tag": "b", "items": ["ANNUAL MALE HEALTH REVIEW"]}]
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "b",
+                                                  "items": [{"kind": "text", "text": {"text": "formMaleAnnual.msgAnnualMaleReview"}}]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
@@ -4354,7 +4867,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Name:"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formMaleAnnual.formName"}}, {"kind": "text", "text": ":"}]
+                                        },
                                         " ",
                                         {"kind": "mirror", "item": "pName", "classes": ["small-text"]}
                                       ]
@@ -4363,7 +4880,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Age:"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formMaleAnnual.formAge"}}, {"kind": "text", "text": ":"}]
+                                        },
                                         " ",
                                         {"kind": "mirror", "item": "age", "classes": ["small-text"]}
                                       ]
@@ -4372,7 +4893,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "items": [
-                                        {"kind": "element", "tag": "b", "items": ["Date"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [{"kind": "text", "text": {"text": "formMaleAnnual.formDate"}}]
+                                        },
                                         {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]},
                                         ": ",
                                         {"kind": "mirror", "item": "formDate", "editable": true, "classes": ["small-text"]}
@@ -4419,7 +4944,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "mirror", "item": "pmhxPshxUpdated", "editable": true}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "mirror", "item": "pmhxPshxUpdated", "editable": true}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -4432,7 +4960,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "mirror", "item": "famHxUpdated", "editable": true}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "mirror", "item": "famHxUpdated", "editable": true}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -4445,7 +4976,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "mirror", "item": "socHxUpdated", "editable": true}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "mirror", "item": "socHxUpdated", "editable": true}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -4457,13 +4991,16 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Allergies & Drug Reactions"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formAllergies.oscar19"}}],
                                                       "classes": ["cell-sized"]
                                                     },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "mirror", "item": "allergiesUpdated", "editable": true}],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "mirror", "item": "allergiesUpdated", "editable": true}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -4472,11 +5009,19 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Medications"], "classes": ["cell-sized"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Updated", {"kind": "mirror", "item": "medicationsUpdated", "editable": true}],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formMedications.oscar19"}}],
+                                                      "classes": ["cell-sized"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.updated"}},
+                                                        {"kind": "mirror", "item": "medicationsUpdated", "editable": true}
+                                                      ],
                                                       "classes": ["cell-sized"]
                                                     }
                                                   ]
@@ -4506,7 +5051,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Weight:*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formWeight.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4519,7 +5069,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Height:*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formHeight.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4545,7 +5100,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["B.P:*"], "classes": ["bold"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formBP.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4614,8 +5174,18 @@
                                                   "tag": "tr",
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": [" "]},
-                                                    {"kind": "element", "tag": "td", "items": ["No"], "classes": ["bold-3"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Yes"], "classes": ["bold-3"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formMaleAnnual.btnNo"}}],
+                                                      "classes": ["bold-3"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formMaleAnnual.btnYes"}}],
+                                                      "classes": ["bold-3"]
+                                                    },
                                                     {"kind": "element", "tag": "td", "items": [" "]}
                                                   ]
                                                 },
@@ -4623,7 +5193,15 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Smoking:*"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formSmoking"}},
+                                                        {"kind": "text", "text": ":*"}
+                                                      ],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4646,7 +5224,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Alcohol:*"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formAlcohol.oscar19"}}],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4695,7 +5278,10 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["OTC/Illicit Drugs:*"],
+                                                      "items": [
+                                                        {"kind": "text", "text": {"text": "formFemaleAnnual.formIllicitDrugs"}},
+                                                        {"kind": "text", "text": ":*"}
+                                                      ],
                                                       "classes": ["bold-4"]
                                                     },
                                                     {
@@ -4723,7 +5309,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Exercise/Sports"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formExercise.oscar19"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
@@ -4755,7 +5341,12 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["Nutrition"], "classes": ["bold-4"]},
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formNutrition.oscar19"}}],
+                                                      "classes": ["bold-4"]
+                                                    },
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
@@ -4795,7 +5386,7 @@
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["Dental Hygiene"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formDentalHygiene.oscar19"}}],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {
@@ -4824,7 +5415,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"nowrap": "nowrap"},
-                                                      "items": ["Occupational Risks"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formOccupationalRisks.oscar19"}}],
                                                       "classes": ["cell-sized-3"]
                                                     },
                                                     {
@@ -6179,7 +6770,12 @@
                                                                                     {
                                                                                       "kind": "element",
                                                                                       "tag": "td",
-                                                                                      "items": ["B.P:*"],
+                                                                                      "items": [
+                                                                                        {
+                                                                                          "kind": "text",
+                                                                                          "text": {"text": "formFemaleAnnual.formBP.oscar19"}
+                                                                                        }
+                                                                                      ],
                                                                                       "classes": ["bold-4"]
                                                                                     },
                                                                                     {
@@ -7222,7 +7818,12 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"width": "200"},
-                                                                      "items": ["1. Sexual Health:"],
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "formFemaleAnnual.sectionSexualHealth"}
+                                                                        }
+                                                                      ],
                                                                       "classes": ["bold"]
                                                                     },
                                                                     {"kind": "element", "tag": "td", "items": [" "], "classes": ["bold"]},
@@ -7334,7 +7935,12 @@
                                                   "items": [
                                                     {"kind": "element", "tag": "td", "items": ["2. Obesity:"], "classes": ["bold"]},
                                                     {"kind": "element", "tag": "td", "items": ["BMI(>27)"], "classes": ["cell-sized-2"]},
-                                                    {"kind": "element", "tag": "td", "items": ["Level B"], "classes": ["cell-right-2"]}
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formAnnual.msgLevelB"}}],
+                                                      "classes": ["cell-right-2"]
+                                                    }
                                                   ]
                                                 }
                                               ]
@@ -7378,7 +7984,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"valign": "top"},
-                                                      "items": ["3.Cholesterol:"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.cholesterol"}}],
                                                       "classes": ["bold"]
                                                     },
                                                     {
@@ -7552,11 +8158,16 @@
                                                   "kind": "element",
                                                   "tag": "tr",
                                                   "items": [
-                                                    {"kind": "element", "tag": "td", "items": ["4. Osteoporosis:"], "classes": ["bold"]},
                                                     {
                                                       "kind": "element",
                                                       "tag": "td",
-                                                      "items": ["BMD age > 65 yes or 1 major or 2 minor RF's"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.osteoporosis"}}],
+                                                      "classes": ["bold"]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": ["BMD age > 65 yrs or 1 major or 2 minor RF's"],
                                                       "classes": ["cell-sized-2"]
                                                     },
                                                     {"kind": "element", "tag": "td", "items": ["Level A"], "classes": ["cell-right-2"]}
@@ -7638,7 +8249,13 @@
                                                                 {
                                                                   "kind": "element",
                                                                   "tag": "tr",
-                                                                  "items": [{"kind": "element", "tag": "td", "items": ["Primary hyperthyroidism"]}]
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "items": ["Primary hyperparathyroidism"]
+                                                                    }
+                                                                  ]
                                                                 },
                                                                 {
                                                                   "kind": "element",
@@ -7742,7 +8359,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Smoking"],
+                                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.formSmoking"}}],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -7766,7 +8383,7 @@
                                                                     {
                                                                       "kind": "element",
                                                                       "tag": "td",
-                                                                      "items": ["Excessive caffine"],
+                                                                      "items": ["Excessive caffeine"],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -7834,7 +8451,7 @@
                                                         {"kind": "element", "tag": "br"},
                                                         "Ca",
                                                         {"kind": "element", "tag": "sup", "items": ["2+"]},
-                                                        " / Vit D req: Age > 50 yes Ca",
+                                                        " / Vit D req: Age > 50 yrs Ca",
                                                         {"kind": "element", "tag": "sup", "items": ["2+"]},
                                                         " 1500mg / Vit D 800 IU OD"
                                                       ],
@@ -7876,7 +8493,14 @@
                                                 {
                                                   "kind": "element",
                                                   "tag": "tr",
-                                                  "items": [{"kind": "element", "tag": "td", "items": ["7. Colorectal CA:"], "classes": ["bold"]}]
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "td",
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.colorectalCa.oscar19"}}],
+                                                      "classes": ["bold"]
+                                                    }
+                                                  ]
                                                 },
                                                 {
                                                   "kind": "element",
@@ -8098,7 +8722,7 @@
                                                                       "kind": "element",
                                                                       "tag": "td",
                                                                       "attributes": {"colspan": "2"},
-                                                                      "items": ["PSA - age 50 anually (Level D). Need to discuss w pts"],
+                                                                      "items": ["PSA - age 50 annually (Level D). Need to discuss w pts"],
                                                                       "classes": ["cell-sized-2"]
                                                                     }
                                                                   ]
@@ -8298,7 +8922,7 @@
                                                       "kind": "element",
                                                       "tag": "td",
                                                       "attributes": {"width": "200"},
-                                                      "items": ["9.Immunization"],
+                                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnual.immunization.oscar19"}}],
                                                       "classes": ["bold"]
                                                     },
                                                     {
@@ -8364,7 +8988,11 @@
                                       "kind": "element",
                                       "tag": "td",
                                       "attributes": {"colspan": "2"},
-                                      "items": ["Signature: ", {"kind": "mirror", "item": "signature", "editable": true, "classes": ["entry"]}],
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnual.signature"}},
+                                        {"kind": "text", "text": " "},
+                                        {"kind": "mirror", "item": "signature", "editable": true, "classes": ["entry"]}
+                                      ],
                                       "classes": ["cell-right"]
                                     }
                                   ]
@@ -8379,10 +9007,20 @@
                           "tag": "div",
                           "items": [
                             {"kind": "button", "command": "save", "classes": ["button"]},
-                            {"kind": "button", "command": "saveExit", "label": "Save and Exit", "classes": ["button"]},
+                            {
+                              "kind": "button",
+                              "command": "saveExit",
+                              "label": {"text": "formMaleAnnual.btnSaveExit"},
+                              "classes": ["button"]
+                            },
                             {"kind": "button", "command": "exit", "classes": ["button"]},
                             {"kind": "button", "command": "print", "classes": ["button"]},
-                            {"kind": "button", "command": "openPlanner", "label": "Annual Review Planner", "classes": ["planner"]}
+                            {
+                              "kind": "button",
+                              "command": "openPlanner",
+                              "label": {"text": "formMaleAnnual.btnAnnualReview"},
+                              "classes": ["planner"]
+                            }
                           ],
                           "classes": ["actions"]
                         }
