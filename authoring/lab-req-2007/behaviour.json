@@ -12,14 +12,14 @@
           null
         ]
       },
-      "overflow": "cut"
+      "overflow": "blank"
     },
     {"item": "patientCity", "value": {"fact": "patient.city"}, "overflow": "cut"},
     {"item": "patientFirstName", "value": {"fact": "patient.firstName"}, "overflow": "cut"},
     {"item": "patientLastName", "value": {"fact": "patient.lastName"}, "overflow": "cut"},
     {"item": "patientName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"},
     {"item": "patientPC", "value": {"fact": "patient.postal"}, "overflow": "cut"},
-    {"item": "phoneNumber", "value": {"fact": "patient.phone"}, "overflow": "cut"},
+    {"item": "phoneNumber", "value": {"fact": "patient.phone"}, "overflow": "blank"},
     {"item": "sex", "value": {"fact": "patient.sex"}, "overflow": "cut"},
     {"item": "reqProvName", "value": {"result": "practitioner", "field": "name"}, "overflow": "cut"},
     {
@@ -64,12 +64,12 @@
           {"fact": "patient.hin"}
         ]
       },
-      "overflow": "cut"
+      "overflow": "blank"
     },
     {
       "item": "version",
       "value": {"if": [{"eq": [{"fact": "patient.rosterStatus"}, {"fact": "site.setting.demo_uhip_status"}]}, null, {"fact": "patient.hinVersion"}]},
-      "overflow": "cut"
+      "overflow": "blank"
     },
     {"item": "province", "value": {"fact": "patient.hinType"}, "overflow": "cut"},
     {

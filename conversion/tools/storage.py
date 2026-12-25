@@ -135,6 +135,9 @@ def build(layout, mapping, questions, behaviour, controls):
             continue
         value = initial(fresh.get(name), base(column) == 'date') if fresh.get(name) != '0' else None
         if value is not None:
+            width = re.search(r'\((\d+)\)', column.type)
+            if base(column) in ('char', 'varchar') and width:
+                value = {'slice': [value, 0, int(width.group(1))]}
             fixed[column.name] = {'set': 'create', 'value': value}
         else:
             retained.append(kept(layout, mapping, column, questions, controls))

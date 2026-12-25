@@ -91,8 +91,8 @@ class Requisition(Lab):
                 {'and': [{'eq': [{'fact': 'site.setting.lab_req_include_chartno'}, 'true']}, {'answered': number}]}, {'concat': [CHART_NUMBER, number]}, None]}}
         for key, prefill in self.prefills.items():
             if questions[key].get('readOnly') and questions[key].get('maxLength'):
-                # A part of a number is the number of somebody else.
-                prefill['overflow'] = 'blank' if key == 'practitionerNo' else 'cut'
+                # A part of a number or code is another number or code.
+                prefill['overflow'] = 'blank' if key in {'practitionerNo', 'patientChartNo', 'phoneNumber', 'healthNumber', 'version'} else 'cut'
         self.questions = questions
         self.contradictions = []
         for box, name, section, unticked, unnamed in self.NAMED:

@@ -92,14 +92,95 @@ class RhImmuneGlobulin(Behaviour):
                                          'unavailable': {'text': 'injections.unreadable'}}
         self.operations['deleteInjection'] = {'operation': 'prevention.retire@1', 'load': 'demand', 'unavailable': 'The injection was not deleted.',
                                               'input': {'types': ['RH'], 'withExtension': 'workflowId', 'episodeType': 'RH', 'extensionValue': self.PREGNANCY}}
+        self.operations['colleagues'] = {'operation': 'directory.provider@1', 'load': 'open', 'input': {},
+                                         'unavailable': 'The provider directory could not be read. Choose Other and enter the provider name.'}
+        self.operations['addInjection'] = {'operation': 'prevention.append@1', 'load': 'demand', 'unavailable': 'The injection was not saved.',
+                                           'input': {'type': 'RH', 'unlisted': True, 'withExtension': 'workflowId', 'episodeType': 'RH', 'extension.workflowId': self.PREGNANCY}}
         self.action('saveRecord', {'do': 'submit', 'submission': 'save'}, {'do': 'invoke', 'operation': 'pregnancies'},
                     {'do': 'invoke', 'when': {'answered': {'derived': 'injectionsOf'}}, 'operation': 'injections'})
         self.commands['deleteInjection'] = {'arguments': {'injection': 'text'}, 'steps': [
             {'do': 'confirm', 'message': 'Delete this injection from the chart?'},
             {'do': 'invoke', 'operation': 'deleteInjection', 'input': {'id': {'var': 'injection'}}}, {'do': 'invoke', 'operation': 'injections'}]}
+        self.add_injection_command()
         self.from_chart()
         self.belongs(stored)
         self.effect_of_save()
+
+    REASONS = (
+        ('Antepartum', 'reason.antepartum'),
+        ('Amniocentesis', 'amniocentesis'),
+        ('Ectopic pregnancy', 'reason.ectopicPregnancy'),
+        ('Antenatal bleeding (threatened abortion)', 'antenatalBleeding'),
+        ('Spontaneous abortion', 'reason.spontaneousAbortion'),
+        ('Therapeutic abortion', 'reason.therapeuticAbortion'),
+        ('Platelet transfusion', 'reason.plateletTransfusion'),
+        ('Postpartum', 'postpartum'),
+        ('Other', 'reason.other'),
+    )
+
+    def add_injection_command(self):
+        """addRhInjection.jsp: enter and save an Rh immune globulin injection as a prevention of the open pregnancy."""
+        msg = lambda key: {'text': self.screen.message('form.addRhInjection.' + key)}
+        entry = lambda field: {'var': 'injection', 'field': field}
+        given = {'eq': [entry('status'), 'given']}
+        self.commands['addInjection'] = {'steps': [
+            {
+                'do': 'enter',
+                'title': msg('title'),
+                'as': 'injection',
+                'sections': [
+                    {
+                        'title': msg('legend'),
+                        'fields': [
+                            {'id': 'status', 'label': msg('legend'), 'type': 'choice', 'control': 'radio', 'value': 'given', 'required': True,
+                             'options': [{'label': msg('completed'), 'value': 'given'}, {'label': msg('refused'), 'value': 'refused'}]},
+                            {'id': 'date', 'label': msg('date'), 'type': 'date', 'value': {'fact': 'today'}, 'required': True},
+                            {'id': 'provider', 'label': msg('provider'), 'type': 'choice', 'required': True, 'value': {'fact': 'provider.number'},
+                             'from': {'rows': {'result': 'colleagues'}, 'label': row('formattedName'), 'value': row('number')},
+                             'options': [{'label': msg('reason.other'), 'value': '-1'}]},
+                            {'id': 'providerName', 'label': msg('provider'), 'type': 'text', 'maxLength': 100, 'required': True,
+                             'when': {'eq': [entry('provider'), '-1']}},
+                        ],
+                    },
+                    {
+                        'title': msg('result'),
+                        'fields': [
+                            {'id': 'location', 'label': msg('hospitalClinic'), 'type': 'text', 'maxLength': 255, 'when': given},
+                            {'id': 'route', 'label': msg('route'), 'type': 'text', 'maxLength': 100, 'when': given},
+                            {'id': 'lot', 'label': msg('lotNo'), 'type': 'text', 'maxLength': 100, 'when': given},
+                            {'id': 'product', 'label': msg('product'), 'type': 'text', 'maxLength': 100, 'when': given},
+                            {'id': 'manufacture', 'label': msg('manufacture'), 'type': 'text', 'maxLength': 100, 'when': given},
+                            {'id': 'dosage', 'label': msg('dosage'), 'type': 'text', 'maxLength': 50, 'unit': msg('unitsMcg'), 'when': given},
+                        ],
+                    },
+                    {
+                        'title': msg('reasonLegend'),
+                        'fields': [
+                            {'id': 'reason', 'label': msg('reasonLegend'), 'type': 'choice', 'control': 'radio', 'value': 'Antepartum', 'when': given,
+                             'options': [{'label': msg(key), 'value': code} for code, key in self.REASONS]},
+                            {'id': 'reasonOther', 'label': msg('reason.other'), 'type': 'text', 'maxLength': 255, 'required': True,
+                             'when': {'and': [given, {'eq': [entry('reason'), 'Other']}]}},
+                        ],
+                    },
+                ],
+                'accept': msg('saveInjection'),
+                'operation': 'addInjection',
+                'input': {
+                    'status': entry('status'),
+                    'date': entry('date'),
+                    'provider': entry('provider'),
+                    'extension.providerName': {'if': [{'eq': [entry('provider'), '-1']}, entry('providerName'), None]},
+                    'extension.location': {'if': [given, entry('location'), None]},
+                    'extension.route': {'if': [given, entry('route'), None]},
+                    'extension.lot': {'if': [given, entry('lot'), None]},
+                    'extension.product': {'if': [given, entry('product'), None]},
+                    'extension.manufacture': {'if': [given, entry('manufacture'), None]},
+                    'extension.dosage': {'if': [given, entry('dosage'), None]},
+                    'extension.reason': {'if': [given, {'if': [{'eq': [entry('reason'), 'Other']}, entry('reasonOther'), entry('reason')]}, None]},
+                },
+            },
+            {'do': 'invoke', 'operation': 'injections'},
+        ]}
 
     def from_chart(self):
         """FrmRhImmuneGlobulinRecord 45-108. The birth date is a complete date or nothing, and never stops a save."""
@@ -108,7 +189,7 @@ class RhImmuneGlobulin(Behaviour):
             self.prefills[key] = {'item': key, 'value': {'fact': 'patient.' + fact}}
         # Lines 90-103: the last measurement, by the day it was taken. The page compared it with the choices without regard to case.
         for key, name, kind, codes in (('motherABO', 'bloodGroup', 'BLDT', {'a': 'A', 'b': 'B', 'o': 'o', 'ab': 'AB'}), ('motherRHtype', 'rhFactor', 'RHT', {'n': 'N', 'p': 'P'})):
-            self.operations[name] = {'operation': 'measurement.latest@1', 'load': 'open', 'when': {'record': 'isNew'}, 'input': {'types': [kind], 'by': 'observed'},
+            self.operations[name] = {'operation': 'measurement.latest@1', 'load': 'open', 'when': {'record': 'isNew'}, 'input': {'types': [kind], 'instructions': ['unitless'], 'by': 'observed'},
                                      'unavailable': 'The blood group and the Rh factor could not be read from the measurements of the chart.'}
             self.prefills[key] = {'item': key, 'value': {'map': [{'lower': {'trim': {'result': name, 'field': 'value'}}}, codes]}}
 
@@ -169,8 +250,9 @@ class RhImmuneGlobulin(Behaviour):
             notice({'and': [{'not': {'record': 'isNew'}}, mine, {'not': {'eq': [{'item': 'workflowId'}, {'stored': 'workflowId'}]}}]},
                    'The Rh work list does not open this form yet. Save it once more.')]
         self.measured(sheet)
-        sheet['items'][-1:] = [{'kind': 'button', 'command': 'saveRecord', 'label': 'Save'}, element(
-            'div', self.injection(mine), notice(mine, 'Injections cannot be added in this version of the form.'))]
+        sheet['items'][-1:] = [{'kind': 'button', 'command': 'saveRecord', 'label': 'Save'},
+                               {'kind': 'button', 'command': 'addInjection', 'label': {'text': self.screen.message('form.addRhInjection.title')}, 'when': mine},
+                               element('div', self.injection(mine))]
 
     def measured(self, sheet):
         """A last measurement that is none of the choices was dropped without a word."""
@@ -356,9 +438,9 @@ class WorkSafeReport(Behaviour):
         self.derived['phoneDigits'] = {'type': 'text', 'value': digits}
         self.derived['phoneNational'] = {'type': 'text', 'value': {'cases': [
             [{'not': {'consistsOf': [{'derived': 'phoneDigits'}, DIGITS]}}, None], [{'eq': [{'length': {'derived': 'phoneDigits'}}, 10]}, {'derived': 'phoneDigits'}],
-            [{'and': [{'eq': [{'length': {'derived': 'phoneDigits'}}, 11]}, {'startsWith': [{'derived': 'phoneDigits'}, '1']}]}, {'slice': [{'derived': 'phoneDigits'}, 1]}]]}}
-        fill('w_area', {'slice': [{'derived': 'phoneNational'}, 0, 3]})
-        fill('w_phone', {'slice': [{'derived': 'phoneNational'}, 3]})
+            [{'and': [{'eq': [{'length': {'derived': 'phoneDigits'}}, 11]}, {'startsWith': [{'derived': 'phoneDigits'}, '1']}]}, {'part': [{'derived': 'phoneDigits'}, 1]}]]}}
+        fill('w_area', {'part': [{'derived': 'phoneNational'}, 0, 3]})
+        fill('w_phone', {'part': [{'derived': 'phoneNational'}, 3]})
 
     def pickers(self):
         box, chosen = {'var': 'box'}, lambda field: {'var': 'chosen', 'field': field}

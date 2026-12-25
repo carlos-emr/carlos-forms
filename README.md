@@ -16,7 +16,7 @@ The five editions of the Rourke Baby Record are in their own repository, because
 ## Build and install
 
 The directories in `authoring/` hold no pictures and no paper forms. One command fetches these from this repository and from a checkout of CARLOS,
-checks every digest and packs the forms (55 packages):
+checks every digest and packs the forms (56 packages):
 
     python3 conversion/tools/assemble.py . <CARLOS checkout> <empty output directory>
 
@@ -40,20 +40,8 @@ Tested, with invented records:
 - The comparison with the original application is not finished for any form. This is the proof that counts.
 - No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
 - No package has been used with real records or in a real clinic.
-- `rh-immune-globulin` is complete except for its window "Add Injection". It is not in `grants.json` and is therefore not installed.
 
-## Known faults of this publication
-
-The answers in the records are right. The prints named here must not be used. All of this is corrected in the next publication.
-
-- `bc-ar-2012`: on the second and third page the urine results of all visits are printed over the small letters P and G, so that a "-ve" can be
-  read as "ve".
-- `bc-ar-2020`: on the first page a long list of allergies is printed into the list of medications, and a long list of medications over the tick
-  box beside it.
-- `bpmh`: three pairs of questions that no page and no paper shows have the same name for allergies and for medicines (ATC code, position in the
-  list, number of the patient), so that an export does not tell them apart by their name. No print is concerned.
-
-No other form of this repository prints a recorded answer under a name that does not say which answer it is.
+No form of this repository prints a recorded answer under a name that does not say which answer it is.
 
 ## Rights
 

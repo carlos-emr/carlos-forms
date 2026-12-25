@@ -56,17 +56,17 @@
     {
       "item": "w_pracno",
       "value": {"if": [{"answered": {"parameter": "provNo"}}, {"result": "practitioner", "field": "ohipNumber"}, {"fact": "provider.ohipNumber"}]},
-      "overflow": "cut"
+      "overflow": "blank"
     },
     {
       "item": "w_payeeno",
       "value": {
         "if": [{"answered": {"parameter": "provNo"}}, {"result": "practitioner", "field": "billingNumber"}, {"fact": "provider.billingNumber"}]
       },
-      "overflow": "cut"
+      "overflow": "blank"
     },
-    {"item": "w_area", "value": {"slice": [{"derived": "phoneNational"}, 0, 3]}},
-    {"item": "w_phone", "value": {"slice": [{"derived": "phoneNational"}, 3]}}
+    {"item": "w_area", "value": {"part": [{"derived": "phoneNational"}, 0, 3]}},
+    {"item": "w_phone", "value": {"part": [{"derived": "phoneNational"}, 3]}}
   ],
   "derived": {
     "phoneDigits": {
@@ -99,7 +99,7 @@
           [{"eq": [{"length": {"derived": "phoneDigits"}}, 10]}, {"derived": "phoneDigits"}],
           [
             {"and": [{"eq": [{"length": {"derived": "phoneDigits"}}, 11]}, {"startsWith": [{"derived": "phoneDigits"}, "1"]}]},
-            {"slice": [{"derived": "phoneDigits"}, 1]}
+            {"part": [{"derived": "phoneDigits"}, 1]}
           ]
         ]
       }

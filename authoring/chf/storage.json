@@ -194,6 +194,6 @@
     "pName": {"column": "pName", "unset": "blank"},
     "birthDate": {"column": "birthDate", "unset": "blank"}
   },
-  "columns": {"sex": {"set": "create", "value": {"fact": "patient.sex"}}},
+  "columns": {"sex": {"set": "create", "value": {"slice": [{"fact": "patient.sex"}, 0, 1]}}},
   "xmlArchive": true
 }

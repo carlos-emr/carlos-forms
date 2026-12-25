@@ -262,4 +262,4 @@ class Antenatal2020(Behaviour):
 
     def print_command(self, screen, selection=None):
         """The window that asked which pages to print, and reminded to save first."""
-        return self.action('printForm', {'do': 'print', 'report': 'print', 'pages': 'ask', 'save': 'never'}, readOnly=True)
+        return self.action('printForm', {'do': 'print', 'report': 'print', 'pages': 'choose', 'save': 'never'}, readOnly=True)

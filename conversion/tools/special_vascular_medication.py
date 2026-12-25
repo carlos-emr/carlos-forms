@@ -507,7 +507,7 @@ class MedicationHistory(Behaviour):
     PARTS = {'genericName': 'Generic name', 'customName': 'Name of a custom medicine', 'dosage': 'Strength', 'drugForm': 'Form', 'takeMin': 'Dose, least', 'takeMax': 'Dose, greatest', 'unit': 'Unit',
              'method': 'Method', 'route': 'Route', 'freqCode': 'Frequency', 'prn': 'As needed', 'duration': 'Duration', 'durUnit': 'Unit of the duration', 'quantity': 'Quantity',
              'special_instruction': 'Instruction of the prescription', 'customInstructions': 'Custom instructions', 'customNote': 'Custom note', 'comment': 'Comment', 'comments': 'Comments',
-             'codingSystem': 'Coding system', 'code': 'Code', 'atc': 'ATC code', 'position': 'Position in the list of the chart', 'demographicId': 'Number of the patient',
+             'codingSystem': 'Coding system', 'code': 'Code', 'atc': 'Medication ATC code', 'position': 'Position in the medication list of the chart', 'demographicId': 'Patient number (medication)',
              'outsideProviderName': 'Outside provider', 'outsideProviderOhip': 'Outside provider: OHIP number'}
     # Only in a list of today. BpmhForm2Handler.IGNORE_METHODS and @JsonIgnore kept these properties out of the stored text, so no old list has one.
     REVIEWED = {'reviewedVersion': 'Version of the chart entry that was reviewed', 'reviewChanged': 'New or changed chart medication', 'conflictingWrittenRepeats': 'Repeats, as written',
@@ -517,10 +517,10 @@ class MedicationHistory(Behaviour):
     ALLERGY_PARTS = {'severityOfReactionDesc': 'Severity', 'severityOfReaction': 'Severity: code', 'typeDesc': 'Type', 'typeCode': 'Type: code', 'onSetOfReactionDesc': 'Onset of the reaction',
                      'onsetOfReaction': 'Onset of the reaction: code', 'startDateFormatted': 'Start date', 'startDate': 'Start date (as stored)', 'startDateFormat': 'Precision of the start date',
                      'ageOfOnset': 'Age of onset', 'lifeStageDesc': 'Life stage', 'lifeStage': 'Life stage: code', 'entryDate': 'Entered on (as stored)', 'providerNo': 'Entered by: number',
-                     'lastUpdateDate': 'Last changed on (as stored)', 'archived': 'Archived', 'position': 'Position in the list of the chart', 'demographicNo': 'Number of the patient',
+                     'lastUpdateDate': 'Last changed on (as stored)', 'archived': 'Archived', 'position': 'Position in the allergy list of the chart', 'demographicNo': 'Patient number (allergy)',
                      'allergyId': 'Number of the allergy (second copy)', 'drugrefId': 'Drug reference number', 'hiclSeqno': 'HICL sequence number', 'hicSeqno': 'HIC sequence number',
                      'agcsp': 'AGCSP', 'agccs': 'AGCCS', 'regionalIdentifier': 'Regional identifier', 'integratorResult': 'From another clinic', 'auditString': 'Technical description',
-                     'allergyDisp': 'Name for the list', 'nonDrug': 'Not a drug', 'reactionType': 'Type of the reaction', 'atc': 'ATC code', 'pharmacological': 'Pharmacological class',
+                     'allergyDisp': 'Name for the list', 'nonDrug': 'Not a drug', 'reactionType': 'Type of the reaction', 'atc': 'Allergy ATC code', 'pharmacological': 'Pharmacological class',
                      'chemical': 'Chemical class', 'substance': 'Substance', 'persistent': 'Stored in the chart (technical)'}
     FAMILY = {'familyDrName': ('Family physician: full name', 'name'), 'familyDrPhone': ('Family physician: phone', 'phone'), 'familyDrFax': ('Family physician: fax', 'fax')}
     # Words before the number of repeats in the last line of a prescription, PrescriptionDispensingFooter.java 57-80.

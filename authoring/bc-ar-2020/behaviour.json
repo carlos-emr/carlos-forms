@@ -755,7 +755,7 @@
         }
       ]
     },
-    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "pages": "ask", "save": "never"}]},
+    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "pages": "choose", "save": "never"}]},
     "addMedications": {
       "steps": [
         {"do": "invoke", "operation": "medications", "as": "found"},
@@ -1203,12 +1203,41 @@
           "label": {
             "join": [
               " ",
-              {"var": "row", "field": "value"},
+              {"first": [{"var": "row", "field": "reading"}, {"var": "row", "field": "value"}]},
               {"var": "row", "field": "instruction"},
+              {
+                "if": [
+                  {"answered": {"var": "row", "field": "otherUnit"}},
+                  {"concat": ["[unit: ", {"var": "row", "field": "otherUnit"}, "]"]},
+                  null
+                ]
+              },
+              {"var": "row", "field": "remark"},
               {"concat": ["(", {"text": {"var": "row", "field": "date"}}, ")"]}
             ]
           },
           "as": "chosen"
+        },
+        {
+          "do": "alert",
+          "when": {"and": [{"eq": [{"var": "wish"}, "take"]}, {"missing": {"var": "chosen", "field": "value"}}]},
+          "message": {
+            "value": {
+              "join": [
+                " ",
+                "This measurement cannot be copied into the form automatically.",
+                {
+                  "if": [
+                    {"answered": {"var": "chosen", "field": "otherUnit"}},
+                    {"concat": ["Its unit is ", {"var": "chosen", "field": "otherUnit"}, "."]},
+                    null
+                  ]
+                },
+                {"var": "chosen", "field": "remark"}
+              ]
+            }
+          },
+          "stop": true
         },
         {
           "do": "assign",
@@ -1226,7 +1255,12 @@
         {
           "do": "invoke",
           "operation": "newMeasurement",
-          "input": {"type": {"var": "kind"}, "value": {"var": "answer"}, "date": {"fact": "today"}}
+          "input": {
+            "type": {"var": "kind"},
+            "value": {"var": "answer"},
+            "date": {"fact": "today"},
+            "instruction": {"map": [{"var": "kind"}, {"BP": "sitting position", "HR": "", "HT": "in cm", "WT": "in kg"}, ""]}
+          }
         }
       ]
     },
@@ -3158,13 +3192,21 @@
     "measurements": {
       "operation": "measurement.history@1",
       "load": "demand",
-      "input": {"types": ["BP", "HR", "HT", "WT"]},
+      "input": {"types": ["BP", "HR", "HT", "WT"], "instructions": ["any", "any", "any", "any"], "units": ["", "", "cm", "kg"]},
       "unavailable": "The measurements of the chart could not be read. Type the value."
     },
     "newMeasurement": {
       "operation": "measurement.append@1",
       "load": "demand",
-      "unavailable": "The measurement was not saved in the chart. The form keeps its value."
+      "unavailable": "The measurement was not saved in the chart. The form keeps its value.",
+      "input": {
+        "wordings": [
+          {"type": "BP", "instruction": "Sitting Position (nnn/nnn) Target:<130/80 Interval:3mo."},
+          {"type": "HR", "instruction": "in bpm (nnn) Range:40-180"},
+          {"type": "HT", "instruction": "in cm (nnn) Range:0-300"},
+          {"type": "WT", "instruction": "in kg (nnn.n) Range:0-300 Interval:3mo."}
+        ]
+      }
     }
   }
 }

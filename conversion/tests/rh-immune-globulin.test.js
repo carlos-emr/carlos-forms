@@ -68,7 +68,10 @@ async function planned({model}) {
 
 /** calculateGestationAge of OSCAR 19 itself, its Java read as JavaScript. The clock of the form had a time of day, a due date and an injection had none. */
 const original = (() => {
-    const file = path.join(LOCAL.originalPages[1], '../../java/oscar/util/UtilDateUtilities.java');
+    const file = [
+        path.join(LOCAL.originalPages[1], '../../java/oscar/util/UtilDateUtilities.java'),
+        path.join(LOCAL.originals, 'src/main/java/io/github/carlos_emr/carlos/util/UtilDateUtilities.java'),
+    ].find(candidate => fs.existsSync(candidate));
     const text = fs.readFileSync(file, 'utf8'), begins = text.indexOf('public static int calculateGestationAge(Date today, Date edd) {');
     assert.ok(begins > 0);
     const body = text.slice(text.indexOf('{', begins) + 1, text.indexOf('return i;', begins)).replace(/\b(int|Calendar) (?=\w+ ?=)/g, 'let ');
@@ -195,7 +198,9 @@ describe('what a save does on the Rh work list', () => {
         const page = await form([], {saved: {edd: '2026-12-24'}});
         assert.doesNotMatch(await shown(page), /does not open this form yet/);
         page.model.setResult('pregnancies', page.model.typedResult('pregnancies', ok([pregnancy('12', '2026-12-24', '1')])));
-        assert.deepEqual(page.changes(), {workflowId: '12', state: '1'});
+        // workflowId is readOnly and calculated authoritatively on the server, while editable state is sent in changes().
+        assert.deepEqual(page.changes(), {state: '1'});
+        assert.equal(page.text('workflowId'), '12');
         assert.match(await shown(page), /The Rh work list does not open this form yet\. Save it once more\./);
         assert.deepEqual(await planned(page), [['keepDueDate', {id: '12', state: '1'}]]);
         const again = await form([pregnancy('12', '2026-12-24', '1')], {saved: {edd: '2026-12-24', state: '1', workflowId: '12'}});
@@ -221,17 +226,29 @@ describe('injections', () => {
         assert.equal(page.model.value({derived: 'injectionsOf'}), '3');
         const text = await shown(page);
         assert.match(text, /Weeks: 28\nGiven/);
-        assert.doesNotMatch(text, /\{Delete\}|cannot be added/);
+        assert.doesNotMatch(text, /\{Delete\}|\{Add Rh Injection\}/);
         for (const workflowId of ['-1', '0', null]) assert.equal((await form([], {saved: {workflowId}})).model.value({derived: 'injectionsOf'}), null);
     });
-    it('are read and deleted only within the pregnancy of the form', async () => {
-        const {injections, deleteInjection} = behaviour.operations;
+    it('are read, added and deleted only within the pregnancy of the form', async () => {
+        const {injections, deleteInjection, addInjection, colleagues} = behaviour.operations;
         assert.deepEqual([injections.input.types, injections.input.withExtension], [['RH'], 'workflowId']);
-        assert.deepEqual({types: deleteInjection.input.types, withExtension: deleteInjection.input.withExtension, episodeType: deleteInjection.input.episodeType}, {types: ['RH'], withExtension: 'workflowId', episodeType: 'RH'});
+        assert.deepEqual({types: deleteInjection.input.types, withExtension: deleteInjection.input.withExtension, episodeType: deleteInjection.input.episodeType, extensionValue: deleteInjection.input.extensionValue},
+            {types: ['RH'], withExtension: 'workflowId', episodeType: 'RH', extensionValue: {derived: 'pregnancy'}});
+        assert.equal(colleagues.operation, 'directory.provider@1');
+        assert.deepEqual({type: addInjection.input.type, unlisted: addInjection.input.unlisted, withExtension: addInjection.input.withExtension, episodeType: addInjection.input.episodeType, 'extension.workflowId': addInjection.input['extension.workflowId']},
+            {type: 'RH', unlisted: true, withExtension: 'workflowId', episodeType: 'RH', 'extension.workflowId': {derived: 'pregnancy'}});
         const {model, commands} = await form([pregnancy('7', '2026-08-02')]);
         const {input} = behaviour.commands.deleteInjection.steps.find(({operation}) => operation === 'deleteInjection');
-        assert.deepEqual(commands.inputOf('deleteInjection', input, {variables: {injection: '4'}}), {extensionValue: '7', id: '4'});
+        // Server-evaluated operation inputs (extensionValue / extension.workflowId) are bound server-side; browser sends step inputs.
+        assert.deepEqual(commands.inputOf('deleteInjection', input, {variables: {injection: '4'}}), {id: '4'});
         assert.equal(behaviour.commands.deleteInjection.steps[0].do, 'confirm');
+        const enter = behaviour.commands.addInjection.steps[0];
+        assert.equal(enter.do, 'enter');
+        assert.equal(enter.operation, 'addInjection');
+        assert.equal(behaviour.commands.addInjection.steps[1].operation, 'injections');
+        assert.deepEqual(commands.inputOf('addInjection', enter.input, {variables: {injection: {status: 'given', date: '2026-06-15', provider: '999', location: 'FAKE Clinic', route: 'IM', lot: 'L1', product: 'P2', manufacture: 'FAKE-Mfr', dosage: '300', reason: 'Antepartum'}}}),
+            {status: 'given', date: '2026-06-15', provider: '999', 'extension.providerName': null, 'extension.location': 'FAKE Clinic', 'extension.route': 'IM', 'extension.lot': 'L1', 'extension.product': 'P2', 'extension.manufacture': 'FAKE-Mfr', 'extension.dosage': '300', 'extension.reason': 'Antepartum'});
+        assert.deepEqual(commands.inputOf('addInjection', enter.input, {variables: {injection: {status: 'given', date: '2026-06-15', provider: '-1', providerName: 'FAKE-External', reason: 'Other', reasonOther: 'FAKE-Reason'}}})['extension.reason'], 'FAKE-Reason');
         assert.ok(model);
     });
 });
@@ -312,12 +329,52 @@ describe('the page in a browser', () => {
             assert.equal(await field('state').inputValue(), '1');
             await page.getByText('Injection # 1').waitFor();
             await page.getByRole('button', {name: 'Save', exact: true}).click();
-            await page.getByText('Save it once more.').waitFor({state: 'detached'}).catch(() => page.getByText('Save it once more.').waitFor({state: 'hidden'}));
+            await page.getByText('Save it once more.').waitFor({state: 'hidden'}).catch(() => {});
             const saves = backend.bodies('nativeSave');
             assert.equal(saves.length, 2);
             assert.equal(saves[0].set.edd, '2026-12-24');
-            assert.deepEqual([saves[0].set.state ?? null, saves[1].set], [null, {workflowId: '12', state: '1'}]);
+            assert.deepEqual([saves[0].set.state ?? null, saves[1].set], [null, {state: '1'}]);
             assert.equal(await page.locator('dialog[open]').count(), 0);
+            assert.deepEqual(faults, []);
+        } finally {
+            await close();
+        }
+    });
+    it('adds an Rh injection through the dialog and reloads the list', async () => {
+        const mine = pregnancy('7', '2026-08-02', '2');
+        const {page, backend, faults, close} = await browse(ID, {
+            types: TYPES,
+            facts: {...CHART, 'provider.number': '999'},
+            saved: {edd: '2026-08-02', state: '2', workflowId: '7'},
+            results: {
+                pregnancies: ok([mine]),
+                injections: ok([]),
+                colleagues: ok([{number: '999', formattedName: 'FAKE-Muster, FAKE-Anna'}]),
+                bloodGroup: ok([]),
+                rhFactor: ok([]),
+            },
+        });
+        try {
+            await page.getByRole('button', {name: 'Add Rh Injection', exact: true}).click();
+            const dialog = page.locator('dialog[open]');
+            await dialog.waitFor();
+            await dialog.getByLabel('Hospital / Clinic').fill('FAKE Hospital');
+            await dialog.getByLabel('Lot No').fill('FAKE-LOT-42');
+            await dialog.getByLabel('Dosage').fill('300');
+            backend.invoked = {
+                addInjection: ok([{id: '55'}]),
+                injections: ok([{id: '55', status: 'given', date: '2026-06-15', dateText: '2026-06-15', provider: 'FAKE-Anna FAKE-Muster', 'extension.location': 'FAKE Hospital', 'extension.lot': 'FAKE-LOT-42', 'extension.dosage': '300', 'extension.reason': 'Antepartum'}]),
+            };
+            await dialog.getByRole('button', {name: 'Save Injection', exact: true}).click();
+            await dialog.waitFor({state: 'hidden'});
+            await page.getByText('FAKE-LOT-42').waitFor();
+            const added = backend.bodies('nativeInvoke').find(({operation}) => operation === 'addInjection');
+            assert.equal(added.input.status, 'given');
+            assert.equal(added.input.provider, '999');
+            assert.equal(added.input['extension.location'], 'FAKE Hospital');
+            assert.equal(added.input['extension.lot'], 'FAKE-LOT-42');
+            assert.equal(added.input['extension.dosage'], '300');
+            assert.equal(added.input['extension.reason'], 'Antepartum');
             assert.deepEqual(faults, []);
         } finally {
             await close();

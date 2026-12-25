@@ -53,6 +53,6 @@
     "resources": {"column": "resources", "cleared": "zero", "unset": "zero"},
     "comments": {"column": "comments", "unset": "blank"}
   },
-  "columns": {"pName": {"set": "create", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}}},
+  "columns": {"pName": {"set": "create", "value": {"slice": [{"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, 0, 60]}}},
   "xmlArchive": true
 }

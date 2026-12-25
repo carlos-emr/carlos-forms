@@ -81,7 +81,8 @@ class Behaviour:
             # Nobody can shorten a value of the chart in a box that is read-only or only printed.
             fixed = self.fields.get(key, {}).get('readOnly') is True or self.screen.controls.get(key, {}).get('control') == 'readout'
             if fixed and questions[key].get('maxLength'):
-                prefill.setdefault('overflow', 'cut')
+                is_code = bool(re.search(r"'(patient\.(?:phone|hin|hinVersion|chartNo)|clinic\.(?:phone|fax)|provider\.(?:ohipNumber|billingNumber)|ohipNumber|billingNumber)'", repr(prefill.get('value'))))
+                prefill.setdefault('overflow', 'blank' if is_code else 'cut')
         self.silent()
         # A double click has no counterpart on a keyboard, so Alt+Enter does the same.
         self.events += [{'on': 'key', 'key': 'Alt+Enter', **{name: event[name] for name in ('items', 'command')}} for event in self.events if event['on'] == 'doubleClick']
@@ -480,23 +481,46 @@ class Behaviour:
     def on_double_click(self, key, command, **arguments):
         self.events.append({'on': 'doubleClick', 'items': [key], 'command': {'name': command, 'with': arguments}})
 
+    MEASUREMENT_UNITS = {'BP': '', 'HR': '', 'HT': 'cm', 'WT': 'kg', 'HEAD': 'cm'}
+    MEASUREMENT_INSTRUCTIONS = {'BP': 'sitting position', 'HR': '', 'HT': 'in cm', 'WT': 'in kg', 'HEAD': 'in cm (nnn) Range:30-70 Interval:2mo.'}
+    MEASUREMENT_WORDINGS = {
+        'BP': [{'type': 'BP', 'instruction': 'Sitting Position (nnn/nnn) Target:<130/80 Interval:3mo.'}],
+        'HR': [{'type': 'HR', 'instruction': 'in bpm (nnn) Range:40-180'}],
+        'HT': [{'type': 'HT', 'instruction': 'in cm (nnn) Range:0-300'}],
+        'WT': [{'type': 'WT', 'instruction': 'in kg (nnn.n) Range:0-300 Interval:3mo.'}],
+        'HEAD': [{'type': 'HEAD', 'instruction': 'in cm'}],
+    }
+
     def measurement_command(self, kinds):
         """demographicMeasurementModal.jsp: take an earlier value, or type one and keep it in the chart as well."""
         unavailable = 'The measurements of the chart could not be read. Type the value.'
-        self.operations['measurements'] = {'operation': 'measurement.history@1', 'load': 'demand', 'input': {'types': kinds}, 'unavailable': unavailable}
-        self.operations['newMeasurement'] = {'operation': 'measurement.append@1', 'load': 'demand', 'unavailable': 'The measurement was not saved in the chart. The form keeps its value.'}
+        self.operations['measurements'] = {'operation': 'measurement.history@1', 'load': 'demand',
+                                           'input': {'types': kinds, 'instructions': ['any'] * len(kinds), 'units': [self.MEASUREMENT_UNITS.get(kind, '') for kind in kinds]},
+                                           'unavailable': unavailable}
+        wordings = [entry for kind in kinds for entry in self.MEASUREMENT_WORDINGS.get(kind, ())]
+        self.operations['newMeasurement'] = {'operation': 'measurement.append@1', 'load': 'demand',
+                                             **({'input': {'wordings': wordings}} if wordings else {}),
+                                             'unavailable': 'The measurement was not saved in the chart. The form keeps its value.'}
         row = lambda name: {'var': 'row', 'field': name}
+        chosen = lambda name: {'var': 'chosen', 'field': name}
         self.commands['measurement'] = {'arguments': {'answer': 'item', 'kind': 'text'}, 'steps': [
             {'do': 'invoke', 'operation': 'measurements', 'as': 'found'},
             {'do': 'choose', 'title': 'What do you want to do?', 'as': 'wish', 'options': [
                 {'label': 'Use a measurement of the chart', 'value': 'take'}, {'label': 'Save the value of the form in the chart', 'value': 'keep'}]},
             {'do': 'choose', 'when': {'eq': [{'var': 'wish'}, 'take']}, 'title': 'Measurements', 'from': {'where': [{'var': 'found'}, {'eq': [row('type'), {'var': 'kind'}]}]},
-             'label': {'join': [' ', row('value'), row('instruction'), {'concat': ['(', {'text': row('date')}, ')']}]}, 'as': 'chosen'},
-            {'do': 'assign', 'when': {'eq': [{'var': 'wish'}, 'take']}, 'assign': [{'item': {'var': 'answer'}, 'value': {'var': 'chosen', 'field': 'value'}}]},
+             'label': {'join': [' ', {'first': [row('reading'), row('value')]}, row('instruction'),
+                                {'if': [{'answered': row('otherUnit')}, {'concat': ['[unit: ', row('otherUnit'), ']']}, None]}, row('remark'),
+                                {'concat': ['(', {'text': row('date')}, ')']}]}, 'as': 'chosen'},
+            {'do': 'alert', 'when': {'and': [{'eq': [{'var': 'wish'}, 'take']}, {'missing': chosen('value')}]},
+             'message': {'value': {'join': [' ', 'This measurement cannot be copied into the form automatically.',
+                                            {'if': [{'answered': chosen('otherUnit')}, {'concat': ['Its unit is ', chosen('otherUnit'), '.']}, None]}, chosen('remark')]}},
+             'stop': True},
+            {'do': 'assign', 'when': {'eq': [{'var': 'wish'}, 'take']}, 'assign': [{'item': {'var': 'answer'}, 'value': chosen('value')}]},
             {'do': 'stop', 'when': {'eq': [{'var': 'wish'}, 'take']}},
             {'do': 'alert', 'when': {'missing': {'var': 'answer'}}, 'message': 'Enter the value in the form first.', 'stop': True},
             {'do': 'confirm', 'message': {'value': {'concat': ['Save ', {'var': 'kind'}, ' ', {'var': 'answer'}, ' in the chart of this patient, with the date of today?']}}},
-            {'do': 'invoke', 'operation': 'newMeasurement', 'input': {'type': {'var': 'kind'}, 'value': {'var': 'answer'}, 'date': {'fact': 'today'}}}]}
+            {'do': 'invoke', 'operation': 'newMeasurement', 'input': {'type': {'var': 'kind'}, 'value': {'var': 'answer'}, 'date': {'fact': 'today'},
+                                                                     'instruction': {'map': [{'var': 'kind'}, {kind: self.MEASUREMENT_INSTRUCTIONS.get(kind, '') for kind in kinds}, '']}}}]}
 
     def banner(self):
         return self.flow['banner']['asset'] if isinstance(self.flow.get('banner'), dict) else self.flow['banner']
