@@ -1,0 +1,2249 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "pg1_formDate", "value": {"fact": "today"}},
+    {"item": "pg1_patientName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}},
+    {"item": "pg1_phn", "value": {"fact": "patient.hin"}},
+    {"item": "pg1_phone", "value": {"join": ["  ", {"fact": "patient.phone"}, {"fact": "patient.phoneWork"}]}},
+    {"item": "pg1_md", "value": {"if": [{"answered": {"fact": "mrp.lastName"}}, {"concat": ["Dr. ", {"fact": "mrp.lastName"}]}, null]}},
+    {"item": "pg1_msp", "value": {"fact": "mrp.ohipNumber"}},
+    {"item": "pg1_date1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 0]}},
+    {"item": "pg1_medName1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 0]}},
+    {"item": "pg1_dose1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 0]}},
+    {"item": "pg1_howOften1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 0]}},
+    {"item": "pg1_date2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 1]}},
+    {"item": "pg1_medName2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 1]}},
+    {"item": "pg1_dose2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 1]}},
+    {"item": "pg1_howOften2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 1]}},
+    {"item": "pg1_date3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 2]}},
+    {"item": "pg1_medName3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 2]}},
+    {"item": "pg1_dose3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 2]}},
+    {"item": "pg1_howOften3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 2]}},
+    {"item": "pg1_date4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 3]}},
+    {"item": "pg1_medName4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 3]}},
+    {"item": "pg1_dose4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 3]}},
+    {"item": "pg1_howOften4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 3]}},
+    {"item": "pg1_date5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 4]}},
+    {"item": "pg1_medName5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 4]}},
+    {"item": "pg1_dose5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 4]}},
+    {"item": "pg1_howOften5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 4]}},
+    {"item": "pg1_date6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 5]}},
+    {"item": "pg1_medName6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 5]}},
+    {"item": "pg1_dose6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 5]}},
+    {"item": "pg1_howOften6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 5]}},
+    {"item": "pg1_date7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 6]}},
+    {"item": "pg1_medName7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 6]}},
+    {"item": "pg1_dose7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 6]}},
+    {"item": "pg1_howOften7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 6]}},
+    {"item": "pg1_date8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 7]}},
+    {"item": "pg1_medName8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 7]}},
+    {"item": "pg1_dose8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 7]}},
+    {"item": "pg1_howOften8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 7]}},
+    {"item": "pg1_date9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 8]}},
+    {"item": "pg1_medName9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 8]}},
+    {"item": "pg1_dose9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 8]}},
+    {"item": "pg1_howOften9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 8]}},
+    {"item": "pg1_date10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 9]}},
+    {"item": "pg1_medName10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 9]}},
+    {"item": "pg1_dose10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 9]}},
+    {"item": "pg1_howOften10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 9]}},
+    {"item": "pg1_date11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 10]}},
+    {"item": "pg1_medName11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 10]}},
+    {"item": "pg1_dose11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 10]}},
+    {"item": "pg1_howOften11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 10]}},
+    {"item": "pg1_date12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 11]}},
+    {"item": "pg1_medName12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 11]}},
+    {"item": "pg1_dose12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 11]}},
+    {"item": "pg1_howOften12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 11]}},
+    {"item": "pg1_date13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 12]}},
+    {"item": "pg1_medName13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 12]}},
+    {"item": "pg1_dose13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 12]}},
+    {"item": "pg1_howOften13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 12]}},
+    {"item": "pg1_date14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 13]}},
+    {"item": "pg1_medName14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 13]}},
+    {"item": "pg1_dose14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 13]}},
+    {"item": "pg1_howOften14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 13]}},
+    {"item": "pg2_date1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 14]}},
+    {"item": "pg2_medName1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 14]}},
+    {"item": "pg2_dose1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 14]}},
+    {"item": "pg2_howOften1", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 14]}},
+    {"item": "pg2_date2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 15]}},
+    {"item": "pg2_medName2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 15]}},
+    {"item": "pg2_dose2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 15]}},
+    {"item": "pg2_howOften2", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 15]}},
+    {"item": "pg2_date3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 16]}},
+    {"item": "pg2_medName3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 16]}},
+    {"item": "pg2_dose3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 16]}},
+    {"item": "pg2_howOften3", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 16]}},
+    {"item": "pg2_date4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 17]}},
+    {"item": "pg2_medName4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 17]}},
+    {"item": "pg2_dose4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 17]}},
+    {"item": "pg2_howOften4", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 17]}},
+    {"item": "pg2_date5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 18]}},
+    {"item": "pg2_medName5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 18]}},
+    {"item": "pg2_dose5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 18]}},
+    {"item": "pg2_howOften5", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 18]}},
+    {"item": "pg2_date6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 19]}},
+    {"item": "pg2_medName6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 19]}},
+    {"item": "pg2_dose6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 19]}},
+    {"item": "pg2_howOften6", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 19]}},
+    {"item": "pg2_date7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 20]}},
+    {"item": "pg2_medName7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 20]}},
+    {"item": "pg2_dose7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 20]}},
+    {"item": "pg2_howOften7", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 20]}},
+    {"item": "pg2_date8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 21]}},
+    {"item": "pg2_medName8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 21]}},
+    {"item": "pg2_dose8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 21]}},
+    {"item": "pg2_howOften8", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 21]}},
+    {"item": "pg2_date9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 22]}},
+    {"item": "pg2_medName9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 22]}},
+    {"item": "pg2_dose9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 22]}},
+    {"item": "pg2_howOften9", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 22]}},
+    {"item": "pg2_date10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 23]}},
+    {"item": "pg2_medName10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 23]}},
+    {"item": "pg2_dose10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 23]}},
+    {"item": "pg2_howOften10", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 23]}},
+    {"item": "pg2_date11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 24]}},
+    {"item": "pg2_medName11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 24]}},
+    {"item": "pg2_dose11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 24]}},
+    {"item": "pg2_howOften11", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 24]}},
+    {"item": "pg2_date12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 25]}},
+    {"item": "pg2_medName12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 25]}},
+    {"item": "pg2_dose12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 25]}},
+    {"item": "pg2_howOften12", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 25]}},
+    {"item": "pg2_date13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 26]}},
+    {"item": "pg2_medName13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 26]}},
+    {"item": "pg2_dose13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 26]}},
+    {"item": "pg2_howOften13", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 26]}},
+    {"item": "pg2_date14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "startDate"}]}, 27]}},
+    {"item": "pg2_medName14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "name"}]}, 27]}},
+    {"item": "pg2_dose14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "dose"}]}, 27]}},
+    {"item": "pg2_howOften14", "value": {"at": [{"each": [{"result": "medications"}, {"var": "row", "field": "schedule"}]}, 27]}},
+    {
+      "item": "pg1_fluDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_fluDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_pneumoVaccDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, "Pneu-C"]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_tdDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Td"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepaDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HA"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_hepbDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "HB"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          7
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          8
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          9
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          10
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          11
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          12
+        ]
+      }
+    },
+    {
+      "item": "pg2_fluDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [{"in": [{"var": "row", "field": "status"}, ["given", "external"]]}, {"eq": [{"var": "row", "field": "type"}, "Inf"]}]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          13
+        ]
+      }
+    },
+    {"item": "pg1_otherVac", "value": {"derived": "otherVaccine1"}},
+    {
+      "item": "pg1_otherDate1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg1_otherDate7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {"item": "pg2_otherVac1", "value": {"derived": "otherVaccine2"}},
+    {
+      "item": "pg2_other1Date1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg2_other1Date7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {"item": "pg2_otherVac2", "value": {"derived": "otherVaccine3"}},
+    {
+      "item": "pg2_other2Date1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg2_other2Date7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {"item": "pg2_otherVac3", "value": {"derived": "otherVaccine4"}},
+    {
+      "item": "pg2_other3Date1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg2_other3Date7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {"item": "pg2_otherVac4", "value": {"derived": "otherVaccine5"}},
+    {
+      "item": "pg2_other4Date1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg2_other4Date7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    },
+    {"item": "pg2_otherVac5", "value": {"derived": "otherVaccine6"}},
+    {
+      "item": "pg2_other5Date1",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date2",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date3",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          2
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date4",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          3
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date5",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          4
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date6",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          5
+        ]
+      }
+    },
+    {
+      "item": "pg2_other5Date7",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine6"}]}
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "date"}
+            ]
+          },
+          6
+        ]
+      }
+    }
+  ],
+  "derived": {
+    "otherVaccine1": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "otherVaccine2": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "otherVaccine3": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "otherVaccine4": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "otherVaccine5": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "otherVaccine6": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "vaccines"},
+                  {
+                    "and": [
+                      {"in": [{"var": "row", "field": "status"}, ["given", "external"]]},
+                      {
+                        "and": [
+                          {"eq": [{"var": "row", "field": "category"}, "immunization"]},
+                          {"not": {"in": [{"var": "row", "field": "type"}, ["Inf", "Pneu-C", "Td", "HA", "HB"]]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine1"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine2"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine3"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine4"}]}},
+                          {"not": {"eq": [{"var": "row", "field": "type"}, {"derived": "otherVaccine5"}]}}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "type"}
+            ]
+          },
+          0
+        ]
+      }
+    }
+  },
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]}},
+  "operations": {
+    "medications": {
+      "operation": "medication.list@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"scope": "current", "order": "positionDescending"},
+      "unavailable": "The medications of the chart could not be read, so the passport lists none. This does not mean that the patient takes none. Enter them by hand."
+    },
+    "vaccines": {
+      "operation": "prevention.list@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"order": "oldest"},
+      "unavailable": "The vaccines of the chart could not be read, so the passport has no vaccine dates. This does not mean that none were given. Enter them by hand."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

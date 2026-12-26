@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Form 14 - Mental Health Act",
+      "file": "mental-health-form-14",
+      "shows": "saved",
+      "origin": "top",
+      "font": {"family": "sans", "size": 10},
+      "sheets": [
+        {
+          "id": "page1",
+          "size": [612, 792],
+          "background": {"asset": "assets/print/mentalHealthForm14.pdf", "page": 1},
+          "marks": [
+            {"kind": "text", "value": {"item": "name"}, "x": 120, "y": 100, "width": 474, "minSize": 6},
+            {"kind": "text", "value": {"item": "address"}, "x": 120, "y": 130, "width": 474, "minSize": 6},
+            {"kind": "text", "value": {"item": "physicianName"}, "x": 415, "y": 163, "width": 179, "minSize": 6},
+            {"kind": "text", "value": {"item": "nameOfFacility"}, "x": 250, "y": 193, "width": 344, "minSize": 6},
+            {"kind": "text", "value": {"item": "clientName"}, "x": 160, "y": 223, "width": 245, "minSize": 6},
+            {"kind": "text", "value": {"item": "clientDOB"}, "x": 415, "y": 223, "width": 187, "minSize": 6},
+            {"kind": "text", "value": {"item": "witness"}, "x": 120, "y": 268, "width": 186, "minSize": 6},
+            {"kind": "text", "value": {"item": "signature"}, "x": 415, "y": 268, "width": 179, "minSize": 6},
+            {"kind": "text", "value": {"item": "relationship"}, "x": 415, "y": 315, "width": 179, "minSize": 6},
+            {"kind": "text", "value": {"item": "signatureDate"}, "x": 210, "y": 355, "width": 392, "minSize": 6}
+          ]
+        }
+      ],
+      "continuation": {
+        "header": [
+          {
+            "label": "Patient",
+            "value": {"first": [{"item": "clientName"}, {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}]}
+          }
+        ]
+      }
+    }
+  }
+}

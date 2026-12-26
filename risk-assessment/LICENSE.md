@@ -1,5 +1,19 @@
 # Self Administered Questions Used in Self-Report Risk Index
 
+## Original CARLOS contributions
+
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+[CARLOS form definitions and source](https://github.com/carlos-emr/carlos-forms)
+
+The [GNU Affero General Public License, version 3 only](../LICENSE) applies to
+original CARLOS contributions to the form definitions and documentation.
+Inherited software and third-party clinical content retain their own terms.
+
+## Clinical material and inherited rights
+
 Clinical material rights review · LicenseRef-Clinical-Instrument-Review
 
 The original authors and rights holders retain their rights in the clinical instrument,

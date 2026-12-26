@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "form": "invoice",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "date-picker",
+    "demographic-prefill",
+    "focus-order",
+    "numeric-precision",
+    "provider-prefill",
+    "provider-signature",
+    "template-print"
+  ],
+  "checks": [
+    {
+      "feature": "numeric-precision",
+      "event": "save",
+      "fields": [
+        "invoiceTo",
+        "date_invoice",
+        "date_service",
+        "serviceType",
+        "amountBilled"
+      ],
+      "when": "On a verified schema enter a malformed amount with two decimal points, then try a valid amount.",
+      "expect": "Reject the malformed value. Store the verified precision on a valid invoice without billing side effects. A missing table must fail before saving."
+    },
+    {
+      "feature": "focus-order",
+      "event": "open",
+      "fields": [
+        "invoiceTo",
+        "signature",
+        "date_signature"
+      ],
+      "when": "Start an invoice on a verified profile.",
+      "expect": "Focus the recipient field and keep the provider signature and signing date independent of the service date."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "invoiceRef",
+        "amountBilled",
+        "comments",
+        "signature",
+        "date_signature"
+      ],
+      "when": "Print a completed invoice containing multiline comments and a separate signature date.",
+      "expect": "Use the invoice template and preserve the reference, exact amount, comments and signatory without invoking Save or submitting a charge."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "form": "satisfaction-scale",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-page",
+    "page-completion",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "exclusive-choice",
+      "event": "change",
+      "fields": [
+        "receiveOT3Y",
+        "receiveP3Y",
+        "receiveB3Y",
+        "otTreats4",
+        "ptTreats4"
+      ],
+      "when": "Select combined treatment, enter two counts and switch to one treatment type.",
+      "expect": "Treat combined treatment as a separate alternative. Do not silently discard either entered count."
+    },
+    {
+      "feature": "page-completion",
+      "event": "navigate",
+      "fields": [
+        "believe1Y",
+        "receive2N",
+        "explaining1",
+        "toolong9"
+      ],
+      "when": "Answer both initial questions and advance without counts. On screen two leave the ninth rating empty.",
+      "expect": "Count two initial answers independently of the counts. Ask about the missing rating before continuing."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "businesslike10",
+        "abletogetrehabilitation18"
+      ],
+      "when": "Leave only the final rating blank and try each save action. Then supply it and reopen.",
+      "expect": "Both actions check completeness. Preserve the first and last ratings of the third screen."
+    }
+  ],
+  "gaps": []
+}

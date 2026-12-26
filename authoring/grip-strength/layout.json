@@ -1,0 +1,301 @@
+{
+  "sheet": {"look": "plain", "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"}},
+  "styles": [
+    {"select": "table", "set": {"width": "100%", "border-spacing": "0"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {"select": "th", "set": {"padding": "0", "text-align": "center"}},
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".steps", "set": {"gap": "4px", "width": "100%", "justify-content": "space-between", "min-width": "740px"}},
+    {"select": ".compact", "set": {"font-size": "85%", "line-height": "normal"}},
+    {"select": ".cell-top", "set": {"vertical-align": "top"}},
+    {"select": ".has-text", "set": {"text-align": "center"}},
+    {"select": ".head", "set": {"line-height": "0"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
+    {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".study-id", "set": {"position": "relative", "top": "0", "margin-left": "-0.46px"}, "media": "screen"}
+  ],
+  "actions": {"placement": "none", "items": []},
+  "controls": {
+    "dom1": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name"}},
+    "nonDom1": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name"}},
+    "dom2": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name2"}},
+    "nonDom2": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name2"}},
+    "dom3": {"number": {"signed": false}, "label": {"text": "gripStrength.dominantLimb.name3"}},
+    "nonDom3": {"number": {"signed": false}, "label": {"text": "gripStrength.nonDominantLimb.name3"}},
+    "domAvg": {"number": {"accept": "text"}, "label": {"text": "gripStrength.dominantLimb.name4"}},
+    "nonDomAvg": {"number": {"accept": "text"}, "label": {"text": "gripStrength.nonDominantLimb.name4"}},
+    "studyID": {"control": "hidden", "group": "details"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "th",
+                                  "attributes": {"scope": "col"},
+                                  "items": [{"kind": "text", "text": {"text": "gripStrength.title"}}],
+                                  "style": {"height": "18px"}
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"height": "18px"}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "table",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col", "colspan": "2"},
+                                              "items": [{"kind": "text", "text": {"text": "gripStrength.time1"}}]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "span",
+                                                  "items": [" ", {"kind": "text", "text": {"text": "gripStrength.dominantLimb"}}, " "],
+                                                  "classes": ["compact"]
+                                                }
+                                              ],
+                                              "classes": ["head"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "span",
+                                                  "items": [" ", {"kind": "text", "text": {"text": "gripStrength.nonDominantLimb"}}, " "],
+                                                  "classes": ["compact"]
+                                                }
+                                              ],
+                                              "classes": ["head"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["1 = ", {"kind": "field", "item": "dom1"}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["1 = ", {"kind": "field", "item": "nonDom1"}],
+                                              "classes": ["has-text"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["2 = ", {"kind": "field", "item": "dom2"}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["2 = ", {"kind": "field", "item": "nonDom2"}],
+                                              "classes": ["has-text"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["3 = ", {"kind": "field", "item": "dom3"}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["3 = ", {"kind": "field", "item": "nonDom3"}],
+                                              "classes": ["has-text"]
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "items": [" "]}]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["Average = ", {"kind": "field", "item": "domAvg"}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": ["Average = ", {"kind": "field", "item": "nonDomAvg"}],
+                                              "classes": ["has-text"]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "style": {"height": "300px", "border-spacing": "1px"}
+                                    }
+                                  ],
+                                  "style": {"text-align": "left", "vertical-align": "top"}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [{"kind": "element", "tag": "div", "classes": ["steps"]}],
+                                  "style": {"text-align": "left"}
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"height": "660px"}
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "items": [
+                            {"kind": "button", "command": "save", "classes": ["button"]},
+                            {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+                            {"kind": "button", "command": "exit", "classes": ["button"]},
+                            {"kind": "button", "command": "print", "classes": ["button"]},
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [
+                                {"kind": "text", "text": {"text": "gripStrength.studyId"}},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ],
+                              "classes": ["study-id"]
+                            }
+                          ],
+                          "style": {
+                            "display": "flex",
+                            "gap": "4.46px",
+                            "height": "27px",
+                            "width": "auto",
+                            "align-items": "center",
+                            "box-sizing": "border-box",
+                            "padding-left": "3px"
+                          }
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                }
+              ],
+              "style": {"height": "710px", "width": "740px"}
+            }
+          ],
+          "style": {"color": "black", "width": "740px"}
+        },
+        {"kind": "field", "item": "studyID"}
+      ],
+      "style": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}
+    }
+  ]
+}

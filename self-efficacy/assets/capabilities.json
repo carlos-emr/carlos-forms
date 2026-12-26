@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "form": "self-efficacy",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "arithmetic-mean",
+    "browser-print",
+    "completion-prompt",
+    "demographic-prefill",
+    "missing-value-policy",
+    "multi-page",
+    "numeric-precision",
+    "page-completion",
+    "range-validation",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "range-validation",
+      "event": "navigate",
+      "fields": [
+        "ex1",
+        "ex2",
+        "ex3"
+      ],
+      "when": "Enter 0 and 11 in separate exercise answers and advance. Correct them to 1 and 10.",
+      "expect": "Reject values outside 1–10. Keep all other domains intact while correcting answers."
+    },
+    {
+      "feature": "arithmetic-mean",
+      "event": "calculate",
+      "fields": [
+        "ex1",
+        "ex2",
+        "ex3",
+        "exerScore",
+        "doChore1",
+        "doChore2",
+        "doChore3",
+        "choresScore"
+      ],
+      "when": "Enter 4, 6 and 10 in the exercise domain, then edit only a chore answer.",
+      "expect": "Display 6.67 for exercise. Recalculate only the chore result on the later edit."
+    },
+    {
+      "feature": "missing-value-policy",
+      "event": "change",
+      "fields": [
+        "communicateWithPhy1",
+        "communicateWithPhy2",
+        "communicateWithPhy3",
+        "commScore"
+      ],
+      "when": "Enter 9 and 6 with one communication item missing. Remove the second response.",
+      "expect": "The original fixed divisor gives 5 with one omission. Two omissions yield an explicit missing result. Preserve earlier stored scores on reopen."
+    },
+    {
+      "feature": "missing-value-policy",
+      "event": "save",
+      "fields": [
+        "controlDepress1",
+        "controlDepress2",
+        "controlDepress3",
+        "controlDepress4",
+        "controlDepress5",
+        "controlDepress6",
+        "manDprScore"
+      ],
+      "when": "Compare two and three omissions in the six-item final domain.",
+      "expect": "Calculate through two omissions. Refuse silent truncation of an unrepresentable missing result at three omissions."
+    }
+  ],
+  "gaps": []
+}

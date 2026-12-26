@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "form": "bc-newborn-2008",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "multi-page",
+    "provider-signature",
+    "repeating-rows",
+    "shared-grid",
+    "tab-navigation",
+    "template-print",
+    "time-entry",
+    "unsaved-navigation",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "save",
+      "fields": [
+        "Section9Passed",
+        "Section9PassedWithRiskFactor",
+        "Section9DiagnosticAssessment",
+        "Section9PassedPg3",
+        "Section9DiagnosticAssessmentPg3"
+      ],
+      "when": "Record distinct hearing results on pages two and three and reopen both.",
+      "expect": "Preserve each page-specific result and the separate diagnostic assessment selection."
+    },
+    {
+      "feature": "repeating-rows",
+      "event": "change",
+      "fields": [
+        "Section13Note1Date",
+        "Section13Note1DateResolved",
+        "Section13Note2DateResolved",
+        "Section13Note1DateResolvedPg3"
+      ],
+      "when": "Resolve the first problem on page two.",
+      "expect": "Retain the original onset. Other problems and the corresponding page three date stay unchanged."
+    },
+    {
+      "feature": "variant-storage",
+      "event": "reopen",
+      "fields": [
+        "Section8Date",
+        "Section8Signature",
+        "Section9Signature",
+        "SIGNATURE",
+        "Section9SignaturePg3"
+      ],
+      "when": "Reopen a signed examination and change only the page three screening signature.",
+      "expect": "Preserve Section8DATE and Section8SIGNATURE values and all distinct earlier signatures."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "Section10MetabolicScreeningYes",
+        "Section10MetabolicScreeningComment",
+        "Section18FamilyPhsicianDatePg3",
+        "ProblemsrequiringFollowupPg3"
+      ],
+      "when": "Print a continuation with a blank follow-up date and an earlier metabolic screen.",
+      "expect": "Do not invent a date or copy the earlier result into the continuation fields. Use the 2008 report mapping."
+    }
+  ],
+  "gaps": []
+}

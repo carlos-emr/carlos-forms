@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "form": "cesd",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "exclusive-choice",
+    "multi-page",
+    "numeric-precision",
+    "page-completion",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment",
+    "weighted-sum"
+  ],
+  "checks": [
+    {
+      "feature": "weighted-sum",
+      "event": "calculate",
+      "fields": [
+        "Q1Rare",
+        "Q1Most",
+        "Q4Rare",
+        "Q4Most",
+        "score"
+      ],
+      "when": "Set all twenty items to their first option and calculate. Change only the first item to its fourth option and calculate again.",
+      "expect": "The totals are 12 then 15. Switching item 4 to the fourth option returns 12 because items 4, 8, 12 and 16 reverse the weights."
+    },
+    {
+      "feature": "action-completion",
+      "event": "navigate",
+      "fields": [
+        "Q12Rare",
+        "Q13Most",
+        "Q20Most",
+        "score"
+      ],
+      "when": "Leave item 12 unanswered and advance. Complete it on return, then save the second page.",
+      "expect": "Ask before leaving the incomplete first page. Preserve all second-page answers and reopen the saved version through the CES-D route."
+    },
+    {
+      "feature": "weighted-sum",
+      "event": "save",
+      "fields": [
+        "Q16Rare",
+        "Q16Most",
+        "score"
+      ],
+      "when": "Reopen a stored total and edit a reverse-scored item while retaining a now inconsistent total.",
+      "expect": "Keep the original score on initial display. Reject a conflicting submitted total until corrected, without rewriting the old row."
+    }
+  ],
+  "gaps": []
+}

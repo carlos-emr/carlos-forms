@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "form": "bc-wcb",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "billing-submit",
+    "browser-print",
+    "character-count",
+    "choice-group",
+    "conditional-layout",
+    "date-picker",
+    "demographic-prefill",
+    "dependent-fields",
+    "payer-lookup",
+    "provider-prefill",
+    "read-only-history"
+  ],
+  "checks": [
+    {
+      "feature": "payer-lookup",
+      "event": "lookup",
+      "fields": [
+        "w_wcbno",
+        "w_empname",
+        "w_doi",
+        "w_icd9",
+        "w_bp",
+        "w_side",
+        "w_noi",
+        "w_feeitem",
+        "w_extrafeeitem"
+      ],
+      "when": "Choose a previous claim, then select injury, diagnosis and fee codes.",
+      "expect": "Populate the matched claim, employer and injury fields and preserve both fee items. Cancelling a lookup leaves existing values untouched."
+    },
+    {
+      "feature": "character-count",
+      "event": "change",
+      "fields": [
+        "formNeeded",
+        "w_reporttype",
+        "w_reporttype_2",
+        "w_problem",
+        "w_clinicinfo",
+        "w_capreason"
+      ],
+      "when": "Toggle the report requirement, choose a changed treatment report and exceed a narrative limit.",
+      "expect": "Respect the report section state and identify the 160, 800 and 240 character limits respectively without silently truncating data."
+    },
+    {
+      "feature": "billing-submit",
+      "event": "save",
+      "fields": [
+        "w_icd9",
+        "w_feeitem",
+        "w_extrafeeitem",
+        "w_servicedate"
+      ],
+      "when": "Use Save and Bill with two fee items, then retry the same request.",
+      "expect": "Save one WCB report and pass its ID, diagnosis, service date and both codes to the new bill screen. Opening the bill screen alone must not charge the payer."
+    },
+    {
+      "feature": "read-only-history",
+      "event": "reopen",
+      "fields": [
+        "formNeeded",
+        "w_reporttype",
+        "w_reporttype_2"
+      ],
+      "when": "Compare Save with Save and Close, reopen the report, then print and cancel.",
+      "expect": "Save opens the specific report read-only. Save and Close finishes the editor. Viewing, printing or cancelling creates no report or bill."
+    }
+  ],
+  "gaps": []
+}

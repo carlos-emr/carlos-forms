@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "clientDOB",
+      "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+      "overflow": "cut",
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "clientName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"}
+  ],
+  "checks": [
+    {
+      "id": "date-signatureDate",
+      "items": ["signatureDate"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "signatureDate"}},
+          {
+            "and": [
+              {
+                "answered": {"first": [{"toDate": [{"item": "signatureDate"}, "year-first"]}, {"toDate": [{"item": "signatureDate"}, "day-first"]}]}
+              },
+              {
+                "ge": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "signatureDate"}, "year-first"]}, {"toDate": [{"item": "signatureDate"}, "day-first"]}]}
+                  },
+                  1900
+                ]
+              },
+              {
+                "le": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "signatureDate"}, "year-first"]}, {"toDate": [{"item": "signatureDate"}, "day-first"]}]}
+                  },
+                  3100
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Date: Enter a valid date (dd/mm/yyyy or yyyy/mm/dd)."
+    }
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "lifecycle": {"confirmSave": {"saveExit": {"text": "global.msgSaveExit"}}}
+}

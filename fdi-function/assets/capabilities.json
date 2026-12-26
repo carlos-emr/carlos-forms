@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "form": "fdi-function",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "helper-images",
+    "multi-page",
+    "page-completion",
+    "repeat-groups",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment",
+    "transient-result",
+    "weighted-sum"
+  ],
+  "checks": [
+    {
+      "feature": "weighted-sum",
+      "event": "calculate",
+      "fields": [
+        "F1None",
+        "F1Cannot",
+        "F32None",
+        "F32Cannot"
+      ],
+      "when": "Select the highest-weight choice for each of 32 main activities, calculate and repeat with the lowest-weight choice.",
+      "expect": "Display 160 then 32. Include each main item once, regardless of helper windows and hidden controls."
+    },
+    {
+      "feature": "transient-result",
+      "event": "save",
+      "fields": [
+        "FD7None",
+        "FD7Cannot",
+        "FD32ALot",
+        "FD32Cannot"
+      ],
+      "when": "Change only device responses after viewing the total. Save and reopen the last device answer.",
+      "expect": "Leave the main total unaffected. Preserve all eight device groups, including FD32. Do not create a database column for the temporary total."
+    },
+    {
+      "feature": "helper-images",
+      "event": "navigate",
+      "fields": [
+        "F7Some",
+        "FD7ALittle"
+      ],
+      "when": "Open both visual aids and navigate back from the score screen.",
+      "expect": "Return to the intended response screen with main and device-specific choices independent."
+    }
+  ],
+  "gaps": []
+}

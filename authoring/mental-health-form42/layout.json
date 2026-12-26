@@ -1,0 +1,919 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "black", "display": "flow-root", "font-family": "Verdana, Helvetica, sans-serif", "font-size": "16px", "margin-bottom": "1em"}
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "0", "font-size": "10pt"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {"select": "th", "set": {"font-weight": "bold"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "padding-bottom": "3px",
+        "padding-top": "3px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "printForm", "label": "Print Pdf", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "name": {"size": 60},
+    "homeAddress": {"size": 150},
+    "physician": {"size": 60},
+    "dateOfExamination": {"size": 10},
+    "chkThreatenedA": {"control": "checkbox"},
+    "chkBehavedA": {"control": "checkbox"},
+    "chkCompetenceA": {"control": "checkbox"},
+    "chkHarmYourselfA": {"control": "checkbox"},
+    "chkHarmAnotherA": {"control": "checkbox"},
+    "chkImpairmentA": {"control": "checkbox"},
+    "chkHarmYourselfB": {"control": "checkbox"},
+    "chkHarmAnotherB": {"control": "checkbox"},
+    "chkDeteriorationB": {"control": "checkbox"},
+    "chkImpairmentB": {"control": "checkbox"},
+    "chkHarmYourselfB2": {"control": "checkbox"},
+    "chkHarmAnotherB2": {"control": "checkbox"},
+    "chkDeteriorationB2": {"control": "checkbox"},
+    "chkImpairmentB2": {"control": "checkbox"},
+    "dateOfSign": {"size": 10},
+    "signPhysician": {"size": 60},
+    "name2": {"size": 60},
+    "homeAddress2": {"size": 150},
+    "nameOfMinisterHealth": {"size": 150},
+    "chkHarmYourself2": {"control": "checkbox"},
+    "chkHarmAnother2": {"control": "checkbox"},
+    "dateOfOrder": {"size": 10},
+    "dateOfSign2": {"size": 10},
+    "signPhysician2": {"size": 60}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Mental Health Act Form 42",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "height": "63", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "131", "height": "59", "scope": "col"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "p",
+                          "items": [" Ministry", {"kind": "element", "tag": "br"}, " Of", {"kind": "element", "tag": "br"}, " Health"],
+                          "style": {"margin-bottom": "0", "margin-top": "0"}
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "243", "scope": "col"},
+                      "items": ["Form42", {"kind": "element", "tag": "br"}, "Mental Health Act"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"width": "322", "scope": "col"},
+                      "items": [
+                        "Notice to Person under Subsection 38.1 of",
+                        {"kind": "element", "tag": "br"},
+                        "the Act of Application for Psychiatric",
+                        {"kind": "element", "tag": "br"},
+                        "Assessment under Section 15 or an Order",
+                        {"kind": "element", "tag": "br"},
+                        "under Section 32 of the Act"
+                      ]
+                    }
+                  ],
+                  "style": {"text-align": "left"}
+                }
+              ]
+            }
+          ]
+        },
+        " ",
+        {"kind": "element", "tag": "hr"},
+        " ",
+        {"kind": "element", "tag": "p", "items": [" "]},
+        " ",
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%", "border": "0"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {"kind": "element", "tag": "b", "items": ["Part I"]},
+                        " ",
+                        {"kind": "element", "tag": "i", "items": ["(complete only if appropriate)"]}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "To: ",
+                        {"kind": "element", "tag": "label", "for": "name", "items": [" ", {"kind": "field", "item": "name"}, " "]},
+                        "(name of person)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "Of  ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "homeAddress",
+                          "items": [" ", {"kind": "field", "item": "homeAddress"}, " "]
+                        },
+                        "(home address)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "This is to inform you that ",
+                        {"kind": "element", "tag": "label", "for": "physician", "items": [" ", {"kind": "field", "item": "physician"}, " "]},
+                        "(name of physician)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "examined you on ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "dateOfExamination",
+                          "items": [" ", {"kind": "field", "item": "dateOfExamination"}, " "]
+                        },
+                        "(date of examination)(day/month/year) and has made an application for you to have a psychiatric assessment."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [{"kind": "element", "tag": "strong", "items": ["Part A and/or Part B must be completed"]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [{"kind": "element", "tag": "strong", "items": ["Part A "]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["That physician has certified that he/she has reasonable cause to believe that you have:"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkThreatenedA",
+                          "items": [" ", {"kind": "field", "item": "chkThreatenedA"}, " "]
+                        },
+                        " threatened or attempted or are threatening or attempting to cause bodily harm to yourself;"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkBehavedA",
+                          "items": [" ", {"kind": "field", "item": "chkBehavedA"}, " "]
+                        },
+                        " behaved or are behaving violently towards another person or have caused or are causing another person to fear bodily harm from you; or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkCompetenceA",
+                          "items": [" ", {"kind": "field", "item": "chkCompetenceA"}, " "]
+                        },
+                        " shown or are showing a lack of competence to care for yourself."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["and that you are suffering from a mental disorder of a nature or quality that likely will result in:"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmYourselfA",
+                          "items": [" ", {"kind": "field", "item": "chkHarmYourselfA"}, " "]
+                        },
+                        " serious bodily harm to yourself;"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmAnotherA",
+                          "items": [" ", {"kind": "field", "item": "chkHarmAnotherA"}, " "]
+                        },
+                        " serious bodily harm to another person; or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkImpairmentA",
+                          "items": [" ", {"kind": "field", "item": "chkImpairmentA"}, " "]
+                        },
+                        " serious physical impairment of you."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [{"kind": "element", "tag": "strong", "items": ["Part B "]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["That physician has certified that he/she has reasonable cause to believe that you:"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "a) have previously received treatment for mental disorder of an ongoing or recurring nature that, when not treated, is of a nature or quality that likely will result in"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmYourselfB",
+                          "items": [" ", {"kind": "field", "item": "chkHarmYourselfB"}, " "]
+                        },
+                        " serious bodily harm to yourself,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmAnotherB",
+                          "items": [" ", {"kind": "field", "item": "chkHarmAnotherB"}, " "]
+                        },
+                        " serious bodily harm to another person,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkDeteriorationB",
+                          "items": [" ", {"kind": "field", "item": "chkDeteriorationB"}, " "]
+                        },
+                        " substantial mental or physical deterioration of you, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkImpairmentB",
+                          "items": [" ", {"kind": "field", "item": "chkImpairmentB"}, " "]
+                        },
+                        " serious physical impairment of you;"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["b) have shown clinical improvement as a result of the treatment;"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "c) are suffering from the same mental disorder as the one for which you previously received treatment or from a mental disorder that is similar to the previous one;"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["d) given your history of mental disorder and current mental or physical condition, you are likely to"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmYourselfB2",
+                          "items": [" ", {"kind": "field", "item": "chkHarmYourselfB2"}, " "]
+                        },
+                        " cause serious bodily harm to yourself,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmAnotherB2",
+                          "items": [" ", {"kind": "field", "item": "chkHarmAnotherB2"}, " "]
+                        },
+                        " cause serious bodily harm to another person,"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkDeteriorationB2",
+                          "items": [" ", {"kind": "field", "item": "chkDeteriorationB2"}, " "]
+                        },
+                        " suffer substantial mental or physical deterioration, or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkImpairmentB2",
+                          "items": [" ", {"kind": "field", "item": "chkImpairmentB2"}, " "]
+                        },
+                        " suffer serious physical impairment;"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "e) have been found incapable, within the meaning of the Health Care Consent Act, 1996 of consenting to your treatment in a psychiatric facility and the consent of your substitute decision-maker has been obtained; and"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["f) you are not suitable for admission or continuation as an informal or voluntary patient."]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["The application is sufficient authority to hold you in custody in this hospital for up to 72 hours."]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["You have the right to retain and instruct a lawyer without delay."]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "dateOfSign",
+                          "items": [" ", {"kind": "field", "item": "dateOfSign"}, " "]
+                        },
+                        "(date)     ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "signPhysician",
+                          "items": [" ", {"kind": "field", "item": "signPhysician"}, " "]
+                        },
+                        "(signature of attending physician)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "strong",
+                          "items": ["Part II ", {"kind": "element", "tag": "i", "items": ["(complete only if appropriate)"]}]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "To: ",
+                        {"kind": "element", "tag": "label", "for": "name2", "items": [" ", {"kind": "field", "item": "name2"}, " "]},
+                        "(name of person)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "Of   ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "homeAddress2",
+                          "items": [" ", {"kind": "field", "item": "homeAddress2"}, " "]
+                        },
+                        "(home address)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "This is to inform you that ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "nameOfMinisterHealth",
+                          "items": [" ", {"kind": "field", "item": "nameOfMinisterHealth"}, " "]
+                        },
+                        "(name of Minister of Health and Long-Term Care)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        "Minister of Health and Long-Term Care for the Province of Ontario, has reasonable cause to believe that you are suffering from mental disorder of a nature or quality that likely will result in:"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmYourself2",
+                          "items": [" ", {"kind": "field", "item": "chkHarmYourself2"}, " "]
+                        },
+                        " serious bodily harm to yourself; or"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "chkHarmAnother2",
+                          "items": [" ", {"kind": "field", "item": "chkHarmAnother2"}, " "]
+                        },
+                        " serious bodily harm to another person."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["unless you are placed in the custody of a psychiatric facility and has by Order dated"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "dateOfOrder",
+                          "items": [" ", {"kind": "field", "item": "dateOfOrder"}, " "]
+                        },
+                        "(date of order)(day/month/year), authorized your custody in a psychiatric facility for up to 72 hours."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": ["You have the right to retain and instruct a lawyer without delay."]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"height": "40"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "dateOfSign2",
+                          "items": [" ", {"kind": "field", "item": "dateOfSign2"}, " "]
+                        },
+                        "(date)     ",
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "for": "signPhysician2",
+                          "items": [" ", {"kind": "field", "item": "signPhysician2"}, " "]
+                        },
+                        "(signature of attending physician)"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

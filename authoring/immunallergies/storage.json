@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "formImmunAllergy",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "dateAdmin": {"column": "dateAdmin"},
+    "tradeName": {"column": "tradeName", "unset": "blank"},
+    "manufacturer": {"column": "manufacturer", "unset": "blank"},
+    "lot": {"column": "lot", "unset": "blank"},
+    "expiDate": {"column": "expiDate"},
+    "doseAdminSC": {"column": "doseAdminSC", "cleared": "zero", "unset": "zero"},
+    "doseAdminIM": {"column": "doseAdminIM", "cleared": "zero", "unset": "zero"},
+    "doseAdminml": {"column": "doseAdminml", "cleared": "zero", "unset": "zero"},
+    "doseAdminTxtml": {"column": "doseAdminTxtml", "unset": "blank"},
+    "locLtDel": {"column": "locLtDel", "cleared": "zero", "unset": "zero"},
+    "locRtDel": {"column": "locRtDel", "cleared": "zero", "unset": "zero"},
+    "locLtDelOUQ": {"column": "locLtDelOUQ", "cleared": "zero", "unset": "zero"},
+    "locRtDelOUQ": {"column": "locRtDelOUQ", "cleared": "zero", "unset": "zero"},
+    "locOther": {"column": "locOther", "cleared": "zero", "unset": "zero"},
+    "InstrStay20": {"column": "InstrStay20", "cleared": "zero", "unset": "zero"},
+    "InstrExpectLoc": {"column": "InstrExpectLoc", "cleared": "zero", "unset": "zero"},
+    "InstrFU": {"column": "InstrFU", "cleared": "zero", "unset": "zero"},
+    "disChNoComp": {"column": "disChNoComp", "cleared": "zero", "unset": "zero"},
+    "c_surname": {"column": "c_surname", "unset": "blank"},
+    "c_givenName": {"column": "c_givenName", "unset": "blank"}
+  },
+  "xmlArchive": true
+}

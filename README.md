@@ -1,105 +1,54 @@
 # Native form definitions for CARLOS
 
-**Review packages only.** These directories are a migration inventory and a set of testable layouts. Clinical parity has yet to be established. Do not use this repository as a production installation or retire existing form code on the basis of a passing schema check.
+**For review and for test sites with invented records only.** Nothing here has had a clinical review, and no form has been proved equal to the
+original page. This repository contains no eForms, no records of patients and no credentials.
 
-This repository contains data for native CARLOS forms. It contains no eForms, executable templates, user records or deployment credentials.
+## What is where
 
-## Rights and identity
+| Directory | Content |
+|---|---|
+| [`authoring/`](authoring/) | **The forms in the declarative format of CARLOS (specification v1).** 56 directories, one for each form, each with readable JSON files. This is what the present engine installs. [`authoring/README.md`](authoring/README.md) lists them |
+| `conversion/` | The tools that wrote `authoring/`, their tests beside the functions of the original pages, the corrections with their numbers and `open-decisions.md`. A person who only installs forms needs one program of it, `assemble.py`; a person who corrects a form changes its rules here, because the next run writes `authoring/` anew |
+| All other directories | Packages of the first native form engine, releases 1.2.x and 2.x. The present engine does not install them. They stay unchanged as the source of the conversion; [FIRST-ENGINE.md](FIRST-ENGINE.md) describes them |
 
-Each directory carries its own source and rights notice. Retain inherited software attribution and confirm the conditions of use for each clinical instrument. There is no blanket licence for the clinical content. The generic CARLOS renderer is separately licensed. [Rourke editions](https://github.com/carlos-emr/carlos-forms-rourke) are maintained independently.
+The five editions of the Rourke Baby Record are in their own repository, because their content has its own terms.
 
-Each destination gets one directory. Lab presets remain under their existing launch destinations. The original OSCAR 19 Walk assessment is retained as a source-specific historical reference. Keep chart entry names, stored IDs and local visibility settings when selecting any package.
+## Build and install
 
-## Package contract
+The directories in `authoring/` hold no pictures and no paper forms. One command fetches these from this repository and from a checkout of CARLOS,
+checks every digest and packs the forms (56 packages):
 
-- `form.json` describes one schema 2 layout and the controls it can display. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
-- `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
-- `assets/storage.json` inventories candidate column and relation mappings for five database profiles. A null variant indicates an absent table. An inventory cannot authorize SQL or prove import safety.
-- `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
-- `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
+    python3 conversion/tools/assemble.py . <CARLOS checkout> <empty output directory>
 
-## Installed candidates
+Then, on a test site:
 
-Ten rehabilitation assessments and BC-AR 2020 are connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms) for qualification. The other 45 are review definitions. A package inventory alone does not establish clinical equivalence.
+    carlos-ctl forms install --grants authoring/grants.json <output directory>/*
 
-- Keep bounded layout options and translation keys in the presentation file. Keep historical source-specific wording with the corresponding layout.
-- Falls History and Risk Assessment use the same typed JSON Logic rule to check completion on Save and Exit. CES-D packages the score button and exact per-answer integer weights. The BC package describes six screens, repeated visits, dependent answers, calculations, imports and print choices.
-- Supply behavior through data and supported shared components. A manifest cannot install JavaScript, register endpoints, execute SQL or grant permission. Every released manifest must have a corresponding approved entry in the independently controlled host catalogue.
-- Retain previous releases while records reference their exact manifest digest. Resolve historical Walk questions by verified source. Never rewrite an existing form row to change its edition.
+`grants.json` names each package with the digest of its manifest, and what a site has to allow for it: tables, settings and parts of the chart.
+`authoring/inventory.json` lists the same for a person who decides about it. A package that differs from the digest is refused.
 
-| Directory | Release | Screens | Bindings |
-|---|---|---:|---:|
-| [2minwalk](2minwalk/) | 1.1.0 | 1 | 16 |
-| [internet-access](internet-access/) | 1.1.0 | 1 | 12 |
-| [treatment-preference](treatment-preference/) | 1.1.0 | 1 | 3 |
-| [falls-history](falls-history/) | 1.1.0 | 1 | 11 |
-| [bc-ar-2020](bc-ar-2020/) | 0.3.0 | 6 | 1144 |
-| [risk-assessment](risk-assessment/) | 1.1.0 | 1 | 27 |
-| [satisfaction-scale](satisfaction-scale/) | 1.1.0 | 3 | 27 |
-| [home-fast](home-fast/) | 1.1.0 | 5 | 63 |
-| [sf36](sf36/) | 1.1.0 | 6 | 204 |
-| [caregiver-sf36](caregiver-sf36/) | 1.1.0 | 6 | 204 |
-| [cesd](cesd/) | 1.1.0 | 2 | 81 |
+## What has been tested, and what has not
 
-## Directory index
+Tested, with invented records:
 
-Counts refer to the primary configured layout. Multiple appearances, alternative historical layouts, hidden protocol fields and dynamically generated content can make the live control count different.
+- The engine check of CARLOS accepts every package in `grants.json`: questions, expressions, columns of Ontario and British Columbia, paper forms.
+- The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
+- Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
 
-| Chart name | Directory | Pages | Layout bindings | Legacy table |
-|---|---|---:|---:|---|
-| 2 Minute Walk | [2minwalk](2minwalk/) | 1 | 16 | `form2MinWalk` |
-| ADFv2 | [adfv2](adfv2/) | 1 | 62 | `formAdfV2` |
-| ALPHA | [alpha](alpha/) | 1 | 42 | `formAlpha` |
-| Annual | [annual](annual/) | 2 | 184 | `formAnnual` |
-| Annual V2 | [annual-v2](annual-v2/) | 2 | 367 | `formAnnualV2` |
-| BC-AR | [bc-ar](bc-ar/) | 3 | 844 | `formBCAR` |
-| BC-AR 2007 | [bc-ar-2007](bc-ar-2007/) | 3 | 930 | `formBCAR2007` |
-| BC-AR 2012 | [bc-ar-2012](bc-ar-2012/) | 3 | 959 | `formBCAR2012` |
-| BC-AR 2020 | [bc-ar-2020](bc-ar-2020/) | 6 | 1144 | `formBCAR2020` |
-| BC Birth Sum 2008 | [bc-birth-sum-2008](bc-birth-sum-2008/) | 1 | 213 | `formBCBirthSumMo2008` |
-| BC-INR | [bc-inr](bc-inr/) | 1 | 157 | `formBCINR` |
-| BC-LabourBirth | [bc-labourbirth](bc-labourbirth/) | 1 | 205 | `formBCBirthSumMo` |
-| BC-NewBorn | [bc-newborn](bc-newborn/) | 3 | 456 | `formBCNewBorn` |
-| BC-NewBorn 2008 | [bc-newborn-2008](bc-newborn-2008/) | 3 | 516 | `formBCNewBorn2008` |
-| BC-WCB | [bc-wcb](bc-wcb/) | 1 | 59 | `wcb` |
-| BPMH | [bpmh](bpmh/) | 1 | 5 | `formBPMH` |
-| Caregiver | [caregiver](caregiver/) | 3 | 47 | `formCaregiver` |
-| Caregiver - SF36 | [caregiver-sf36](caregiver-sf36/) | 6 | 204 | `formSF36Caregiver` |
-| CESD | [cesd](cesd/) | 2 | 81 | `formCESD` |
-| Chart Checklist | [chart-checklist](chart-checklist/) | 1 | 325 | `formBCClientChartChecklist` |
-| CHF | [chf](chf/) | 1 | 181 | `formchf` |
-| Cost Questionnaire | [cost-questionnaire](cost-questionnaire/) | 3 | 59 | `formCostQuestionnaire` |
-| Counseling | [counseling](counseling/) | 1 | 8 | `formCounseling` |
-| Falls History | [falls-history](falls-history/) | 1 | 11 | `formFalls` |
-| FDI Disability | [fdi-disability](fdi-disability/) | 6 | 160 | `formLateLifeFDIDisability` |
-| FDI Function | [fdi-function](fdi-function/) | 9 | 200 | `formLateLifeFDIFunction` |
-| Grip Strength | [grip-strength](grip-strength/) | 1 | 8 | `formGripStrength` |
-| Growth 0-36m | [growth-0-36m](growth-0-36m/) | 1 | 126 | `formGrowth0_36` |
-| Growth Charts | [growth-charts](growth-charts/) | 1 | 256 | `formGrowthChart` |
-| Health Passport | [health-passport](health-passport/) | 2 | 259 | `formBCHP` |
-| HOME FAST | [home-fast](home-fast/) | 5 | 63 | `formHomeFalls` |
-| ImmunAllergies | [immunallergies](immunallergies/) | 1 | 18 | `formImmunAllergy` |
-| Intake Information | [intake-information](intake-information/) | 5 | 150 | `formIntakeInfo` |
-| Internet Access | [internet-access](internet-access/) | 1 | 12 | `formInternetAccess` |
-| Invoice | [invoice](invoice/) | 1 | 16 | `formInvoice` |
-| Lab Req | [lab-req](lab-req/) | 1 | 48 | `formLabReq` |
-| Lab Req 2007 | [lab-req-2007](lab-req-2007/) | 1 | 94 | `formLabReq07` |
-| Lab Req 2010 | [lab-req-2010](lab-req-2010/) | 1 | 96 | `formLabReq10` |
-| Letterhead | [letterhead](letterhead/) | 1 | 12 | `formConsult` |
-| Mental Health | [mental-health](mental-health/) | 3 | 81 | `formMentalHealth` |
-| Mental Health Form1 | [mental-health-form1](mental-health-form1/) | 1 | 34 | `formMentalHealthForm1` |
-| Mental Health Form14 | [mental-health-form14](mental-health-form14/) | 1 | 8 | `formMentalHealthForm14` |
-| Mental Health Form42 | [mental-health-form42](mental-health-form42/) | 1 | 28 | `formMentalHealthForm42` |
-| MMSE | [mmse](mmse/) | 1 | 21 | `formMMSE` |
-| Pall. Care | [pall-care](pall-care/) | 1 | 89 | `formPalliativeCare` |
-| PeriMenopausal | [perimenopausal](perimenopausal/) | 1 | 208 | `formPeriMenopausal` |
-| Position Hazard | [position-hazard](position-hazard/) | 1 | 91 | `formPositionHazard` |
-| Rh Immune Globulin | [rh-immune-globulin](rh-immune-globulin/) | 3 | 96 | `formRhImmuneGlobulin` |
-| Risk Assessment | [risk-assessment](risk-assessment/) | 1 | 27 | `formSelfAdministered` |
-| Satisfaction Scale | [satisfaction-scale](satisfaction-scale/) | 3 | 27 | `formSatisfactionScale` |
-| Self Assessment | [self-assessment](self-assessment/) | 1 | 93 | `formSelfAssessment` |
-| Self Efficacy | [self-efficacy](self-efficacy/) | 8 | 43 | `formSelfEfficacy` |
-| Self Management | [self-management](self-management/) | 6 | 49 | `formSelfManagement` |
-| SF36 | [sf36](sf36/) | 6 | 204 | `formSF36` |
-| Treatment Preference | [treatment-preference](treatment-preference/) | 1 | 3 | `formTreatmentPref` |
-| Vascular Tracker | [vascular-tracker](vascular-tracker/) | 1 | 122 | `formVTForm` |
+**Not** tested or not finished:
+
+- The comparison with the original application is not finished for any form. This is the proof that counts.
+- No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
+- No package has been used with real records or in a real clinic.
+
+No form of this repository prints a recorded answer under a name that does not say which answer it is.
+
+## Rights
+
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+The [GNU Affero General Public License, version 3 only](LICENSE) applies to original CARLOS contributions to the form definitions, the tools and
+the documentation. Inherited software and third-party clinical content retain their own terms: there is no blanket licence for the clinical
+content. Each form has its own `LICENSE.md`. Confirm the conditions of use of each clinical instrument.

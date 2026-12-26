@@ -83,13 +83,19 @@
       "page": 1,
       "type": "text",
       "size": 11,
-      "maxlength": 11
+      "maxlength": 11,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "pg1_formDate": {
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "pg1_motherID": {
       "page": 1,
@@ -510,7 +516,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "delDecisionHrs": {
       "page": 1,
@@ -740,7 +749,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "birTimeHour2": {
       "page": 1,
@@ -752,7 +764,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "birTimeHour3": {
       "page": 1,
@@ -764,7 +779,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "birTimeHour4": {
       "page": 1,
@@ -776,7 +794,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "birTimeHour5": {
       "page": 1,
@@ -788,7 +809,10 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "date",
+      "minYear": 1900,
+      "maxYear": 9900
     },
     "birDurHour1": {
       "page": 1,
@@ -1214,6 +1238,7 @@
                                     "G"
                                   ]
                                 },
+                                "Gravida",
                                 {
                                   "kind": "field",
                                   "key": "pg1_gravida"
@@ -1224,6 +1249,7 @@
                                     "T"
                                   ]
                                 },
+                                "Term",
                                 {
                                   "kind": "field",
                                   "key": "pg1_term"
@@ -1234,6 +1260,7 @@
                                     "P"
                                   ]
                                 },
+                                "Preterm",
                                 {
                                   "kind": "field",
                                   "key": "pg1_preterm"
@@ -1244,6 +1271,7 @@
                                     "A"
                                   ]
                                 },
+                                "Abortion",
                                 {
                                   "kind": "field",
                                   "key": "pg1_abortion"
@@ -1254,6 +1282,7 @@
                                     "L"
                                   ]
                                 },
+                                "Living",
                                 {
                                   "kind": "field",
                                   "key": "pg1_living"
@@ -1270,6 +1299,11 @@
                                 {
                                   "kind": "field",
                                   "key": "pg1_EDD"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "pg1_EDD",
+                                  "icon": "calendar"
                                 }
                               ]
                             }
@@ -1298,6 +1332,11 @@
                                 {
                                   "kind": "field",
                                   "key": "pg1_formDate"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "pg1_formDate",
+                                  "icon": "calendar"
                                 }
                               ]
                             },
@@ -1361,14 +1400,17 @@
                                   "kind": "field",
                                   "key": "c_address"
                                 },
+                                "City",
                                 {
                                   "kind": "field",
                                   "key": "c_city"
                                 },
+                                "Province",
                                 {
                                   "kind": "field",
                                   "key": "c_province"
                                 },
+                                "Postal code",
                                 {
                                   "kind": "field",
                                   "key": "c_postal"
@@ -1552,6 +1594,7 @@
                                     "OXYTOCIN"
                                   ]
                                 },
+                                "Induced prostaglandin",
                                 {
                                   "kind": "field",
                                   "key": "labProstaglandin2"
@@ -1680,11 +1723,13 @@
                                       "key": "labIntEfm"
                                     },
                                     "Internal EFM",
+                                    "IUPC",
                                     {
                                       "kind": "field",
                                       "key": "labIupc"
                                     },
                                     "IUPC Indication for EFM",
+                                    "Indication for EFM",
                                     {
                                       "kind": "field",
                                       "key": "labIndicationEFM"
@@ -1692,6 +1737,7 @@
                                     {
                                       "kind": "break"
                                     },
+                                    "Fetal blood sampling",
                                     {
                                       "kind": "field",
                                       "key": "labFetalBld"
@@ -2023,6 +2069,7 @@
                                   "key": "delVBACCandidateNo"
                                 },
                                 "No",
+                                "VBAC candidate yes",
                                 {
                                   "kind": "field",
                                   "key": "delVBACCandidateYes"
@@ -2236,6 +2283,11 @@
                                 {
                                   "kind": "field",
                                   "key": "delDecisionDate"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "delDecisionDate",
+                                  "icon": "calendar"
                                 }
                               ],
                               "styles": [
@@ -2960,6 +3012,11 @@
                                             {
                                               "kind": "field",
                                               "key": "birTimeDate1"
+                                            },
+                                            {
+                                              "kind": "icon",
+                                              "target": "birTimeDate1",
+                                              "icon": "calendar"
                                             }
                                           ]
                                         }
@@ -2990,6 +3047,11 @@
                                             {
                                               "kind": "field",
                                               "key": "birTimeDate2"
+                                            },
+                                            {
+                                              "kind": "icon",
+                                              "target": "birTimeDate2",
+                                              "icon": "calendar"
                                             }
                                           ]
                                         }
@@ -3020,6 +3082,11 @@
                                             {
                                               "kind": "field",
                                               "key": "birTimeDate3"
+                                            },
+                                            {
+                                              "kind": "icon",
+                                              "target": "birTimeDate3",
+                                              "icon": "calendar"
                                             }
                                           ]
                                         }
@@ -3050,6 +3117,11 @@
                                             {
                                               "kind": "field",
                                               "key": "birTimeDate4"
+                                            },
+                                            {
+                                              "kind": "icon",
+                                              "target": "birTimeDate4",
+                                              "icon": "calendar"
                                             }
                                           ]
                                         }
@@ -3080,6 +3152,11 @@
                                             {
                                               "kind": "field",
                                               "key": "birTimeDate5"
+                                            },
+                                            {
+                                              "kind": "icon",
+                                              "target": "birTimeDate5",
+                                              "icon": "calendar"
                                             }
                                           ]
                                         }
@@ -3641,6 +3718,7 @@
                       "key": "consultTo"
                     },
                     "| ADMISSION",
+                    "Admission date and time",
                     {
                       "kind": "field",
                       "key": "admisDateTime"
@@ -3681,16 +3759,19 @@
                 {
                   "kind": "cell",
                   "items": [
+                    "Consult to pediatrician",
                     {
                       "kind": "field",
                       "key": "conPedia"
                     },
                     "PEDIATRICIAN | DISCHARGE",
+                    "Discharge date and time",
                     {
                       "kind": "field",
                       "key": "dischargeDateTime"
                     },
                     "| PP LOS",
+                    "Postpartum length of stay (hours)",
                     {
                       "kind": "field",
                       "key": "ppLos"
@@ -3761,6 +3842,7 @@
                               "kind": "cell",
                               "items": [
                                 "L.O.S.",
+                                "Length of stay (hours)",
                                 {
                                   "kind": "field",
                                   "key": "conLos"
@@ -3862,6 +3944,9 @@
     }
   ],
   "actions": [
-    "exit"
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
   ]
 }

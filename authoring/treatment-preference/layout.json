@@ -1,0 +1,221 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "#111111",
+      "display": "table",
+      "height": "95vh",
+      "width": "740px",
+      "border-collapse": "separate",
+      "border-spacing": "0",
+      "font-family": "Arial, sans-serif",
+      "font-size": "13.3333px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "table", "set": {"width": "100%", "border-spacing": "0"}},
+    {"select": "td", "set": {"padding": "0"}},
+    {
+      "select": ".actions-wide",
+      "set": {"gap": "4.46px", "width": "740px", "align-items": "center", "margin-bottom": "4px", "margin-left": "3px", "margin-right": "3px"}
+    },
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".button-2", "set": {"width": "auto"}},
+    {"select": ".assessment", "set": {"color": "black", "width": "740px"}},
+    {"select": ".legacy", "set": {"font-size": "12pt", "min-width": "0"}},
+    {"select": ".cell-right", "set": {"width": "5%", "text-align": "right"}},
+    {"select": ".has-text", "set": {"width": "95%", "text-align": "left"}},
+    {"select": ".subject", "set": {"padding": "0", "text-align": "center"}},
+    {"select": ".actions-wide", "set": {"display": "flex", "margin-top": "49px"}, "media": "print"},
+    {
+      "select": ".actions-wide",
+      "set": {
+        "color": "black",
+        "display": "table-cell",
+        "padding": "3px",
+        "box-sizing": "border-box",
+        "font-size": "12pt",
+        "vertical-align": "top"
+      },
+      "media": "screen"
+    },
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-2", "set": {"margin-left": "4.46px"}, "media": "screen"},
+    {"select": ".assessment", "set": {"display": "contents"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    },
+    {"select": ".legacy", "set": {"display": "contents", "min-height": "84.9vh"}, "media": "screen"},
+    {"select": ".study-id", "set": {"font-size": "12pt"}, "media": "print"},
+    {"select": ".study-id", "set": {"position": "relative", "top": "0.5px", "margin-left": "4px"}, "media": "screen"},
+    {"select": ".table-table-row-group", "set": {"display": "table-row-group"}, "media": "screen"},
+    {"select": ".subject", "set": {"height": "54px"}, "media": "print"},
+    {"select": ".subject", "set": {"height": "auto"}, "media": "screen"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+      {"kind": "button", "command": "exit", "classes": ["button-2"]},
+      {"kind": "button", "command": "print", "classes": ["button-2"]},
+      {
+        "kind": "element",
+        "tag": "span",
+        "items": ["Study ID:", " ", {"kind": "value", "value": {"item": "studyID"}}],
+        "classes": ["study-id"]
+      }
+    ],
+    "classes": ["actions-wide"]
+  },
+  "controls": {
+    "treatmentGr": {"control": "checkbox"},
+    "controlGr": {"control": "checkbox"},
+    "eitherGr": {"control": "checkbox"},
+    "studyID": {"control": "hidden", "group": "details"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"scope": "col"},
+                      "items": ["Treatment Preference"],
+                      "classes": ["subject"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-table-row-group"]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "style": {"width": "5%", "text-align": "right", "vertical-align": "top"}},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    "You will be randomly assigned to a treatment group or a control group.",
+                                    {"kind": "element", "tag": "br"},
+                                    "We are interested in your preference which will in no way influence which group you are ultimately assigned by chance"
+                                  ],
+                                  "style": {"text-align": "left", "vertical-align": "top"}
+                                }
+                              ]
+                            },
+                            {"kind": "element", "tag": "tr"},
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "treatmentGr", "classes": ["entry-shaded"]},
+                                    " I would prefer to be assigned to the treatment group"
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "controlGr", "classes": ["entry-shaded"]},
+                                    " I would prefer to be assigned to the control group"
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["cell-right"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "field", "item": "eitherGr", "classes": ["entry-shaded"]},
+                                    " I have no preference for either group"
+                                  ],
+                                  "classes": ["has-text"]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"height": "200px"}
+                        }
+                      ],
+                      "style": {"vertical-align": "top"}
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-table-row-group"]
+            }
+          ],
+          "classes": ["assessment"]
+        },
+        {"kind": "field", "item": "studyID"}
+      ],
+      "classes": ["legacy"]
+    }
+  ]
+}

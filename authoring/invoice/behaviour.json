@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {
+      "item": "c_address2",
+      "value": {"concat": [{"fact": "patient.city"}, ",", {"fact": "patient.province"}, "   ", {"fact": "patient.postal"}]}
+    },
+    {"item": "c_phn", "value": {"concat": [{"fact": "patient.hin"}, {"fact": "patient.hinVersion"}, "(", {"fact": "patient.hinType"}, ")"]}},
+    {"item": "c_phone", "value": {"join": ["  ", {"fact": "patient.phone"}, {"fact": "patient.phoneWork"}]}},
+    {
+      "item": "dateOfBirth",
+      "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "date_invoice", "value": {"fact": "today"}},
+    {"item": "date_signature", "value": {"fact": "today"}},
+    {"item": "patientName", "value": {"join": [" ", {"fact": "patient.firstName"}, {"fact": "patient.lastName"}]}},
+    {"item": "patientSex", "value": {"fact": "patient.sex"}},
+    {"item": "signature", "value": {"join": [" ", {"fact": "provider.firstName"}, {"fact": "provider.lastName"}]}}
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]}},
+  "lifecycle": {"initialFocus": "invoiceTo", "confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

@@ -1,0 +1,4573 @@
+{
+  "format": 1,
+  "prefill": [{"item": "patientName", "value": {"join": [" ", {"fact": "patient.firstName"}, {"fact": "patient.lastName"}]}}],
+  "derived": {"isSexKnown": {"value": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}}},
+  "checks": [
+    {
+      "id": "number-age-1",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_1"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_1"}, "0123456789."]}, {"answered": {"number": {"item": "age_1"}}}]}]}
+        ]
+      },
+      "items": ["age_1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_1"}, "field": "Age in years row 1"}}
+    },
+    {
+      "id": "number-age-2",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_2"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_2"}, "0123456789."]}, {"answered": {"number": {"item": "age_2"}}}]}]}
+        ]
+      },
+      "items": ["age_2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_2"}, "field": "Age in years row 2"}}
+    },
+    {
+      "id": "number-age-3",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_3"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_3"}, "0123456789."]}, {"answered": {"number": {"item": "age_3"}}}]}]}
+        ]
+      },
+      "items": ["age_3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_3"}, "field": "Age in years row 3"}}
+    },
+    {
+      "id": "number-age-4",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_4"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_4"}, "0123456789."]}, {"answered": {"number": {"item": "age_4"}}}]}]}
+        ]
+      },
+      "items": ["age_4"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_4"}, "field": "Age in years row 4"}}
+    },
+    {
+      "id": "number-age-5",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_5"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_5"}, "0123456789."]}, {"answered": {"number": {"item": "age_5"}}}]}]}
+        ]
+      },
+      "items": ["age_5"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_5"}, "field": "Age in years row 5"}}
+    },
+    {
+      "id": "number-age-6",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_6"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_6"}, "0123456789."]}, {"answered": {"number": {"item": "age_6"}}}]}]}
+        ]
+      },
+      "items": ["age_6"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_6"}, "field": "Age in years row 6"}}
+    },
+    {
+      "id": "number-age-7",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_7"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_7"}, "0123456789."]}, {"answered": {"number": {"item": "age_7"}}}]}]}
+        ]
+      },
+      "items": ["age_7"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_7"}, "field": "Age in years row 7"}}
+    },
+    {
+      "id": "number-age-8",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_8"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_8"}, "0123456789."]}, {"answered": {"number": {"item": "age_8"}}}]}]}
+        ]
+      },
+      "items": ["age_8"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_8"}, "field": "Age in years row 8"}}
+    },
+    {
+      "id": "number-age-9",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_9"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_9"}, "0123456789."]}, {"answered": {"number": {"item": "age_9"}}}]}]}
+        ]
+      },
+      "items": ["age_9"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_9"}, "field": "Age in years row 9"}}
+    },
+    {
+      "id": "number-age-10",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_10"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_10"}, "0123456789."]}, {"answered": {"number": {"item": "age_10"}}}]}]}
+        ]
+      },
+      "items": ["age_10"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_10"}, "field": "Age in years row 10"}}
+    },
+    {
+      "id": "number-age-11",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_11"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_11"}, "0123456789."]}, {"answered": {"number": {"item": "age_11"}}}]}]}
+        ]
+      },
+      "items": ["age_11"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_11"}, "field": "Age in years row 11"}}
+    },
+    {
+      "id": "number-age-12",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_12"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_12"}, "0123456789."]}, {"answered": {"number": {"item": "age_12"}}}]}]}
+        ]
+      },
+      "items": ["age_12"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_12"}, "field": "Age in years row 12"}}
+    },
+    {
+      "id": "number-age-13",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_13"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_13"}, "0123456789."]}, {"answered": {"number": {"item": "age_13"}}}]}]}
+        ]
+      },
+      "items": ["age_13"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_13"}, "field": "Age in years row 13"}}
+    },
+    {
+      "id": "number-age-14",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_14"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_14"}, "0123456789."]}, {"answered": {"number": {"item": "age_14"}}}]}]}
+        ]
+      },
+      "items": ["age_14"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_14"}, "field": "Age in years row 14"}}
+    },
+    {
+      "id": "number-age-15",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_15"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_15"}, "0123456789."]}, {"answered": {"number": {"item": "age_15"}}}]}]}
+        ]
+      },
+      "items": ["age_15"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_15"}, "field": "Age in years row 15"}}
+    },
+    {
+      "id": "number-age-16",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_16"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_16"}, "0123456789."]}, {"answered": {"number": {"item": "age_16"}}}]}]}
+        ]
+      },
+      "items": ["age_16"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_16"}, "field": "Age in years row 16"}}
+    },
+    {
+      "id": "number-age-17",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_17"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_17"}, "0123456789."]}, {"answered": {"number": {"item": "age_17"}}}]}]}
+        ]
+      },
+      "items": ["age_17"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_17"}, "field": "Age in years row 17"}}
+    },
+    {
+      "id": "number-age-18",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_18"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_18"}, "0123456789."]}, {"answered": {"number": {"item": "age_18"}}}]}]}
+        ]
+      },
+      "items": ["age_18"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_18"}, "field": "Age in years row 18"}}
+    },
+    {
+      "id": "number-age-19",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_19"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_19"}, "0123456789."]}, {"answered": {"number": {"item": "age_19"}}}]}]}
+        ]
+      },
+      "items": ["age_19"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_19"}, "field": "Age in years row 19"}}
+    },
+    {
+      "id": "number-age-20",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_20"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_20"}, "0123456789."]}, {"answered": {"number": {"item": "age_20"}}}]}]}
+        ]
+      },
+      "items": ["age_20"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_20"}, "field": "Age in years row 20"}}
+    },
+    {
+      "id": "number-age-21",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_21"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_21"}, "0123456789."]}, {"answered": {"number": {"item": "age_21"}}}]}]}
+        ]
+      },
+      "items": ["age_21"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_21"}, "field": "Age in years row 21"}}
+    },
+    {
+      "id": "number-age-22",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_22"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_22"}, "0123456789."]}, {"answered": {"number": {"item": "age_22"}}}]}]}
+        ]
+      },
+      "items": ["age_22"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_22"}, "field": "Age in years row 22"}}
+    },
+    {
+      "id": "number-age-23",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_23"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_23"}, "0123456789."]}, {"answered": {"number": {"item": "age_23"}}}]}]}
+        ]
+      },
+      "items": ["age_23"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_23"}, "field": "Age in years row 23"}}
+    },
+    {
+      "id": "number-age-24",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_24"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_24"}, "0123456789."]}, {"answered": {"number": {"item": "age_24"}}}]}]}
+        ]
+      },
+      "items": ["age_24"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_24"}, "field": "Age in years row 24"}}
+    },
+    {
+      "id": "number-age-25",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_25"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_25"}, "0123456789."]}, {"answered": {"number": {"item": "age_25"}}}]}]}
+        ]
+      },
+      "items": ["age_25"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_25"}, "field": "Age in years row 25"}}
+    },
+    {
+      "id": "number-age-26",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_26"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_26"}, "0123456789."]}, {"answered": {"number": {"item": "age_26"}}}]}]}
+        ]
+      },
+      "items": ["age_26"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_26"}, "field": "Age in years row 26"}}
+    },
+    {
+      "id": "number-age-27",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_27"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_27"}, "0123456789."]}, {"answered": {"number": {"item": "age_27"}}}]}]}
+        ]
+      },
+      "items": ["age_27"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_27"}, "field": "Age in years row 27"}}
+    },
+    {
+      "id": "number-age-28",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_28"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_28"}, "0123456789."]}, {"answered": {"number": {"item": "age_28"}}}]}]}
+        ]
+      },
+      "items": ["age_28"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_28"}, "field": "Age in years row 28"}}
+    },
+    {
+      "id": "number-age-29",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_29"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_29"}, "0123456789."]}, {"answered": {"number": {"item": "age_29"}}}]}]}
+        ]
+      },
+      "items": ["age_29"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_29"}, "field": "Age in years row 29"}}
+    },
+    {
+      "id": "number-age-30",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_30"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_30"}, "0123456789."]}, {"answered": {"number": {"item": "age_30"}}}]}]}
+        ]
+      },
+      "items": ["age_30"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_30"}, "field": "Age in years row 30"}}
+    },
+    {
+      "id": "number-age-31",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_31"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_31"}, "0123456789."]}, {"answered": {"number": {"item": "age_31"}}}]}]}
+        ]
+      },
+      "items": ["age_31"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_31"}, "field": "Age in years row 31"}}
+    },
+    {
+      "id": "number-age-32",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_32"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_32"}, "0123456789."]}, {"answered": {"number": {"item": "age_32"}}}]}]}
+        ]
+      },
+      "items": ["age_32"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_32"}, "field": "Age in years row 32"}}
+    },
+    {
+      "id": "number-age-33",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_33"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_33"}, "0123456789."]}, {"answered": {"number": {"item": "age_33"}}}]}]}
+        ]
+      },
+      "items": ["age_33"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_33"}, "field": "Age in years row 33"}}
+    },
+    {
+      "id": "number-age-34",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_34"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_34"}, "0123456789."]}, {"answered": {"number": {"item": "age_34"}}}]}]}
+        ]
+      },
+      "items": ["age_34"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_34"}, "field": "Age in years row 34"}}
+    },
+    {
+      "id": "number-age-35",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_35"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_35"}, "0123456789."]}, {"answered": {"number": {"item": "age_35"}}}]}]}
+        ]
+      },
+      "items": ["age_35"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_35"}, "field": "Age in years row 35"}}
+    },
+    {
+      "id": "number-age-36",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_36"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_36"}, "0123456789."]}, {"answered": {"number": {"item": "age_36"}}}]}]}
+        ]
+      },
+      "items": ["age_36"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_36"}, "field": "Age in years row 36"}}
+    },
+    {
+      "id": "number-age-37",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_37"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_37"}, "0123456789."]}, {"answered": {"number": {"item": "age_37"}}}]}]}
+        ]
+      },
+      "items": ["age_37"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_37"}, "field": "Age in years row 37"}}
+    },
+    {
+      "id": "number-age-38",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_38"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_38"}, "0123456789."]}, {"answered": {"number": {"item": "age_38"}}}]}]}
+        ]
+      },
+      "items": ["age_38"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_38"}, "field": "Age in years row 38"}}
+    },
+    {
+      "id": "number-age-39",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_39"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_39"}, "0123456789."]}, {"answered": {"number": {"item": "age_39"}}}]}]}
+        ]
+      },
+      "items": ["age_39"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_39"}, "field": "Age in years row 39"}}
+    },
+    {
+      "id": "number-age-40",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_40"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_40"}, "0123456789."]}, {"answered": {"number": {"item": "age_40"}}}]}]}
+        ]
+      },
+      "items": ["age_40"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_40"}, "field": "Age in years row 40"}}
+    },
+    {
+      "id": "number-age-41",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_41"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_41"}, "0123456789."]}, {"answered": {"number": {"item": "age_41"}}}]}]}
+        ]
+      },
+      "items": ["age_41"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_41"}, "field": "Age in years row 41"}}
+    },
+    {
+      "id": "number-age-42",
+      "valid": {
+        "or": [
+          {"missing": {"item": "age_42"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "age_42"}, "0123456789."]}, {"answered": {"number": {"item": "age_42"}}}]}]}
+        ]
+      },
+      "items": ["age_42"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "age_42"}, "field": "Age in years row 42"}}
+    },
+    {
+      "id": "number-stature-1",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_1"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_1"}, "0123456789."]}, {"answered": {"number": {"item": "stature_1"}}}]}]}
+        ]
+      },
+      "items": ["stature_1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_1"}, "field": "Stature (cm) row 1"}}
+    },
+    {
+      "id": "number-stature-2",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_2"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_2"}, "0123456789."]}, {"answered": {"number": {"item": "stature_2"}}}]}]}
+        ]
+      },
+      "items": ["stature_2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_2"}, "field": "Stature (cm) row 2"}}
+    },
+    {
+      "id": "number-stature-3",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_3"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_3"}, "0123456789."]}, {"answered": {"number": {"item": "stature_3"}}}]}]}
+        ]
+      },
+      "items": ["stature_3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_3"}, "field": "Stature (cm) row 3"}}
+    },
+    {
+      "id": "number-stature-4",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_4"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_4"}, "0123456789."]}, {"answered": {"number": {"item": "stature_4"}}}]}]}
+        ]
+      },
+      "items": ["stature_4"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_4"}, "field": "Stature (cm) row 4"}}
+    },
+    {
+      "id": "number-stature-5",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_5"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_5"}, "0123456789."]}, {"answered": {"number": {"item": "stature_5"}}}]}]}
+        ]
+      },
+      "items": ["stature_5"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_5"}, "field": "Stature (cm) row 5"}}
+    },
+    {
+      "id": "number-stature-6",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_6"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_6"}, "0123456789."]}, {"answered": {"number": {"item": "stature_6"}}}]}]}
+        ]
+      },
+      "items": ["stature_6"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_6"}, "field": "Stature (cm) row 6"}}
+    },
+    {
+      "id": "number-stature-7",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_7"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_7"}, "0123456789."]}, {"answered": {"number": {"item": "stature_7"}}}]}]}
+        ]
+      },
+      "items": ["stature_7"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_7"}, "field": "Stature (cm) row 7"}}
+    },
+    {
+      "id": "number-stature-8",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_8"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_8"}, "0123456789."]}, {"answered": {"number": {"item": "stature_8"}}}]}]}
+        ]
+      },
+      "items": ["stature_8"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_8"}, "field": "Stature (cm) row 8"}}
+    },
+    {
+      "id": "number-stature-9",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_9"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_9"}, "0123456789."]}, {"answered": {"number": {"item": "stature_9"}}}]}]}
+        ]
+      },
+      "items": ["stature_9"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_9"}, "field": "Stature (cm) row 9"}}
+    },
+    {
+      "id": "number-stature-10",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_10"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_10"}, "0123456789."]}, {"answered": {"number": {"item": "stature_10"}}}]}]}
+        ]
+      },
+      "items": ["stature_10"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_10"}, "field": "Stature (cm) row 10"}}
+    },
+    {
+      "id": "number-stature-11",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_11"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_11"}, "0123456789."]}, {"answered": {"number": {"item": "stature_11"}}}]}]}
+        ]
+      },
+      "items": ["stature_11"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_11"}, "field": "Stature (cm) row 11"}}
+    },
+    {
+      "id": "number-stature-12",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_12"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_12"}, "0123456789."]}, {"answered": {"number": {"item": "stature_12"}}}]}]}
+        ]
+      },
+      "items": ["stature_12"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_12"}, "field": "Stature (cm) row 12"}}
+    },
+    {
+      "id": "number-stature-13",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_13"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_13"}, "0123456789."]}, {"answered": {"number": {"item": "stature_13"}}}]}]}
+        ]
+      },
+      "items": ["stature_13"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_13"}, "field": "Stature (cm) row 13"}}
+    },
+    {
+      "id": "number-stature-14",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_14"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_14"}, "0123456789."]}, {"answered": {"number": {"item": "stature_14"}}}]}]}
+        ]
+      },
+      "items": ["stature_14"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_14"}, "field": "Stature (cm) row 14"}}
+    },
+    {
+      "id": "number-stature-15",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_15"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_15"}, "0123456789."]}, {"answered": {"number": {"item": "stature_15"}}}]}]}
+        ]
+      },
+      "items": ["stature_15"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_15"}, "field": "Stature (cm) row 15"}}
+    },
+    {
+      "id": "number-stature-16",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_16"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_16"}, "0123456789."]}, {"answered": {"number": {"item": "stature_16"}}}]}]}
+        ]
+      },
+      "items": ["stature_16"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_16"}, "field": "Stature (cm) row 16"}}
+    },
+    {
+      "id": "number-stature-17",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_17"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_17"}, "0123456789."]}, {"answered": {"number": {"item": "stature_17"}}}]}]}
+        ]
+      },
+      "items": ["stature_17"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_17"}, "field": "Stature (cm) row 17"}}
+    },
+    {
+      "id": "number-stature-18",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_18"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_18"}, "0123456789."]}, {"answered": {"number": {"item": "stature_18"}}}]}]}
+        ]
+      },
+      "items": ["stature_18"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_18"}, "field": "Stature (cm) row 18"}}
+    },
+    {
+      "id": "number-stature-19",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_19"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_19"}, "0123456789."]}, {"answered": {"number": {"item": "stature_19"}}}]}]}
+        ]
+      },
+      "items": ["stature_19"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_19"}, "field": "Stature (cm) row 19"}}
+    },
+    {
+      "id": "number-stature-20",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_20"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_20"}, "0123456789."]}, {"answered": {"number": {"item": "stature_20"}}}]}]}
+        ]
+      },
+      "items": ["stature_20"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_20"}, "field": "Stature (cm) row 20"}}
+    },
+    {
+      "id": "number-stature-21",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_21"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_21"}, "0123456789."]}, {"answered": {"number": {"item": "stature_21"}}}]}]}
+        ]
+      },
+      "items": ["stature_21"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_21"}, "field": "Stature (cm) row 21"}}
+    },
+    {
+      "id": "number-stature-22",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_22"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_22"}, "0123456789."]}, {"answered": {"number": {"item": "stature_22"}}}]}]}
+        ]
+      },
+      "items": ["stature_22"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_22"}, "field": "Stature (cm) row 22"}}
+    },
+    {
+      "id": "number-stature-23",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_23"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_23"}, "0123456789."]}, {"answered": {"number": {"item": "stature_23"}}}]}]}
+        ]
+      },
+      "items": ["stature_23"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_23"}, "field": "Stature (cm) row 23"}}
+    },
+    {
+      "id": "number-stature-24",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_24"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_24"}, "0123456789."]}, {"answered": {"number": {"item": "stature_24"}}}]}]}
+        ]
+      },
+      "items": ["stature_24"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_24"}, "field": "Stature (cm) row 24"}}
+    },
+    {
+      "id": "number-stature-25",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_25"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_25"}, "0123456789."]}, {"answered": {"number": {"item": "stature_25"}}}]}]}
+        ]
+      },
+      "items": ["stature_25"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_25"}, "field": "Stature (cm) row 25"}}
+    },
+    {
+      "id": "number-stature-26",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_26"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_26"}, "0123456789."]}, {"answered": {"number": {"item": "stature_26"}}}]}]}
+        ]
+      },
+      "items": ["stature_26"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_26"}, "field": "Stature (cm) row 26"}}
+    },
+    {
+      "id": "number-stature-27",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_27"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_27"}, "0123456789."]}, {"answered": {"number": {"item": "stature_27"}}}]}]}
+        ]
+      },
+      "items": ["stature_27"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_27"}, "field": "Stature (cm) row 27"}}
+    },
+    {
+      "id": "number-stature-28",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_28"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_28"}, "0123456789."]}, {"answered": {"number": {"item": "stature_28"}}}]}]}
+        ]
+      },
+      "items": ["stature_28"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_28"}, "field": "Stature (cm) row 28"}}
+    },
+    {
+      "id": "number-stature-29",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_29"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_29"}, "0123456789."]}, {"answered": {"number": {"item": "stature_29"}}}]}]}
+        ]
+      },
+      "items": ["stature_29"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_29"}, "field": "Stature (cm) row 29"}}
+    },
+    {
+      "id": "number-stature-30",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_30"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_30"}, "0123456789."]}, {"answered": {"number": {"item": "stature_30"}}}]}]}
+        ]
+      },
+      "items": ["stature_30"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_30"}, "field": "Stature (cm) row 30"}}
+    },
+    {
+      "id": "number-stature-31",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_31"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_31"}, "0123456789."]}, {"answered": {"number": {"item": "stature_31"}}}]}]}
+        ]
+      },
+      "items": ["stature_31"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_31"}, "field": "Stature (cm) row 31"}}
+    },
+    {
+      "id": "number-stature-32",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_32"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_32"}, "0123456789."]}, {"answered": {"number": {"item": "stature_32"}}}]}]}
+        ]
+      },
+      "items": ["stature_32"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_32"}, "field": "Stature (cm) row 32"}}
+    },
+    {
+      "id": "number-stature-33",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_33"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_33"}, "0123456789."]}, {"answered": {"number": {"item": "stature_33"}}}]}]}
+        ]
+      },
+      "items": ["stature_33"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_33"}, "field": "Stature (cm) row 33"}}
+    },
+    {
+      "id": "number-stature-34",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_34"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_34"}, "0123456789."]}, {"answered": {"number": {"item": "stature_34"}}}]}]}
+        ]
+      },
+      "items": ["stature_34"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_34"}, "field": "Stature (cm) row 34"}}
+    },
+    {
+      "id": "number-stature-35",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_35"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_35"}, "0123456789."]}, {"answered": {"number": {"item": "stature_35"}}}]}]}
+        ]
+      },
+      "items": ["stature_35"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_35"}, "field": "Stature (cm) row 35"}}
+    },
+    {
+      "id": "number-stature-36",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_36"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_36"}, "0123456789."]}, {"answered": {"number": {"item": "stature_36"}}}]}]}
+        ]
+      },
+      "items": ["stature_36"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_36"}, "field": "Stature (cm) row 36"}}
+    },
+    {
+      "id": "number-stature-37",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_37"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_37"}, "0123456789."]}, {"answered": {"number": {"item": "stature_37"}}}]}]}
+        ]
+      },
+      "items": ["stature_37"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_37"}, "field": "Stature (cm) row 37"}}
+    },
+    {
+      "id": "number-stature-38",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_38"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_38"}, "0123456789."]}, {"answered": {"number": {"item": "stature_38"}}}]}]}
+        ]
+      },
+      "items": ["stature_38"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_38"}, "field": "Stature (cm) row 38"}}
+    },
+    {
+      "id": "number-stature-39",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_39"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_39"}, "0123456789."]}, {"answered": {"number": {"item": "stature_39"}}}]}]}
+        ]
+      },
+      "items": ["stature_39"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_39"}, "field": "Stature (cm) row 39"}}
+    },
+    {
+      "id": "number-stature-40",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_40"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_40"}, "0123456789."]}, {"answered": {"number": {"item": "stature_40"}}}]}]}
+        ]
+      },
+      "items": ["stature_40"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_40"}, "field": "Stature (cm) row 40"}}
+    },
+    {
+      "id": "number-stature-41",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_41"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_41"}, "0123456789."]}, {"answered": {"number": {"item": "stature_41"}}}]}]}
+        ]
+      },
+      "items": ["stature_41"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_41"}, "field": "Stature (cm) row 41"}}
+    },
+    {
+      "id": "number-stature-42",
+      "valid": {
+        "or": [
+          {"missing": {"item": "stature_42"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "stature_42"}, "0123456789."]}, {"answered": {"number": {"item": "stature_42"}}}]}]}
+        ]
+      },
+      "items": ["stature_42"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "stature_42"}, "field": "Stature (cm) row 42"}}
+    },
+    {
+      "id": "number-bmi-1",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_1"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_1"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_1"}}}]}]}
+        ]
+      },
+      "items": ["bmi_1"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_1"}, "field": "BMI row 1"}}
+    },
+    {
+      "id": "number-bmi-2",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_2"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_2"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_2"}}}]}]}
+        ]
+      },
+      "items": ["bmi_2"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_2"}, "field": "BMI row 2"}}
+    },
+    {
+      "id": "number-bmi-3",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_3"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_3"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_3"}}}]}]}
+        ]
+      },
+      "items": ["bmi_3"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_3"}, "field": "BMI row 3"}}
+    },
+    {
+      "id": "number-bmi-4",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_4"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_4"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_4"}}}]}]}
+        ]
+      },
+      "items": ["bmi_4"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_4"}, "field": "BMI row 4"}}
+    },
+    {
+      "id": "number-bmi-5",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_5"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_5"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_5"}}}]}]}
+        ]
+      },
+      "items": ["bmi_5"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_5"}, "field": "BMI row 5"}}
+    },
+    {
+      "id": "number-bmi-6",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_6"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_6"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_6"}}}]}]}
+        ]
+      },
+      "items": ["bmi_6"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_6"}, "field": "BMI row 6"}}
+    },
+    {
+      "id": "number-bmi-7",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_7"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_7"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_7"}}}]}]}
+        ]
+      },
+      "items": ["bmi_7"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_7"}, "field": "BMI row 7"}}
+    },
+    {
+      "id": "number-bmi-8",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_8"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_8"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_8"}}}]}]}
+        ]
+      },
+      "items": ["bmi_8"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_8"}, "field": "BMI row 8"}}
+    },
+    {
+      "id": "number-bmi-9",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_9"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_9"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_9"}}}]}]}
+        ]
+      },
+      "items": ["bmi_9"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_9"}, "field": "BMI row 9"}}
+    },
+    {
+      "id": "number-bmi-10",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_10"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_10"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_10"}}}]}]}
+        ]
+      },
+      "items": ["bmi_10"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_10"}, "field": "BMI row 10"}}
+    },
+    {
+      "id": "number-bmi-11",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_11"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_11"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_11"}}}]}]}
+        ]
+      },
+      "items": ["bmi_11"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_11"}, "field": "BMI row 11"}}
+    },
+    {
+      "id": "number-bmi-12",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_12"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_12"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_12"}}}]}]}
+        ]
+      },
+      "items": ["bmi_12"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_12"}, "field": "BMI row 12"}}
+    },
+    {
+      "id": "number-bmi-13",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_13"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_13"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_13"}}}]}]}
+        ]
+      },
+      "items": ["bmi_13"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_13"}, "field": "BMI row 13"}}
+    },
+    {
+      "id": "number-bmi-14",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_14"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_14"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_14"}}}]}]}
+        ]
+      },
+      "items": ["bmi_14"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_14"}, "field": "BMI row 14"}}
+    },
+    {
+      "id": "number-bmi-15",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_15"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_15"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_15"}}}]}]}
+        ]
+      },
+      "items": ["bmi_15"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_15"}, "field": "BMI row 15"}}
+    },
+    {
+      "id": "number-bmi-16",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_16"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_16"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_16"}}}]}]}
+        ]
+      },
+      "items": ["bmi_16"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_16"}, "field": "BMI row 16"}}
+    },
+    {
+      "id": "number-bmi-17",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_17"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_17"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_17"}}}]}]}
+        ]
+      },
+      "items": ["bmi_17"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_17"}, "field": "BMI row 17"}}
+    },
+    {
+      "id": "number-bmi-18",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_18"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_18"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_18"}}}]}]}
+        ]
+      },
+      "items": ["bmi_18"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_18"}, "field": "BMI row 18"}}
+    },
+    {
+      "id": "number-bmi-19",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_19"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_19"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_19"}}}]}]}
+        ]
+      },
+      "items": ["bmi_19"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_19"}, "field": "BMI row 19"}}
+    },
+    {
+      "id": "number-bmi-20",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_20"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_20"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_20"}}}]}]}
+        ]
+      },
+      "items": ["bmi_20"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_20"}, "field": "BMI row 20"}}
+    },
+    {
+      "id": "number-bmi-21",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_21"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_21"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_21"}}}]}]}
+        ]
+      },
+      "items": ["bmi_21"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_21"}, "field": "BMI row 21"}}
+    },
+    {
+      "id": "number-bmi-22",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_22"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_22"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_22"}}}]}]}
+        ]
+      },
+      "items": ["bmi_22"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_22"}, "field": "BMI row 22"}}
+    },
+    {
+      "id": "number-bmi-23",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_23"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_23"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_23"}}}]}]}
+        ]
+      },
+      "items": ["bmi_23"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_23"}, "field": "BMI row 23"}}
+    },
+    {
+      "id": "number-bmi-24",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_24"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_24"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_24"}}}]}]}
+        ]
+      },
+      "items": ["bmi_24"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_24"}, "field": "BMI row 24"}}
+    },
+    {
+      "id": "number-bmi-25",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_25"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_25"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_25"}}}]}]}
+        ]
+      },
+      "items": ["bmi_25"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_25"}, "field": "BMI row 25"}}
+    },
+    {
+      "id": "number-bmi-26",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_26"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_26"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_26"}}}]}]}
+        ]
+      },
+      "items": ["bmi_26"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_26"}, "field": "BMI row 26"}}
+    },
+    {
+      "id": "number-bmi-27",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_27"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_27"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_27"}}}]}]}
+        ]
+      },
+      "items": ["bmi_27"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_27"}, "field": "BMI row 27"}}
+    },
+    {
+      "id": "number-bmi-28",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_28"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_28"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_28"}}}]}]}
+        ]
+      },
+      "items": ["bmi_28"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_28"}, "field": "BMI row 28"}}
+    },
+    {
+      "id": "number-bmi-29",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_29"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_29"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_29"}}}]}]}
+        ]
+      },
+      "items": ["bmi_29"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_29"}, "field": "BMI row 29"}}
+    },
+    {
+      "id": "number-bmi-30",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_30"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_30"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_30"}}}]}]}
+        ]
+      },
+      "items": ["bmi_30"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_30"}, "field": "BMI row 30"}}
+    },
+    {
+      "id": "number-bmi-31",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_31"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_31"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_31"}}}]}]}
+        ]
+      },
+      "items": ["bmi_31"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_31"}, "field": "BMI row 31"}}
+    },
+    {
+      "id": "number-bmi-32",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_32"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_32"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_32"}}}]}]}
+        ]
+      },
+      "items": ["bmi_32"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_32"}, "field": "BMI row 32"}}
+    },
+    {
+      "id": "number-bmi-33",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_33"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_33"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_33"}}}]}]}
+        ]
+      },
+      "items": ["bmi_33"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_33"}, "field": "BMI row 33"}}
+    },
+    {
+      "id": "number-bmi-34",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_34"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_34"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_34"}}}]}]}
+        ]
+      },
+      "items": ["bmi_34"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_34"}, "field": "BMI row 34"}}
+    },
+    {
+      "id": "number-bmi-35",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_35"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_35"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_35"}}}]}]}
+        ]
+      },
+      "items": ["bmi_35"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_35"}, "field": "BMI row 35"}}
+    },
+    {
+      "id": "number-bmi-36",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_36"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_36"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_36"}}}]}]}
+        ]
+      },
+      "items": ["bmi_36"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_36"}, "field": "BMI row 36"}}
+    },
+    {
+      "id": "number-bmi-37",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_37"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_37"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_37"}}}]}]}
+        ]
+      },
+      "items": ["bmi_37"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_37"}, "field": "BMI row 37"}}
+    },
+    {
+      "id": "number-bmi-38",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_38"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_38"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_38"}}}]}]}
+        ]
+      },
+      "items": ["bmi_38"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_38"}, "field": "BMI row 38"}}
+    },
+    {
+      "id": "number-bmi-39",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_39"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_39"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_39"}}}]}]}
+        ]
+      },
+      "items": ["bmi_39"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_39"}, "field": "BMI row 39"}}
+    },
+    {
+      "id": "number-bmi-40",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_40"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_40"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_40"}}}]}]}
+        ]
+      },
+      "items": ["bmi_40"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_40"}, "field": "BMI row 40"}}
+    },
+    {
+      "id": "number-bmi-41",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_41"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_41"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_41"}}}]}]}
+        ]
+      },
+      "items": ["bmi_41"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_41"}, "field": "BMI row 41"}}
+    },
+    {
+      "id": "number-bmi-42",
+      "valid": {
+        "or": [
+          {"missing": {"item": "bmi_42"}},
+          {"and": [{"and": [{"consistsOf": [{"item": "bmi_42"}, "0123456789."]}, {"answered": {"number": {"item": "bmi_42"}}}]}]}
+        ]
+      },
+      "items": ["bmi_42"],
+      "severity": "error",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.number", "with": {"value": {"item": "bmi_42"}, "field": "BMI row 42"}}
+    },
+    {
+      "id": "number-weight-1",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_1"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_1"}, "0123456789."]}, {"answered": {"number": {"item": "weight_1"}}}]},
+              {"ge": [{"number": {"item": "weight_1"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_1"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_1"}, "field": "Weight (kg) row 1"}}
+    },
+    {
+      "id": "number-weight-2",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_2"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_2"}, "0123456789."]}, {"answered": {"number": {"item": "weight_2"}}}]},
+              {"ge": [{"number": {"item": "weight_2"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_2"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_2"}, "field": "Weight (kg) row 2"}}
+    },
+    {
+      "id": "number-weight-3",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_3"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_3"}, "0123456789."]}, {"answered": {"number": {"item": "weight_3"}}}]},
+              {"ge": [{"number": {"item": "weight_3"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_3"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_3"}, "field": "Weight (kg) row 3"}}
+    },
+    {
+      "id": "number-weight-4",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_4"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_4"}, "0123456789."]}, {"answered": {"number": {"item": "weight_4"}}}]},
+              {"ge": [{"number": {"item": "weight_4"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_4"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_4"}, "field": "Weight (kg) row 4"}}
+    },
+    {
+      "id": "number-weight-5",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_5"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_5"}, "0123456789."]}, {"answered": {"number": {"item": "weight_5"}}}]},
+              {"ge": [{"number": {"item": "weight_5"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_5"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_5"}, "field": "Weight (kg) row 5"}}
+    },
+    {
+      "id": "number-weight-6",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_6"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_6"}, "0123456789."]}, {"answered": {"number": {"item": "weight_6"}}}]},
+              {"ge": [{"number": {"item": "weight_6"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_6"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_6"}, "field": "Weight (kg) row 6"}}
+    },
+    {
+      "id": "number-weight-7",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_7"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_7"}, "0123456789."]}, {"answered": {"number": {"item": "weight_7"}}}]},
+              {"ge": [{"number": {"item": "weight_7"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_7"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_7"}, "field": "Weight (kg) row 7"}}
+    },
+    {
+      "id": "number-weight-8",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_8"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_8"}, "0123456789."]}, {"answered": {"number": {"item": "weight_8"}}}]},
+              {"ge": [{"number": {"item": "weight_8"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_8"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_8"}, "field": "Weight (kg) row 8"}}
+    },
+    {
+      "id": "number-weight-9",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_9"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_9"}, "0123456789."]}, {"answered": {"number": {"item": "weight_9"}}}]},
+              {"ge": [{"number": {"item": "weight_9"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_9"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_9"}, "field": "Weight (kg) row 9"}}
+    },
+    {
+      "id": "number-weight-10",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_10"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_10"}, "0123456789."]}, {"answered": {"number": {"item": "weight_10"}}}]},
+              {"ge": [{"number": {"item": "weight_10"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_10"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_10"}, "field": "Weight (kg) row 10"}}
+    },
+    {
+      "id": "number-weight-11",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_11"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_11"}, "0123456789."]}, {"answered": {"number": {"item": "weight_11"}}}]},
+              {"ge": [{"number": {"item": "weight_11"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_11"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_11"}, "field": "Weight (kg) row 11"}}
+    },
+    {
+      "id": "number-weight-12",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_12"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_12"}, "0123456789."]}, {"answered": {"number": {"item": "weight_12"}}}]},
+              {"ge": [{"number": {"item": "weight_12"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_12"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_12"}, "field": "Weight (kg) row 12"}}
+    },
+    {
+      "id": "number-weight-13",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_13"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_13"}, "0123456789."]}, {"answered": {"number": {"item": "weight_13"}}}]},
+              {"ge": [{"number": {"item": "weight_13"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_13"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_13"}, "field": "Weight (kg) row 13"}}
+    },
+    {
+      "id": "number-weight-14",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_14"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_14"}, "0123456789."]}, {"answered": {"number": {"item": "weight_14"}}}]},
+              {"ge": [{"number": {"item": "weight_14"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_14"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_14"}, "field": "Weight (kg) row 14"}}
+    },
+    {
+      "id": "number-weight-15",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_15"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_15"}, "0123456789."]}, {"answered": {"number": {"item": "weight_15"}}}]},
+              {"ge": [{"number": {"item": "weight_15"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_15"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_15"}, "field": "Weight (kg) row 15"}}
+    },
+    {
+      "id": "number-weight-16",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_16"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_16"}, "0123456789."]}, {"answered": {"number": {"item": "weight_16"}}}]},
+              {"ge": [{"number": {"item": "weight_16"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_16"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_16"}, "field": "Weight (kg) row 16"}}
+    },
+    {
+      "id": "number-weight-17",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_17"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_17"}, "0123456789."]}, {"answered": {"number": {"item": "weight_17"}}}]},
+              {"ge": [{"number": {"item": "weight_17"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_17"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_17"}, "field": "Weight (kg) row 17"}}
+    },
+    {
+      "id": "number-weight-18",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_18"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_18"}, "0123456789."]}, {"answered": {"number": {"item": "weight_18"}}}]},
+              {"ge": [{"number": {"item": "weight_18"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_18"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_18"}, "field": "Weight (kg) row 18"}}
+    },
+    {
+      "id": "number-weight-19",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_19"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_19"}, "0123456789."]}, {"answered": {"number": {"item": "weight_19"}}}]},
+              {"ge": [{"number": {"item": "weight_19"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_19"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_19"}, "field": "Weight (kg) row 19"}}
+    },
+    {
+      "id": "number-weight-20",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_20"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_20"}, "0123456789."]}, {"answered": {"number": {"item": "weight_20"}}}]},
+              {"ge": [{"number": {"item": "weight_20"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_20"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_20"}, "field": "Weight (kg) row 20"}}
+    },
+    {
+      "id": "number-weight-21",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_21"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_21"}, "0123456789."]}, {"answered": {"number": {"item": "weight_21"}}}]},
+              {"ge": [{"number": {"item": "weight_21"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_21"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_21"}, "field": "Weight (kg) row 21"}}
+    },
+    {
+      "id": "number-weight-22",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_22"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_22"}, "0123456789."]}, {"answered": {"number": {"item": "weight_22"}}}]},
+              {"ge": [{"number": {"item": "weight_22"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_22"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_22"}, "field": "Weight (kg) row 22"}}
+    },
+    {
+      "id": "number-weight-23",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_23"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_23"}, "0123456789."]}, {"answered": {"number": {"item": "weight_23"}}}]},
+              {"ge": [{"number": {"item": "weight_23"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_23"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_23"}, "field": "Weight (kg) row 23"}}
+    },
+    {
+      "id": "number-weight-24",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_24"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_24"}, "0123456789."]}, {"answered": {"number": {"item": "weight_24"}}}]},
+              {"ge": [{"number": {"item": "weight_24"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_24"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_24"}, "field": "Weight (kg) row 24"}}
+    },
+    {
+      "id": "number-weight-25",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_25"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_25"}, "0123456789."]}, {"answered": {"number": {"item": "weight_25"}}}]},
+              {"ge": [{"number": {"item": "weight_25"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_25"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_25"}, "field": "Weight (kg) row 25"}}
+    },
+    {
+      "id": "number-weight-26",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_26"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_26"}, "0123456789."]}, {"answered": {"number": {"item": "weight_26"}}}]},
+              {"ge": [{"number": {"item": "weight_26"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_26"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_26"}, "field": "Weight (kg) row 26"}}
+    },
+    {
+      "id": "number-weight-27",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_27"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_27"}, "0123456789."]}, {"answered": {"number": {"item": "weight_27"}}}]},
+              {"ge": [{"number": {"item": "weight_27"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_27"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_27"}, "field": "Weight (kg) row 27"}}
+    },
+    {
+      "id": "number-weight-28",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_28"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_28"}, "0123456789."]}, {"answered": {"number": {"item": "weight_28"}}}]},
+              {"ge": [{"number": {"item": "weight_28"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_28"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_28"}, "field": "Weight (kg) row 28"}}
+    },
+    {
+      "id": "number-weight-29",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_29"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_29"}, "0123456789."]}, {"answered": {"number": {"item": "weight_29"}}}]},
+              {"ge": [{"number": {"item": "weight_29"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_29"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_29"}, "field": "Weight (kg) row 29"}}
+    },
+    {
+      "id": "number-weight-30",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_30"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_30"}, "0123456789."]}, {"answered": {"number": {"item": "weight_30"}}}]},
+              {"ge": [{"number": {"item": "weight_30"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_30"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_30"}, "field": "Weight (kg) row 30"}}
+    },
+    {
+      "id": "number-weight-31",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_31"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_31"}, "0123456789."]}, {"answered": {"number": {"item": "weight_31"}}}]},
+              {"ge": [{"number": {"item": "weight_31"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_31"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_31"}, "field": "Weight (kg) row 31"}}
+    },
+    {
+      "id": "number-weight-32",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_32"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_32"}, "0123456789."]}, {"answered": {"number": {"item": "weight_32"}}}]},
+              {"ge": [{"number": {"item": "weight_32"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_32"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_32"}, "field": "Weight (kg) row 32"}}
+    },
+    {
+      "id": "number-weight-33",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_33"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_33"}, "0123456789."]}, {"answered": {"number": {"item": "weight_33"}}}]},
+              {"ge": [{"number": {"item": "weight_33"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_33"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_33"}, "field": "Weight (kg) row 33"}}
+    },
+    {
+      "id": "number-weight-34",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_34"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_34"}, "0123456789."]}, {"answered": {"number": {"item": "weight_34"}}}]},
+              {"ge": [{"number": {"item": "weight_34"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_34"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_34"}, "field": "Weight (kg) row 34"}}
+    },
+    {
+      "id": "number-weight-35",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_35"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_35"}, "0123456789."]}, {"answered": {"number": {"item": "weight_35"}}}]},
+              {"ge": [{"number": {"item": "weight_35"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_35"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_35"}, "field": "Weight (kg) row 35"}}
+    },
+    {
+      "id": "number-weight-36",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_36"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_36"}, "0123456789."]}, {"answered": {"number": {"item": "weight_36"}}}]},
+              {"ge": [{"number": {"item": "weight_36"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_36"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_36"}, "field": "Weight (kg) row 36"}}
+    },
+    {
+      "id": "number-weight-37",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_37"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_37"}, "0123456789."]}, {"answered": {"number": {"item": "weight_37"}}}]},
+              {"ge": [{"number": {"item": "weight_37"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_37"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_37"}, "field": "Weight (kg) row 37"}}
+    },
+    {
+      "id": "number-weight-38",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_38"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_38"}, "0123456789."]}, {"answered": {"number": {"item": "weight_38"}}}]},
+              {"ge": [{"number": {"item": "weight_38"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_38"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_38"}, "field": "Weight (kg) row 38"}}
+    },
+    {
+      "id": "number-weight-39",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_39"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_39"}, "0123456789."]}, {"answered": {"number": {"item": "weight_39"}}}]},
+              {"ge": [{"number": {"item": "weight_39"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_39"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_39"}, "field": "Weight (kg) row 39"}}
+    },
+    {
+      "id": "number-weight-40",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_40"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_40"}, "0123456789."]}, {"answered": {"number": {"item": "weight_40"}}}]},
+              {"ge": [{"number": {"item": "weight_40"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_40"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_40"}, "field": "Weight (kg) row 40"}}
+    },
+    {
+      "id": "number-weight-41",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_41"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_41"}, "0123456789."]}, {"answered": {"number": {"item": "weight_41"}}}]},
+              {"ge": [{"number": {"item": "weight_41"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_41"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_41"}, "field": "Weight (kg) row 41"}}
+    },
+    {
+      "id": "number-weight-42",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight_42"}},
+          {
+            "and": [
+              {"and": [{"consistsOf": [{"item": "weight_42"}, "0123456789."]}, {"answered": {"number": {"item": "weight_42"}}}]},
+              {"ge": [{"number": {"item": "weight_42"}}, 0.001]}
+            ]
+          }
+        ]
+      },
+      "items": ["weight_42"],
+      "severity": "warning",
+      "on": ["save", "print"],
+      "scope": "edited",
+      "message": {"text": "growth.weight", "with": {"value": {"item": "weight_42"}, "field": "Weight (kg) row 42"}}
+    }
+  ],
+  "commands": {
+    "printStature1": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature1", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature1Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature1Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi1": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi1", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi1Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi1Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printStature2": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature2", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature2Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature2Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi2": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi2", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi2Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi2Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printStature3": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature3", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature3Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature3Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi3": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi3", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi3Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi3Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printStature4": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature4", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature4Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature4Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi4": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi4", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi4Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi4Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printStature5": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature5", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature5Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature5Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi5": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi5", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi5Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi5Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printStature6": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "stature6", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "stature6Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "stature6Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "printBmi6": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "choose",
+          "when": {"not": {"derived": "isSexKnown"}},
+          "title": "The sex of the patient is not recorded as F or M. Which growth chart do you want to print?",
+          "options": [{"label": "Girls’ chart", "value": "F"}, {"label": "Boys’ chart", "value": "M"}],
+          "as": "chart"
+        },
+        {"do": "print", "when": {"derived": "isSexKnown"}, "report": "print", "selection": "bmi6", "save": "never"},
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "F"]}]},
+          "report": "print",
+          "selection": "bmi6Girls",
+          "save": "never"
+        },
+        {
+          "do": "print",
+          "when": {"and": [{"not": {"derived": "isSexKnown"}}, {"eq": [{"var": "chart"}, "M"]}]},
+          "report": "print",
+          "selection": "bmi6Boys",
+          "save": "never"
+        }
+      ]
+    },
+    "calculateAge": {
+      "arguments": {"box": "item", "date": "item"},
+      "steps": [
+        {"do": "stop", "when": {"missing": {"var": "date"}}},
+        {
+          "do": "alert",
+          "when": {"missing": {"fact": "patient.birthDate"}},
+          "message": {
+            "value": {
+              "concat": [
+                "The chart has no complete date of birth",
+                {
+                  "if": [
+                    {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                    {
+                      "concat": [
+                        " (",
+                        {
+                          "join": [
+                            ", ",
+                            {
+                              "if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]
+                            },
+                            {
+                              "if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]
+                            },
+                            {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                          ]
+                        },
+                        ")"
+                      ]
+                    },
+                    null
+                  ]
+                },
+                ". The age was not calculated. Correct the date of birth in the chart."
+              ]
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"lt": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 0]},
+          "message": {"text": "growth.early", "with": {"start": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}}},
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "concat": [
+                    {"text": {"idiv": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}},
+                    ".",
+                    {"text": {"idiv": [{"mul": [{"mod": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}, 10]}, 365]}}
+                  ]
+                }
+              },
+              5
+            ]
+          },
+          "message": {
+            "text": "growth.long",
+            "with": {
+              "result": {
+                "concat": [
+                  {"text": {"idiv": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}},
+                  ".",
+                  {"text": {"idiv": [{"mul": [{"mod": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}, 10]}, 365]}}
+                ]
+              }
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "box"},
+              "value": {
+                "concat": [
+                  {"text": {"idiv": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}},
+                  ".",
+                  {"text": {"idiv": [{"mul": [{"mod": [{"days": [{"fact": "patient.birthDate"}, {"var": "date"}]}, 365]}, 10]}, 365]}}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "convertPounds": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {"do": "stop", "when": {"missing": {"var": "box"}}},
+        {
+          "do": "alert",
+          "when": {"not": {"and": [{"consistsOf": [{"var": "box"}, "0123456789."]}, {"answered": {"number": {"var": "box"}}}]}},
+          "message": {"text": "growth.invalid", "with": {"value": {"var": "box"}}},
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "text": "growth.pounds",
+            "with": {
+              "pounds": {"var": "box"},
+              "kilograms": {"text": {"div": [{"round": [{"mul": [{"number": {"var": "box"}}, 10, 0.4536]}, 0]}, 10]}}
+            }
+          }
+        },
+        {
+          "do": "alert",
+          "when": {"gt": [{"length": {"text": {"div": [{"round": [{"mul": [{"number": {"var": "box"}}, 10, 0.4536]}, 0]}, 10]}}}, 6]},
+          "message": {
+            "text": "growth.long",
+            "with": {"result": {"text": {"div": [{"round": [{"mul": [{"number": {"var": "box"}}, 10, 0.4536]}, 0]}, 10]}}}
+          },
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "box"}, "value": {"text": {"div": [{"round": [{"mul": [{"number": {"var": "box"}}, 10, 0.4536]}, 0]}, 10]}}}]
+        }
+      ]
+    },
+    "convertFeet": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {"do": "stop", "when": {"not": {"or": [{"contains": [{"var": "box"}, "'"]}, {"contains": [{"var": "box"}, "\""]}]}}},
+        {
+          "do": "alert",
+          "when": {
+            "or": [
+              {
+                "and": [
+                  {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]},
+                  {
+                    "not": {
+                      "and": [
+                        {"consistsOf": [{"at": [{"split": [{"var": "box"}, "'"]}, 0]}, "0123456789."]},
+                        {"answered": {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}}
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "consistsOf": [
+                        {
+                          "first": [
+                            {
+                              "at": [
+                                {
+                                  "split": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"slice": [{"var": "box"}, {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}]},
+                                        {"var": "box"}
+                                      ]
+                                    },
+                                    "\""
+                                  ]
+                                },
+                                0
+                              ]
+                            },
+                            "0"
+                          ]
+                        },
+                        "0123456789."
+                      ]
+                    },
+                    {
+                      "answered": {
+                        "number": {
+                          "first": [
+                            {
+                              "at": [
+                                {
+                                  "split": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"slice": [{"var": "box"}, {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}]},
+                                        {"var": "box"}
+                                      ]
+                                    },
+                                    "\""
+                                  ]
+                                },
+                                0
+                              ]
+                            },
+                            "0"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "answered": {
+                  "at": [
+                    {
+                      "split": [
+                        {
+                          "if": [
+                            {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]},
+                            {"slice": [{"var": "box"}, {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}]},
+                            {"var": "box"}
+                          ]
+                        },
+                        "\""
+                      ]
+                    },
+                    1
+                  ]
+                }
+              }
+            ]
+          },
+          "message": {"text": "growth.unclear", "with": {"value": {"var": "box"}}},
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "when": {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]},
+          "message": {
+            "text": "growth.feet",
+            "with": {
+              "feet": {"at": [{"split": [{"var": "box"}, "'"]}, 0]},
+              "inches": {
+                "first": [
+                  {
+                    "at": [
+                      {
+                        "split": [
+                          {
+                            "if": [
+                              {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]},
+                              {"slice": [{"var": "box"}, {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}]},
+                              {"var": "box"}
+                            ]
+                          },
+                          "\""
+                        ]
+                      },
+                      0
+                    ]
+                  },
+                  "0"
+                ]
+              },
+              "centimetres": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "mul": [
+                            {
+                              "add": [
+                                {
+                                  "mul": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}},
+                                        0
+                                      ]
+                                    },
+                                    30.48
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {
+                                        "first": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "and": [
+                                                          {"contains": [{"var": "box"}, "'"]},
+                                                          {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                                        ]
+                                                      },
+                                                      {
+                                                        "slice": [
+                                                          {"var": "box"},
+                                                          {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}
+                                                        ]
+                                                      },
+                                                      {"var": "box"}
+                                                    ]
+                                                  },
+                                                  "\""
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "0"
+                                        ]
+                                      }
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "do": "confirm",
+          "when": {"not": {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]}},
+          "message": {
+            "text": "growth.inches",
+            "with": {
+              "inches": {
+                "first": [
+                  {
+                    "at": [
+                      {
+                        "split": [
+                          {
+                            "if": [
+                              {"and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]},
+                              {"slice": [{"var": "box"}, {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}]},
+                              {"var": "box"}
+                            ]
+                          },
+                          "\""
+                        ]
+                      },
+                      0
+                    ]
+                  },
+                  "0"
+                ]
+              },
+              "centimetres": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "mul": [
+                            {
+                              "add": [
+                                {
+                                  "mul": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}},
+                                        0
+                                      ]
+                                    },
+                                    30.48
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {
+                                        "first": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "and": [
+                                                          {"contains": [{"var": "box"}, "'"]},
+                                                          {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                                        ]
+                                                      },
+                                                      {
+                                                        "slice": [
+                                                          {"var": "box"},
+                                                          {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}
+                                                        ]
+                                                      },
+                                                      {"var": "box"}
+                                                    ]
+                                                  },
+                                                  "\""
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "0"
+                                        ]
+                                      }
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "div": [
+                      {
+                        "round": [
+                          {
+                            "mul": [
+                              {
+                                "add": [
+                                  {
+                                    "mul": [
+                                      {
+                                        "if": [
+                                          {
+                                            "and": [
+                                              {"contains": [{"var": "box"}, "'"]},
+                                              {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                            ]
+                                          },
+                                          {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}},
+                                          0
+                                        ]
+                                      },
+                                      30.48
+                                    ]
+                                  },
+                                  {
+                                    "mul": [
+                                      {
+                                        "number": {
+                                          "first": [
+                                            {
+                                              "at": [
+                                                {
+                                                  "split": [
+                                                    {
+                                                      "if": [
+                                                        {
+                                                          "and": [
+                                                            {"contains": [{"var": "box"}, "'"]},
+                                                            {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                                          ]
+                                                        },
+                                                        {
+                                                          "slice": [
+                                                            {"var": "box"},
+                                                            {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}
+                                                          ]
+                                                        },
+                                                        {"var": "box"}
+                                                      ]
+                                                    },
+                                                    "\""
+                                                  ]
+                                                },
+                                                0
+                                              ]
+                                            },
+                                            "0"
+                                          ]
+                                        }
+                                      },
+                                      2.54
+                                    ]
+                                  }
+                                ]
+                              },
+                              10
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      10
+                    ]
+                  }
+                }
+              },
+              6
+            ]
+          },
+          "message": {
+            "text": "growth.long",
+            "with": {
+              "result": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "mul": [
+                            {
+                              "add": [
+                                {
+                                  "mul": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}},
+                                        0
+                                      ]
+                                    },
+                                    30.48
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {
+                                        "first": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "and": [
+                                                          {"contains": [{"var": "box"}, "'"]},
+                                                          {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                                        ]
+                                                      },
+                                                      {
+                                                        "slice": [
+                                                          {"var": "box"},
+                                                          {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}
+                                                        ]
+                                                      },
+                                                      {"var": "box"}
+                                                    ]
+                                                  },
+                                                  "\""
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "0"
+                                        ]
+                                      }
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "box"},
+              "value": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "mul": [
+                            {
+                              "add": [
+                                {
+                                  "mul": [
+                                    {
+                                      "if": [
+                                        {
+                                          "and": [{"contains": [{"var": "box"}, "'"]}, {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}]
+                                        },
+                                        {"number": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}},
+                                        0
+                                      ]
+                                    },
+                                    30.48
+                                  ]
+                                },
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {
+                                        "first": [
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "if": [
+                                                      {
+                                                        "and": [
+                                                          {"contains": [{"var": "box"}, "'"]},
+                                                          {"answered": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}
+                                                        ]
+                                                      },
+                                                      {
+                                                        "slice": [
+                                                          {"var": "box"},
+                                                          {"add": [{"length": {"at": [{"split": [{"var": "box"}, "'"]}, 0]}}, 1]}
+                                                        ]
+                                                      },
+                                                      {"var": "box"}
+                                                    ]
+                                                  },
+                                                  "\""
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          "0"
+                                        ]
+                                      }
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateBmi": {
+      "arguments": {"box": "item", "stature": "item", "weight": "item"},
+      "steps": [
+        {"do": "stop", "when": {"or": [{"missing": {"var": "stature"}}, {"missing": {"var": "weight"}}]}},
+        {
+          "do": "alert",
+          "when": {"not": {"and": [{"consistsOf": [{"var": "stature"}, "0123456789."]}, {"answered": {"number": {"var": "stature"}}}]}},
+          "message": {"text": "growth.invalid", "with": {"value": {"var": "stature"}}},
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"not": {"and": [{"consistsOf": [{"var": "weight"}, "0123456789."]}, {"answered": {"number": {"var": "weight"}}}]}},
+          "message": {"text": "growth.invalid", "with": {"value": {"var": "weight"}}},
+          "stop": true
+        },
+        {"do": "stop", "when": {"or": [{"eq": [{"number": {"var": "stature"}}, 0]}, {"eq": [{"number": {"var": "weight"}}, 0]}]}},
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "div": [
+                      {
+                        "round": [
+                          {
+                            "div": [
+                              {"mul": [{"number": {"var": "weight"}}, 100000]},
+                              {"mul": [{"number": {"var": "stature"}}, {"number": {"var": "stature"}}]}
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      10
+                    ]
+                  }
+                }
+              },
+              5
+            ]
+          },
+          "message": {
+            "text": "growth.long",
+            "with": {
+              "result": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "div": [
+                            {"mul": [{"number": {"var": "weight"}}, 100000]},
+                            {"mul": [{"number": {"var": "stature"}}, {"number": {"var": "stature"}}]}
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          },
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "box"},
+              "value": {
+                "text": {
+                  "div": [
+                    {
+                      "round": [
+                        {
+                          "div": [
+                            {"mul": [{"number": {"var": "weight"}}, 100000]},
+                            {"mul": [{"number": {"var": "stature"}}, {"number": {"var": "stature"}}]}
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["age_1"], "command": {"name": "calculateAge", "with": {"box": "age_1", "date": "date_1"}}},
+    {"on": "doubleClick", "items": ["age_2"], "command": {"name": "calculateAge", "with": {"box": "age_2", "date": "date_2"}}},
+    {"on": "doubleClick", "items": ["age_3"], "command": {"name": "calculateAge", "with": {"box": "age_3", "date": "date_3"}}},
+    {"on": "doubleClick", "items": ["age_4"], "command": {"name": "calculateAge", "with": {"box": "age_4", "date": "date_4"}}},
+    {"on": "doubleClick", "items": ["age_5"], "command": {"name": "calculateAge", "with": {"box": "age_5", "date": "date_5"}}},
+    {"on": "doubleClick", "items": ["age_6"], "command": {"name": "calculateAge", "with": {"box": "age_6", "date": "date_6"}}},
+    {"on": "doubleClick", "items": ["age_7"], "command": {"name": "calculateAge", "with": {"box": "age_7", "date": "date_7"}}},
+    {"on": "doubleClick", "items": ["age_8"], "command": {"name": "calculateAge", "with": {"box": "age_8", "date": "date_8"}}},
+    {"on": "doubleClick", "items": ["age_9"], "command": {"name": "calculateAge", "with": {"box": "age_9", "date": "date_9"}}},
+    {"on": "doubleClick", "items": ["age_10"], "command": {"name": "calculateAge", "with": {"box": "age_10", "date": "date_10"}}},
+    {"on": "doubleClick", "items": ["age_11"], "command": {"name": "calculateAge", "with": {"box": "age_11", "date": "date_11"}}},
+    {"on": "doubleClick", "items": ["age_12"], "command": {"name": "calculateAge", "with": {"box": "age_12", "date": "date_12"}}},
+    {"on": "doubleClick", "items": ["age_13"], "command": {"name": "calculateAge", "with": {"box": "age_13", "date": "date_13"}}},
+    {"on": "doubleClick", "items": ["age_14"], "command": {"name": "calculateAge", "with": {"box": "age_14", "date": "date_14"}}},
+    {"on": "doubleClick", "items": ["age_15"], "command": {"name": "calculateAge", "with": {"box": "age_15", "date": "date_15"}}},
+    {"on": "doubleClick", "items": ["age_16"], "command": {"name": "calculateAge", "with": {"box": "age_16", "date": "date_16"}}},
+    {"on": "doubleClick", "items": ["age_17"], "command": {"name": "calculateAge", "with": {"box": "age_17", "date": "date_17"}}},
+    {"on": "doubleClick", "items": ["age_18"], "command": {"name": "calculateAge", "with": {"box": "age_18", "date": "date_18"}}},
+    {"on": "doubleClick", "items": ["age_19"], "command": {"name": "calculateAge", "with": {"box": "age_19", "date": "date_19"}}},
+    {"on": "doubleClick", "items": ["age_20"], "command": {"name": "calculateAge", "with": {"box": "age_20", "date": "date_20"}}},
+    {"on": "doubleClick", "items": ["age_21"], "command": {"name": "calculateAge", "with": {"box": "age_21", "date": "date_21"}}},
+    {"on": "doubleClick", "items": ["age_22"], "command": {"name": "calculateAge", "with": {"box": "age_22", "date": "date_22"}}},
+    {"on": "doubleClick", "items": ["age_23"], "command": {"name": "calculateAge", "with": {"box": "age_23", "date": "date_23"}}},
+    {"on": "doubleClick", "items": ["age_24"], "command": {"name": "calculateAge", "with": {"box": "age_24", "date": "date_24"}}},
+    {"on": "doubleClick", "items": ["age_25"], "command": {"name": "calculateAge", "with": {"box": "age_25", "date": "date_25"}}},
+    {"on": "doubleClick", "items": ["age_26"], "command": {"name": "calculateAge", "with": {"box": "age_26", "date": "date_26"}}},
+    {"on": "doubleClick", "items": ["age_27"], "command": {"name": "calculateAge", "with": {"box": "age_27", "date": "date_27"}}},
+    {"on": "doubleClick", "items": ["age_28"], "command": {"name": "calculateAge", "with": {"box": "age_28", "date": "date_28"}}},
+    {"on": "doubleClick", "items": ["age_29"], "command": {"name": "calculateAge", "with": {"box": "age_29", "date": "date_29"}}},
+    {"on": "doubleClick", "items": ["age_30"], "command": {"name": "calculateAge", "with": {"box": "age_30", "date": "date_30"}}},
+    {"on": "doubleClick", "items": ["age_31"], "command": {"name": "calculateAge", "with": {"box": "age_31", "date": "date_31"}}},
+    {"on": "doubleClick", "items": ["age_32"], "command": {"name": "calculateAge", "with": {"box": "age_32", "date": "date_32"}}},
+    {"on": "doubleClick", "items": ["age_33"], "command": {"name": "calculateAge", "with": {"box": "age_33", "date": "date_33"}}},
+    {"on": "doubleClick", "items": ["age_34"], "command": {"name": "calculateAge", "with": {"box": "age_34", "date": "date_34"}}},
+    {"on": "doubleClick", "items": ["age_35"], "command": {"name": "calculateAge", "with": {"box": "age_35", "date": "date_35"}}},
+    {"on": "doubleClick", "items": ["age_36"], "command": {"name": "calculateAge", "with": {"box": "age_36", "date": "date_36"}}},
+    {"on": "doubleClick", "items": ["age_37"], "command": {"name": "calculateAge", "with": {"box": "age_37", "date": "date_37"}}},
+    {"on": "doubleClick", "items": ["age_38"], "command": {"name": "calculateAge", "with": {"box": "age_38", "date": "date_38"}}},
+    {"on": "doubleClick", "items": ["age_39"], "command": {"name": "calculateAge", "with": {"box": "age_39", "date": "date_39"}}},
+    {"on": "doubleClick", "items": ["age_40"], "command": {"name": "calculateAge", "with": {"box": "age_40", "date": "date_40"}}},
+    {"on": "doubleClick", "items": ["age_41"], "command": {"name": "calculateAge", "with": {"box": "age_41", "date": "date_41"}}},
+    {"on": "doubleClick", "items": ["age_42"], "command": {"name": "calculateAge", "with": {"box": "age_42", "date": "date_42"}}},
+    {"on": "doubleClick", "items": ["weight_1"], "command": {"name": "convertPounds", "with": {"box": "weight_1"}}},
+    {"on": "doubleClick", "items": ["weight_2"], "command": {"name": "convertPounds", "with": {"box": "weight_2"}}},
+    {"on": "doubleClick", "items": ["weight_3"], "command": {"name": "convertPounds", "with": {"box": "weight_3"}}},
+    {"on": "doubleClick", "items": ["weight_4"], "command": {"name": "convertPounds", "with": {"box": "weight_4"}}},
+    {"on": "doubleClick", "items": ["weight_5"], "command": {"name": "convertPounds", "with": {"box": "weight_5"}}},
+    {"on": "doubleClick", "items": ["weight_6"], "command": {"name": "convertPounds", "with": {"box": "weight_6"}}},
+    {"on": "doubleClick", "items": ["weight_7"], "command": {"name": "convertPounds", "with": {"box": "weight_7"}}},
+    {"on": "doubleClick", "items": ["weight_8"], "command": {"name": "convertPounds", "with": {"box": "weight_8"}}},
+    {"on": "doubleClick", "items": ["weight_9"], "command": {"name": "convertPounds", "with": {"box": "weight_9"}}},
+    {"on": "doubleClick", "items": ["weight_10"], "command": {"name": "convertPounds", "with": {"box": "weight_10"}}},
+    {"on": "doubleClick", "items": ["weight_11"], "command": {"name": "convertPounds", "with": {"box": "weight_11"}}},
+    {"on": "doubleClick", "items": ["weight_12"], "command": {"name": "convertPounds", "with": {"box": "weight_12"}}},
+    {"on": "doubleClick", "items": ["weight_13"], "command": {"name": "convertPounds", "with": {"box": "weight_13"}}},
+    {"on": "doubleClick", "items": ["weight_14"], "command": {"name": "convertPounds", "with": {"box": "weight_14"}}},
+    {"on": "doubleClick", "items": ["weight_15"], "command": {"name": "convertPounds", "with": {"box": "weight_15"}}},
+    {"on": "doubleClick", "items": ["weight_16"], "command": {"name": "convertPounds", "with": {"box": "weight_16"}}},
+    {"on": "doubleClick", "items": ["weight_17"], "command": {"name": "convertPounds", "with": {"box": "weight_17"}}},
+    {"on": "doubleClick", "items": ["weight_18"], "command": {"name": "convertPounds", "with": {"box": "weight_18"}}},
+    {"on": "doubleClick", "items": ["weight_19"], "command": {"name": "convertPounds", "with": {"box": "weight_19"}}},
+    {"on": "doubleClick", "items": ["weight_20"], "command": {"name": "convertPounds", "with": {"box": "weight_20"}}},
+    {"on": "doubleClick", "items": ["weight_21"], "command": {"name": "convertPounds", "with": {"box": "weight_21"}}},
+    {"on": "doubleClick", "items": ["weight_22"], "command": {"name": "convertPounds", "with": {"box": "weight_22"}}},
+    {"on": "doubleClick", "items": ["weight_23"], "command": {"name": "convertPounds", "with": {"box": "weight_23"}}},
+    {"on": "doubleClick", "items": ["weight_24"], "command": {"name": "convertPounds", "with": {"box": "weight_24"}}},
+    {"on": "doubleClick", "items": ["weight_25"], "command": {"name": "convertPounds", "with": {"box": "weight_25"}}},
+    {"on": "doubleClick", "items": ["weight_26"], "command": {"name": "convertPounds", "with": {"box": "weight_26"}}},
+    {"on": "doubleClick", "items": ["weight_27"], "command": {"name": "convertPounds", "with": {"box": "weight_27"}}},
+    {"on": "doubleClick", "items": ["weight_28"], "command": {"name": "convertPounds", "with": {"box": "weight_28"}}},
+    {"on": "doubleClick", "items": ["weight_29"], "command": {"name": "convertPounds", "with": {"box": "weight_29"}}},
+    {"on": "doubleClick", "items": ["weight_30"], "command": {"name": "convertPounds", "with": {"box": "weight_30"}}},
+    {"on": "doubleClick", "items": ["weight_31"], "command": {"name": "convertPounds", "with": {"box": "weight_31"}}},
+    {"on": "doubleClick", "items": ["weight_32"], "command": {"name": "convertPounds", "with": {"box": "weight_32"}}},
+    {"on": "doubleClick", "items": ["weight_33"], "command": {"name": "convertPounds", "with": {"box": "weight_33"}}},
+    {"on": "doubleClick", "items": ["weight_34"], "command": {"name": "convertPounds", "with": {"box": "weight_34"}}},
+    {"on": "doubleClick", "items": ["weight_35"], "command": {"name": "convertPounds", "with": {"box": "weight_35"}}},
+    {"on": "doubleClick", "items": ["weight_36"], "command": {"name": "convertPounds", "with": {"box": "weight_36"}}},
+    {"on": "doubleClick", "items": ["weight_37"], "command": {"name": "convertPounds", "with": {"box": "weight_37"}}},
+    {"on": "doubleClick", "items": ["weight_38"], "command": {"name": "convertPounds", "with": {"box": "weight_38"}}},
+    {"on": "doubleClick", "items": ["weight_39"], "command": {"name": "convertPounds", "with": {"box": "weight_39"}}},
+    {"on": "doubleClick", "items": ["weight_40"], "command": {"name": "convertPounds", "with": {"box": "weight_40"}}},
+    {"on": "doubleClick", "items": ["weight_41"], "command": {"name": "convertPounds", "with": {"box": "weight_41"}}},
+    {"on": "doubleClick", "items": ["weight_42"], "command": {"name": "convertPounds", "with": {"box": "weight_42"}}},
+    {"on": "doubleClick", "items": ["stature_1"], "command": {"name": "convertFeet", "with": {"box": "stature_1"}}},
+    {"on": "doubleClick", "items": ["stature_2"], "command": {"name": "convertFeet", "with": {"box": "stature_2"}}},
+    {"on": "doubleClick", "items": ["stature_3"], "command": {"name": "convertFeet", "with": {"box": "stature_3"}}},
+    {"on": "doubleClick", "items": ["stature_4"], "command": {"name": "convertFeet", "with": {"box": "stature_4"}}},
+    {"on": "doubleClick", "items": ["stature_5"], "command": {"name": "convertFeet", "with": {"box": "stature_5"}}},
+    {"on": "doubleClick", "items": ["stature_6"], "command": {"name": "convertFeet", "with": {"box": "stature_6"}}},
+    {"on": "doubleClick", "items": ["stature_7"], "command": {"name": "convertFeet", "with": {"box": "stature_7"}}},
+    {"on": "doubleClick", "items": ["stature_8"], "command": {"name": "convertFeet", "with": {"box": "stature_8"}}},
+    {"on": "doubleClick", "items": ["stature_9"], "command": {"name": "convertFeet", "with": {"box": "stature_9"}}},
+    {"on": "doubleClick", "items": ["stature_10"], "command": {"name": "convertFeet", "with": {"box": "stature_10"}}},
+    {"on": "doubleClick", "items": ["stature_11"], "command": {"name": "convertFeet", "with": {"box": "stature_11"}}},
+    {"on": "doubleClick", "items": ["stature_12"], "command": {"name": "convertFeet", "with": {"box": "stature_12"}}},
+    {"on": "doubleClick", "items": ["stature_13"], "command": {"name": "convertFeet", "with": {"box": "stature_13"}}},
+    {"on": "doubleClick", "items": ["stature_14"], "command": {"name": "convertFeet", "with": {"box": "stature_14"}}},
+    {"on": "doubleClick", "items": ["stature_15"], "command": {"name": "convertFeet", "with": {"box": "stature_15"}}},
+    {"on": "doubleClick", "items": ["stature_16"], "command": {"name": "convertFeet", "with": {"box": "stature_16"}}},
+    {"on": "doubleClick", "items": ["stature_17"], "command": {"name": "convertFeet", "with": {"box": "stature_17"}}},
+    {"on": "doubleClick", "items": ["stature_18"], "command": {"name": "convertFeet", "with": {"box": "stature_18"}}},
+    {"on": "doubleClick", "items": ["stature_19"], "command": {"name": "convertFeet", "with": {"box": "stature_19"}}},
+    {"on": "doubleClick", "items": ["stature_20"], "command": {"name": "convertFeet", "with": {"box": "stature_20"}}},
+    {"on": "doubleClick", "items": ["stature_21"], "command": {"name": "convertFeet", "with": {"box": "stature_21"}}},
+    {"on": "doubleClick", "items": ["stature_22"], "command": {"name": "convertFeet", "with": {"box": "stature_22"}}},
+    {"on": "doubleClick", "items": ["stature_23"], "command": {"name": "convertFeet", "with": {"box": "stature_23"}}},
+    {"on": "doubleClick", "items": ["stature_24"], "command": {"name": "convertFeet", "with": {"box": "stature_24"}}},
+    {"on": "doubleClick", "items": ["stature_25"], "command": {"name": "convertFeet", "with": {"box": "stature_25"}}},
+    {"on": "doubleClick", "items": ["stature_26"], "command": {"name": "convertFeet", "with": {"box": "stature_26"}}},
+    {"on": "doubleClick", "items": ["stature_27"], "command": {"name": "convertFeet", "with": {"box": "stature_27"}}},
+    {"on": "doubleClick", "items": ["stature_28"], "command": {"name": "convertFeet", "with": {"box": "stature_28"}}},
+    {"on": "doubleClick", "items": ["stature_29"], "command": {"name": "convertFeet", "with": {"box": "stature_29"}}},
+    {"on": "doubleClick", "items": ["stature_30"], "command": {"name": "convertFeet", "with": {"box": "stature_30"}}},
+    {"on": "doubleClick", "items": ["stature_31"], "command": {"name": "convertFeet", "with": {"box": "stature_31"}}},
+    {"on": "doubleClick", "items": ["stature_32"], "command": {"name": "convertFeet", "with": {"box": "stature_32"}}},
+    {"on": "doubleClick", "items": ["stature_33"], "command": {"name": "convertFeet", "with": {"box": "stature_33"}}},
+    {"on": "doubleClick", "items": ["stature_34"], "command": {"name": "convertFeet", "with": {"box": "stature_34"}}},
+    {"on": "doubleClick", "items": ["stature_35"], "command": {"name": "convertFeet", "with": {"box": "stature_35"}}},
+    {"on": "doubleClick", "items": ["stature_36"], "command": {"name": "convertFeet", "with": {"box": "stature_36"}}},
+    {"on": "doubleClick", "items": ["stature_37"], "command": {"name": "convertFeet", "with": {"box": "stature_37"}}},
+    {"on": "doubleClick", "items": ["stature_38"], "command": {"name": "convertFeet", "with": {"box": "stature_38"}}},
+    {"on": "doubleClick", "items": ["stature_39"], "command": {"name": "convertFeet", "with": {"box": "stature_39"}}},
+    {"on": "doubleClick", "items": ["stature_40"], "command": {"name": "convertFeet", "with": {"box": "stature_40"}}},
+    {"on": "doubleClick", "items": ["stature_41"], "command": {"name": "convertFeet", "with": {"box": "stature_41"}}},
+    {"on": "doubleClick", "items": ["stature_42"], "command": {"name": "convertFeet", "with": {"box": "stature_42"}}},
+    {
+      "on": "doubleClick",
+      "items": ["bmi_1"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_1", "stature": "stature_1", "weight": "weight_1"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_2"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_2", "stature": "stature_2", "weight": "weight_2"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_3"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_3", "stature": "stature_3", "weight": "weight_3"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_4"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_4", "stature": "stature_4", "weight": "weight_4"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_5"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_5", "stature": "stature_5", "weight": "weight_5"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_6"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_6", "stature": "stature_6", "weight": "weight_6"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_7"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_7", "stature": "stature_7", "weight": "weight_7"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_8"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_8", "stature": "stature_8", "weight": "weight_8"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_9"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_9", "stature": "stature_9", "weight": "weight_9"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_10"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_10", "stature": "stature_10", "weight": "weight_10"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_11"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_11", "stature": "stature_11", "weight": "weight_11"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_12"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_12", "stature": "stature_12", "weight": "weight_12"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_13"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_13", "stature": "stature_13", "weight": "weight_13"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_14"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_14", "stature": "stature_14", "weight": "weight_14"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_15"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_15", "stature": "stature_15", "weight": "weight_15"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_16"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_16", "stature": "stature_16", "weight": "weight_16"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_17"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_17", "stature": "stature_17", "weight": "weight_17"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_18"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_18", "stature": "stature_18", "weight": "weight_18"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_19"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_19", "stature": "stature_19", "weight": "weight_19"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_20"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_20", "stature": "stature_20", "weight": "weight_20"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_21"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_21", "stature": "stature_21", "weight": "weight_21"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_22"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_22", "stature": "stature_22", "weight": "weight_22"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_23"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_23", "stature": "stature_23", "weight": "weight_23"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_24"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_24", "stature": "stature_24", "weight": "weight_24"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_25"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_25", "stature": "stature_25", "weight": "weight_25"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_26"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_26", "stature": "stature_26", "weight": "weight_26"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_27"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_27", "stature": "stature_27", "weight": "weight_27"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_28"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_28", "stature": "stature_28", "weight": "weight_28"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_29"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_29", "stature": "stature_29", "weight": "weight_29"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_30"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_30", "stature": "stature_30", "weight": "weight_30"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_31"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_31", "stature": "stature_31", "weight": "weight_31"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_32"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_32", "stature": "stature_32", "weight": "weight_32"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_33"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_33", "stature": "stature_33", "weight": "weight_33"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_34"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_34", "stature": "stature_34", "weight": "weight_34"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_35"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_35", "stature": "stature_35", "weight": "weight_35"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_36"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_36", "stature": "stature_36", "weight": "weight_36"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_37"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_37", "stature": "stature_37", "weight": "weight_37"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_38"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_38", "stature": "stature_38", "weight": "weight_38"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_39"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_39", "stature": "stature_39", "weight": "weight_39"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_40"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_40", "stature": "stature_40", "weight": "weight_40"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_41"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_41", "stature": "stature_41", "weight": "weight_41"}}
+    },
+    {
+      "on": "doubleClick",
+      "items": ["bmi_42"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_42", "stature": "stature_42", "weight": "weight_42"}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["age_1"], "command": {"name": "calculateAge", "with": {"box": "age_1", "date": "date_1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_2"], "command": {"name": "calculateAge", "with": {"box": "age_2", "date": "date_2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_3"], "command": {"name": "calculateAge", "with": {"box": "age_3", "date": "date_3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_4"], "command": {"name": "calculateAge", "with": {"box": "age_4", "date": "date_4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_5"], "command": {"name": "calculateAge", "with": {"box": "age_5", "date": "date_5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_6"], "command": {"name": "calculateAge", "with": {"box": "age_6", "date": "date_6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_7"], "command": {"name": "calculateAge", "with": {"box": "age_7", "date": "date_7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_8"], "command": {"name": "calculateAge", "with": {"box": "age_8", "date": "date_8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["age_9"], "command": {"name": "calculateAge", "with": {"box": "age_9", "date": "date_9"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_10"],
+      "command": {"name": "calculateAge", "with": {"box": "age_10", "date": "date_10"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_11"],
+      "command": {"name": "calculateAge", "with": {"box": "age_11", "date": "date_11"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_12"],
+      "command": {"name": "calculateAge", "with": {"box": "age_12", "date": "date_12"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_13"],
+      "command": {"name": "calculateAge", "with": {"box": "age_13", "date": "date_13"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_14"],
+      "command": {"name": "calculateAge", "with": {"box": "age_14", "date": "date_14"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_15"],
+      "command": {"name": "calculateAge", "with": {"box": "age_15", "date": "date_15"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_16"],
+      "command": {"name": "calculateAge", "with": {"box": "age_16", "date": "date_16"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_17"],
+      "command": {"name": "calculateAge", "with": {"box": "age_17", "date": "date_17"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_18"],
+      "command": {"name": "calculateAge", "with": {"box": "age_18", "date": "date_18"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_19"],
+      "command": {"name": "calculateAge", "with": {"box": "age_19", "date": "date_19"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_20"],
+      "command": {"name": "calculateAge", "with": {"box": "age_20", "date": "date_20"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_21"],
+      "command": {"name": "calculateAge", "with": {"box": "age_21", "date": "date_21"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_22"],
+      "command": {"name": "calculateAge", "with": {"box": "age_22", "date": "date_22"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_23"],
+      "command": {"name": "calculateAge", "with": {"box": "age_23", "date": "date_23"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_24"],
+      "command": {"name": "calculateAge", "with": {"box": "age_24", "date": "date_24"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_25"],
+      "command": {"name": "calculateAge", "with": {"box": "age_25", "date": "date_25"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_26"],
+      "command": {"name": "calculateAge", "with": {"box": "age_26", "date": "date_26"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_27"],
+      "command": {"name": "calculateAge", "with": {"box": "age_27", "date": "date_27"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_28"],
+      "command": {"name": "calculateAge", "with": {"box": "age_28", "date": "date_28"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_29"],
+      "command": {"name": "calculateAge", "with": {"box": "age_29", "date": "date_29"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_30"],
+      "command": {"name": "calculateAge", "with": {"box": "age_30", "date": "date_30"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_31"],
+      "command": {"name": "calculateAge", "with": {"box": "age_31", "date": "date_31"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_32"],
+      "command": {"name": "calculateAge", "with": {"box": "age_32", "date": "date_32"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_33"],
+      "command": {"name": "calculateAge", "with": {"box": "age_33", "date": "date_33"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_34"],
+      "command": {"name": "calculateAge", "with": {"box": "age_34", "date": "date_34"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_35"],
+      "command": {"name": "calculateAge", "with": {"box": "age_35", "date": "date_35"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_36"],
+      "command": {"name": "calculateAge", "with": {"box": "age_36", "date": "date_36"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_37"],
+      "command": {"name": "calculateAge", "with": {"box": "age_37", "date": "date_37"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_38"],
+      "command": {"name": "calculateAge", "with": {"box": "age_38", "date": "date_38"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_39"],
+      "command": {"name": "calculateAge", "with": {"box": "age_39", "date": "date_39"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_40"],
+      "command": {"name": "calculateAge", "with": {"box": "age_40", "date": "date_40"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_41"],
+      "command": {"name": "calculateAge", "with": {"box": "age_41", "date": "date_41"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["age_42"],
+      "command": {"name": "calculateAge", "with": {"box": "age_42", "date": "date_42"}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_1"], "command": {"name": "convertPounds", "with": {"box": "weight_1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_2"], "command": {"name": "convertPounds", "with": {"box": "weight_2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_3"], "command": {"name": "convertPounds", "with": {"box": "weight_3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_4"], "command": {"name": "convertPounds", "with": {"box": "weight_4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_5"], "command": {"name": "convertPounds", "with": {"box": "weight_5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_6"], "command": {"name": "convertPounds", "with": {"box": "weight_6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_7"], "command": {"name": "convertPounds", "with": {"box": "weight_7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_8"], "command": {"name": "convertPounds", "with": {"box": "weight_8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_9"], "command": {"name": "convertPounds", "with": {"box": "weight_9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_10"], "command": {"name": "convertPounds", "with": {"box": "weight_10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_11"], "command": {"name": "convertPounds", "with": {"box": "weight_11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_12"], "command": {"name": "convertPounds", "with": {"box": "weight_12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_13"], "command": {"name": "convertPounds", "with": {"box": "weight_13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_14"], "command": {"name": "convertPounds", "with": {"box": "weight_14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_15"], "command": {"name": "convertPounds", "with": {"box": "weight_15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_16"], "command": {"name": "convertPounds", "with": {"box": "weight_16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_17"], "command": {"name": "convertPounds", "with": {"box": "weight_17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_18"], "command": {"name": "convertPounds", "with": {"box": "weight_18"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_19"], "command": {"name": "convertPounds", "with": {"box": "weight_19"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_20"], "command": {"name": "convertPounds", "with": {"box": "weight_20"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_21"], "command": {"name": "convertPounds", "with": {"box": "weight_21"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_22"], "command": {"name": "convertPounds", "with": {"box": "weight_22"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_23"], "command": {"name": "convertPounds", "with": {"box": "weight_23"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_24"], "command": {"name": "convertPounds", "with": {"box": "weight_24"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_25"], "command": {"name": "convertPounds", "with": {"box": "weight_25"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_26"], "command": {"name": "convertPounds", "with": {"box": "weight_26"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_27"], "command": {"name": "convertPounds", "with": {"box": "weight_27"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_28"], "command": {"name": "convertPounds", "with": {"box": "weight_28"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_29"], "command": {"name": "convertPounds", "with": {"box": "weight_29"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_30"], "command": {"name": "convertPounds", "with": {"box": "weight_30"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_31"], "command": {"name": "convertPounds", "with": {"box": "weight_31"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_32"], "command": {"name": "convertPounds", "with": {"box": "weight_32"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_33"], "command": {"name": "convertPounds", "with": {"box": "weight_33"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_34"], "command": {"name": "convertPounds", "with": {"box": "weight_34"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_35"], "command": {"name": "convertPounds", "with": {"box": "weight_35"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_36"], "command": {"name": "convertPounds", "with": {"box": "weight_36"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_37"], "command": {"name": "convertPounds", "with": {"box": "weight_37"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_38"], "command": {"name": "convertPounds", "with": {"box": "weight_38"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_39"], "command": {"name": "convertPounds", "with": {"box": "weight_39"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_40"], "command": {"name": "convertPounds", "with": {"box": "weight_40"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_41"], "command": {"name": "convertPounds", "with": {"box": "weight_41"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["weight_42"], "command": {"name": "convertPounds", "with": {"box": "weight_42"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_1"], "command": {"name": "convertFeet", "with": {"box": "stature_1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_2"], "command": {"name": "convertFeet", "with": {"box": "stature_2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_3"], "command": {"name": "convertFeet", "with": {"box": "stature_3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_4"], "command": {"name": "convertFeet", "with": {"box": "stature_4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_5"], "command": {"name": "convertFeet", "with": {"box": "stature_5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_6"], "command": {"name": "convertFeet", "with": {"box": "stature_6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_7"], "command": {"name": "convertFeet", "with": {"box": "stature_7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_8"], "command": {"name": "convertFeet", "with": {"box": "stature_8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_9"], "command": {"name": "convertFeet", "with": {"box": "stature_9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_10"], "command": {"name": "convertFeet", "with": {"box": "stature_10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_11"], "command": {"name": "convertFeet", "with": {"box": "stature_11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_12"], "command": {"name": "convertFeet", "with": {"box": "stature_12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_13"], "command": {"name": "convertFeet", "with": {"box": "stature_13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_14"], "command": {"name": "convertFeet", "with": {"box": "stature_14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_15"], "command": {"name": "convertFeet", "with": {"box": "stature_15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_16"], "command": {"name": "convertFeet", "with": {"box": "stature_16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_17"], "command": {"name": "convertFeet", "with": {"box": "stature_17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_18"], "command": {"name": "convertFeet", "with": {"box": "stature_18"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_19"], "command": {"name": "convertFeet", "with": {"box": "stature_19"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_20"], "command": {"name": "convertFeet", "with": {"box": "stature_20"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_21"], "command": {"name": "convertFeet", "with": {"box": "stature_21"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_22"], "command": {"name": "convertFeet", "with": {"box": "stature_22"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_23"], "command": {"name": "convertFeet", "with": {"box": "stature_23"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_24"], "command": {"name": "convertFeet", "with": {"box": "stature_24"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_25"], "command": {"name": "convertFeet", "with": {"box": "stature_25"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_26"], "command": {"name": "convertFeet", "with": {"box": "stature_26"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_27"], "command": {"name": "convertFeet", "with": {"box": "stature_27"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_28"], "command": {"name": "convertFeet", "with": {"box": "stature_28"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_29"], "command": {"name": "convertFeet", "with": {"box": "stature_29"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_30"], "command": {"name": "convertFeet", "with": {"box": "stature_30"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_31"], "command": {"name": "convertFeet", "with": {"box": "stature_31"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_32"], "command": {"name": "convertFeet", "with": {"box": "stature_32"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_33"], "command": {"name": "convertFeet", "with": {"box": "stature_33"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_34"], "command": {"name": "convertFeet", "with": {"box": "stature_34"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_35"], "command": {"name": "convertFeet", "with": {"box": "stature_35"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_36"], "command": {"name": "convertFeet", "with": {"box": "stature_36"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_37"], "command": {"name": "convertFeet", "with": {"box": "stature_37"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_38"], "command": {"name": "convertFeet", "with": {"box": "stature_38"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_39"], "command": {"name": "convertFeet", "with": {"box": "stature_39"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_40"], "command": {"name": "convertFeet", "with": {"box": "stature_40"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_41"], "command": {"name": "convertFeet", "with": {"box": "stature_41"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["stature_42"], "command": {"name": "convertFeet", "with": {"box": "stature_42"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_1"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_1", "stature": "stature_1", "weight": "weight_1"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_2"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_2", "stature": "stature_2", "weight": "weight_2"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_3"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_3", "stature": "stature_3", "weight": "weight_3"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_4"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_4", "stature": "stature_4", "weight": "weight_4"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_5"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_5", "stature": "stature_5", "weight": "weight_5"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_6"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_6", "stature": "stature_6", "weight": "weight_6"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_7"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_7", "stature": "stature_7", "weight": "weight_7"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_8"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_8", "stature": "stature_8", "weight": "weight_8"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_9"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_9", "stature": "stature_9", "weight": "weight_9"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_10"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_10", "stature": "stature_10", "weight": "weight_10"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_11"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_11", "stature": "stature_11", "weight": "weight_11"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_12"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_12", "stature": "stature_12", "weight": "weight_12"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_13"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_13", "stature": "stature_13", "weight": "weight_13"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_14"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_14", "stature": "stature_14", "weight": "weight_14"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_15"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_15", "stature": "stature_15", "weight": "weight_15"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_16"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_16", "stature": "stature_16", "weight": "weight_16"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_17"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_17", "stature": "stature_17", "weight": "weight_17"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_18"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_18", "stature": "stature_18", "weight": "weight_18"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_19"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_19", "stature": "stature_19", "weight": "weight_19"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_20"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_20", "stature": "stature_20", "weight": "weight_20"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_21"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_21", "stature": "stature_21", "weight": "weight_21"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_22"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_22", "stature": "stature_22", "weight": "weight_22"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_23"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_23", "stature": "stature_23", "weight": "weight_23"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_24"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_24", "stature": "stature_24", "weight": "weight_24"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_25"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_25", "stature": "stature_25", "weight": "weight_25"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_26"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_26", "stature": "stature_26", "weight": "weight_26"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_27"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_27", "stature": "stature_27", "weight": "weight_27"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_28"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_28", "stature": "stature_28", "weight": "weight_28"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_29"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_29", "stature": "stature_29", "weight": "weight_29"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_30"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_30", "stature": "stature_30", "weight": "weight_30"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_31"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_31", "stature": "stature_31", "weight": "weight_31"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_32"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_32", "stature": "stature_32", "weight": "weight_32"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_33"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_33", "stature": "stature_33", "weight": "weight_33"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_34"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_34", "stature": "stature_34", "weight": "weight_34"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_35"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_35", "stature": "stature_35", "weight": "weight_35"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_36"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_36", "stature": "stature_36", "weight": "weight_36"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_37"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_37", "stature": "stature_37", "weight": "weight_37"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_38"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_38", "stature": "stature_38", "weight": "weight_38"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_39"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_39", "stature": "stature_39", "weight": "weight_39"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_40"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_40", "stature": "stature_40", "weight": "weight_40"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_41"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_41", "stature": "stature_41", "weight": "weight_41"}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": ["bmi_42"],
+      "command": {"name": "calculateBmi", "with": {"box": "bmi_42", "stature": "stature_42", "weight": "weight_42"}}
+    }
+  ],
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

@@ -1,0 +1,316 @@
+{
+  "format": 1,
+  "id": "vascular-tracker",
+  "edition": "legacy",
+  "release": "3.0.0",
+  "title": "Vascular Tracker",
+  "language": "en",
+  "region": "CA",
+  "license": "AGPL-3.0-only",
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "pages": [
+    {
+      "text": "Vascular Tracker (Draft)",
+      "items": [
+        {"id": "value_DMValue_", "type": "boolean", "text": "DM (diabetes)"},
+        {"id": "value_HTNValue_", "type": "boolean", "text": "HTN (hypertension)"},
+        {"id": "value_HchlValue_", "type": "boolean", "text": "Hyperlipidemia"},
+        {"id": "value_MIValue_", "type": "boolean", "text": "MI (myocardial infarction)"},
+        {"id": "value_AngValue_", "type": "boolean", "text": "Angina"},
+        {"id": "value_ACSValue_", "type": "boolean", "text": "ACS (acute coronary syndrome)"},
+        {"id": "value_RVTNValue_", "type": "boolean", "text": "Revascularization"},
+        {"id": "value_CVDValue_", "type": "boolean", "text": "Stroke/TIA"},
+        {"id": "value_PVDValue_", "type": "boolean", "text": "PVD (peripheral vascular disease)"},
+        {"id": "value_visitCod_", "type": "string", "text": "FP Visit Date", "maxLength": 10},
+        {"id": "value_subjective_", "type": "text", "text": "Subjective"},
+        {"id": "value_SmkSValue_", "type": "string", "text": "Cigarette Smoking Status", "maxLength": 10},
+        {"id": "value_SmkHValue_", "type": "string", "text": "Cigarette Smoking History", "maxLength": 10},
+        {"id": "value_SmkCValue_", "type": "string", "text": "Cigarette Smoking Cessation", "maxLength": 10},
+        {"id": "SmkDate", "type": "string", "text": "Cigarette Smoking: date", "maxLength": 10},
+        {"id": "SmkComments", "type": "string", "text": "Cigarette Smoking: comments", "maxLength": 255},
+        {"id": "value_ExerValue_", "type": "string", "text": "Exercise", "maxLength": 10},
+        {"id": "value_ExerComments_", "type": "string", "text": "Exercise: comments", "maxLength": 255},
+        {"id": "value_DietValue_", "type": "string", "text": "Diet", "maxLength": 10},
+        {"id": "value_DietComments_", "type": "string", "text": "Diet: comments", "maxLength": 255},
+        {
+          "id": "DpScValue",
+          "type": "choice",
+          "text": "Feeling Sad, blue or depressed for 2 weeks or more",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "value_DpScComments_",
+          "type": "string",
+          "text": "Feeling Sad, blue or depressed for 2 weeks or more: comments",
+          "maxLength": 255
+        },
+        {
+          "id": "StScValue",
+          "type": "choice",
+          "text": "Several periods of irritability, feeling filled with anxiety, or difficulty sleeping b/c of stress",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "value_StScComments_",
+          "type": "string",
+          "text": "Several periods of irritability, feeling filled with anxiety, or difficulty sleeping b/c of stress: comments",
+          "maxLength": 255
+        },
+        {
+          "id": "LcCtValue",
+          "type": "choice",
+          "text": "Feeling lack of control over daily life",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "value_LcCtComments_", "type": "string", "text": "Feeling lack of control over daily life: comments", "maxLength": 255},
+        {
+          "id": "MedGValue",
+          "type": "choice",
+          "text": "Any missed days or doses of meds",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "value_MedGComments_", "type": "string", "text": "Any missed days or doses of meds: comments", "maxLength": 255},
+        {
+          "id": "MedNValue",
+          "type": "choice",
+          "text": "Concerns about side effects or medication is not working",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "value_MedNComments_",
+          "type": "string",
+          "text": "Concerns about side effects or medication is not working: comments",
+          "maxLength": 255
+        },
+        {
+          "id": "MedRValue",
+          "type": "choice",
+          "text": "Difficulty remembering to take meds",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "value_MedRComments_", "type": "string", "text": "Difficulty remembering to take meds: comments", "maxLength": 255},
+        {
+          "id": "MedAValue",
+          "type": "choice",
+          "text": "Difficulty affording meds or getting refills on time",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "value_MedAComments_",
+          "type": "string",
+          "text": "Difficulty affording meds or getting refills on time: comments",
+          "maxLength": 255
+        },
+        {"id": "value_objective_", "type": "text", "text": "Objective"},
+        {"id": "value_BPValue_", "type": "string", "text": "Blood Pressure", "maxLength": 10},
+        {"id": "value_BPComments_", "type": "string", "text": "Blood Pressure: comments", "maxLength": 255},
+        {
+          "id": "WHRBValue",
+          "type": "choice",
+          "text": "Waist Hip Ratio",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "value_WHRBComments_", "type": "string", "text": "Waist Hip Ratio: comments", "maxLength": 255},
+        {"id": "value_WCValue_", "type": "string", "text": "Waist Circumference", "maxLength": 10},
+        {"id": "value_WCComments_", "type": "string", "text": "Waist Circumference: comments", "maxLength": 255},
+        {"id": "value_HCValue_", "type": "string", "text": "Hip Circumference", "maxLength": 10},
+        {"id": "value_HCComments_", "type": "string", "text": "Hip Circumference: comments", "maxLength": 255},
+        {"id": "value_HRValue_", "type": "string", "text": "Heart Rate", "maxLength": 10},
+        {"id": "value_HRComments_", "type": "string", "text": "Heart Rate: comments", "maxLength": 255},
+        {"id": "value_HTValue_", "type": "string", "text": "Height", "maxLength": 10},
+        {"id": "value_HTComments_", "type": "string", "text": "Height: comments", "maxLength": 255},
+        {"id": "value_WTValue_", "type": "string", "text": "Weight", "maxLength": 10},
+        {"id": "value_WTComments_", "type": "string", "text": "Weight: comments", "maxLength": 255},
+        {"id": "FTDate", "type": "string", "text": "Foot Exam: date", "maxLength": 10},
+        {"id": "FTComments", "type": "text", "text": "Foot Exam: comments", "maxLength": 255},
+        {
+          "id": "FTExValue",
+          "type": "choice",
+          "text": "Foot Exam: Significant Pathology",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTNeValue",
+          "type": "choice",
+          "text": "Foot Exam: Neuropathy",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTIsValue",
+          "type": "choice",
+          "text": "Foot Exam: Ischemia",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTUlValue",
+          "type": "choice",
+          "text": "Foot Exam: Ulcer",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTInValue",
+          "type": "choice",
+          "text": "Foot Exam: Infection",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTOtValue",
+          "type": "choice",
+          "text": "Foot Exam: Other Vascular Abnormality",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "FTReValue",
+          "type": "choice",
+          "text": "Foot Exam: Referral made",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "iDate", "type": "string", "text": "Eye Exam: date", "maxLength": 10},
+        {"id": "iComments", "type": "text", "text": "Eye Exam: comments", "maxLength": 255},
+        {
+          "id": "iDiaValue",
+          "type": "choice",
+          "text": "Eye Exam: Diabetic Retinopathy",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "iHypValue",
+          "type": "choice",
+          "text": "Eye Exam: Hypertensive Retinopathy",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "iOthValue",
+          "type": "choice",
+          "text": "Eye Exam: Other Vascular Abnormality",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {
+          "id": "iRefValue",
+          "type": "choice",
+          "text": "Eye Exam: Referral Made",
+          "options": [{"code": "yes", "display": "Yes"}, {"code": "no", "display": "No"}]
+        },
+        {"id": "value_HbA1Value_", "type": "string", "text": "HbA1c", "maxLength": 10},
+        {"id": "value_HbA1Date_", "type": "string", "text": "HbA1c: date", "maxLength": 10},
+        {"id": "value_HbA1Comments_", "type": "string", "text": "HbA1c: comments", "maxLength": 255},
+        {"id": "value_LDLValue_", "type": "string", "text": "Low Density Lipid", "maxLength": 10},
+        {"id": "value_LDLDate_", "type": "string", "text": "Low Density Lipid: date", "maxLength": 10},
+        {"id": "value_LDLComments_", "type": "string", "text": "Low Density Lipid: comments", "maxLength": 255},
+        {"id": "value_HDLValue_", "type": "string", "text": "High Density Lipid", "maxLength": 10},
+        {"id": "value_HDLDate_", "type": "string", "text": "High Density Lipid: date", "maxLength": 10},
+        {"id": "value_HDLComments_", "type": "string", "text": "High Density Lipid: comments", "maxLength": 255},
+        {"id": "value_TCHLValue_", "type": "string", "text": "Total Cholesterol", "maxLength": 10},
+        {"id": "value_TCHLDate_", "type": "string", "text": "Total Cholesterol: date", "maxLength": 10},
+        {"id": "value_TCHLComments_", "type": "string", "text": "Total Cholesterol: comments", "maxLength": 255},
+        {"id": "value_TRIGValue_", "type": "string", "text": "Triglycerides", "maxLength": 10},
+        {"id": "value_TRIGDate_", "type": "string", "text": "Triglycerides: date", "maxLength": 10},
+        {"id": "value_TRIGComments_", "type": "string", "text": "Triglycerides: comments", "maxLength": 255},
+        {"id": "value_BGValue_", "type": "string", "text": "Blood Glucose", "maxLength": 10},
+        {"id": "value_BGDate_", "type": "string", "text": "Blood Glucose: date", "maxLength": 10},
+        {"id": "value_BGComments_", "type": "string", "text": "Blood Glucose: comments", "maxLength": 255},
+        {"id": "value_UALBValue_", "type": "string", "text": "Urine alb: creat ratio", "maxLength": 10},
+        {"id": "value_UALBDate_", "type": "string", "text": "Urine alb: creat ratio: date", "maxLength": 10},
+        {"id": "value_UALBComments_", "type": "string", "text": "Urine alb: creat ratio: comments", "maxLength": 255},
+        {"id": "value_24UAValue_", "type": "string", "text": "24 hour urine albumin", "maxLength": 10},
+        {"id": "value_24UADate_", "type": "string", "text": "24 hour urine albumin: date", "maxLength": 10},
+        {"id": "value_24UAComments_", "type": "string", "text": "24 hour urine albumin: comments", "maxLength": 255},
+        {"id": "value_assessment_", "type": "text", "text": "Assessment"},
+        {"id": "value_diagnosisVT_", "type": "text", "text": "Diagnosis"},
+        {"id": "value_plan_", "type": "text", "text": "Plan"},
+        {"id": "value_NtrCValue_", "type": "boolean", "text": "Diet/Nutrition Counseling Given"},
+        {"id": "value_NtrCComments_", "type": "string", "text": "Diet/Nutrition Counseling Given: comments", "maxLength": 255},
+        {"id": "value_ExeCValue_", "type": "boolean", "text": "Exercise Counseling Given"},
+        {"id": "value_ExeCComments_", "type": "string", "text": "Exercise Counseling Given: comments", "maxLength": 255},
+        {"id": "value_SmCCValue_", "type": "boolean", "text": "Smoking Cessation Counseling Given"},
+        {"id": "value_SmCCComments_", "type": "string", "text": "Smoking Cessation Counseling Given: comments", "maxLength": 255},
+        {"id": "value_DiaCValue_", "type": "boolean", "text": "Diabetes Counseling Given"},
+        {"id": "value_DiaCComments_", "type": "string", "text": "Diabetes Counseling Given: comments", "maxLength": 255},
+        {"id": "value_PsyCValue_", "type": "boolean", "text": "Psychosocial Counseling Given"},
+        {"id": "value_PsyCComments_", "type": "string", "text": "Psychosocial Counseling Given: comments", "maxLength": 255},
+        {"id": "value_OthCValue_", "type": "boolean", "text": "Other Counseling Given"},
+        {"id": "value_OthCComments_", "type": "string", "text": "Other Counseling Given: comments", "maxLength": 255},
+        {"id": "ExerDate", "type": "string", "text": "Exercise: date", "readOnly": true, "maxLength": 10},
+        {"id": "DietDate", "type": "string", "text": "Diet: date", "readOnly": true, "maxLength": 10},
+        {
+          "id": "DpScDate",
+          "type": "string",
+          "text": "Feeling Sad, blue or depressed for 2 weeks or more: date",
+          "readOnly": true,
+          "maxLength": 10
+        },
+        {
+          "id": "StScDate",
+          "type": "string",
+          "text": "Several periods of irritability, feeling filled with anxiety, or difficulty sleeping b/c of stress: date",
+          "readOnly": true,
+          "maxLength": 10
+        },
+        {"id": "LcCtDate", "type": "string", "text": "Feeling lack of control over daily life: date", "readOnly": true, "maxLength": 10},
+        {"id": "MedGDate", "type": "string", "text": "Any missed days or doses of meds: date", "readOnly": true, "maxLength": 10},
+        {
+          "id": "MedNDate",
+          "type": "string",
+          "text": "Concerns about side effects or medication is not working: date",
+          "readOnly": true,
+          "maxLength": 10
+        },
+        {"id": "MedRDate", "type": "string", "text": "Difficulty remembering to take meds: date", "readOnly": true, "maxLength": 10},
+        {
+          "id": "MedADate",
+          "type": "string",
+          "text": "Difficulty affording meds or getting refills on time: date",
+          "readOnly": true,
+          "maxLength": 10
+        },
+        {"id": "BPDate", "type": "string", "text": "Blood Pressure: date", "readOnly": true, "maxLength": 10},
+        {"id": "WHRBDate", "type": "string", "text": "Waist Hip Ratio: date", "readOnly": true, "maxLength": 10},
+        {"id": "WCDate", "type": "string", "text": "Waist Circumference: date", "readOnly": true, "maxLength": 10},
+        {"id": "HCDate", "type": "string", "text": "Hip Circumference: date", "readOnly": true, "maxLength": 10},
+        {"id": "HRDate", "type": "string", "text": "Heart Rate: date", "readOnly": true, "maxLength": 10},
+        {"id": "HTDate", "type": "string", "text": "Height: date", "readOnly": true, "maxLength": 10},
+        {"id": "WTDate", "type": "string", "text": "Weight: date", "readOnly": true, "maxLength": 10},
+        {"id": "NtrCDate", "type": "string", "text": "Diet/Nutrition Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "ExeCDate", "type": "string", "text": "Exercise Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "SmCCDate", "type": "string", "text": "Smoking Cessation Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "DiaCDate", "type": "string", "text": "Diabetes Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "PsyCDate", "type": "string", "text": "Psychosocial Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "OthCDate", "type": "string", "text": "Other Counseling Given: date", "readOnly": true, "maxLength": 10},
+        {"id": "SmkHDate", "type": "string", "text": "Cigarette Smoking History: date", "readOnly": true, "maxLength": 10},
+        {"id": "SmkCDate", "type": "string", "text": "Cigarette Smoking Cessation: date", "readOnly": true, "maxLength": 10},
+        {"id": "SmkHComments", "type": "string", "text": "Cigarette Smoking History: comments", "readOnly": true, "maxLength": 255},
+        {"id": "SmkCComments", "type": "string", "text": "Cigarette Smoking Cessation: comments", "readOnly": true, "maxLength": 255},
+        {"id": "FTExDate", "type": "string", "text": "Foot Exam: Significant Pathology: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTIsDate", "type": "string", "text": "Foot Exam: Ischemia: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTUlDate", "type": "string", "text": "Foot Exam: Ulcer: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTInDate", "type": "string", "text": "Foot Exam: Infection: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTOtDate", "type": "string", "text": "Foot Exam: Other Vascular Abnormality: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTReDate", "type": "string", "text": "Foot Exam: Referral made: date", "readOnly": true, "maxLength": 10},
+        {"id": "FTNeComments", "type": "string", "text": "Foot Exam: Neuropathy: comments", "readOnly": true, "maxLength": 255},
+        {"id": "FTIsComments", "type": "string", "text": "Foot Exam: Ischemia: comments", "readOnly": true, "maxLength": 255},
+        {"id": "FTUlComments", "type": "string", "text": "Foot Exam: Ulcer: comments", "readOnly": true, "maxLength": 255},
+        {"id": "FTInComments", "type": "string", "text": "Foot Exam: Infection: comments", "readOnly": true, "maxLength": 255},
+        {
+          "id": "FTOtComments",
+          "type": "string",
+          "text": "Foot Exam: Other Vascular Abnormality: comments",
+          "readOnly": true,
+          "maxLength": 255
+        },
+        {"id": "FTReComments", "type": "string", "text": "Foot Exam: Referral made: comments", "readOnly": true, "maxLength": 255},
+        {"id": "iHypDate", "type": "string", "text": "Eye Exam: Hypertensive Retinopathy: date", "readOnly": true, "maxLength": 10},
+        {"id": "iOthDate", "type": "string", "text": "Eye Exam: Other Vascular Abnormality: date", "readOnly": true, "maxLength": 10},
+        {"id": "iRefDate", "type": "string", "text": "Eye Exam: Referral Made: date", "readOnly": true, "maxLength": 10},
+        {"id": "iHypComments", "type": "string", "text": "Eye Exam: Hypertensive Retinopathy: comments", "readOnly": true, "maxLength": 255},
+        {
+          "id": "iOthComments",
+          "type": "string",
+          "text": "Eye Exam: Other Vascular Abnormality: comments",
+          "readOnly": true,
+          "maxLength": 255
+        },
+        {"id": "iRefComments", "type": "string", "text": "Eye Exam: Referral Made: comments", "readOnly": true, "maxLength": 255}
+      ]
+    }
+  ]
+}

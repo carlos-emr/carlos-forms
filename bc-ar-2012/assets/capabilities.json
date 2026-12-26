@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "form": "bc-ar-2012",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "age-at-date",
+    "bmi",
+    "chart-graph",
+    "choice-group",
+    "clinical-threshold",
+    "date-arithmetic",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "exclusive-choice",
+    "gestational-age",
+    "mirrored-fields",
+    "missing-value-policy",
+    "multi-page",
+    "print-selection",
+    "range-validation",
+    "repeating-rows",
+    "shared-grid",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "unsaved-navigation",
+    "variant-storage",
+    "visit-grid",
+    "weighted-sum"
+  ],
+  "checks": [
+    {
+      "feature": "mirrored-fields",
+      "event": "navigate",
+      "fields": [
+        "ar2_1USoundDate",
+        "ar2_2USoundDate",
+        "ar2_3USoundDate",
+        "ar2_4USoundDate",
+        "ar2_4gestAgeUs",
+        "ar2_4USComment",
+        "ar2_4USoundDate_2",
+        "ar2_4gestAgeUs_2",
+        "ar2_4USComment_2"
+      ],
+      "when": "Edit the fourth ultrasound date, gestation and comment, then open the continuation page.",
+      "expect": "The fourth study reappears in its own fields. Preserve the first three studies and the stored due date."
+    },
+    {
+      "feature": "unsaved-navigation",
+      "event": "cancel",
+      "fields": [
+        "pg3_date16",
+        "pg3_gest16",
+        "ar2_topVbac"
+      ],
+      "when": "Cancel page navigation after editing the final visit date on page three.",
+      "expect": "Keep the pending date on the same page and leave earlier risk responses and stored values unchanged."
+    },
+    {
+      "feature": "weighted-sum",
+      "event": "calculate",
+      "fields": [
+        "ar2_EPDS3",
+        "ar2_EPDS3_4",
+        "ar2_EPDSscore"
+      ],
+      "when": "Change EPDS item three from the first to the fourth option in a completed screen.",
+      "expect": "The stored answer changes from 3 to 0. The total drops by three and the correct reversed option reopens."
+    },
+    {
+      "feature": "clinical-threshold",
+      "event": "calculate",
+      "fields": [
+        "ar2_tweakT",
+        "ar2_tweakW",
+        "ar2_tweakE",
+        "ar2_tweakA",
+        "ar2_tweakK",
+        "pg1_tweakScore",
+        "pg1_tweakScore_2"
+      ],
+      "when": "Raise tolerance from two to three with four other negative responses.",
+      "expect": "The TWEAK total rises by two and both displays of the score agree after saving."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "ar2_EPDSscore",
+        "pg1_tweakScore",
+        "ar2_4USComment"
+      ],
+      "when": "Print screening only and then the entire record with the continuation page.",
+      "expect": "Use the 2012 pages, preserve the fourth ultrasound entry and include the requested scores."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,6111 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "value_visitCod_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "SmkDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "FTDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "iDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_HbA1Date_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_LDLDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_HDLDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_TCHLDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_TRIGDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_BGDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_UALBDate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "value_24UADate_", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "ExerDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "DietDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "DpScDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "StScDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "LcCtDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "MedGDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "MedNDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "MedRDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "MedADate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "BPDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "WHRBDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "WCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "HCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "HRDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "HTDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "WTDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "NtrCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "ExeCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "SmCCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "DiaCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "PsyCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"},
+    {"item": "OthCDate", "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "record": "always"}
+  ],
+  "derived": {
+    "hasEyeExam": {"type": "boolean", "value": {"eq": [{"item": "value_DMValue_"}, true]}},
+    "hasFootExam": {"type": "boolean", "value": {"or": [{"eq": [{"item": "value_DMValue_"}, true]}, {"eq": [{"item": "value_PVDValue_"}, true]}]}},
+    "lastSmkS": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMKS"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastSmkH": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMKH"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastSmkC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMKC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDaySmkS": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMKS"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastDayExer": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "EXER"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastExer": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "EXER"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayDiet": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DIET"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastDiet": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DIET"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayDpSc": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DPSC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastDpSc": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DPSC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayStSc": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "STSC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastStSc": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "STSC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayLcCt": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "LCCT"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastLcCt": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "LCCT"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayMedG": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDG"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastMedG": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDG"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayMedN": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDN"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastMedN": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDN"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayMedR": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDR"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastMedR": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDR"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayMedA": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDA"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastMedA": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "MEDA"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayBP": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "BP"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastBP": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "BP"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayWHRB": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WHRB"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastWHRB": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WHRB"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayWC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastWC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayHC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastHC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayHR": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HR"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastHR": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HR"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayHT": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HT"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastHT": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HT"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayWT": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WT"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastWT": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "WT"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTEx": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTEX"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTEx": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTEX"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTNe": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTNE"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTNe": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTNE"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTIs": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTIS"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTIs": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTIS"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTUl": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTUL"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTUl": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTUL"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTIn": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTIN"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTIn": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTIN"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTOt": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTOT"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTOt": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTOT"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayFTRe": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTRE"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastFTRe": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "FTRE"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayiDia": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IDIA"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastiDia": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IDIA"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayiHyp": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IHYP"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastiHyp": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IHYP"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayiOth": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IOTH"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastiOth": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IOTH"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayiRef": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IREF"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastiRef": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "IREF"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayHbA1": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HBA1"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastHbA1": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HBA1"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayLDL": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "LDL"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastLDL": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "LDL"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayHDL": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HDL"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastHDL": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "HDL"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayTCHL": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "TCHL"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastTCHL": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "TCHL"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayTRIG": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "TRIG"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastTRIG": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "TRIG"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayBG": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "BG"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastBG": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "BG"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayUALB": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "UALB"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastUALB": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "UALB"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDay24UA": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "24UA"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "last24UA": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "24UA"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayNtrC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "NTRC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastNtrC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "NTRC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayExeC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "EXEC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastExeC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "EXEC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDaySmCC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMCC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastSmCC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "SMCC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayDiaC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DIAC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastDiaC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "DIAC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayPsyC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "PSYC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastPsyC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "PSYC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "lastDayOthC": {
+      "type": "text",
+      "value": {
+        "format": [
+          {
+            "first": {
+              "each": [
+                {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "OTHC"]}]},
+                {"var": "row", "field": "entered"}
+              ]
+            }
+          },
+          "yyyy-MM-dd"
+        ]
+      }
+    },
+    "lastOthC": {
+      "type": "text",
+      "value": {
+        "first": {
+          "each": [
+            {"where": [{"result": "lastData"}, {"eq": [{"upper": {"var": "row", "field": "type"}}, "OTHC"]}]},
+            {"var": "row", "field": "value"}
+          ]
+        }
+      }
+    },
+    "differingSmkH": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "SmkHDate"}, {"item": "value_SmkHValue_"}]},
+                  {"not": {"eq": [{"first": [{"item": "SmkHDate"}, ""]}, {"first": [{"item": "SmkDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "SmkHDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "SmkHComments"}, {"item": "value_SmkHValue_"}]},
+                  {"not": {"eq": [{"first": [{"item": "SmkHComments"}, ""]}, {"first": [{"item": "SmkComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "SmkHComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingSmkC": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "SmkCDate"}, {"item": "value_SmkCValue_"}]},
+                  {"not": {"eq": [{"first": [{"item": "SmkCDate"}, ""]}, {"first": [{"item": "SmkDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "SmkCDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "SmkCComments"}, {"item": "value_SmkCValue_"}]},
+                  {"not": {"eq": [{"first": [{"item": "SmkCComments"}, ""]}, {"first": [{"item": "SmkComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "SmkCComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingFTEx": {
+      "type": "text",
+      "value": {
+        "if": [
+          {
+            "and": [
+              {"anyAnswered": [{"item": "FTExDate"}, {"item": "FTExValue"}]},
+              {"not": {"eq": [{"first": [{"item": "FTExDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTExDate"}, "no date"]},
+          null
+        ]
+      }
+    },
+    "differingFTNe": {
+      "type": "text",
+      "value": {
+        "if": [
+          {
+            "and": [
+              {"anyAnswered": [{"item": "FTNeComments"}, {"item": "FTNeValue"}]},
+              {"not": {"eq": [{"first": [{"item": "FTNeComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTNeComments"}, "no comment"]},
+          null
+        ]
+      }
+    },
+    "differingFTIs": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTIsDate"}, {"item": "FTIsValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTIsDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTIsDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTIsComments"}, {"item": "FTIsValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTIsComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTIsComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingFTUl": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTUlDate"}, {"item": "FTUlValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTUlDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTUlDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTUlComments"}, {"item": "FTUlValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTUlComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTUlComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingFTIn": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTInDate"}, {"item": "FTInValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTInDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTInDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTInComments"}, {"item": "FTInValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTInComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTInComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingFTOt": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTOtDate"}, {"item": "FTOtValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTOtDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTOtDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTOtComments"}, {"item": "FTOtValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTOtComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTOtComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingFTRe": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTReDate"}, {"item": "FTReValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTReDate"}, ""]}, {"first": [{"item": "FTDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTReDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "FTReComments"}, {"item": "FTReValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "FTReComments"}, ""]}, {"first": [{"item": "FTComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "FTReComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingiHyp": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iHypDate"}, {"item": "iHypValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iHypDate"}, ""]}, {"first": [{"item": "iDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iHypDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iHypComments"}, {"item": "iHypValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iHypComments"}, ""]}, {"first": [{"item": "iComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iHypComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingiOth": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iOthDate"}, {"item": "iOthValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iOthDate"}, ""]}, {"first": [{"item": "iDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iOthDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iOthComments"}, {"item": "iOthValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iOthComments"}, ""]}, {"first": [{"item": "iComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iOthComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "differingiRef": {
+      "type": "text",
+      "value": {
+        "join": [
+          ", ",
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iRefDate"}, {"item": "iRefValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iRefDate"}, ""]}, {"first": [{"item": "iDate"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iRefDate"}, "no date"]},
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"anyAnswered": [{"item": "iRefComments"}, {"item": "iRefValue"}]},
+                  {"not": {"eq": [{"first": [{"item": "iRefComments"}, ""]}, {"first": [{"item": "iComments"}, ""]}]}}
+                ]
+              },
+              {"first": [{"item": "iRefComments"}, "no comment"]},
+              null
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "calculations": [
+    {
+      "item": "SmkHDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkHValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkHValue_"}, {"stored": "value_SmkHValue_"}]}}
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "SmkHDate"}
+        ]
+      }
+    },
+    {
+      "item": "SmkCDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkCValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkCValue_"}, {"stored": "value_SmkCValue_"}]}}
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "SmkDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "SmkCDate"}
+        ]
+      }
+    },
+    {
+      "item": "SmkHComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkHValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkHValue_"}, {"stored": "value_SmkHValue_"}]}}
+                ]
+              },
+              {"not": {"eq": [{"first": [{"item": "SmkComments"}, ""]}, {"first": [{"stored": "SmkComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "SmkComments"}, ""]},
+          {"stored": "SmkHComments"}
+        ]
+      }
+    },
+    {
+      "item": "SmkCComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkCValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkCValue_"}, {"stored": "value_SmkCValue_"}]}}
+                ]
+              },
+              {"not": {"eq": [{"first": [{"item": "SmkComments"}, ""]}, {"first": [{"stored": "SmkComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "SmkComments"}, ""]},
+          {"stored": "SmkCComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTExDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTExValue"}}, {"not": {"eq": [{"item": "FTExValue"}, {"stored": "FTExValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTExDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTIsDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTIsValue"}}, {"not": {"eq": [{"item": "FTIsValue"}, {"stored": "FTIsValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTIsDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTUlDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTUlValue"}}, {"not": {"eq": [{"item": "FTUlValue"}, {"stored": "FTUlValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTUlDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTInDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTInValue"}}, {"not": {"eq": [{"item": "FTInValue"}, {"stored": "FTInValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTInDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTOtDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTOtValue"}}, {"not": {"eq": [{"item": "FTOtValue"}, {"stored": "FTOtValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTOtDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTReDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTReValue"}}, {"not": {"eq": [{"item": "FTReValue"}, {"stored": "FTReValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "FTDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "FTReDate"}
+        ]
+      }
+    },
+    {
+      "item": "FTNeComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTNeValue"}}, {"not": {"eq": [{"item": "FTNeValue"}, {"stored": "FTNeValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTNeComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTIsComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTIsValue"}}, {"not": {"eq": [{"item": "FTIsValue"}, {"stored": "FTIsValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTIsComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTUlComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTUlValue"}}, {"not": {"eq": [{"item": "FTUlValue"}, {"stored": "FTUlValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTUlComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTInComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTInValue"}}, {"not": {"eq": [{"item": "FTInValue"}, {"stored": "FTInValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTInComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTOtComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTOtValue"}}, {"not": {"eq": [{"item": "FTOtValue"}, {"stored": "FTOtValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTOtComments"}
+        ]
+      }
+    },
+    {
+      "item": "FTReComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTReValue"}}, {"not": {"eq": [{"item": "FTReValue"}, {"stored": "FTReValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "FTComments"}, ""]}, {"first": [{"stored": "FTComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "FTComments"}, ""]},
+          {"stored": "FTReComments"}
+        ]
+      }
+    },
+    {
+      "item": "iHypDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iHypValue"}}, {"not": {"eq": [{"item": "iHypValue"}, {"stored": "iHypValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "iHypDate"}
+        ]
+      }
+    },
+    {
+      "item": "iOthDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iOthValue"}}, {"not": {"eq": [{"item": "iOthValue"}, {"stored": "iOthValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "iOthDate"}
+        ]
+      }
+    },
+    {
+      "item": "iRefDate",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iRefValue"}}, {"not": {"eq": [{"item": "iRefValue"}, {"stored": "iRefValue"}]}}]},
+              {
+                "not": {
+                  "eq": [
+                    {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+                    {"first": [{"stored": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]}
+                  ]
+                }
+              }
+            ]
+          },
+          {"first": [{"item": "iDate"}, {"format": [{"fact": "today"}, "yyyy-MM-dd"]}]},
+          {"stored": "iRefDate"}
+        ]
+      }
+    },
+    {
+      "item": "iHypComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iHypValue"}}, {"not": {"eq": [{"item": "iHypValue"}, {"stored": "iHypValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "iComments"}, ""]}, {"first": [{"stored": "iComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "iComments"}, ""]},
+          {"stored": "iHypComments"}
+        ]
+      }
+    },
+    {
+      "item": "iOthComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iOthValue"}}, {"not": {"eq": [{"item": "iOthValue"}, {"stored": "iOthValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "iComments"}, ""]}, {"first": [{"stored": "iComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "iComments"}, ""]},
+          {"stored": "iOthComments"}
+        ]
+      }
+    },
+    {
+      "item": "iRefComments",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iRefValue"}}, {"not": {"eq": [{"item": "iRefValue"}, {"stored": "iRefValue"}]}}]},
+              {"not": {"eq": [{"first": [{"item": "iComments"}, ""]}, {"first": [{"stored": "iComments"}, ""]}]}}
+            ]
+          },
+          {"first": [{"item": "iComments"}, ""]},
+          {"stored": "iRefComments"}
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "items": ["FTExValue", "FTNeValue", "FTIsValue", "FTUlValue", "FTInValue", "FTOtValue", "FTReValue"],
+      "when": {"derived": "hasFootExam"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {
+      "items": [
+        "iDiaValue",
+        "iHypValue",
+        "iOthValue",
+        "iRefValue",
+        "value_HbA1Value_",
+        "value_HbA1Comments_",
+        "value_DiaCValue_",
+        "value_DiaCComments_"
+      ],
+      "when": {"derived": "hasEyeExam"},
+      "effect": "enable",
+      "otherwise": "clear"
+    },
+    {"items": ["value_HbA1Date_"], "when": {"derived": "hasEyeExam"}, "effect": "enable", "otherwise": "keep"}
+  ],
+  "checks": [
+    {
+      "id": "format-BP",
+      "items": ["value_BPValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_BPValue_"}}},
+              {
+                "and": [
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 0]}, "0123456789"]},
+                      {"in": [{"length": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 0]}}, [2, 3]]}
+                    ]
+                  },
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 1]}, "0123456789"]},
+                      {"in": [{"length": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 1]}}, [2, 3]]}
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {"length": {"trim": {"item": "value_BPValue_"}}},
+                      {
+                        "add": [
+                          {"length": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 0]}},
+                          {"length": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 1]}},
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {"number": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 1]}},
+                      {"number": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 0]}}
+                    ]
+                  },
+                  {"le": [{"number": {"at": [{"split": [{"trim": {"item": "value_BPValue_"}}, "/"]}, 0]}}, 300]}
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_BPValue_"}, {"item": "value_BPValue_"}]}]}
+        ]
+      },
+      "message": "Blood Pressure must be in ###/### format"
+    },
+    {
+      "id": "range-HT",
+      "items": ["value_HTValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_HTValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_HTValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_HTValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_HTValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_HTValue_"}}}, 300.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_HTValue_"}, {"item": "value_HTValue_"}]}]}
+        ]
+      },
+      "message": "Height is not in the range 0 through 300"
+    },
+    {
+      "id": "range-WT",
+      "items": ["value_WTValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_WTValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_WTValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_WTValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_WTValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_WTValue_"}}}, 300.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_WTValue_"}, {"item": "value_WTValue_"}]}]}
+        ]
+      },
+      "message": "Weight is not in the range 0 through 300"
+    },
+    {
+      "id": "range-WC",
+      "items": ["value_WCValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_WCValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_WCValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_WCValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_WCValue_"}}}, 40.0]},
+                          {"le": [{"number": {"trim": {"item": "value_WCValue_"}}}, 500.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_WCValue_"}, {"item": "value_WCValue_"}]}]}
+        ]
+      },
+      "message": "Waist Circumference is not in the range 40 through 500"
+    },
+    {
+      "id": "range-HC",
+      "items": ["value_HCValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_HCValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_HCValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_HCValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_HCValue_"}}}, 40.0]},
+                          {"le": [{"number": {"trim": {"item": "value_HCValue_"}}}, 700.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_HCValue_"}, {"item": "value_HCValue_"}]}]}
+        ]
+      },
+      "message": "Hip Circumference is not in the range 40 through 700"
+    },
+    {
+      "id": "range-HR",
+      "items": ["value_HRValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_HRValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_HRValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_HRValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_HRValue_"}}}, 40.0]},
+                          {"le": [{"number": {"trim": {"item": "value_HRValue_"}}}, 180.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_HRValue_"}, {"item": "value_HRValue_"}]}]}
+        ]
+      },
+      "message": "Heart Rate is not in the range 40 through 180"
+    },
+    {
+      "id": "range-HbA1",
+      "items": ["value_HbA1Value_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_HbA1Value_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_HbA1Value_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_HbA1Value_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_HbA1Value_"}}}, 0.04]},
+                          {"le": [{"number": {"trim": {"item": "value_HbA1Value_"}}}, 0.2]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_HbA1Value_"}, {"item": "value_HbA1Value_"}]}]
+          }
+        ]
+      },
+      "message": "HbA1c is not in the range 0.04 through 0.2"
+    },
+    {
+      "id": "date-HbA1",
+      "items": ["value_HbA1Value_", "value_HbA1Date_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_HbA1Value_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_HbA1Date_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_HbA1Date_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_HbA1Date_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_HbA1Date_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_HbA1Date_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_HbA1Value_"}, {"item": "value_HbA1Value_"}]},
+              {"eq": [{"stored": "value_HbA1Date_"}, {"item": "value_HbA1Date_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of HbA1c is invalid"
+    },
+    {
+      "id": "range-BG",
+      "items": ["value_BGValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_BGValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_BGValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_BGValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_BGValue_"}}}, 1.5]},
+                          {"le": [{"number": {"trim": {"item": "value_BGValue_"}}}, 30.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {"and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_BGValue_"}, {"item": "value_BGValue_"}]}]}
+        ]
+      },
+      "message": "Blood Glucose is not in the range 1.5 through 30.0"
+    },
+    {
+      "id": "date-BG",
+      "items": ["value_BGValue_", "value_BGDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_BGValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_BGDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_BGDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_BGDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_BGDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_BGDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_BGValue_"}, {"item": "value_BGValue_"}]},
+              {"eq": [{"stored": "value_BGDate_"}, {"item": "value_BGDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Blood Glucose is invalid"
+    },
+    {
+      "id": "range-LDL",
+      "items": ["value_LDLValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_LDLValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_LDLValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_LDLValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_LDLValue_"}}}, 0.5]},
+                          {"le": [{"number": {"trim": {"item": "value_LDLValue_"}}}, 10.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_LDLValue_"}, {"item": "value_LDLValue_"}]}]
+          }
+        ]
+      },
+      "message": "Low Density Lipid is not in the range 0.5 through 10"
+    },
+    {
+      "id": "date-LDL",
+      "items": ["value_LDLValue_", "value_LDLDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_LDLValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_LDLDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_LDLDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_LDLDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_LDLDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_LDLDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_LDLValue_"}, {"item": "value_LDLValue_"}]},
+              {"eq": [{"stored": "value_LDLDate_"}, {"item": "value_LDLDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Low Density Lipid is invalid"
+    },
+    {
+      "id": "range-HDL",
+      "items": ["value_HDLValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_HDLValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_HDLValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_HDLValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_HDLValue_"}}}, 0.4]},
+                          {"le": [{"number": {"trim": {"item": "value_HDLValue_"}}}, 4.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_HDLValue_"}, {"item": "value_HDLValue_"}]}]
+          }
+        ]
+      },
+      "message": "High Density Lipid is not in the range 0.4 through 4.0"
+    },
+    {
+      "id": "date-HDL",
+      "items": ["value_HDLValue_", "value_HDLDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_HDLValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_HDLDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_HDLDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_HDLDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_HDLDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_HDLDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_HDLValue_"}, {"item": "value_HDLValue_"}]},
+              {"eq": [{"stored": "value_HDLDate_"}, {"item": "value_HDLDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of High Density Lipid is invalid"
+    },
+    {
+      "id": "range-TCHL",
+      "items": ["value_TCHLValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_TCHLValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_TCHLValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_TCHLValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_TCHLValue_"}}}, 2.0]},
+                          {"le": [{"number": {"trim": {"item": "value_TCHLValue_"}}}, 12.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_TCHLValue_"}, {"item": "value_TCHLValue_"}]}]
+          }
+        ]
+      },
+      "message": "Total Cholesterol is not in the range 2.0 through 12.0"
+    },
+    {
+      "id": "date-TCHL",
+      "items": ["value_TCHLValue_", "value_TCHLDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_TCHLValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_TCHLDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_TCHLDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_TCHLDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_TCHLDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_TCHLDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_TCHLValue_"}, {"item": "value_TCHLValue_"}]},
+              {"eq": [{"stored": "value_TCHLDate_"}, {"item": "value_TCHLDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Total Cholesterol is invalid"
+    },
+    {
+      "id": "range-TRIG",
+      "items": ["value_TRIGValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_TRIGValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_TRIGValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_TRIGValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_TRIGValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_TRIGValue_"}}}, 35.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_TRIGValue_"}, {"item": "value_TRIGValue_"}]}]
+          }
+        ]
+      },
+      "message": "Triglycerides is not in the range 0.0 through 35.0"
+    },
+    {
+      "id": "date-TRIG",
+      "items": ["value_TRIGValue_", "value_TRIGDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_TRIGValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_TRIGDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_TRIGDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_TRIGDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_TRIGDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_TRIGDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_TRIGValue_"}, {"item": "value_TRIGValue_"}]},
+              {"eq": [{"stored": "value_TRIGDate_"}, {"item": "value_TRIGDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Triglycerides is invalid"
+    },
+    {
+      "id": "range-UALB",
+      "items": ["value_UALBValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_UALBValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_UALBValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_UALBValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_UALBValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_UALBValue_"}}}, 100.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_UALBValue_"}, {"item": "value_UALBValue_"}]}]
+          }
+        ]
+      },
+      "message": "Urine alb: creat ratio is not in the range 0 through 100"
+    },
+    {
+      "id": "date-UALB",
+      "items": ["value_UALBValue_", "value_UALBDate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_UALBValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_UALBDate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_UALBDate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_UALBDate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_UALBDate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_UALBDate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_UALBValue_"}, {"item": "value_UALBValue_"}]},
+              {"eq": [{"stored": "value_UALBDate_"}, {"item": "value_UALBDate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Urine alb: creat ratio is invalid"
+    },
+    {
+      "id": "range-24UA",
+      "items": ["value_24UAValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_24UAValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_24UAValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_24UAValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_24UAValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_24UAValue_"}}}, 500.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_24UAValue_"}, {"item": "value_24UAValue_"}]}]
+          }
+        ]
+      },
+      "message": "24 hour urine albumin is not in the range 0 through 500"
+    },
+    {
+      "id": "date-24UA",
+      "items": ["value_24UAValue_", "value_24UADate_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_24UAValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "value_24UADate_"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "value_24UADate_"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "value_24UADate_"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "value_24UADate_"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "value_24UADate_"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_24UAValue_"}, {"item": "value_24UAValue_"}]},
+              {"eq": [{"stored": "value_24UADate_"}, {"item": "value_24UADate_"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of 24 hour urine albumin is invalid"
+    },
+    {
+      "id": "date-FTEx",
+      "items": ["FTExValue", "FTDate", "FTExDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTExValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTExDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTExDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTExDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTExDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTExDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTExValue"}, {"item": "FTExValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTExDate"}, {"item": "FTExDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Significant Pathology is invalid"
+    },
+    {
+      "id": "date-FTNe",
+      "items": ["FTNeValue", "FTDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTNeValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTNeValue"}, {"item": "FTNeValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Neuropathy is invalid"
+    },
+    {
+      "id": "date-FTIs",
+      "items": ["FTIsValue", "FTDate", "FTIsDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTIsValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTIsDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTIsDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTIsDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTIsDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTIsDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTIsValue"}, {"item": "FTIsValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTIsDate"}, {"item": "FTIsDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Ischemia is invalid"
+    },
+    {
+      "id": "date-FTUl",
+      "items": ["FTUlValue", "FTDate", "FTUlDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTUlValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTUlDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTUlDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTUlDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTUlDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTUlDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTUlValue"}, {"item": "FTUlValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTUlDate"}, {"item": "FTUlDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Ulcer is invalid"
+    },
+    {
+      "id": "date-FTIn",
+      "items": ["FTInValue", "FTDate", "FTInDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTInValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTInDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTInDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTInDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTInDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTInDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTInValue"}, {"item": "FTInValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTInDate"}, {"item": "FTInDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Infection is invalid"
+    },
+    {
+      "id": "date-FTOt",
+      "items": ["FTOtValue", "FTDate", "FTOtDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTOtValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTOtDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTOtDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTOtDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTOtDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTOtDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTOtValue"}, {"item": "FTOtValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTOtDate"}, {"item": "FTOtDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Other Vascular Abnormality is invalid"
+    },
+    {
+      "id": "date-FTRe",
+      "items": ["FTReValue", "FTDate", "FTReDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "FTReValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "FTReDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "FTReDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "FTReDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "FTReDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "FTReDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "FTReValue"}, {"item": "FTReValue"}]},
+              {"eq": [{"stored": "FTDate"}, {"item": "FTDate"}]},
+              {"eq": [{"stored": "FTReDate"}, {"item": "FTReDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Referral made is invalid"
+    },
+    {
+      "id": "date-iDia",
+      "items": ["iDiaValue", "iDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "iDiaValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "iDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "iDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "iDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "iDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "iDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "iDiaValue"}, {"item": "iDiaValue"}]},
+              {"eq": [{"stored": "iDate"}, {"item": "iDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Diabetic Retinopathy is invalid"
+    },
+    {
+      "id": "date-iHyp",
+      "items": ["iHypValue", "iDate", "iHypDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "iHypValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "iHypDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "iHypDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "iHypDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "iHypDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "iHypDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "iHypValue"}, {"item": "iHypValue"}]},
+              {"eq": [{"stored": "iDate"}, {"item": "iDate"}]},
+              {"eq": [{"stored": "iHypDate"}, {"item": "iHypDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Hypertensive Retinopathy is invalid"
+    },
+    {
+      "id": "date-iOth",
+      "items": ["iOthValue", "iDate", "iOthDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "iOthValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "iOthDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "iOthDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "iOthDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "iOthDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "iOthDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "iOthValue"}, {"item": "iOthValue"}]},
+              {"eq": [{"stored": "iDate"}, {"item": "iDate"}]},
+              {"eq": [{"stored": "iOthDate"}, {"item": "iOthDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Other Vascular Abnormality is invalid"
+    },
+    {
+      "id": "date-iRef",
+      "items": ["iRefValue", "iDate", "iRefDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "iRefValue"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "iRefDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "iRefDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "iRefDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "iRefDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "iRefDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "iRefValue"}, {"item": "iRefValue"}]},
+              {"eq": [{"stored": "iDate"}, {"item": "iDate"}]},
+              {"eq": [{"stored": "iRefDate"}, {"item": "iRefDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Referral Made is invalid"
+    },
+    {
+      "id": "range-SmkS",
+      "items": ["value_SmkSValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_SmkSValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_SmkSValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_SmkSValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_SmkSValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_SmkSValue_"}}}, 80.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_SmkSValue_"}, {"item": "value_SmkSValue_"}]}]
+          }
+        ]
+      },
+      "message": "Cigarette Smoking Status is not in the range 0 through 80"
+    },
+    {
+      "id": "date-SmkS",
+      "items": ["value_SmkSValue_", "SmkDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_SmkSValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "SmkDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "SmkDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "SmkDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "SmkDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "SmkDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_SmkSValue_"}, {"item": "value_SmkSValue_"}]},
+              {"eq": [{"stored": "SmkDate"}, {"item": "SmkDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Cigarette Smoking Status is invalid"
+    },
+    {
+      "id": "range-SmkH",
+      "items": ["value_SmkHValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_SmkHValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_SmkHValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_SmkHValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_SmkHValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_SmkHValue_"}}}, 150.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_SmkHValue_"}, {"item": "value_SmkHValue_"}]}]
+          }
+        ]
+      },
+      "message": "Cigarette Smoking History is not in the range 0 through 150"
+    },
+    {
+      "id": "date-SmkH",
+      "items": ["value_SmkHValue_", "SmkDate", "SmkHDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_SmkHValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "SmkHDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "SmkHDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "SmkHDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "SmkHDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "SmkHDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_SmkHValue_"}, {"item": "value_SmkHValue_"}]},
+              {"eq": [{"stored": "SmkDate"}, {"item": "SmkDate"}]},
+              {"eq": [{"stored": "SmkHDate"}, {"item": "SmkHDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Cigarette Smoking History is invalid"
+    },
+    {
+      "id": "format-SmkC",
+      "items": ["value_SmkCValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_SmkCValue_"}}},
+              {
+                "and": [
+                  {"answered": {"toDate": [{"trim": {"item": "value_SmkCValue_"}}, "year-first"]}},
+                  {"not": {"contains": [{"trim": {"item": "value_SmkCValue_"}}, "/"]}},
+                  {
+                    "if": [
+                      {"answered": {"toDate": [{"trim": {"item": "value_SmkCValue_"}}, "year-first"]}},
+                      {"ge": [{"year": {"toDate": [{"trim": {"item": "value_SmkCValue_"}}, "year-first"]}}, 1900]},
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_SmkCValue_"}, {"item": "value_SmkCValue_"}]}]
+          }
+        ]
+      },
+      "message": "The date of Cigarette Smoking Cessation is invalid"
+    },
+    {
+      "id": "date-SmkC",
+      "items": ["value_SmkCValue_", "SmkDate", "SmkCDate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"item": "value_SmkCValue_"}},
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "SmkCDate"}}},
+                  {
+                    "and": [
+                      {"answered": {"toDate": [{"item": "SmkCDate"}, "year-first"]}},
+                      {"not": {"contains": [{"item": "SmkCDate"}, "/"]}},
+                      {
+                        "if": [
+                          {"answered": {"toDate": [{"item": "SmkCDate"}, "year-first"]}},
+                          {"ge": [{"year": {"toDate": [{"item": "SmkCDate"}, "year-first"]}}, 1900]},
+                          false
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {"not": {"eq": [{"submission": true}, "saveExit"]}},
+              {"eq": [{"stored": "value_SmkCValue_"}, {"item": "value_SmkCValue_"}]},
+              {"eq": [{"stored": "SmkDate"}, {"item": "SmkDate"}]},
+              {"eq": [{"stored": "SmkCDate"}, {"item": "SmkCDate"}]}
+            ]
+          }
+        ]
+      },
+      "message": "The date of Cigarette Smoking Cessation is invalid"
+    },
+    {
+      "id": "range-Exer",
+      "items": ["value_ExerValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_ExerValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_ExerValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_ExerValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_ExerValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_ExerValue_"}}}, 1200.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_ExerValue_"}, {"item": "value_ExerValue_"}]}]
+          }
+        ]
+      },
+      "message": "Exercise is not in the range 0 through 1200"
+    },
+    {
+      "id": "range-Diet",
+      "items": ["value_DietValue_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "or": [
+          {
+            "or": [
+              {"missing": {"trim": {"item": "value_DietValue_"}}},
+              {
+                "and": [
+                  {"answered": {"number": {"trim": {"item": "value_DietValue_"}}}},
+                  {
+                    "if": [
+                      {"answered": {"number": {"trim": {"item": "value_DietValue_"}}}},
+                      {
+                        "and": [
+                          {"ge": [{"number": {"trim": {"item": "value_DietValue_"}}}, 0.0]},
+                          {"le": [{"number": {"trim": {"item": "value_DietValue_"}}}, 20.0]}
+                        ]
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [{"not": {"eq": [{"submission": true}, "saveExit"]}}, {"eq": [{"stored": "value_DietValue_"}, {"item": "value_DietValue_"}]}]
+          }
+        ]
+      },
+      "message": "Diet is not in the range 0 through 20"
+    },
+    {
+      "id": "visitDate",
+      "items": ["value_visitCod_"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "valid": {
+        "and": [
+          {"answered": {"trim": {"item": "value_visitCod_"}}},
+          {
+            "or": [
+              {"eq": [{"stored": "value_visitCod_"}, {"item": "value_visitCod_"}]},
+              {
+                "and": [
+                  {"answered": {"toDate": [{"item": "value_visitCod_"}, "year-first"]}},
+                  {"not": {"contains": [{"item": "value_visitCod_"}, "/"]}},
+                  {
+                    "if": [
+                      {"answered": {"toDate": [{"item": "value_visitCod_"}, "year-first"]}},
+                      {"ge": [{"year": {"toDate": [{"item": "value_visitCod_"}, "year-first"]}}, 1900]},
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "The date of FP Visit Date is invalid"
+    }
+  ],
+  "commands": {
+    "details": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "toggle",
+          "regions": [
+            "subjective",
+            "showDetailTitle",
+            "hideDetailTitle",
+            "bigS",
+            "historyLabel",
+            "detailHistory",
+            "psychHead1",
+            "psychHead2",
+            "psychHead3",
+            "psychHead4",
+            "medHead1",
+            "medHead2",
+            "medHead3",
+            "medHead4",
+            "bigO",
+            "objective",
+            "vitalsLabel",
+            "vitalHead1",
+            "vitalHead2",
+            "vitalHead3",
+            "detailVital",
+            "examLabel",
+            "labsLabel",
+            "detailFT",
+            "detailEye",
+            "bigA",
+            "assessment",
+            "bigP",
+            "plan",
+            "diagnosis",
+            "detailDiag",
+            "CounsellingLabel",
+            "counselling",
+            "detailLab",
+            "medications",
+            "medicationAllergies",
+            "medAllergiesLabel",
+            "medLabel"
+          ]
+        }
+      ]
+    },
+    "showHistory": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["history"]}]},
+    "clearAnswer": {"arguments": {"answer": "item"}, "steps": [{"do": "clear", "items": [{"var": "answer"}]}]},
+    "showVital": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["vital"]}]},
+    "showExaminationFoot": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["examinationFoot", "examinationEye"]}]},
+    "showLabs": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["labs"]}]},
+    "showDiagnosis": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["diagnosis"]}]},
+    "showMedications": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["medications"]}]},
+    "showMedicationAllergies": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["medicationAllergies"]}]},
+    "showCounselling": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["counselling"]}]},
+    "showExams": {
+      "readOnly": true,
+      "steps": [
+        {"do": "toggle", "regions": ["examinationFoot"], "show": true, "when": {"derived": "hasFootExam"}},
+        {"do": "toggle", "regions": ["examinationFoot"], "show": false, "when": {"not": {"derived": "hasFootExam"}}},
+        {"do": "toggle", "regions": ["examinationEye"], "show": true, "when": {"derived": "hasEyeExam"}},
+        {"do": "toggle", "regions": ["examinationEye"], "show": false, "when": {"not": {"derived": "hasEyeExam"}}}
+      ]
+    },
+    "answerFootExam": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"eq": [{"item": "FTExValue"}, "no"]},
+          "assign": [
+            {"item": "FTNeValue", "value": "no"},
+            {"item": "FTIsValue", "value": "no"},
+            {"item": "FTUlValue", "value": "no"},
+            {"item": "FTInValue", "value": "no"},
+            {"item": "FTOtValue", "value": "no"},
+            {
+              "item": "FTDate",
+              "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]},
+              "ifEmpty": true,
+              "when": {"not": {"eq": [{"item": "FTNeValue"}, "no"]}}
+            },
+            {"item": "FTReValue", "value": null, "when": {"eq": [{"item": "FTReValue"}, "yes"]}}
+          ]
+        }
+      ]
+    },
+    "keepNo": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "stop",
+          "when": {
+            "not": {
+              "and": [
+                {"and": [{"eq": [{"item": "FTExValue"}, "no"]}, {"not": {"eq": [{"stored": "FTExValue"}, "no"]}}]},
+                {"eq": [{"var": "answer"}, "yes"]}
+              ]
+            }
+          }
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": "no"}]},
+        {"do": "alert", "message": "Significant Pathology of the foot exam is answered No. Change that answer first."}
+      ]
+    },
+    "keepOpen": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "stop",
+          "when": {
+            "not": {
+              "and": [
+                {"and": [{"eq": [{"item": "FTExValue"}, "no"]}, {"not": {"eq": [{"stored": "FTExValue"}, "no"]}}]},
+                {"eq": [{"var": "answer"}, "yes"]}
+              ]
+            }
+          }
+        },
+        {"do": "assign", "assign": [{"item": {"var": "answer"}, "value": null}]},
+        {"do": "alert", "message": "Significant Pathology of the foot exam is answered No. Change that answer first."}
+      ]
+    },
+    "dateToday": {
+      "arguments": {"date": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}}]}]
+    },
+    "dateTodayIfEmpty": {
+      "arguments": {"date": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "ifEmpty": true}]}]
+    },
+    "dateOfAnswer": {
+      "arguments": {"date": "item", "answer": "item"},
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"answered": {"trim": {"text": {"var": "answer"}}}},
+          "assign": [{"item": {"var": "date"}, "value": {"format": [{"fact": "today"}, "yyyy-MM-dd"]}, "ifEmpty": true}]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "open", "command": "showExams"},
+    {"on": "change", "items": ["value_DMValue_", "value_PVDValue_"], "command": "showExams"},
+    {"on": "change", "items": ["FTExValue"], "command": "answerFootExam"},
+    {"on": "change", "items": ["FTNeValue"], "command": {"name": "keepNo", "with": {"answer": "FTNeValue"}}},
+    {"on": "change", "items": ["FTIsValue"], "command": {"name": "keepNo", "with": {"answer": "FTIsValue"}}},
+    {"on": "change", "items": ["FTUlValue"], "command": {"name": "keepNo", "with": {"answer": "FTUlValue"}}},
+    {"on": "change", "items": ["FTInValue"], "command": {"name": "keepNo", "with": {"answer": "FTInValue"}}},
+    {"on": "change", "items": ["FTOtValue"], "command": {"name": "keepNo", "with": {"answer": "FTOtValue"}}},
+    {"on": "change", "items": ["FTReValue"], "command": {"name": "keepOpen", "with": {"answer": "FTReValue"}}},
+    {"on": "change", "items": ["SmkDate"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "SmkDate"}}},
+    {"on": "change", "items": ["FTDate"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "FTDate"}}},
+    {"on": "change", "items": ["iDate"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "iDate"}}},
+    {"on": "change", "items": ["value_HbA1Date_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_HbA1Date_"}}},
+    {"on": "change", "items": ["value_LDLDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_LDLDate_"}}},
+    {"on": "change", "items": ["value_HDLDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_HDLDate_"}}},
+    {"on": "change", "items": ["value_TCHLDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_TCHLDate_"}}},
+    {"on": "change", "items": ["value_TRIGDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_TRIGDate_"}}},
+    {"on": "change", "items": ["value_BGDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_BGDate_"}}},
+    {"on": "change", "items": ["value_UALBDate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_UALBDate_"}}},
+    {"on": "change", "items": ["value_24UADate_"], "command": {"name": "dateTodayIfEmpty", "with": {"date": "value_24UADate_"}}},
+    {"on": "change", "items": ["WHRBValue", "value_WHRBComments_"], "command": {"name": "dateToday", "with": {"date": "WHRBDate"}}},
+    {"on": "change", "items": ["value_WCValue_", "value_WCComments_"], "command": {"name": "dateToday", "with": {"date": "WCDate"}}},
+    {"on": "change", "items": ["value_HCValue_", "value_HCComments_"], "command": {"name": "dateToday", "with": {"date": "HCDate"}}},
+    {"on": "change", "items": ["value_HRValue_", "value_HRComments_"], "command": {"name": "dateToday", "with": {"date": "HRDate"}}},
+    {"on": "change", "items": ["value_HTValue_", "value_HTComments_"], "command": {"name": "dateToday", "with": {"date": "HTDate"}}},
+    {"on": "change", "items": ["value_WTValue_", "value_WTComments_"], "command": {"name": "dateToday", "with": {"date": "WTDate"}}},
+    {
+      "on": "change",
+      "items": ["value_BPValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "BPDate", "answer": "value_BPValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_HbA1Value_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_HbA1Date_", "answer": "value_HbA1Value_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_BGValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_BGDate_", "answer": "value_BGValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_LDLValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_LDLDate_", "answer": "value_LDLValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_HDLValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_HDLDate_", "answer": "value_HDLValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_TCHLValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_TCHLDate_", "answer": "value_TCHLValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_TRIGValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_TRIGDate_", "answer": "value_TRIGValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_UALBValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_UALBDate_", "answer": "value_UALBValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_24UAValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "value_24UADate_", "answer": "value_24UAValue_"}}
+    },
+    {"on": "change", "items": ["FTNeValue"], "command": {"name": "dateOfAnswer", "with": {"date": "FTDate", "answer": "FTNeValue"}}},
+    {"on": "change", "items": ["iDiaValue"], "command": {"name": "dateOfAnswer", "with": {"date": "iDate", "answer": "iDiaValue"}}},
+    {
+      "on": "change",
+      "items": ["value_SmkSValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "SmkDate", "answer": "value_SmkSValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_ExerValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "ExerDate", "answer": "value_ExerValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_DietValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "DietDate", "answer": "value_DietValue_"}}
+    },
+    {"on": "change", "items": ["DpScValue"], "command": {"name": "dateOfAnswer", "with": {"date": "DpScDate", "answer": "DpScValue"}}},
+    {"on": "change", "items": ["StScValue"], "command": {"name": "dateOfAnswer", "with": {"date": "StScDate", "answer": "StScValue"}}},
+    {"on": "change", "items": ["LcCtValue"], "command": {"name": "dateOfAnswer", "with": {"date": "LcCtDate", "answer": "LcCtValue"}}},
+    {"on": "change", "items": ["MedGValue"], "command": {"name": "dateOfAnswer", "with": {"date": "MedGDate", "answer": "MedGValue"}}},
+    {"on": "change", "items": ["MedNValue"], "command": {"name": "dateOfAnswer", "with": {"date": "MedNDate", "answer": "MedNValue"}}},
+    {"on": "change", "items": ["MedRValue"], "command": {"name": "dateOfAnswer", "with": {"date": "MedRDate", "answer": "MedRValue"}}},
+    {"on": "change", "items": ["MedAValue"], "command": {"name": "dateOfAnswer", "with": {"date": "MedADate", "answer": "MedAValue"}}},
+    {
+      "on": "change",
+      "items": ["value_NtrCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "NtrCDate", "answer": "value_NtrCValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_ExeCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "ExeCDate", "answer": "value_ExeCValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_SmCCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "SmCCDate", "answer": "value_SmCCValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_DiaCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "DiaCDate", "answer": "value_DiaCValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_PsyCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "PsyCDate", "answer": "value_PsyCValue_"}}
+    },
+    {
+      "on": "change",
+      "items": ["value_OthCValue_"],
+      "command": {"name": "dateOfAnswer", "with": {"date": "OthCDate", "answer": "value_OthCValue_"}}
+    }
+  ],
+  "operations": {
+    "lastData": {
+      "operation": "measurement.latest@1",
+      "load": "open",
+      "input": {
+        "types": [
+          "BP",
+          "HT",
+          "WT",
+          "WHRB",
+          "WC",
+          "HC",
+          "HR",
+          "HbA1",
+          "BG",
+          "LDL",
+          "HDL",
+          "TCHL",
+          "TRIG",
+          "UALB",
+          "24UA",
+          "FTEx",
+          "FTNe",
+          "FTIs",
+          "FTUl",
+          "FTIn",
+          "FTOt",
+          "FTRe",
+          "iDia",
+          "iHyp",
+          "iOth",
+          "iRef",
+          "SmkS",
+          "SmkH",
+          "SmkC",
+          "Exer",
+          "Diet",
+          "DpSc",
+          "StSc",
+          "LcCt",
+          "MedG",
+          "MedN",
+          "MedR",
+          "MedA",
+          "NtrC",
+          "ExeC",
+          "SmCC",
+          "DiaC",
+          "PsyC",
+          "OthC",
+          "MI",
+          "ACS",
+          "Ang",
+          "RVTN",
+          "CVD",
+          "PVD",
+          "DM",
+          "HTN",
+          "Hchl"
+        ],
+        "instructions": [
+          "Sitting Position (nnn/nnn) Target:<130/80 Interval:3mo.",
+          "in cm (nnn) Range:0-300",
+          "in kg (nnn.n) Range:0-300 Interval:3mo.",
+          "Waist/Hip ratio > 0.95 (if male) or > 0.90 (if female)?",
+          "in cm (nnn) Range:40-500 Interval:3mo.",
+          "in cm (nnn) Range:40-700 Interval:3mo.",
+          "in bpm (nnn) Range:40-180",
+          "(n.nn) Range:0.04-0.20 Target:<0.07 Interval:3-6mo.",
+          "in mmol/L (nn.n) Range:1.5-30.0",
+          "in mmol/L (nn.n) Range:0.5-10  Target:<2.5 Interval:6-12mo.",
+          "in mmol/L (n.n) Range:0.4-4.0",
+          "in mmol/L (nn.n) Range:2.0-12.0",
+          "in mmol/L (nn.n) Range:0.0-35.0",
+          "in mg/mmol (nnn.n) Rnage:0-100 Interval:12mo.",
+          "mg/24h (nnn.n) Range:0-500 Interval:12mo.",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "[cig/day 0-80]",
+          "[Cum. pack yrs 0-150]",
+          "Date last quit (yyyy-MM-dd)",
+          "[min/week 0-1200]",
+          "[fruit and veg/day 0-20]",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No",
+          "Yes/No"
+        ],
+        "by": "entered"
+      },
+      "unavailable": "The earlier measurements of the chart could not be read. \"Last Data\" is not known."
+    },
+    "concerns": {
+      "operation": "note.byIssue@1",
+      "load": "open",
+      "input": {"issues": ["CONCERNS"]},
+      "unavailable": "The ongoing concerns of the chart could not be read."
+    },
+    "fluShots": {
+      "operation": "billing.services@1",
+      "load": "open",
+      "input": {"codes": ["G590A", "G591A"], "limit": 1},
+      "unavailable": "The claims of this patient could not be read. A flu shot that was billed is not in the list of medications."
+    },
+    "medications": {
+      "operation": "medication.list@1",
+      "load": "open",
+      "input": {"scope": "all", "order": "newest"},
+      "unavailable": "The medications of the chart could not be read."
+    },
+    "allergies": {"operation": "allergy.list@1", "load": "open", "unavailable": "The allergies of the chart could not be read."}
+  },
+  "effects": [
+    {
+      "id": "readingBP",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_BPValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_BPValue_"}}, {"not": {"eq": [{"item": "value_BPValue_"}, {"stored": "value_BPValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "BPDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "BP",
+        "value": {"trim": {"item": "value_BPValue_"}},
+        "date": {"first": [{"toDate": [{"item": "BPDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Sitting Position (nnn/nnn) Target:<130/80 Interval:3mo.",
+        "comments": {"item": "value_BPComments_"},
+        "definitions": [
+          {
+            "type": "BP",
+            "instruction": "Sitting Position (nnn/nnn) Target:<130/80 Interval:3mo.",
+            "name": "BP",
+            "rule": "Blood Pressure",
+            "description": "Blood Pressure",
+            "pressure": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHT",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_HTValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_HTValue_"}}, {"not": {"eq": [{"item": "value_HTValue_"}, {"stored": "value_HTValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "HTDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HT",
+        "value": {"trim": {"item": "value_HTValue_"}},
+        "date": {"first": [{"toDate": [{"item": "HTDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in cm (nnn) Range:0-300",
+        "comments": {"item": "value_HTComments_"},
+        "definitions": [
+          {
+            "type": "HT",
+            "instruction": "in cm (nnn) Range:0-300",
+            "name": "Ht",
+            "rule": "Numeric Value: 0 to 300",
+            "description": "Height",
+            "least": 0.0,
+            "most": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingWT",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_WTValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_WTValue_"}}, {"not": {"eq": [{"item": "value_WTValue_"}, {"stored": "value_WTValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "WTDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "WT",
+        "value": {"trim": {"item": "value_WTValue_"}},
+        "date": {"first": [{"toDate": [{"item": "WTDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in kg (nnn.n) Range:0-300 Interval:3mo.",
+        "comments": {"item": "value_WTComments_"},
+        "definitions": [
+          {
+            "type": "WT",
+            "instruction": "in kg (nnn.n) Range:0-300 Interval:3mo.",
+            "name": "Wt",
+            "rule": "Numeric Value: 0 to 300",
+            "description": "Weight",
+            "least": 0.0,
+            "most": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingWHRB",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "WHRBValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "WHRBValue"}}, {"not": {"eq": [{"item": "WHRBValue"}, {"stored": "WHRBValue"}]}}]},
+              {"answered": {"trim": {"item": "WHRBDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "WHRB",
+        "value": {"item": "WHRBValue"},
+        "date": {"first": [{"toDate": [{"item": "WHRBDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Waist/Hip ratio > 0.95 (if male) or > 0.90 (if female)?",
+        "comments": {"item": "value_WHRBComments_"},
+        "definitions": [
+          {
+            "type": "WHRB",
+            "instruction": "Waist/Hip ratio > 0.95 (if male) or > 0.90 (if female)?",
+            "name": "Waist:hip",
+            "rule": "Yes/No",
+            "description": "Waist Hip Ratio",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingWC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_WCValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_WCValue_"}}, {"not": {"eq": [{"item": "value_WCValue_"}, {"stored": "value_WCValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "WCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "WC",
+        "value": {"trim": {"item": "value_WCValue_"}},
+        "date": {"first": [{"toDate": [{"item": "WCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in cm (nnn) Range:40-500 Interval:3mo.",
+        "comments": {"item": "value_WCComments_"},
+        "definitions": [
+          {
+            "type": "WC",
+            "instruction": "in cm (nnn) Range:40-500 Interval:3mo.",
+            "name": "Waist Circ.",
+            "rule": "Numeric Value: 40 to 500",
+            "description": "Waist Circumference",
+            "least": 40.0,
+            "most": 500.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_HCValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_HCValue_"}}, {"not": {"eq": [{"item": "value_HCValue_"}, {"stored": "value_HCValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "HCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HC",
+        "value": {"trim": {"item": "value_HCValue_"}},
+        "date": {"first": [{"toDate": [{"item": "HCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in cm (nnn) Range:40-700 Interval:3mo.",
+        "comments": {"item": "value_HCComments_"},
+        "definitions": [
+          {
+            "type": "HC",
+            "instruction": "in cm (nnn) Range:40-700 Interval:3mo.",
+            "name": "Hip Circ.",
+            "rule": "Numeric Value: 40 to 700",
+            "description": "Hip Circumference",
+            "least": 40.0,
+            "most": 700.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHR",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_HRValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_HRValue_"}}, {"not": {"eq": [{"item": "value_HRValue_"}, {"stored": "value_HRValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "HRDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HR",
+        "value": {"trim": {"item": "value_HRValue_"}},
+        "date": {"first": [{"toDate": [{"item": "HRDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in bpm (nnn) Range:40-180",
+        "comments": {"item": "value_HRComments_"},
+        "definitions": [
+          {
+            "type": "HR",
+            "instruction": "in bpm (nnn) Range:40-180",
+            "name": "P",
+            "rule": "Numeric Value: 40 to 180",
+            "description": "Heart Rate",
+            "least": 40.0,
+            "most": 180.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHbA1",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_HbA1Value_"}}},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_HbA1Value_"}},
+                  {"not": {"eq": [{"item": "value_HbA1Value_"}, {"stored": "value_HbA1Value_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "value_HbA1Date_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HbA1",
+        "value": {"trim": {"item": "value_HbA1Value_"}},
+        "date": {"first": [{"toDate": [{"item": "value_HbA1Date_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "(n.nn) Range:0.04-0.20 Target:<0.07 Interval:3-6mo.",
+        "comments": {"item": "value_HbA1Comments_"},
+        "definitions": [
+          {
+            "type": "HbA1",
+            "instruction": "(n.nn) Range:0.04-0.20 Target:<0.07 Interval:3-6mo.",
+            "name": "HbA1c",
+            "rule": "Numeric Value: 0.04 to 0.2",
+            "description": "HbA1c",
+            "least": 0.04,
+            "most": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingBG",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_BGValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_BGValue_"}}, {"not": {"eq": [{"item": "value_BGValue_"}, {"stored": "value_BGValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "value_BGDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "BG",
+        "value": {"trim": {"item": "value_BGValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_BGDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mmol/L (nn.n) Range:1.5-30.0",
+        "comments": {"item": "value_BGComments_"},
+        "definitions": [
+          {
+            "type": "BG",
+            "instruction": "in mmol/L (nn.n) Range:1.5-30.0",
+            "name": "Blood Glucose",
+            "rule": "Numeric Value: 1.5 to 30.0",
+            "replaces": true,
+            "description": "Blood Glucose",
+            "least": 1.5,
+            "most": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingLDL",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_LDLValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_LDLValue_"}}, {"not": {"eq": [{"item": "value_LDLValue_"}, {"stored": "value_LDLValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "value_LDLDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "LDL",
+        "value": {"trim": {"item": "value_LDLValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_LDLDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mmol/L (nn.n) Range:0.5-10  Target:<2.5 Interval:6-12mo.",
+        "comments": {"item": "value_LDLComments_"},
+        "definitions": [
+          {
+            "type": "LDL",
+            "instruction": "in mmol/L (nn.n) Range:0.5-10  Target:<2.5 Interval:6-12mo.",
+            "name": "LDL",
+            "rule": "Numeric Value: 0.5 to 10",
+            "description": "Low Density Lipid",
+            "least": 0.5,
+            "most": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHDL",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_HDLValue_"}}},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_HDLValue_"}}, {"not": {"eq": [{"item": "value_HDLValue_"}, {"stored": "value_HDLValue_"}]}}]
+              },
+              {"answered": {"trim": {"item": "value_HDLDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HDL",
+        "value": {"trim": {"item": "value_HDLValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_HDLDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mmol/L (n.n) Range:0.4-4.0",
+        "comments": {"item": "value_HDLComments_"},
+        "definitions": [
+          {
+            "type": "HDL",
+            "instruction": "in mmol/L (n.n) Range:0.4-4.0",
+            "name": "HDL",
+            "rule": "Numeric Value: 0.4 to 4.0",
+            "description": "High Density Lipid",
+            "least": 0.4,
+            "most": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingTCHL",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_TCHLValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_TCHLValue_"}},
+                  {"not": {"eq": [{"item": "value_TCHLValue_"}, {"stored": "value_TCHLValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "value_TCHLDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "TCHL",
+        "value": {"trim": {"item": "value_TCHLValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_TCHLDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mmol/L (nn.n) Range:2.0-12.0",
+        "comments": {"item": "value_TCHLComments_"},
+        "definitions": [
+          {
+            "type": "TCHL",
+            "instruction": "in mmol/L (nn.n) Range:2.0-12.0",
+            "name": "Total Cholesterol",
+            "rule": "Numeric Value: 2.0 to 12.0",
+            "replaces": true,
+            "description": "Total Cholesterol",
+            "least": 2.0,
+            "most": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingTRIG",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_TRIGValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_TRIGValue_"}},
+                  {"not": {"eq": [{"item": "value_TRIGValue_"}, {"stored": "value_TRIGValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "value_TRIGDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "TRIG",
+        "value": {"trim": {"item": "value_TRIGValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_TRIGDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mmol/L (nn.n) Range:0.0-35.0",
+        "comments": {"item": "value_TRIGComments_"},
+        "definitions": [
+          {
+            "type": "TRIG",
+            "instruction": "in mmol/L (nn.n) Range:0.0-35.0",
+            "name": "Triglycerides",
+            "rule": "Numeric Value: 0.0 to 35.0",
+            "description": "Triglycerides",
+            "least": 0.0,
+            "most": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingUALB",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_UALBValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_UALBValue_"}},
+                  {"not": {"eq": [{"item": "value_UALBValue_"}, {"stored": "value_UALBValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "value_UALBDate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "UALB",
+        "value": {"trim": {"item": "value_UALBValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_UALBDate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "in mg/mmol (nnn.n) Rnage:0-100 Interval:12mo.",
+        "comments": {"item": "value_UALBComments_"},
+        "definitions": [
+          {
+            "type": "UALB",
+            "instruction": "in mg/mmol (nnn.n) Rnage:0-100 Interval:12mo.",
+            "name": "Urine alb: creat ratio",
+            "rule": "Numeric Value: 0 to 100",
+            "description": "Urine alb: creat ratio",
+            "least": 0.0,
+            "most": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading24UA",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_24UAValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_24UAValue_"}},
+                  {"not": {"eq": [{"item": "value_24UAValue_"}, {"stored": "value_24UAValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "value_24UADate_"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "24UA",
+        "value": {"trim": {"item": "value_24UAValue_"}},
+        "date": {"first": [{"toDate": [{"item": "value_24UADate_"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "mg/24h (nnn.n) Range:0-500 Interval:12mo.",
+        "comments": {"item": "value_24UAComments_"},
+        "definitions": [
+          {
+            "type": "24UA",
+            "instruction": "mg/24h (nnn.n) Range:0-500 Interval:12mo.",
+            "name": "24 hour urine albumin",
+            "rule": "Numeric Value: 0 to 500",
+            "description": "24 hour urine albumin",
+            "least": 0.0,
+            "most": 500.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTEx",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTExValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTExValue"}}, {"not": {"eq": [{"item": "FTExValue"}, {"stored": "FTExValue"}]}}]},
+              {"answered": {"trim": {"item": "FTExDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTEx",
+        "value": {"item": "FTExValue"},
+        "date": {"first": [{"toDate": [{"item": "FTExDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTComments"},
+        "definitions": [
+          {
+            "type": "FTEx",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Significant Pathology",
+            "rule": "Yes/No",
+            "description": "Significant Pathology",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTNe",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTNeValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTNeValue"}}, {"not": {"eq": [{"item": "FTNeValue"}, {"stored": "FTNeValue"}]}}]},
+              {"answered": {"trim": {"item": "FTDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTNe",
+        "value": {"item": "FTNeValue"},
+        "date": {"first": [{"toDate": [{"item": "FTDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTNeComments"},
+        "definitions": [
+          {
+            "type": "FTNe",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Neuropathy",
+            "rule": "Yes/No",
+            "description": "Neuropathy",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTIs",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTIsValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTIsValue"}}, {"not": {"eq": [{"item": "FTIsValue"}, {"stored": "FTIsValue"}]}}]},
+              {"answered": {"trim": {"item": "FTIsDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTIs",
+        "value": {"item": "FTIsValue"},
+        "date": {"first": [{"toDate": [{"item": "FTIsDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTIsComments"},
+        "definitions": [
+          {
+            "type": "FTIs",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Ischemia",
+            "rule": "Yes/No",
+            "description": "Ischemia",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTUl",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTUlValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTUlValue"}}, {"not": {"eq": [{"item": "FTUlValue"}, {"stored": "FTUlValue"}]}}]},
+              {"answered": {"trim": {"item": "FTUlDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTUl",
+        "value": {"item": "FTUlValue"},
+        "date": {"first": [{"toDate": [{"item": "FTUlDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTUlComments"},
+        "definitions": [
+          {
+            "type": "FTUl",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Ulcer",
+            "rule": "Yes/No",
+            "description": "Ulcer",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTIn",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTInValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTInValue"}}, {"not": {"eq": [{"item": "FTInValue"}, {"stored": "FTInValue"}]}}]},
+              {"answered": {"trim": {"item": "FTInDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTIn",
+        "value": {"item": "FTInValue"},
+        "date": {"first": [{"toDate": [{"item": "FTInDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTInComments"},
+        "definitions": [
+          {
+            "type": "FTIn",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Infection",
+            "rule": "Yes/No",
+            "description": "Infection",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTOt",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTOtValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTOtValue"}}, {"not": {"eq": [{"item": "FTOtValue"}, {"stored": "FTOtValue"}]}}]},
+              {"answered": {"trim": {"item": "FTOtDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTOt",
+        "value": {"item": "FTOtValue"},
+        "date": {"first": [{"toDate": [{"item": "FTOtDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTOtComments"},
+        "definitions": [
+          {
+            "type": "FTOt",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Other Vascular Abnormality",
+            "rule": "Yes/No",
+            "description": "Other Vascular Abnormality",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingFTRe",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "FTReValue"}}},
+          {"derived": "hasFootExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "FTReValue"}}, {"not": {"eq": [{"item": "FTReValue"}, {"stored": "FTReValue"}]}}]},
+              {"answered": {"trim": {"item": "FTReDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "FTRe",
+        "value": {"item": "FTReValue"},
+        "date": {"first": [{"toDate": [{"item": "FTReDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "FTReComments"},
+        "definitions": [
+          {
+            "type": "FTRe",
+            "instruction": "Yes/No",
+            "name": "Foot Exam: Referral made",
+            "rule": "Yes/No",
+            "description": "Referral made",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingiDia",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "iDiaValue"}}},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iDiaValue"}}, {"not": {"eq": [{"item": "iDiaValue"}, {"stored": "iDiaValue"}]}}]},
+              {"answered": {"trim": {"item": "iDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "iDia",
+        "value": {"item": "iDiaValue"},
+        "date": {"first": [{"toDate": [{"item": "iDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "iComments"},
+        "definitions": [
+          {
+            "type": "iDia",
+            "instruction": "Yes/No",
+            "name": "Eye Exam: Diabetic Retinopathy",
+            "rule": "Yes/No",
+            "description": "Diabetic Retinopathy",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingiHyp",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "iHypValue"}}},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iHypValue"}}, {"not": {"eq": [{"item": "iHypValue"}, {"stored": "iHypValue"}]}}]},
+              {"answered": {"trim": {"item": "iHypDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "iHyp",
+        "value": {"item": "iHypValue"},
+        "date": {"first": [{"toDate": [{"item": "iHypDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "iHypComments"},
+        "definitions": [
+          {
+            "type": "iHyp",
+            "instruction": "Yes/No",
+            "name": "Eye Exam: Hypertensive Retinopathy",
+            "rule": "Yes/No",
+            "description": "Hypertensive Retinopathy",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingiOth",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "iOthValue"}}},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iOthValue"}}, {"not": {"eq": [{"item": "iOthValue"}, {"stored": "iOthValue"}]}}]},
+              {"answered": {"trim": {"item": "iOthDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "iOth",
+        "value": {"item": "iOthValue"},
+        "date": {"first": [{"toDate": [{"item": "iOthDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "iOthComments"},
+        "definitions": [
+          {
+            "type": "iOth",
+            "instruction": "Yes/No",
+            "name": "Eye Exam: Other Vascular Abnormality",
+            "rule": "Yes/No",
+            "description": "Other Vascular Abnormality",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingiRef",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "iRefValue"}}},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "iRefValue"}}, {"not": {"eq": [{"item": "iRefValue"}, {"stored": "iRefValue"}]}}]},
+              {"answered": {"trim": {"item": "iRefDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "iRef",
+        "value": {"item": "iRefValue"},
+        "date": {"first": [{"toDate": [{"item": "iRefDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "iRefComments"},
+        "definitions": [
+          {
+            "type": "iRef",
+            "instruction": "Yes/No",
+            "name": "Eye Exam: Referral Made",
+            "rule": "Yes/No",
+            "description": "Referral Made",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingSmkS",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_SmkSValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkSValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkSValue_"}, {"stored": "value_SmkSValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "SmkDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "SmkS",
+        "value": {"trim": {"item": "value_SmkSValue_"}},
+        "date": {"first": [{"toDate": [{"item": "SmkDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "[cig/day 0-80]",
+        "comments": {"item": "SmkComments"},
+        "definitions": [
+          {
+            "type": "SmkS",
+            "instruction": "[cig/day 0-80]",
+            "name": "Cigarette Smoking Status",
+            "rule": "Numeric Value: 0 to 80",
+            "description": "Cigarette Smoking Status",
+            "least": 0.0,
+            "most": 80.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingSmkH",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_SmkHValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkHValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkHValue_"}, {"stored": "value_SmkHValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "SmkHDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "SmkH",
+        "value": {"trim": {"item": "value_SmkHValue_"}},
+        "date": {"first": [{"toDate": [{"item": "SmkHDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "[Cum. pack yrs 0-150]",
+        "comments": {"item": "SmkHComments"},
+        "definitions": [
+          {
+            "type": "SmkH",
+            "instruction": "[Cum. pack yrs 0-150]",
+            "name": "Cigarette Smoking History",
+            "rule": "Numeric Value: 0 to 150",
+            "description": "Cigarette Smoking History",
+            "least": 0.0,
+            "most": 150.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingSmkC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_SmkCValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmkCValue_"}},
+                  {"not": {"eq": [{"item": "value_SmkCValue_"}, {"stored": "value_SmkCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "SmkCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "SmkC",
+        "value": {"trim": {"item": "value_SmkCValue_"}},
+        "date": {"first": [{"toDate": [{"item": "SmkCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Date last quit (yyyy-MM-dd)",
+        "comments": {"item": "SmkCComments"},
+        "definitions": [
+          {
+            "type": "SmkC",
+            "instruction": "Date last quit (yyyy-MM-dd)",
+            "name": "Cigarette Smoking Cessation",
+            "rule": "Date",
+            "description": "Cigarette Smoking Cessation",
+            "date": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingExer",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_ExerValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_ExerValue_"}},
+                  {"not": {"eq": [{"item": "value_ExerValue_"}, {"stored": "value_ExerValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "ExerDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "Exer",
+        "value": {"trim": {"item": "value_ExerValue_"}},
+        "date": {"first": [{"toDate": [{"item": "ExerDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "[min/week 0-1200]",
+        "comments": {"item": "value_ExerComments_"},
+        "definitions": [
+          {
+            "type": "Exer",
+            "instruction": "[min/week 0-1200]",
+            "name": "Exercise",
+            "rule": "Numeric Value: 0 to 1200",
+            "description": "Exercise",
+            "least": 0.0,
+            "most": 1200.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingDiet",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "value_DietValue_"}}},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_DietValue_"}},
+                  {"not": {"eq": [{"item": "value_DietValue_"}, {"stored": "value_DietValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "DietDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "Diet",
+        "value": {"trim": {"item": "value_DietValue_"}},
+        "date": {"first": [{"toDate": [{"item": "DietDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "[fruit and veg/day 0-20]",
+        "comments": {"item": "value_DietComments_"},
+        "definitions": [
+          {
+            "type": "Diet",
+            "instruction": "[fruit and veg/day 0-20]",
+            "name": "Diet",
+            "rule": "Numeric Value: 0 to 20",
+            "description": "Diet",
+            "least": 0.0,
+            "most": 20.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingDpSc",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "DpScValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "DpScValue"}}, {"not": {"eq": [{"item": "DpScValue"}, {"stored": "DpScValue"}]}}]},
+              {"answered": {"trim": {"item": "DpScDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "DpSc",
+        "value": {"item": "DpScValue"},
+        "date": {"first": [{"toDate": [{"item": "DpScDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_DpScComments_"},
+        "definitions": [
+          {
+            "type": "DpSc",
+            "instruction": "Yes/No",
+            "name": "Depression Screen",
+            "rule": "Yes/No",
+            "description": "Feeling Sad, blue or depressed for 2 weeks or more",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingStSc",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "StScValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "StScValue"}}, {"not": {"eq": [{"item": "StScValue"}, {"stored": "StScValue"}]}}]},
+              {"answered": {"trim": {"item": "StScDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "StSc",
+        "value": {"item": "StScValue"},
+        "date": {"first": [{"toDate": [{"item": "StScDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_StScComments_"},
+        "definitions": [
+          {
+            "type": "StSc",
+            "instruction": "Yes/No",
+            "name": "Stress Screen",
+            "rule": "Yes/No",
+            "description": "Several periods of irritability, feeling filled with anxiety, or difficulty sleeping b/c of stress",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingLcCt",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "LcCtValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "LcCtValue"}}, {"not": {"eq": [{"item": "LcCtValue"}, {"stored": "LcCtValue"}]}}]},
+              {"answered": {"trim": {"item": "LcCtDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "LcCt",
+        "value": {"item": "LcCtValue"},
+        "date": {"first": [{"toDate": [{"item": "LcCtDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_LcCtComments_"},
+        "definitions": [
+          {
+            "type": "LcCt",
+            "instruction": "Yes/No",
+            "name": "Locus of Control Screen",
+            "rule": "Yes/No",
+            "description": "Feeling lack of control over daily life",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingMedG",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "MedGValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "MedGValue"}}, {"not": {"eq": [{"item": "MedGValue"}, {"stored": "MedGValue"}]}}]},
+              {"answered": {"trim": {"item": "MedGDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "MedG",
+        "value": {"item": "MedGValue"},
+        "date": {"first": [{"toDate": [{"item": "MedGDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_MedGComments_"},
+        "definitions": [
+          {
+            "type": "MedG",
+            "instruction": "Yes/No",
+            "name": "Medication adherence general problem",
+            "rule": "Yes/No",
+            "description": "Any missed days or doses of meds",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingMedN",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "MedNValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "MedNValue"}}, {"not": {"eq": [{"item": "MedNValue"}, {"stored": "MedNValue"}]}}]},
+              {"answered": {"trim": {"item": "MedNDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "MedN",
+        "value": {"item": "MedNValue"},
+        "date": {"first": [{"toDate": [{"item": "MedNDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_MedNComments_"},
+        "definitions": [
+          {
+            "type": "MedN",
+            "instruction": "Yes/No",
+            "name": "Medication adherence negative beliefs",
+            "rule": "Yes/No",
+            "description": "Concerns about side effects or medication is not working",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingMedR",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "MedRValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "MedRValue"}}, {"not": {"eq": [{"item": "MedRValue"}, {"stored": "MedRValue"}]}}]},
+              {"answered": {"trim": {"item": "MedRDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "MedR",
+        "value": {"item": "MedRValue"},
+        "date": {"first": [{"toDate": [{"item": "MedRDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_MedRComments_"},
+        "definitions": [
+          {
+            "type": "MedR",
+            "instruction": "Yes/No",
+            "name": "Medication adherence recall barriers",
+            "rule": "Yes/No",
+            "description": "Difficulty remembering to take meds",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingMedA",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"answered": {"trim": {"item": "MedAValue"}}},
+          {
+            "or": [
+              {"and": [{"answered": {"item": "MedAValue"}}, {"not": {"eq": [{"item": "MedAValue"}, {"stored": "MedAValue"}]}}]},
+              {"answered": {"trim": {"item": "MedADate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "MedA",
+        "value": {"item": "MedAValue"},
+        "date": {"first": [{"toDate": [{"item": "MedADate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_MedAComments_"},
+        "definitions": [
+          {
+            "type": "MedA",
+            "instruction": "Yes/No",
+            "name": "Medication adherence access barriers",
+            "rule": "Yes/No",
+            "description": "Difficulty affording meds or getting refills on time",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingNtrC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_NtrCValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_NtrCValue_"}},
+                  {"not": {"eq": [{"item": "value_NtrCValue_"}, {"stored": "value_NtrCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "NtrCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "NtrC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "NtrCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_NtrCComments_"},
+        "definitions": [
+          {
+            "type": "NtrC",
+            "instruction": "Yes/No",
+            "name": "Diet/Nutrition Counseling Given",
+            "rule": "Yes/No",
+            "description": "Diet/Nutrition Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingExeC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_ExeCValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_ExeCValue_"}},
+                  {"not": {"eq": [{"item": "value_ExeCValue_"}, {"stored": "value_ExeCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "ExeCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "ExeC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "ExeCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_ExeCComments_"},
+        "definitions": [
+          {
+            "type": "ExeC",
+            "instruction": "Yes/No",
+            "name": "Exercise Counseling Given",
+            "rule": "Yes/No",
+            "description": "Exercise Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingSmCC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_SmCCValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_SmCCValue_"}},
+                  {"not": {"eq": [{"item": "value_SmCCValue_"}, {"stored": "value_SmCCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "SmCCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "SmCC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "SmCCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_SmCCComments_"},
+        "definitions": [
+          {
+            "type": "SmCC",
+            "instruction": "Yes/No",
+            "name": "Smoking Cessation Counseling Given",
+            "rule": "Yes/No",
+            "description": "Smoking Cessation Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingDiaC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_DiaCValue_"}, true]},
+          {"derived": "hasEyeExam"},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_DiaCValue_"}},
+                  {"not": {"eq": [{"item": "value_DiaCValue_"}, {"stored": "value_DiaCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "DiaCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "DiaC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "DiaCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_DiaCComments_"},
+        "definitions": [
+          {
+            "type": "DiaC",
+            "instruction": "Yes/No",
+            "name": "Diabetes Counseling Given",
+            "rule": "Yes/No",
+            "description": "Diabetes Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingPsyC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_PsyCValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_PsyCValue_"}},
+                  {"not": {"eq": [{"item": "value_PsyCValue_"}, {"stored": "value_PsyCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "PsyCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "PsyC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "PsyCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_PsyCComments_"},
+        "definitions": [
+          {
+            "type": "PsyC",
+            "instruction": "Yes/No",
+            "name": "Psychosocial Counseling Given",
+            "rule": "Yes/No",
+            "description": "Psychosocial Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingOthC",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_OthCValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_OthCValue_"}},
+                  {"not": {"eq": [{"item": "value_OthCValue_"}, {"stored": "value_OthCValue_"}]}}
+                ]
+              },
+              {"answered": {"trim": {"item": "OthCDate"}}}
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "OthC",
+        "value": "yes",
+        "date": {"first": [{"toDate": [{"item": "OthCDate"}, "year-first"]}, {"fact": "today"}]},
+        "instruction": "Yes/No",
+        "comments": {"item": "value_OthCComments_"},
+        "definitions": [
+          {
+            "type": "OthC",
+            "instruction": "Yes/No",
+            "name": "Other Counseling Given",
+            "rule": "Yes/No",
+            "description": "Other Counseling Given",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingMI",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_MIValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_MIValue_"}}, {"not": {"eq": [{"item": "value_MIValue_"}, {"stored": "value_MIValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "MI"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "MI",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [{"type": "MI", "instruction": "Yes/No", "name": "MI", "rule": "Yes/No", "words": "YES|yes|Yes|Y|NO|no|No|N"}]
+      }
+    },
+    {
+      "id": "readingACS",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_ACSValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_ACSValue_"}}, {"not": {"eq": [{"item": "value_ACSValue_"}, {"stored": "value_ACSValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "ACS"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "ACS",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "ACS",
+            "instruction": "Yes/No",
+            "name": "Acute Coronary Syndrome",
+            "rule": "Yes/No",
+            "description": "Acute Coronary Syndrome",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingAng",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_AngValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_AngValue_"}}, {"not": {"eq": [{"item": "value_AngValue_"}, {"stored": "value_AngValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "ANG"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "Ang",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "Ang",
+            "instruction": "Yes/No",
+            "name": "Angina",
+            "rule": "Yes/No",
+            "description": "Angina",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingRVTN",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_RVTNValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_RVTNValue_"}},
+                  {"not": {"eq": [{"item": "value_RVTNValue_"}, {"stored": "value_RVTNValue_"}]}}
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "RVTN"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "RVTN",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "RVTN",
+            "instruction": "Yes/No",
+            "name": "Revascularization",
+            "rule": "Yes/No",
+            "description": "Revascularization",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingCVD",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_CVDValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_CVDValue_"}}, {"not": {"eq": [{"item": "value_CVDValue_"}, {"stored": "value_CVDValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "CVD"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "CVD",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "CVD",
+            "instruction": "Yes/No",
+            "name": "CVD",
+            "rule": "Yes/No",
+            "description": "Cerebrovascular disease",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingPVD",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_PVDValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_PVDValue_"}}, {"not": {"eq": [{"item": "value_PVDValue_"}, {"stored": "value_PVDValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "PVD"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "PVD",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "PVD",
+            "instruction": "Yes/No",
+            "name": "PVD",
+            "rule": "Yes/No",
+            "description": "Peripheral vascular disease",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingDM",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_DMValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_DMValue_"}}, {"not": {"eq": [{"item": "value_DMValue_"}, {"stored": "value_DMValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "DM"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "DM",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "DM",
+            "instruction": "Yes/No",
+            "name": "DM",
+            "rule": "Yes/No",
+            "description": "Diabetes",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHTN",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_HTNValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [{"answered": {"item": "value_HTNValue_"}}, {"not": {"eq": [{"item": "value_HTNValue_"}, {"stored": "value_HTNValue_"}]}}]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "HTN"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "HTN",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "HTN",
+            "instruction": "Yes/No",
+            "name": "HTN",
+            "rule": "Yes/No",
+            "description": "Hypertension",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readingHchl",
+      "operation": "measurement.append@1",
+      "on": ["saveExit"],
+      "when": {
+        "and": [
+          {"eq": [{"item": "value_HchlValue_"}, true]},
+          {
+            "or": [
+              {
+                "and": [
+                  {"answered": {"item": "value_HchlValue_"}},
+                  {"not": {"eq": [{"item": "value_HchlValue_"}, {"stored": "value_HchlValue_"}]}}
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "countRows": [
+                      {"result": "lastData"},
+                      {
+                        "and": [
+                          {"eq": [{"upper": {"var": "row", "field": "type"}}, "HCHL"]},
+                          {"eq": [{"lower": {"trim": {"var": "row", "field": "value"}}}, "yes"]}
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "type": "Hchl",
+        "value": "yes",
+        "date": {"fact": "today"},
+        "instruction": "Yes/No",
+        "definitions": [
+          {
+            "type": "Hchl",
+            "instruction": "Yes/No",
+            "name": "Hypercholesterolemia",
+            "rule": "Yes/No",
+            "description": "Hypercholesterolemia",
+            "words": "YES|yes|Yes|Y|NO|no|No|N"
+          }
+        ]
+      }
+    }
+  ],
+  "lifecycle": {
+    "saveWhen": "always",
+    "enterSaves": true,
+    "encounterText": "See Vascular Tracker Template",
+    "confirmSave": {"saveExit": {"text": "global.msgSaveExit"}}
+  }
+}

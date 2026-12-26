@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "id": "self-management",
+  "edition": "legacy",
+  "release": "3.0.0",
+  "title": "Self Management Behaviors",
+  "language": "en",
+  "region": "CA",
+  "license": "AGPL-3.0-only",
+  "copyright": "Copyright (c) 2026 CARLOS Contributors. SPDX-License-Identifier: AGPL-3.0-only for original CARLOS contributions. Clinical content and inherited material retain their applicable rights. See LICENSE.md.",
+  "pages": [
+    {
+      "text": "Page 1",
+      "items": [
+        {"id": "ex1", "type": "decimal", "text": "1. Stretching or strengthening exercises (ranges of motion, using weights, etc.)"},
+        {"id": "ex2", "type": "decimal", "text": "2. Walk for exercise"},
+        {"id": "ex3", "type": "decimal", "text": "3. Swimming or aquatic exercise"},
+        {"id": "ex4", "type": "decimal", "text": "4. Bicycling (including stationary exercise bike)"},
+        {"id": "ex5", "type": "decimal", "text": "5. Other aerobic exercise equipment (stairmaster, rowing or skiing machine)"},
+        {"id": "ex6Spec", "type": "string", "text": "6. Other aerobic exercise: which", "maxLength": 255},
+        {"id": "ex6", "type": "decimal", "text": "6. Other aerobic exercise: time spent"},
+        {
+          "id": "exTime1",
+          "type": "decimal",
+          "text": "Time spent in stretching or strengthening exercise (minutes per week)",
+          "readOnly": true
+        },
+        {"id": "exTime2To6", "type": "decimal", "text": "Time spent in aerobic exercise (minutes per week)", "readOnly": true},
+        {"id": "studyID", "type": "string", "text": "Study ID", "readOnly": true, "maxLength": 20}
+      ]
+    },
+    {
+      "text": "Page 2",
+      "items": [
+        {
+          "id": "cog1",
+          "type": "string",
+          "text": "1. Try to feel distant from the discomfort and pretend that it is not part of your body?",
+          "maxLength": 1
+        },
+        {
+          "id": "cog2",
+          "type": "string",
+          "text": "2. Don't think of it as discomfort but as some other sensation, like a warm, numb feeling?",
+          "maxLength": 1
+        },
+        {"id": "cog3", "type": "string", "text": "3. Play mental games or sing songs to keep your mind off the discomfort?", "maxLength": 1},
+        {"id": "cog4", "type": "string", "text": "4. Practice progressive muscle relaxation?", "maxLength": 1},
+        {
+          "id": "cog5",
+          "type": "string",
+          "text": "5. Practice visualization or guided imagery, such as picturing yourself somewhere else?",
+          "maxLength": 1
+        },
+        {"id": "cog6", "type": "string", "text": "6. Talk to yourself in positive ways?", "maxLength": 1},
+        {"id": "cogScore", "type": "string", "text": "Cognitive Symptom Management: score", "readOnly": true, "maxLength": 4}
+      ]
+    },
+    {
+      "text": "Page 3",
+      "items": [
+        {"id": "mentalStressTimes", "type": "decimal", "text": "Mental Stress Management/Relaxation: times in the past week"},
+        {"id": "mentalStressToRelax", "type": "string", "text": "Describe what you do to relax:", "maxLength": 255},
+        {"id": "mentalStressScore", "type": "string", "text": "Mental Stress Management/Relaxation: score", "maxLength": 10}
+      ]
+    },
+    {
+      "text": "Page 4",
+      "items": [
+        {"id": "tangibleHelpHouseN", "type": "boolean", "text": "Housecleaning No"},
+        {"id": "tangibleHelpHouseY", "type": "boolean", "text": "Housecleaning Yes"},
+        {"id": "tangibleHelpYardN", "type": "boolean", "text": "Yard work No"},
+        {"id": "tangibleHelpYardY", "type": "boolean", "text": "Yard work Yes"},
+        {"id": "tangibleHelpHomeN", "type": "boolean", "text": "Home maintenance/repairs No"},
+        {"id": "tangibleHelpHomeY", "type": "boolean", "text": "Home maintenance/repairs Yes"},
+        {"id": "tangibleHelpMealN", "type": "boolean", "text": "Meals No"},
+        {"id": "tangibleHelpMealY", "type": "boolean", "text": "Meals Yes"},
+        {"id": "tangibleHelpHygieneN", "type": "boolean", "text": "Personal hygiene No"},
+        {"id": "tangibleHelpHygieneY", "type": "boolean", "text": "Personal hygiene Yes"},
+        {"id": "tangibleHelpErrandsN", "type": "boolean", "text": "Errands No"},
+        {"id": "tangibleHelpErrandsY", "type": "boolean", "text": "Errands Yes"},
+        {"id": "tangibleHelpTransportN", "type": "boolean", "text": "Transportation No"},
+        {"id": "tangibleHelpTransportY", "type": "boolean", "text": "Transportation Yes"},
+        {"id": "tangibleHelpScore", "type": "decimal", "text": "Use of community Services for Tangible Help: score", "readOnly": true},
+        {"id": "emotionalSupportN", "type": "boolean", "text": "Emotional support or counselling No"},
+        {"id": "emotionalSupportY", "type": "boolean", "text": "Emotional support or counselling Yes"},
+        {
+          "id": "emotionalSupportScore",
+          "type": "decimal",
+          "text": "Use of community Services for Emotional Support: score",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "text": "Page 5",
+      "items": [
+        {
+          "id": "healthEducationN",
+          "type": "boolean",
+          "text": "Attended classes, lectures, or support groups about the health problem in the past 9 months: No"
+        },
+        {
+          "id": "healthEducationY",
+          "type": "boolean",
+          "text": "Attended classes, lectures, or support groups about the health problem in the past 9 months: Yes"
+        },
+        {"id": "healthEducationHours", "type": "decimal", "text": "Classes, lectures, or support groups: total hours in the last 9 months"},
+        {
+          "id": "healthEducationScore",
+          "type": "string",
+          "text": "Use of community Education Services/Support Groups for Health Problems: score",
+          "readOnly": true,
+          "maxLength": 10
+        },
+        {"id": "exercisePrgmN", "type": "boolean", "text": "Attended organized exercise programs in the past 9 months: No"},
+        {"id": "exercisePrgmY", "type": "boolean", "text": "Attended organized exercise programs in the past 9 months: Yes"},
+        {"id": "exercisePrgmHours", "type": "decimal", "text": "Organized exercise programs: total hours in the last 9 months"},
+        {"id": "exercisePrgmScore", "type": "decimal", "text": "Use of Organized Exercise Programs: score", "readOnly": true}
+      ]
+    },
+    {
+      "text": "Page 6",
+      "items": [
+        {"id": "communicate1", "type": "string", "text": "1. Prepare a list of questions for your doctor?", "maxLength": 1},
+        {
+          "id": "communicate2",
+          "type": "string",
+          "text": "2. Ask questions about the things you want to know and the things you don't understand about your treatment?",
+          "maxLength": 1
+        },
+        {
+          "id": "communicate3",
+          "type": "string",
+          "text": "3. Discuss any personal problems that may be related to your illness?",
+          "maxLength": 1
+        },
+        {"id": "communicateScore", "type": "string", "text": "Communication With Physician: score", "readOnly": true, "maxLength": 4}
+      ]
+    }
+  ]
+}

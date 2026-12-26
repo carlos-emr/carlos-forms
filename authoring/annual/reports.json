@@ -1,0 +1,1212 @@
+{
+  "format": 1,
+  "reports": {
+    "femaleReview": {
+      "title": "Annual Female Health Review",
+      "file": "annual-female-health-review",
+      "shows": "current",
+      "continuation": {"header": [{"label": "Patient", "value": {"item": "pName"}}]},
+      "sheets": [
+        {
+          "id": "review",
+          "size": [612, 792],
+          "body": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide", "spaced"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "i",
+                              "classes": ["title"],
+                              "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAnnualFemaleHealthReview"}}]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgName"}}, {"kind": "text", "text": ":"}]
+                        },
+                        " ",
+                        {"kind": "value", "value": {"item": "pName"}, "lines": true}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAge"}}, {"kind": "text", "text": ":"}]
+                        },
+                        " ",
+                        {"kind": "value", "value": {"item": "age"}, "lines": true}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgDate"}}]},
+                        {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]},
+                        ": ",
+                        {"kind": "value", "value": {"format": [{"item": "formDate"}, "yyyy/MM/dd"]}, "lines": true}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["concerns"],
+                      "attributes": {"rowspan": "3"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "classes": ["wide", "dashed"],
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgCurrentConcerns"}},
+                                        {"kind": "text", "text": ":"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["tall"],
+                                  "items": [{"kind": "value", "value": {"item": "currentConcerns"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"align": "center"},
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSeeChart"}},
+                                    {"kind": "element", "tag": "br"},
+                                    {"kind": "field", "item": "currentConcernsNo"},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgNo"}},
+                                    {"kind": "text", "text": "   "},
+                                    {"kind": "field", "item": "currentConcernsYes"},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgyes"}}
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "4"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSystemReview"}},
+                                        {"kind": "text", "text": ":"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "element", "tag": "b", "items": ["N"]}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "3"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAbN"}}]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "headN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "headAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgHeadNeck"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "head"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "respN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "respAbN"}]},
+                                {"kind": "element", "tag": "td", "items": ["Resp:"]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "resp"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cardioN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cardioAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgCardio"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "cardio"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgGI"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "gi"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "guN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "guAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgGU"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "gu"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "skinN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "skinAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSkin"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "skin"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "mskN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "mskAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.MSK"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "msk"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "endocrinN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "endocrinAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgEndocrin"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "endocrin"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otherN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otherAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgOther"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "other"}, "lines": true}]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "classes": ["wide"],
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["mark"]},
+                                {"kind": "element", "tag": "td", "classes": ["mark"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgGTPAL"}},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "field", "item": "noGtpalRevisions"},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgNo"}},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "field", "item": "yesGtpalRevisions"},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgyes"}},
+                                    {"kind": "element", "tag": "br"},
+                                    {"kind": "field", "item": "frontSheet"},
+                                    {"kind": "text", "text": " "},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgFrontSheet"}}
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td"},
+                                {"kind": "element", "tag": "td"},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgLMP"}},
+                                    {"kind": "element", "tag": "small", "items": ["(yyyy/mm/dd)"]},
+                                    ": ",
+                                    {"kind": "value", "value": {"format": [{"item": "lmp"}, "yyyy/MM/dd"]}, "lines": true},
+                                    {"kind": "element", "tag": "br"},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgMenopause"}},
+                                    {"kind": "text", "text": ": "},
+                                    {"kind": "value", "value": {"item": "menopause"}, "lines": true},
+                                    {"kind": "text", "text": " /"},
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgMenopauseUnit"}}
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "papSmearsN"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "papSmearsAbN"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPreviousPaoSmears"}},
+                                    {"kind": "text", "text": ": "},
+                                    {"kind": "value", "value": {"item": "papSmears"}, "lines": true}
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["mark"]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "4"},
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgReview"}}, {"kind": "text", "text": ":"}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td"},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "drugs"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgDrugs"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"align": "right"},
+                                  "items": [{"kind": "field", "item": "medSheet"}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgMedSheet"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td"},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "allergies"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAllergies"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"align": "right"},
+                                  "items": [{"kind": "field", "item": "frontSheet1"}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgFrontSheet"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td"},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "familyHistory"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgFamilyHist"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"align": "right"},
+                                  "items": [{"kind": "field", "item": "frontSheet2"}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgFrontSheet"}}]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["half", "dashed"],
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "attributes": {"colspan": "3"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgLifestyle"}},
+                                        {"kind": "text", "text": ":"}
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "i",
+                                          "items": [{"kind": "element", "tag": "small", "items": ["(\"Any concerns with ...?\")"]}]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgNo"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "3"},
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgyes"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "smokingNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "smokingYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSmoking"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "smoking"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "alcoholNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "alcoholYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAlcohol"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "alcohol"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otcNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otcYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgIllicitDrugs"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "otc"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "exerciseNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "exerciseYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgExercise"}}]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "exercise"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "nutritionNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "nutritionYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgNutrition"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "nutrition"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "dentalNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "dentalYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgDentalHygiene"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "dental"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "relationshipNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "relationshipYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgRelationshipIssues"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "relationship"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "sexualityNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "sexualityYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSexualityRisks"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "sexuality"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "occupationalNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "occupationalYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgOccupationalRisks"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "occupational"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "drivingNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "drivingYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgDrivingSafety"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "driving"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "travelNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "travelYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgForeignTravel"}},
+                                    {"kind": "text", "text": ":"}
+                                  ]
+                                },
+                                {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "travel"}, "lines": true}]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otherNo"}]},
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "otherYes"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "classes": ["line"],
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgOther"}}, {"kind": "text", "text": ":"}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "otherLifestyle"}, "lines": true}]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["dashed"],
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "classes": ["wide"],
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgScreeningReview"}},
+                                        {"kind": "text", "text": ":"}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "classes": ["mark"], "items": [{"kind": "field", "item": "mammogram"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgMammogram"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "breast"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgBreastSelfTest"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "pap"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPapSmear"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "femaleImmunization"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgImmunization"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "precontraceptive"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgprecontraceptive.corrected"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "femaleCardiac"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgCardiacRisk"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "osteoporosis"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgOsteoporosis"}}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "femaleOther1c"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "femaleOther1"}, "lines": true}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "femaleOther2c"}]},
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "items": [{"kind": "value", "value": {"item": "femaleOther2"}, "lines": true}]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide", "solid"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "7"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPhysicalExam"}}, {"kind": "text", "text": ":"}]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgVitals"}}, {"kind": "text", "text": ":"}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgBP"}},
+                        {"kind": "text", "text": ": "},
+                        {"kind": "value", "value": {"item": "bprTop"}, "lines": true},
+                        "/ ",
+                        {"kind": "value", "value": {"item": "bprBottom"}, "lines": true},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgR"}}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"align": "right"},
+                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPulse"}}, {"kind": "text", "text": ":"}]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "pulse"}, "lines": true}, " /min"]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"align": "right"},
+                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgHeight"}}, {"kind": "text", "text": ":"}]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "height"}, "lines": true}, " cm."]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"align": "right"},
+                      "items": [
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgWeight"}},
+                        {"kind": "text", "text": ": "},
+                        {"kind": "value", "value": {"item": "weight"}, "lines": true},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgWeightUnit"}}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {"kind": "element", "tag": "td"},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgBP"}},
+                        {"kind": "text", "text": ": "},
+                        {"kind": "value", "value": {"item": "bplTop"}, "lines": true},
+                        "/ ",
+                        {"kind": "value", "value": {"item": "bplBottom"}, "lines": true},
+                        {"kind": "text", "text": " "},
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgL"}}
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"align": "right"},
+                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgRhythm"}}, {"kind": "text", "text": ":"}]
+                    },
+                    {"kind": "element", "tag": "td", "items": [{"kind": "value", "value": {"item": "rhythm"}, "lines": true}]},
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"align": "right"},
+                      "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgUrineDipstick"}}, {"kind": "text", "text": ":"}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [{"kind": "value", "value": {"item": "urine"}, "lines": true}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide", "dashed", "next-page"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPhysicalSigns"}}, {"kind": "text", "text": ":"}]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["signs"],
+                      "items": [{"kind": "value", "value": {"item": "physicalSigns"}, "lines": true}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["wide", "solid"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["half"],
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "b",
+                          "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgAssessment"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["half"],
+                      "items": [{"kind": "element", "tag": "b", "items": [{"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgPlan"}}]}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["signs"],
+                      "items": [{"kind": "value", "value": {"item": "assessment"}, "lines": true}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["signs"],
+                      "items": [{"kind": "value", "value": {"item": "plan"}, "lines": true}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2", "align": "right"},
+                      "items": [
+                        {"kind": "text", "text": {"text": "formFemaleAnnualPrint.msgSignature"}},
+                        {"kind": "text", "text": ": "},
+                        {"kind": "value", "value": {"item": "signature"}, "lines": true}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "styles": [
+            {"select": "table", "set": {"font-family": "Arial, Helvetica, sans-serif", "font-size": "8pt"}},
+            {"select": "td", "set": {"padding": "1px 2px", "vertical-align": "top"}},
+            {"select": "small", "set": {"font-size": "6.5pt"}},
+            {"select": ".title", "set": {"font-size": "10pt"}},
+            {"select": ".wide", "set": {"width": "100%"}},
+            {"select": ".spaced td", "set": {"padding": "3px"}},
+            {"select": ".half", "set": {"width": "50%"}},
+            {"select": ".concerns", "set": {"width": "50%"}},
+            {"select": ".line", "set": {"white-space": "nowrap"}},
+            {"select": ".mark", "set": {"width": "14px"}},
+            {"select": ".dashed", "set": {"border": "1px dashed #000000"}},
+            {"select": ".solid", "set": {"border": "1px solid #000000"}},
+            {"select": ".tall", "set": {"height": "300px"}},
+            {"select": ".signs", "set": {"height": "225px"}},
+            {"select": ".next-page", "set": {"break-before": "page"}}
+          ]
+        }
+      ]
+    }
+  }
+}

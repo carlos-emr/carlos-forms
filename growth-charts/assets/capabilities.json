@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "form": "growth-charts",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "age-at-date",
+    "bmi",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "growth-graph",
+    "numeric-precision",
+    "print-selection",
+    "repeating-rows",
+    "shared-grid",
+    "template-print",
+    "unit-conversion"
+  ],
+  "checks": [
+    {
+      "feature": "bmi",
+      "event": "calculate",
+      "fields": [
+        "stature_1",
+        "weight_1",
+        "bmi_1",
+        "stature_42",
+        "weight_42",
+        "bmi_42"
+      ],
+      "when": "Double-click BMI with 150 cm and 50 kg in row 42, then try a missing or zero height in row 1.",
+      "expect": "Display 22.2 in row 42. Do not produce a nonfinite result or overwrite row 1 with a fabricated value."
+    },
+    {
+      "feature": "age-at-date",
+      "event": "calculate",
+      "fields": [
+        "date_42",
+        "age_42"
+      ],
+      "when": "Calculate age for a row exactly 365 civil days after birth across daylight saving time.",
+      "expect": "Display 1.0 years under the legacy decimal-year convention. Leave other saved ages unchanged."
+    },
+    {
+      "feature": "unit-conversion",
+      "event": "change",
+      "fields": [
+        "stature_42",
+        "weight_42"
+      ],
+      "when": "Convert a stature of five feet and then cancel a weight conversion.",
+      "expect": "Use 152.4 cm in that row and retain the previous weight."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "date_1",
+        "stature_1",
+        "weight_1",
+        "bmi_1",
+        "date_42",
+        "stature_42",
+        "weight_42",
+        "bmi_42"
+      ],
+      "when": "Choose stature and weight, then BMI, across all six print sections.",
+      "expect": "Plot each selected section against the matching reference with separate BMI output and no clinical write."
+    }
+  ],
+  "gaps": []
+}

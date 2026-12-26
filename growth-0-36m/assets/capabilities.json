@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "form": "growth-0-36m",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "age-at-date",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "growth-graph",
+    "numeric-precision",
+    "print-selection",
+    "repeating-rows",
+    "shared-grid",
+    "template-print",
+    "unit-conversion"
+  ],
+  "checks": [
+    {
+      "feature": "age-at-date",
+      "event": "calculate",
+      "fields": [
+        "edc",
+        "date_1",
+        "age_1",
+        "date_20",
+        "age_20"
+      ],
+      "when": "Double-click age on the first and last observations, first with the due date blank and then populated.",
+      "expect": "Use the due date when present and birth date otherwise. Show elapsed civil days divided by 30.5 in months, truncated to one decimal, without changing intervening rows."
+    },
+    {
+      "feature": "unit-conversion",
+      "event": "change",
+      "fields": [
+        "weight_1",
+        "length_1",
+        "headCirc_1"
+      ],
+      "when": "Convert 10 pounds and 20 inches, then cancel a head circumference conversion.",
+      "expect": "Show 4.5 kg and 50.8 cm after confirmation. Retain the cancelled value."
+    },
+    {
+      "feature": "growth-graph",
+      "event": "print",
+      "fields": [
+        "date_1",
+        "weight_1",
+        "length_1",
+        "headCirc_1",
+        "date_20",
+        "weight_20",
+        "length_20",
+        "headCirc_20"
+      ],
+      "when": "Print both infant growth ranges and both head circumference outputs in each range with sparse observations.",
+      "expect": "Use the appropriate sex-specific reference and original date and value pairs. Exclude missing points and leave all 20 rows unchanged."
+    },
+    {
+      "feature": "repeating-rows",
+      "event": "reopen",
+      "fields": [
+        "gestationalAge",
+        "edc",
+        "motherStature",
+        "fatherStature",
+        "comment_20"
+      ],
+      "when": "Reopen after changing the chart birth date.",
+      "expect": "Keep the saved gestational, parental and row data. Recalculate only on explicit request."
+    }
+  ],
+  "gaps": []
+}

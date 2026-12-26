@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "formConsult",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "consultTime": {"column": "consultTime"},
+    "t_name": {"column": "t_name", "unset": "blank"},
+    "t_address1": {"column": "t_address1", "unset": "blank"},
+    "t_phone": {"column": "t_phone", "unset": "blank"},
+    "t_fax": {"column": "t_fax", "unset": "blank"},
+    "p_name": {"column": "p_name", "unset": "blank"},
+    "p_address1": {"column": "p_address1", "unset": "blank"},
+    "p_address2": {"column": "p_address2", "unset": "blank"},
+    "p_phone": {"column": "p_phone", "unset": "blank"},
+    "p_birthdate": {"column": "p_birthdate", "unset": "blank"},
+    "p_healthcard": {"column": "p_healthcard", "unset": "blank"},
+    "comments": {"column": "comments", "unset": "blank"},
+    "billingreferral_no": {"column": "billingreferral_no"},
+    "doc_name": {"column": "doc_name"},
+    "cl_name": {"column": "cl_name", "unset": "blank"},
+    "cl_address1": {"column": "cl_address1", "unset": "blank"},
+    "cl_phone": {"column": "cl_phone", "unset": "blank"},
+    "cl_address2": {"column": "cl_address2", "unset": "blank"},
+    "cl_fax": {"column": "cl_fax", "unset": "blank"}
+  },
+  "retained": [{"column": "t_name2", "label": "To, second line"}, {"column": "t_address2", "label": "To: address, second line"}],
+  "xmlArchive": true
+}

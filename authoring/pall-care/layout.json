@@ -1,0 +1,960 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#ffefdb",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em"
+    }
+  },
+  "styles": [
+    {"select": "td", "set": {"vertical-align": "top"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "vertical-align": "top"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {"select": "input[type=text].entry-wide", "set": {"width": "100%", "box-sizing": "border-box"}},
+    {"select": ".ref-link", "set": {"color": "#0000ee", "cursor": "pointer", "text-decoration": "underline"}},
+    {"select": ".cell-center", "set": {"text-align": "center"}},
+    {"select": ".cell-right", "set": {"border-color": "#999999", "font-size": "8pt", "text-align": "right"}},
+    {"select": ".cell", "set": {"border-color": "#999999"}},
+    {"select": ".note", "set": {"height": "100px"}},
+    {"select": ".note-2", "set": {"height": "75px"}},
+    {"select": ".note-3", "set": {"height": "60px"}},
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "pName": {"control": "readout"},
+    "diagnosis": {"size": 40},
+    "date1": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "date2": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "date3": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "date4": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Palliative Care",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "table",
+          "attributes": {"width": "100%"},
+          "items": [
+            {
+              "kind": "element",
+              "tag": "tbody",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": ["Palliative Care", {"kind": "element", "tag": "br"}, "Patient Care Flowsheet"],
+                      "style": {"font-size": "14pt", "font-weight": "bold", "text-align": "center"}
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "2"}, "items": [" "]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "50%"},
+                      "items": ["Patient Name: ", {"kind": "field", "item": "pName"}],
+                      "classes": ["cell-center"]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"width": "50%"},
+                      "items": [
+                        "Diagnosis: ",
+                        {"kind": "field", "item": "diagnosis", "style": {"box-sizing": "border-box"}},
+                        {"kind": "element", "tag": "br"},
+                        {"kind": "element", "tag": "br"}
+                      ],
+                      "classes": ["cell-center"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "attributes": {"colspan": "2"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "attributes": {"border": "1", "cellspacing": "0", "width": "100%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tbody",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "12%"},
+                                      "items": [{"kind": "element", "tag": "b", "items": ["DATE"]}],
+                                      "style": {"border-color": "#999999", "font-size": "8pt"}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "22%"},
+                                      "items": ["(yyyy/mm/dd) ", {"kind": "field", "item": "date1"}],
+                                      "classes": ["cell-right"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "22%"},
+                                      "items": ["(yyyy/mm/dd) ", {"kind": "field", "item": "date2"}],
+                                      "classes": ["cell-right"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "22%"},
+                                      "items": ["(yyyy/mm/dd) ", {"kind": "field", "item": "date3"}],
+                                      "classes": ["cell-right"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "attributes": {"width": "22%"},
+                                      "items": ["(yyyy/mm/dd) ", {"kind": "field", "item": "date4"}],
+                                      "classes": ["cell-right"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["PAIN"],
+                                              "classes": ["ref-link"],
+                                              "command": "openPain"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "pain1", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "pain2", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "pain3", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "pain4", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["GI:"],
+                                              "classes": ["ref-link"],
+                                              "command": "openGi"
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Bowels",
+                                        {"kind": "element", "tag": "br"},
+                                        "-diarrhea -constipation"
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giBowels1", "classes": ["note-2"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giBowels2", "classes": ["note-2"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giBowels3", "classes": ["note-2"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giBowels4", "classes": ["note-2"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Nausea & Vomiting"], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giNausea1"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giNausea2"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giNausea3"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giNausea4"}], "classes": ["cell"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Dysphagia"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giDysphagia1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giDysphagia2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giDysphagia3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giDysphagia4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Hiccups"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giHiccups1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giHiccups2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giHiccups3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "giHiccups4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Mouth problems"], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giMouth1"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giMouth2"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giMouth3"}], "classes": ["cell"]},
+                                    {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "giMouth4"}], "classes": ["cell"]}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["GU:"],
+                                              "classes": ["ref-link"],
+                                              "command": "openGu"
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Retention",
+                                        {"kind": "element", "tag": "br"},
+                                        "Incontinence"
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "gu1", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "gu2", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "gu3", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "gu4", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["SKIN:"],
+                                              "classes": ["ref-link"],
+                                              "command": "openSkin"
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Ulcers"
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinUlcers1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinUlcers2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinUlcers3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinUlcers4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Pruritus"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinPruritis1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinPruritis2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinPruritis3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "skinPruritis4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["PSYCH:"],
+                                              "classes": ["ref-link"],
+                                              "command": "openPsych"
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Agitation",
+                                        {"kind": "element", "tag": "br"},
+                                        "Myoclonus"
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAgitation1", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAgitation2", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAgitation3", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAgitation4", "classes": ["note-3"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Anorexia"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnorexia1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnorexia2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnorexia3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnorexia4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Anxiety"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnxiety1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnxiety2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnxiety3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychAnxiety4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Depression"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychDepression1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychDepression2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychDepression3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychDepression4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Fatigue"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychFatigue1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychFatigue2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychFatigue3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychFatigue4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Somnolence"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychSomnolence1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychSomnolence2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychSomnolence3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "psychSomnolence4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["RESP:"],
+                                              "classes": ["ref-link"],
+                                              "command": "openResp"
+                                            }
+                                          ]
+                                        },
+                                        {"kind": "element", "tag": "br"},
+                                        "Cough"
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCough1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCough2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCough3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCough4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Dyspnea"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respDyspnea1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respDyspnea2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respDyspnea3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respDyspnea4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Fever"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respFever1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respFever2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respFever3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respFever4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Caregiver coping"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCaregiver1"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCaregiver2"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCaregiver3"}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "respCaregiver4"}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "b",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "span",
+                                              "attributes": {"role": "button", "tabindex": "0"},
+                                              "items": ["Other Issues / FU Plan"],
+                                              "classes": ["ref-link"],
+                                              "command": "openOther"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "other1", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "other2", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "other3", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "other4", "classes": ["note"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "tr",
+                                  "items": [
+                                    {"kind": "element", "tag": "td", "items": ["Signature"], "classes": ["cell"]},
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "signature1", "classes": ["entry-wide"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "signature2", "classes": ["entry-wide"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "signature3", "classes": ["entry-wide"]}],
+                                      "classes": ["cell"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "td",
+                                      "items": [{"kind": "field", "item": "signature4", "classes": ["entry-wide"]}],
+                                      "classes": ["cell"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"border-color": "#999999", "border-spacing": "0"}
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"border-spacing": "2px", "font-family": "Arial, Verdana, Tahoma, Helvetica, sans-serif"}
+        }
+      ]
+    }
+  ]
+}

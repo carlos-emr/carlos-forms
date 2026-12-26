@@ -1,0 +1,2269 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "#111111", "display": "flow-root", "font-family": "Arial, sans-serif", "font-size": "13.3333px"},
+    "print": {"pages": "current"}
+  },
+  "styles": [
+    {"select": "b", "set": {"font-weight": "bolder"}},
+    {"select": "div", "set": {"width": "740px"}},
+    {"select": "input[type=checkbox]", "set": {"font-family": "inherit", "font-size": "inherit"}},
+    {"select": "input[type=checkbox]:disabled", "set": {"opacity": "1"}},
+    {"select": "section", "set": {"font-family": "Verdana, helvetica, sans-serif", "font-size": "12pt", "min-width": "0"}},
+    {"select": "table", "set": {"border-spacing": "0"}},
+    {"select": "th", "set": {"padding": "0", "text-align": "center"}},
+    {
+      "select": ".button",
+      "set": {
+        "appearance": "none",
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "margin-left": "auto",
+        "text-align": "inherit",
+        "text-decoration": "underline"
+      }
+    },
+    {"select": ".button-2", "set": {"width": "auto"}},
+    {
+      "select": ".button-3",
+      "set": {
+        "appearance": "none",
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "text-align": "inherit",
+        "text-decoration": "underline"
+      }
+    },
+    {"select": ".assessment", "set": {"color": "black"}},
+    {"select": ".steps", "set": {"gap": "4px", "width": "100%", "justify-content": "space-between", "min-width": "740px"}},
+    {
+      "select": ".attribution-grid",
+      "set": {
+        "display": "grid",
+        "width": "max-content",
+        "align-items": "center",
+        "column-gap": "4px",
+        "margin-left": "3px",
+        "grid-template-columns": "max-content max-content"
+      }
+    },
+    {"select": ".actions", "set": {"display": "flex", "gap": "4.46px", "height": "27px", "width": "auto", "align-items": "center"}},
+    {"select": ".compact", "set": {"font-size": "70%", "padding-bottom": "3px", "padding-top": "1px"}},
+    {"select": ".step-sheet", "set": {"height": "95vh", "width": "740px"}},
+    {"select": ".table-wide", "set": {"height": "10%", "width": "100%"}},
+    {"select": ".table-wide-2", "set": {"height": "615px", "width": "100%"}},
+    {"select": ".table-wide-3", "set": {"width": "100%", "border-spacing": "2px"}},
+    {"select": ".table-block", "set": {"display": "block", "height": "85%", "width": "100%", "max-width": "740px"}},
+    {"select": ".cell-inset", "set": {"padding": "0"}},
+    {"select": ".cell-top", "set": {"padding": "0", "vertical-align": "top"}},
+    {"select": ".cell-left", "set": {"padding": "0", "text-align": "left"}},
+    {"select": ".cell-wide", "set": {"padding": "0", "width": "5%"}},
+    {"select": ".has-text", "set": {"padding": "0", "width": "10%"}},
+    {"select": ".cell-wide-2", "set": {"padding": "0", "width": "25%"}},
+    {"select": ".cell-wide-3", "set": {"padding": "0", "width": "20%"}},
+    {"select": ".cell", "set": {"box-sizing": "border-box"}},
+    {"select": ".cell-center", "set": {"box-sizing": "border-box", "text-align": "center"}},
+    {"select": ".cell-wide-4", "set": {"width": "40%", "box-sizing": "border-box"}},
+    {"select": ".cell-wide-5", "set": {"width": "35%", "box-sizing": "border-box"}},
+    {"select": ".has-text-2", "set": {"padding": "0", "width": "45%"}},
+    {"select": ".has-text-3", "set": {"padding": "0", "width": "30%"}},
+    {"select": ".subject", "set": {"height": "18px"}},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".button-2", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button-3", "set": {"display": "inline"}, "media": "screen"},
+    {"select": ".steps", "set": {"display": "none"}, "media": "print"},
+    {"select": ".steps", "set": {"display": "flex"}, "media": "screen"},
+    {
+      "select": "input[type=checkbox].entry-shaded",
+      "set": {
+        "appearance": "none",
+        "height": "13px",
+        "position": "relative",
+        "width": "13px",
+        "background-color": "white",
+        "border-style": "solid",
+        "border-width": "1px"
+      },
+      "media": "print"
+    }
+  ],
+  "navigation": {"style": "custom", "show": "one"},
+  "actions": {"placement": "none", "items": []},
+  "controls": {
+    "seenDoctorY": {"control": "checkbox"},
+    "seenDoctorN": {"control": "checkbox"},
+    "familyPhyVisits": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "specialistVisits": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "otherProviderY": {"control": "checkbox"},
+    "otherProviderN": {"control": "checkbox"},
+    "visitNurse": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "homeMaker": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "physiotherapist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "therapist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "psychologist": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "socialWorker": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "supportGroup": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "mealOnWheels": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "other": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidService1": {"size": 40},
+    "paidServiceHour1": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost1": {"size": 20, "number": {"signed": false}},
+    "paidService2": {"size": 40},
+    "paidServiceHour2": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost2": {"size": 20, "number": {"signed": false}},
+    "paidService3": {"size": 40},
+    "paidServiceHour3": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "paidServiceCost3": {"size": 20, "number": {"signed": false}},
+    "studyID": {"control": "hidden", "group": "details"},
+    "plannedHospN": {"control": "checkbox"},
+    "plannedHospY": {"control": "checkbox"},
+    "plannedHospAdmitted": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "plannedHospDays": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "nursingHomeN": {"control": "checkbox"},
+    "nursingHomeY": {"control": "checkbox"},
+    "nursingHomeDays": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergencyN": {"control": "checkbox"},
+    "emergencyY": {"control": "checkbox"},
+    "emergency911": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergency": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "emergencyAmbulance": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "walkinN": {"control": "checkbox"},
+    "walkinY": {"control": "checkbox"},
+    "walkin": {"size": 5, "number": {"signed": false, "integerDigits": 9, "fractionDigits": 0}},
+    "itemPurchased1": {"size": 40},
+    "itemCost1": {"size": 10, "number": {"signed": false}},
+    "itemPurchased2": {"size": 40},
+    "itemCost2": {"size": 10, "number": {"signed": false}},
+    "itemPurchased3": {"size": 40},
+    "itemCost3": {"size": 10, "number": {"signed": false}},
+    "employed": {"control": "checkbox"},
+    "employedFullTime": {"control": "checkbox"},
+    "employedPartTime": {"control": "checkbox"},
+    "selfEmployed": {"control": "checkbox"},
+    "selfEmployedFullTime": {"control": "checkbox"},
+    "selfEmployedPartTime": {"control": "checkbox"},
+    "unemployed": {"control": "checkbox"},
+    "unemployedAble": {"control": "checkbox"},
+    "unemployedUnable": {"control": "checkbox"},
+    "disability": {"control": "checkbox"},
+    "disabilityShortTerm": {"control": "checkbox"},
+    "disabilityLongTerm": {"control": "checkbox"},
+    "retired": {"control": "checkbox"},
+    "homemakerWithOutPaid": {"control": "checkbox"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Page 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "th",
+                                  "attributes": {"scope": "col"},
+                                  "items": [{"kind": "text", "text": {"text": "costQuestionnaire.title"}}],
+                                  "classes": ["subject"]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-wide"]
+                        }
+                      ],
+                      "classes": ["cell-inset"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "table",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col", "colspan": "7"},
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.providerVisits.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.providerVisits"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.seenDoctorLast9Months"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "seenDoctorY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "seenDoctorN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                },
+                                                ":"
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.familyPhysician"}}],
+                                              "classes": ["cell-wide-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.numberOfVisits"}}],
+                                              "classes": ["cell-wide-3"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "familyPhyVisits"}],
+                                              "classes": ["cell-wide-3"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "4"}, "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.specialist"}}],
+                                              "classes": ["cell-wide-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.numberOfVisits"}}],
+                                              "classes": ["cell-wide-3"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "specialistVisits"}],
+                                              "classes": ["cell-wide-3"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.question.otherHealthSocialProvidersLastMonths"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "otherProviderY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "otherProviderN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.ifYes"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                },
+                                                ":"
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "3"}, "classes": ["cell-inset"]}
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "4"}, "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "3"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "u",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "b",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "costQuestionnaire.label.serviceProviderVisited"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "style": {"width": "50%", "box-sizing": "border-box"}
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "u",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "b",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "costQuestionnaire.label.numberOfVisits"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "style": {"width": "40%", "box-sizing": "border-box", "text-align": "center"}
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.visitingNurse.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.visitingNurse"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "visitNurse"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.homeMaker.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.homeMaker"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "homeMaker"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.physiotherapist"}}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "physiotherapist"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.occupationalTherapist.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.occupationalTherapist"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "therapist"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "td", "items": ["Psychologist"], "classes": ["cell"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "psychologist"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.socialWorker.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.socialWorker"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "socialWorker"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.supportGroup"}}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "supportGroup"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "text", "text": {"text": "costQuestionnaire.mealOnWheels"}}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "mealOnWheels"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {"kind": "element", "tag": "td", "items": ["Other"], "classes": ["cell"]},
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "other"}],
+                                                          "classes": ["cell-center"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "classes": ["table-wide-3"]
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [
+                                                "Have you used any paid services in the last ",
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "span",
+                                                  "items": [{"kind": "element", "tag": "b", "items": [" months"]}]
+                                                },
+                                                "? (e.g. cleaning, transportation)"
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "paidService1"}],
+                                                          "classes": ["cell-wide-4"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.numberOfHours"}},
+                                                            " ",
+                                                            {"kind": "field", "item": "paidServiceHour1"}
+                                                          ],
+                                                          "style": {"width": "25%", "box-sizing": "border-box"}
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["Cost $", {"kind": "field", "item": "paidServiceCost1"}],
+                                                          "classes": ["cell-wide-5"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "paidService2"}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.numberOfHours"}},
+                                                            " ",
+                                                            {"kind": "field", "item": "paidServiceHour2"}
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["Cost $", {"kind": "field", "item": "paidServiceCost2"}],
+                                                          "classes": ["cell"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "paidService3"}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.numberOfHours"}},
+                                                            " ",
+                                                            {"kind": "field", "item": "paidServiceHour3"}
+                                                          ],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["Cost $", {"kind": "field", "item": "paidServiceCost3"}],
+                                                          "classes": ["cell"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "classes": ["table-wide-3"]
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "7"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [{"kind": "element", "tag": "td", "items": [" "], "classes": ["cell"]}]
+                                                    }
+                                                  ],
+                                                  "style": {"height": "30px", "border-spacing": "2px"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["table-wide-2"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "div",
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
+                                      "classes": ["steps"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            }
+                          ],
+                          "style": {"height": "85%", "width": "100%"}
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "div",
+                              "items": [
+                                {"kind": "button", "command": "save", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+                                {"kind": "button", "command": "exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "print", "classes": ["button-2"]}
+                              ],
+                              "classes": ["actions"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": ["Adapted from SLU cost questionnaire. May 27, 2002"],
+                              "classes": ["compact"]
+                            }
+                          ],
+                          "classes": ["attribution-grid"]
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["step-sheet"]
+            }
+          ],
+          "classes": ["assessment"]
+        },
+        {"kind": "field", "item": "studyID"}
+      ]
+    },
+    {
+      "id": "page-2",
+      "label": "Page 2",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "th",
+                                  "attributes": {"scope": "col"},
+                                  "items": [{"kind": "text", "text": {"text": "costQuestionnaire.title"}}],
+                                  "classes": ["subject"]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-wide"]
+                        }
+                      ],
+                      "classes": ["cell-inset"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "table",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col", "colspan": "6"},
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.hospitalsEmergency.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.hospitalsEmergency"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.plannedHospitalizations"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.question.plannedHospitalizationLast9Months"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "plannedHospN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "plannedHospY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.howManyTimesAdmitted"}}],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "plannedHospAdmitted"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "4"}, "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDaysInHospital.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDaysInHospital"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "plannedHospDays"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.nursingHome"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.nursingHomeLast9Months"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "nursingHomeN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "nursingHomeY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "nursingHomeDays"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.emergencyServices"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.emergencyRoomLast9Months"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "emergencyN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "emergencyY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.howManyTimesCall911"}}],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "emergency911"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "4"}, "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.howManyTimesEmergency.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.howManyTimesEmergency"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "emergency"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "attributes": {"colspan": "4"}, "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.ambulanceCount"}}],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "emergencyAmbulance"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.walkInClinics"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.walkInClinicLast9Months"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.no"}},
+                                                " ",
+                                                {"kind": "field", "item": "walkinN", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {"kind": "text", "text": {"text": "global.yes"}},
+                                                " ",
+                                                {"kind": "field", "item": "walkinY", "classes": ["entry-shaded"]}
+                                              ],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.ifYes"}}],
+                                              "classes": ["has-text"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.totalDays"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["has-text-2"]
+                                            },
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [{"kind": "field", "item": "walkin"}],
+                                              "classes": ["cell-wide-2"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [" "],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.specialtyItemsPurchased"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "6"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.question.specialtyItemsLast9Months"}}],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-inset"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "5"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "u",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "b",
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "text",
+                                                                          "text": {"text": "costQuestionnaire.label.itemPurchased"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "classes": ["cell-wide-5"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "u",
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "b",
+                                                                      "items": [{"kind": "text", "text": {"text": "costQuestionnaire.label.cost"}}]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "classes": ["cell-wide-4"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "itemPurchased1"}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["$", {"kind": "field", "item": "itemCost1"}],
+                                                          "classes": ["cell"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "itemPurchased2"}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["$", {"kind": "field", "item": "itemCost2"}],
+                                                          "classes": ["cell"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [{"kind": "field", "item": "itemPurchased3"}],
+                                                          "classes": ["cell"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": ["$", {"kind": "field", "item": "itemCost3"}],
+                                                          "classes": ["cell"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "classes": ["table-wide-3"]
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["table-wide-2"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "div",
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        },
+                                        {
+                                          "kind": "button",
+                                          "command": "nextPage",
+                                          "label": {"text": "homeFalls.nextPage.turn"},
+                                          "classes": ["button"]
+                                        }
+                                      ],
+                                      "classes": ["steps"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-block"]
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "div",
+                              "items": [
+                                {"kind": "button", "command": "save", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+                                {"kind": "button", "command": "exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "print", "classes": ["button-2"]}
+                              ],
+                              "classes": ["actions"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": ["Adapted from SLU cost questionnaire. May 27, 2002"],
+                              "classes": ["compact"]
+                            }
+                          ],
+                          "classes": ["attribution-grid"]
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["step-sheet"]
+            }
+          ],
+          "classes": ["assessment"]
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "label": "Page 3",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "th",
+                                  "attributes": {"scope": "col"},
+                                  "items": [{"kind": "text", "text": {"text": "costQuestionnaire.title"}}],
+                                  "classes": ["subject"]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-wide"]
+                        }
+                      ],
+                      "classes": ["cell-inset"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "table",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "table",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "th",
+                                              "attributes": {"scope": "col", "colspan": "2"},
+                                              "items": [{"kind": "text", "text": {"text": "costQuestionnaire.employmentInformation"}}]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "attributes": {"colspan": "2"},
+                                              "items": [
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.instruction.currentEmploymentStatus.oscar19"},
+                                                  "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                },
+                                                {
+                                                  "kind": "text",
+                                                  "text": {"text": "costQuestionnaire.instruction.currentEmploymentStatus"},
+                                                  "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {"kind": "element", "tag": "td", "classes": ["cell-wide"]},
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "employed", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.employed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.employed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "employedFullTime", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.fullTime"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "employedPartTime", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.partTime"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "selfEmployed", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.selfEmployed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.selfEmployed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "selfEmployedFullTime", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.fullTime"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "selfEmployedPartTime", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.partTime"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "unemployed", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.unemployed.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.unemployed"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "unemployedAble", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.ableToWork"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "unemployedUnable", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.unableToWork"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "disability", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.onDisability.oscar19"},
+                                                              "when": {"not": {"record": "savedBefore", "release": "3.0.0"}}
+                                                            },
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.onDisability"},
+                                                              "when": {"record": "savedBefore", "release": "3.0.0"}
+                                                            }
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "disabilityShortTerm", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.shortTerm"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "disabilityLongTerm", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.longTerm"}}
+                                                          ],
+                                                          "classes": ["cell-wide-3"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "retired", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {"kind": "text", "text": {"text": "costQuestionnaire.label.retired"}}
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"colspan": "2"},
+                                                          "classes": ["cell-inset"]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "items": [
+                                                            {"kind": "field", "item": "homemakerWithOutPaid", "classes": ["entry-shaded"]},
+                                                            " ",
+                                                            {
+                                                              "kind": "text",
+                                                              "text": {"text": "costQuestionnaire.label.homemakerWithoutPay"}
+                                                            }
+                                                          ],
+                                                          "classes": ["has-text-3"]
+                                                        },
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"colspan": "2"},
+                                                          "classes": ["cell-inset"]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "style": {"width": "80%"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "items": [{"kind": "element", "tag": "td", "classes": ["cell"]}]
+                                                    }
+                                                  ],
+                                                  "style": {"height": "300px", "border-spacing": "2px"}
+                                                }
+                                              ],
+                                              "classes": ["cell-inset"]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "classes": ["table-wide-2"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "tr",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "td",
+                                  "attributes": {"colspan": "2"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "div",
+                                      "items": [
+                                        {
+                                          "kind": "button",
+                                          "command": "previousPage",
+                                          "label": {"text": "homeFalls.previousPage.turn"},
+                                          "classes": ["button-3"]
+                                        }
+                                      ],
+                                      "classes": ["steps"]
+                                    }
+                                  ],
+                                  "classes": ["cell-left"]
+                                }
+                              ]
+                            }
+                          ],
+                          "classes": ["table-block"]
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "div",
+                              "items": [
+                                {"kind": "button", "command": "save", "classes": ["button-2"]},
+                                {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button-2"]},
+                                {"kind": "button", "command": "exit", "classes": ["button-2"]},
+                                {"kind": "button", "command": "print", "classes": ["button-2"]}
+                              ],
+                              "classes": ["actions"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": [
+                                {"kind": "text", "text": {"text": "costQuestionnaire.studyId"}},
+                                {"kind": "text", "text": ":"},
+                                " ",
+                                {"kind": "value", "value": {"item": "studyID"}}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "span",
+                              "items": ["Adapted from SLU cost questionnaire. May 27, 2002"],
+                              "classes": ["compact"]
+                            }
+                          ],
+                          "classes": ["attribution-grid"]
+                        }
+                      ],
+                      "classes": ["cell-top"]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["step-sheet"]
+            }
+          ],
+          "classes": ["assessment"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "cl_address1", "value": {"fact": "clinic.address"}, "overflow": "cut"},
+    {
+      "item": "cl_address2",
+      "value": {"join": [", ", {"fact": "clinic.city"}, {"fact": "clinic.province"}, {"fact": "clinic.postal"}]},
+      "overflow": "cut"
+    },
+    {"item": "cl_fax", "value": {"fact": "clinic.fax"}, "overflow": "blank"},
+    {
+      "item": "cl_name",
+      "value": {"fact": "clinic.name"},
+      "overflow": "cut",
+      "missing": "CARLOS has no name of the clinic. Ask an administrator to enter it before this form is printed or sent."
+    },
+    {"item": "cl_phone", "value": {"fact": "clinic.phone"}, "overflow": "blank"},
+    {"item": "consultTime", "value": {"fact": "today"}},
+    {"item": "p_address1", "value": {"fact": "patient.address"}},
+    {
+      "item": "p_address2",
+      "value": {"join": [", ", {"fact": "patient.city"}, {"join": [" ", {"fact": "patient.province"}, {"fact": "patient.postal"}]}]}
+    },
+    {
+      "item": "p_birthdate",
+      "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "p_healthcard", "value": {"join": [" ", {"fact": "patient.hin"}, {"fact": "patient.hinVersion"}]}},
+    {"item": "p_name", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}},
+    {"item": "p_phone", "value": {"fact": "patient.phone"}},
+    {
+      "item": "doc_name",
+      "value": {
+        "if": [
+          {"anyAnswered": [{"fact": "provider.firstName"}, {"fact": "provider.lastName"}]},
+          {"join": [" ", "Dr.", {"fact": "provider.firstName"}, {"fact": "provider.lastName"}]},
+          null
+        ]
+      },
+      "overflow": "cut"
+    },
+    {
+      "item": "t_name",
+      "value": {
+        "if": [
+          {"anyAnswered": [{"result": "referring", "field": "firstName"}, {"result": "referring", "field": "lastName"}]},
+          {"join": [" ", "Dr.", {"result": "referring", "field": "firstName"}, {"result": "referring", "field": "lastName"}]},
+          null
+        ]
+      }
+    },
+    {"item": "t_address1", "value": {"result": "referring", "field": "address"}},
+    {"item": "t_phone", "value": {"result": "referring", "field": "phone"}},
+    {"item": "t_fax", "value": {"result": "referring", "field": "fax"}}
+  ],
+  "commands": {
+    "findSpecialist": {
+      "steps": [
+        {
+          "do": "ask",
+          "message": "Last name of the specialist, or \"Last, First\". A part of the name is enough.",
+          "type": "text",
+          "value": {"if": [{"startsWith": [{"item": "t_name"}, "Dr. "]}, null, {"item": "t_name"}]},
+          "as": "wanted"
+        },
+        {"do": "stop", "when": {"missing": {"var": "wanted"}}},
+        {"do": "invoke", "operation": "specialists", "input": {"query": {"var": "wanted"}}, "as": "found"},
+        {
+          "do": "alert",
+          "when": {"eq": [{"var": "found", "field": "more"}, true]},
+          "message": "There are more specialists with this name than can be listed. Search again with more of the name if yours is missing."
+        },
+        {
+          "do": "choose",
+          "title": "Choose a Specialist",
+          "from": {"var": "found"},
+          "as": "chosen",
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "formattedName"},
+              {"var": "row", "field": "specialty"},
+              {"var": "row", "field": "phone"},
+              {"var": "row", "field": "address"},
+              {"var": "row", "field": "number"}
+            ]
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "billingreferral_no", "value": {"number": {"var": "chosen", "field": "number"}}},
+            {
+              "item": "t_name",
+              "value": {
+                "if": [
+                  {"anyAnswered": [{"var": "chosen", "field": "firstName"}, {"var": "chosen", "field": "lastName"}]},
+                  {"join": [" ", "Dr.", {"var": "chosen", "field": "firstName"}, {"var": "chosen", "field": "lastName"}]},
+                  null
+                ]
+              }
+            },
+            {"item": "t_address1", "value": {"var": "chosen", "field": "address"}},
+            {"item": "t_phone", "value": {"var": "chosen", "field": "phone"}},
+            {"item": "t_fax", "value": {"var": "chosen", "field": "fax"}}
+          ]
+        }
+      ]
+    }
+  },
+  "operations": {
+    "specialists": {
+      "operation": "directory.specialist@1",
+      "load": "demand",
+      "unavailable": "The list of specialists is not available. Type the name and the address."
+    },
+    "referring": {
+      "operation": "directory.specialist@1",
+      "load": "open",
+      "when": {"and": [{"record": "isNew"}, {"answered": {"fact": "patient.familyDoctor.number"}}]},
+      "input": {"number": {"fact": "patient.familyDoctor.number"}},
+      "unavailable": "The referring doctor of the chart could not be looked up. Search for the specialist."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

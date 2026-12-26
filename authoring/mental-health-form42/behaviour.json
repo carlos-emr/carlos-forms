@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "checks": [
+    {
+      "id": "date-dateOfExamination",
+      "items": ["dateOfExamination"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateOfExamination"}},
+          {
+            "and": [
+              {
+                "answered": {
+                  "first": [{"toDate": [{"item": "dateOfExamination"}, "year-first"]}, {"toDate": [{"item": "dateOfExamination"}, "day-first"]}]
+                }
+              },
+              {
+                "ge": [
+                  {
+                    "year": {
+                      "first": [{"toDate": [{"item": "dateOfExamination"}, "year-first"]}, {"toDate": [{"item": "dateOfExamination"}, "day-first"]}]
+                    }
+                  },
+                  1900
+                ]
+              },
+              {
+                "le": [
+                  {
+                    "year": {
+                      "first": [{"toDate": [{"item": "dateOfExamination"}, "year-first"]}, {"toDate": [{"item": "dateOfExamination"}, "day-first"]}]
+                    }
+                  },
+                  3100
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Part I, date of examination: Enter a valid date (dd/mm/yyyy or yyyy/mm/dd)."
+    },
+    {
+      "id": "date-dateOfSign",
+      "items": ["dateOfSign"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateOfSign"}},
+          {
+            "and": [
+              {
+                "answered": {"first": [{"toDate": [{"item": "dateOfSign"}, "year-first"]}, {"toDate": [{"item": "dateOfSign"}, "day-first"]}]}
+              },
+              {
+                "ge": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfSign"}, "year-first"]}, {"toDate": [{"item": "dateOfSign"}, "day-first"]}]}
+                  },
+                  1900
+                ]
+              },
+              {
+                "le": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfSign"}, "year-first"]}, {"toDate": [{"item": "dateOfSign"}, "day-first"]}]}
+                  },
+                  3100
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Part I, date of the signature: Enter a valid date (dd/mm/yyyy or yyyy/mm/dd)."
+    },
+    {
+      "id": "date-dateOfOrder",
+      "items": ["dateOfOrder"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateOfOrder"}},
+          {
+            "and": [
+              {
+                "answered": {"first": [{"toDate": [{"item": "dateOfOrder"}, "year-first"]}, {"toDate": [{"item": "dateOfOrder"}, "day-first"]}]}
+              },
+              {
+                "ge": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfOrder"}, "year-first"]}, {"toDate": [{"item": "dateOfOrder"}, "day-first"]}]}
+                  },
+                  1900
+                ]
+              },
+              {
+                "le": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfOrder"}, "year-first"]}, {"toDate": [{"item": "dateOfOrder"}, "day-first"]}]}
+                  },
+                  3100
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Part II, date of order: Enter a valid date (dd/mm/yyyy or yyyy/mm/dd)."
+    },
+    {
+      "id": "date-dateOfSign2",
+      "items": ["dateOfSign2"],
+      "severity": "error",
+      "on": ["change", "save"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateOfSign2"}},
+          {
+            "and": [
+              {
+                "answered": {"first": [{"toDate": [{"item": "dateOfSign2"}, "year-first"]}, {"toDate": [{"item": "dateOfSign2"}, "day-first"]}]}
+              },
+              {
+                "ge": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfSign2"}, "year-first"]}, {"toDate": [{"item": "dateOfSign2"}, "day-first"]}]}
+                  },
+                  1900
+                ]
+              },
+              {
+                "le": [
+                  {
+                    "year": {"first": [{"toDate": [{"item": "dateOfSign2"}, "year-first"]}, {"toDate": [{"item": "dateOfSign2"}, "day-first"]}]}
+                  },
+                  3100
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Part II, date of the signature: Enter a valid date (dd/mm/yyyy or yyyy/mm/dd)."
+    }
+  ],
+  "commands": {"printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "changed"}]}},
+  "lifecycle": {"confirmSave": {"saveExit": {"text": "global.msgSaveExit"}}}
+}

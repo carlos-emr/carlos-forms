@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "formMMSE",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "diagnosis": {"column": "diagnosis", "unset": "blank"},
+    "meds": {"column": "meds", "unset": "blank"},
+    "o_date": {"column": "o_date", "unset": "blank"},
+    "o_place": {"column": "o_place", "unset": "blank"},
+    "r_objects": {"column": "r_objects", "unset": "blank"},
+    "a_serial": {"column": "a_serial", "unset": "blank"},
+    "re_name": {"column": "re_name", "unset": "blank"},
+    "l_name": {"column": "l_name", "unset": "blank"},
+    "l_repeat": {"column": "l_repeat", "unset": "blank"},
+    "l_follow": {"column": "l_follow", "unset": "blank"},
+    "l_read": {"column": "l_read", "unset": "blank"},
+    "l_write": {"column": "l_write", "unset": "blank"},
+    "l_copy": {"column": "l_copy", "unset": "blank"},
+    "total": {"column": "total", "unset": "blank"},
+    "lc_alert": {"column": "lc_alert", "cleared": "zero", "unset": "zero"},
+    "lc_drowsy": {"column": "lc_drowsy", "cleared": "zero", "unset": "zero"},
+    "lc_stupor": {"column": "lc_stupor", "cleared": "zero", "unset": "zero"},
+    "lc_coma": {"column": "lc_coma", "cleared": "zero", "unset": "zero"},
+    "i_dementia": {"column": "i_dementia", "cleared": "zero", "unset": "zero"},
+    "i_depression": {"column": "i_depression", "cleared": "zero", "unset": "zero"},
+    "i_normal": {"column": "i_normal", "cleared": "zero", "unset": "zero"},
+    "pName": {"column": "pName", "unset": "blank"},
+    "age": {"column": "age", "unset": "blank"},
+    "sex": {"column": "sex", "unset": "blank"},
+    "formDate": {"column": "formDate"}
+  },
+  "xmlArchive": true
+}
