@@ -142,10 +142,14 @@ def build(layout, mapping, questions, behaviour, controls):
         else:
             retained.append(kept(layout, mapping, column, questions, controls))
     earlier = layout.override.get('earlier', {})
-    for name in earlier.get('columns', {}):  # the topic of the box "OK" beside it, or the topic that the package gives for a column without one
-        beside = re.sub('No$', 'Ok', name)
-        topic = re.sub(r'[,:] OK\b', '', said(beside, questions, controls)) + ', no' if name.endswith('No') and beside in questions else earlier['labels'][name] + ': ticked'
-        retained.append({'column': name, 'label': f'{topic} (earlier table)', 'default': '0'})
+    for name in earlier.get('columns', {}):
+        # These values are raw historical codes. Zero and a missing answer are distinct.
+        label = name
+        if name not in earlier.get('labels', {}):
+            beside = re.sub('No$', 'Ok', name)
+            topic = re.sub(r'[,:] OK\b', '', said(beside, questions, controls))
+            label = f'{topic}, no ({name})'
+        retained.append({'column': name, 'label': label})
     if fixed:
         out['columns'] = fixed
     if retained:

@@ -15,7 +15,8 @@ The five editions of the Rourke Baby Record are in their own repository, because
 
 ## Build and install
 
-Release 3.0.1 declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
+The 2 Minute Walk Test and ALPHA use version 3.0.2 to keep prompts, answers and footers together on paper.
+The remaining forms use version 3.0.1. Each ZIP declares the `carlos-modular` reader (version 1.0.0) and includes its FHIR R4 Questionnaire, layout, clinical rules,
 translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
 payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 
