@@ -4,8 +4,8 @@ These tools read a published package, the previous renderer and the previous Jav
 (questions), `layout.json`, `behaviour.json`, `registration.json`, `storage.json`, `reports.json` where a paper form exists, `locale/`,
 `LICENSE.md` and `review/`. Nothing is copied by hand, so a correction of the tools reaches every form.
 
-The specification and the packer (`scripts/native-forms/pack.py`) are part of CARLOS. The packages that are installed today stay in the
-directories of this repository above `authoring/`. They are not changed by these tools.
+The [build instructions](../README.md#build-and-install) use the standalone native form toolkit. The historical conversion process below
+is separate. Only maintainers reproducing source data or comparing against the original renderer need those old environments.
 
 ## Set-up
 
@@ -55,16 +55,29 @@ What the old page script, the Java class or the workflow file did is written onc
 
 ## Pictures and paper forms
 
-They are not in the authoring directories. `review/media.json` names the published file and its digest. To put them back for one form:
+Assemble from the [private media directory](../README.md#build-and-install). The toolkit copies the actual bytes into each ZIP.
+`publish.py` writes only a list of local media names and comparison digests. It never publishes those files or creates grants.
 
-    python3 conversion/tools/media.py authoring/<form> <CARLOS checkout>
+For a one-time migration from authorized local archives, point `media.py` at one or more directories of images and PDFs.
+Use a new destination per repository. The tool matches files by content even when earlier versions used different filenames.
+It requires all files of the historical inventory. Unrelated files are left out. No historical inventory is needed to assemble
+a newly authored form whose media is already arranged by path.
 
-To make the packages of a whole repository, with every picture in its place, and compare each with the version that was tested:
+```sh
+python3 conversion/tools/media.py "$REPOSITORY" "$MEDIA" "$ARCHIVE" "$ARTWORK"
+python3 conversion/tools/assemble.py "$REPOSITORY" "$TOOLKIT" "$OUT" --sources "$MEDIA" --verify-sources --review-grants
+carlos-ctl forms verify --grants "$OUT/grants-for-review.json" "$OUT"/*.zip
+```
 
-    python3 conversion/tools/assemble.py <repository> <CARLOS checkout> <output directory>
-    carlos-ctl forms install --grants <repository>/authoring/grants.json <output directory>/*
+Review the proposal, especially the aliases and historical sources, against the site's own data and permissions. The historical
+3.0.0 grant file cannot authorize the new release. If the requested permissions change, build without `--review-grants` and
+review the affected forms individually. Use `--dry-run` with the approved grants before installation.
 
-`authoring/grants.json` says what a site allows with this command: the tables, settings and addresses that each package asks for. Read it first.
+Run the independent assembly tests from the repository root with the standalone toolkit.
+
+```sh
+NATIVE_FORMS_TOOLKIT="$TOOLKIT" python3 conversion/tests/test_assemble.py
+```
 
 ## Rules
 

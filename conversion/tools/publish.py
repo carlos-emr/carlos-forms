@@ -6,8 +6,8 @@ publish.py [layout ids]: copies the authoring directories that pass every check 
 publishes the form, and these tools into conversion/ of the first one. A form that fails is left as it is there and named. So is one that the
 engine has not accepted in exactly this version: build/check*.json is the output of `VerifyFormsMain check --json` for the packages in build/packed.
 
-Pictures and paper forms are not copied. Many belong to others, and each is already published as part of CARLOS or of the previous
-package. review/media.json lists them with their digest, and media.py puts them back.
+Pictures and paper forms stay in the authorized source directory. Only relative paths and digests are published for optional comparison.
+Package permissions are reviewed separately at the site.
 """
 import hashlib
 import os
@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from media import inventory
 from package import BUILD, HERE, JOBS, LOCAL, read, write
 from prove import Proof
 
@@ -27,40 +28,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sources():
-    """Published files by digest: the previous packages first, then CARLOS itself."""
-    found = {}
-    ours = [('carlos', LOCAL[checkout], f'src/main/{below}') for checkout in ('originals', 'previousEngine') for below in ('resources', 'webapp/form/graphics')]
-    for name, root, below in [(name, root, '.') for name, root in LOCAL['repositories'].items()] + ours:
-        for path in sorted((Path(root) / below).rglob('*')):
-            if path.suffix.lower() in ('.pdf', '.png', '.gif', '.jpg', '.jpeg') and '.git' not in path.parts:
-                found.setdefault(digest(path), []).append((name, str(path.relative_to(root))))
-    return found
-
-
-def media(form, known, output):
-    """Where each picture of the form comes from; the same file under its own name is the better source."""
-    listed = {}
-    for path in sorted((form / 'media').rglob('*')) if (form / 'media').is_dir() else ():
-        if path.is_file():
-            choices = [(name, where) for name, where in known.get(digest(path), []) if name in ('carlos', output)]
-            if not choices:
-                raise SystemExit(f'{path}: not a file of CARLOS or of a published package')
-            name, where = min(choices, key=lambda choice: (Path(choice[1]).name.lower() != path.name.lower(), choice[0] == 'carlos'))
-            listed[str(path.relative_to(form / 'media'))] = {'from': 'carlos' if name == 'carlos' else 'packages', 'path': where, 'sha256': digest(path)}
-    return listed
-
-
 INTRODUCTION = '''# Authoring directories in the declarative format
 
 **For review and for test sites with invented records only.** They are generated from the packages in the directories above by the
 conversion tools and are still being compared with the original pages. The packages above are unchanged.
 
-`conversion/tools/assemble.py` of the general forms puts the pictures back and packs these directories. `grants.json` names the packages that
-the engine has accepted, each with the digest of its manifest and with what a site has to allow for it: `carlos-ctl forms install --grants`.
+See the [build instructions](../README.md#build-and-install) for the standalone toolkit, authorized media and ZIP installation.
+Release 3.0.1 packages include the standard declaration. Keep release 3.0.0 packages and their original manifest digests for existing records.
+`grants-3.0.0.json` documents the earlier test permissions. Assembly does not depend on it.
 
 A form is readable JSON: `form.json` has the questions, `layout.json` the page, `behaviour.json` what happens on it, `storage.json` the
-columns of the original table, `reports.json` the paper form. Pictures and paper forms are listed in `review/media.json`, not included.
+columns of the original table, `reports.json` the paper form. `review/media.json` records optional comparison hashes for private images and PDFs.
 The clinical content keeps the terms in the `LICENSE.md` of each form.
 
 "Open" counts parts of the previous page that have no counterpart yet. Zero does not mean that the form is proved equal to the original.
@@ -102,22 +80,6 @@ def accepted():
     return {entry['manifest'] for path in Path(BUILD).glob('check*.json') for entry in (read(path) or {}).get('packages', []) if entry['state'] == 'AVAILABLE'}
 
 
-def grants(package):
-    """What a site has to allow for this package, in the words of its policy: no more than the package asks for, and nothing for an empty list."""
-    manifest, registration = read(f'{package}/manifest.json'), read(f'{package}/assets/registration.json')
-    found, aliases = set(registration.get('history', {}).get('sources', [])), registration.get('aliases', {})
-    for path in package.rglob('*.json'):  # the package and its presentations for older records
-        content = read(str(path))
-        if path.name == 'storage.json' and content.get('source'):
-            found.add(content['source'])
-        if path.name == 'behaviour.json':
-            found |= {use['input']['source'] for use in content.get('operations', {}).values()
-                      if use['operation'].startswith('form.') and isinstance(use.get('input', {}).get('source'), str)}
-    asked = {'sources': found, 'settings': manifest.get('requires', {}).get('settings', []), 'addresses': [entry['path'] for entry in aliases.get('paths', [])],
-             'names': [*aliases.get('names', []), *aliases.get('classes', [])]}
-    return {'id': manifest['id'], 'release': manifest['release'], 'manifest': digest(package / 'manifest.json'), **{key: sorted(set(value)) for key, value in asked.items() if value}}
-
-
 def main(names):
     failed, compiled = set(), accepted()
     packed = lambda job: Path(BUILD) / 'packed' / job['out'] / job['id']
@@ -129,23 +91,20 @@ def main(names):
         if proof.faults:
             failed.add(JOBS[name]['id'])
             print(f'{name}: not published, {len(proof.faults)} faults, first: {proof.faults[0][:200]}')
-    known = sources()
     for job in {JOBS[name]['id']: JOBS[name] for name in names}.values():
         if job['id'] in failed:
             continue
         form = Path(HERE) / job['out'] / job['id']
         target = Path(LOCAL['repositories'][job['out']]) / 'authoring' / job['id']
+        if (target / 'media').exists() or (target / 'media').is_symlink():
+            raise ValueError(f'{target}: move private media outside the authoring directory before publishing')
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(form, target, ignore=shutil.ignore_patterns('media', 'print', '.*'))
-        if listed := media(form, known, job['out']):
+        shutil.copytree(form, target, ignore=shutil.ignore_patterns('media', 'media.json', 'print', '.*'))
+        if listed := inventory(form / 'media'):
             write(str(target / 'review/media.json'), listed)
         if (Path(HERE) / job['out'] / 'inventory.json').exists():
             shutil.copy(Path(HERE) / job['out'] / 'inventory.json', target.parent)
-    for output, root in LOCAL['repositories'].items():
-        target = Path(root) / 'authoring'
-        write(str(target / 'grants.json'), {'format': 1, 'packages': [grants(packed({'out': output, 'id': form.parent.name}))
-                                                                              for form in sorted(target.glob('*/form.json')) if form.parent.name not in failed]})
     committed([name for name in OWN if os.path.exists(f'{HERE}/{name}')], Path(next(iter(LOCAL['repositories'].values()))) / 'conversion')
     for output, root in LOCAL['repositories'].items():
         overview(output, Path(root) / 'authoring')

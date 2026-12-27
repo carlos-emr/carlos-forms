@@ -60,7 +60,7 @@ def convert(name):
     root = f'{HERE}/{job["out"]}/{layout.id}'
     target = root + (f'/alternates/{alternate(layout.suffix)}' if layout.suffix else '')
     old = layout.questionnaire
-    form = {'format': 1, 'id': layout.id, 'edition': str(layout.form.get('edition', '1')), 'release': '3.0.0', 'title': old['title'], 'language': 'en', 'region': 'CA',
+    form = {'format': 1, 'id': layout.id, 'edition': str(layout.form.get('edition', '1')), 'release': '3.0.1', 'title': old['title'], 'language': 'en', 'region': 'CA',
             'license': 'AGPL-3.0-only', 'copyright': old.get('copyright', ''), 'pages': screen.form_json()}
     if layout.suffix:
         form = {'title': old['title'], 'pages': form['pages']}

@@ -8,30 +8,48 @@ original page. This repository contains no eForms, no records of patients and no
 | Directory | Content |
 |---|---|
 | [`authoring/`](authoring/) | **The forms in the declarative format of CARLOS (specification v1).** 56 directories, one for each form, each with readable JSON files. This is what the present engine installs. [`authoring/README.md`](authoring/README.md) lists them |
-| `conversion/` | The tools that wrote `authoring/`, their tests beside the functions of the original pages, the corrections with their numbers and `open-decisions.md`. A person who only installs forms needs one program of it, `assemble.py`; a person who corrects a form changes its rules here, because the next run writes `authoring/` anew |
+| `conversion/` | The tools that wrote `authoring/`, their tests beside the functions of the original pages, the corrections with their numbers and `open-decisions.md`. Use `tools/assemble.py` and its helper `tools/media.py` to build releases. Edit the conversion rules here before regenerating `authoring/` |
 | All other directories | Packages of the first native form engine, releases 1.2.x and 2.x. The present engine does not install them. They stay unchanged as the source of the conversion; [FIRST-ENGINE.md](FIRST-ENGINE.md) describes them |
 
 The five editions of the Rourke Baby Record are in their own repository, because their content has its own terms.
 
 ## Build and install
 
-The directories in `authoring/` hold no pictures and no paper forms. One command fetches these from this repository and from a checkout of CARLOS,
-checks every digest and packs the forms (56 packages):
+Release 3.0.1 declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
+translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
+payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 
-    python3 conversion/tools/assemble.py . <CARLOS checkout> <empty output directory>
+Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
+`scripts/native-forms/pack.py`.
+Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
+the authorized source files. Keep them and the resulting packages outside public repositories.
 
-Then, on a test site:
+Set `MEDIA` to a private directory. For each file in `authoring/<id>/review/media.json`, place the file at
+`$MEDIA/<id>/media/<relative path>`, for example `$MEDIA/growth-charts/media/print/growthChartGirlStatureWeight.pdf`.
+Set `OUT` to a new or empty private directory. To build one form, check it and preview installation on a test site, run
 
-    carlos-ctl forms install --grants authoring/grants.json <output directory>/*
+```sh
+python3 conversion/tools/assemble.py . "$TOOLKIT" "$OUT" growth-charts --sources "$MEDIA"
+python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
+carlos-ctl forms install --dry-run "$OUT"/*.zip
+```
 
-`grants.json` names each package with the digest of its manifest, and what a site has to allow for it: tables, settings and parts of the chart.
-`authoring/inventory.json` lists the same for a person who decides about it. A package that differs from the digest is refused.
+Omit the form id to build all 56 forms. Forms without media need only their authoring files.
+Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
+Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
+and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
+
+Review the site inventory and permissions in the installation plan. Use `carlos-ctl forms install` with the selected ZIPs and the
+permissions the site approves. For bulk review only, adding `--review-grants` during assembly compares the requested permissions with
+`authoring/grants-3.0.0.json` and writes `$OUT/grants-for-review.json` if they match. Inspect the contents and the actual packages before
+using this proposal with `--grants`. It grants nothing on its own. Keep the original packages installed for historical records.
+Never overwrite an existing release with different content.
 
 ## What has been tested, and what has not
 
 Tested, with invented records:
 
-- The engine check of CARLOS accepts every package in `grants.json`: questions, expressions, columns of Ontario and British Columbia, paper forms.
+- The 3.0.1 packaging check compared the Questionnaires, companion files, licences and images against the 3.0.0 test packages. Only manifest metadata and Questionnaire versions changed.
 - The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
 - Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
 
