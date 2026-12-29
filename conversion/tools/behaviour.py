@@ -107,6 +107,9 @@ class Behaviour:
     def after_layout(self, out):
         """Last word of one form on its layout file."""
 
+    def after_translation(self, form, texts):
+        """Apply edition-specific metadata and corrections once all message keys are known."""
+
     def message(self, words):
         """The message of CARLOS with these words, in every language that has it, else the words."""
         resource = next((name for name, text in BUNDLE['en'].items() if text == words), None)
