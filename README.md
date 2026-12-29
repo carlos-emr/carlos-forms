@@ -22,21 +22,22 @@ payload file and its SHA-256. A digest detects changed bytes. It does not establ
 
 Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
 `scripts/native-forms/pack.py`.
-Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
-the authorized source files. Keep them and the resulting packages outside public repositories.
+Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed.
 
-Set `MEDIA` to a private directory. For each file in `authoring/<id>/review/media.json`, place the file at
-`$MEDIA/<id>/media/<relative path>`, for example `$MEDIA/growth-charts/media/print/growthChartGirlStatureWeight.pdf`.
+The images and PDFs of a form are in `authoring/<id>/media/` and travel inside its ZIP. CARLOS does not supply them: an image that
+belongs to a form is not part of the application. Each file matches the SHA-256 in `authoring/<id>/review/media.json`. These files keep
+the terms in the form's `LICENSE.md`. Read it before you use or distribute them or a package that contains them.
+
 Set `OUT` to a new or empty private directory. To build one form, check it and preview installation on a test site, run
 
 ```sh
-python3 conversion/tools/assemble.py . "$TOOLKIT" "$OUT" growth-charts --sources "$MEDIA"
+python3 conversion/tools/assemble.py . "$TOOLKIT" "$OUT" growth-charts
 python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
 carlos-ctl forms install --dry-run "$OUT"/*.zip
 ```
 
 Omit the form id to build all 56 forms. Forms without media need only their authoring files.
-Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
+Use `--sources DIR` to take the files from `DIR/<id>/media/` instead. An explicit source has no fallback.
 Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
 and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
 
