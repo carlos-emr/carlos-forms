@@ -17,6 +17,7 @@ const {CHART, LOCAL, begin, browse, load, open, read} = require('./visits-form.c
 const talk = globalThis.pressedTalk = {said: [], replies: []};
 const DIALOGS = `const talk = globalThis.pressedTalk;
 export const isDialogOpen = () => false;
+export function tickButtons() { throw new Error('Unexpected selection buttons'); }
 export async function inform(message) { talk.said.push(['alert', [].concat(message).join(' ')]); return true; }
 export async function confirm(message) { talk.said.push(['confirm', message]); return talk.replies.length ? talk.replies.shift() : true; }
 export function showDialog() { throw new Error('An unexpected window'); }`;

@@ -47,7 +47,8 @@ What the old page script, the Java class or the workflow file did is written onc
    of `behaviour.schema.json`. `questions` is the final list, `{id: question}`; a type or a length changed there is changed in the form.
 3. `setup(self)` is for what the layout has to know; `special_<kind>(self, screen, node, paper, source)` answers an old button or display of that
    kind with a node; `originals(page, count)` names the original pages whose message files give the words of the other languages; `special_icon` is overridden for one calendar in the example. `storage(self, out)`, `registration(self, out)` and
-   `after_layout(self, out)` have the last word on their file.
+   `after_layout(self, out)` have the last word on their file. Use `after_translation(self, form, texts)` for edition metadata and
+   corrections to the final language dictionaries. Alternate layouts share the main form's metadata and catalogues.
 4. `overrides/<id>.json` has facts, not rules: `addresses` (original pages that open this form, with `page` and `view`), `names` (a readable name for a question), `stored` (kept columns), `dropped` (a question that is gone, with the
    reason), `constants` (a start value that `prove.py` takes for a value of a test record: `value` and, as `why`, its place in the original). `corrections/<id>.json` has changed words with their number (see `tools/corrections.py`).
 5. A message names the question and the way out. A formula comes from the original page, with its number as a comment when it was corrected.

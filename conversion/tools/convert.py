@@ -88,6 +88,7 @@ def convert(name):
     untranslated = translate.whole_form(behaviour, look, [entry for entry in changes.words if 'right' in entry])
     for language, words in screen.locales().items():
         texts[language] = {**words, **texts.get(language, {})}
+    behaviour.after_translation(form, texts)
     write(target + '/form.json', form)
     write(target + '/layout.json', look)
     write(target + '/behaviour.json', rules)
