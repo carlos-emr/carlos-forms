@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "form": "rh-immune-globulin",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "choice-group",
+    "date-picker",
+    "demographic-prefill",
+    "dependent-fields",
+    "immunization-write",
+    "multi-page",
+    "parent-children",
+    "provider-prefill",
+    "workflow-state"
+  ],
+  "checks": [
+    {
+      "feature": "workflow-state",
+      "event": "save",
+      "fields": [
+        "state",
+        "edd",
+        "dateOfReferral",
+        "motherSurname",
+        "motherRHtype"
+      ],
+      "when": "Choose the second of two active pregnancy workflows and change its due date. Retry with that workflow closed.",
+      "expect": "Update only the selected pregnancy and its form in one transaction. Reject the closed workflow without selecting another pregnancy."
+    },
+    {
+      "feature": "immunization-write",
+      "event": "save",
+      "fields": [
+        "prevDate",
+        "provider",
+        "providerName",
+        "location",
+        "route",
+        "lot",
+        "product",
+        "dosage",
+        "reason_check_9",
+        "reasonOtherText"
+      ],
+      "when": "Choose the custom reason and save one injection, then retry after a lost response.",
+      "expect": "Record one RH prevention with the chosen provider, product and reason text. Refresh the injection history while preserving unsaved parent fields."
+    },
+    {
+      "feature": "parent-children",
+      "event": "change",
+      "fields": [
+        "prevDate",
+        "product",
+        "lot"
+      ],
+      "when": "Delete an injection, repeat the request and try an injection belonging to a different patient.",
+      "expect": "Apply the authorized deletion once using its identity, RH type and date. Reject cross-chart deletion and refresh only the intended history."
+    }
+  ],
+  "gaps": []
+}

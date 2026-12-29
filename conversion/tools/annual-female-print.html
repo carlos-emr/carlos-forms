@@ -1,0 +1,99 @@
+<!--
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+SPDX-License-Identifier: AGPL-3.0-only
+
+"Print Page" of the female review, after formannualfemaleprint.jsp. See annual.py: {name} is an answer, [name] a tick.
+-->
+<table class="wide spaced"><tr>
+<td><b><i class="title">ANNUAL FEMALE HEALTH REVIEW</i></b></td>
+<td><b>Name:</b> {pName}</td>
+<td><b>Age:</b> {age}</td>
+<td><b>Date</b><small>(yyyy/mm/dd)</small>: {formDate}</td>
+</tr></table>
+<table class="wide"><tr>
+<td rowspan="3" class="concerns">
+ <table class="wide dashed">
+ <tr><td><b>CURRENT CONCERNS:</b></td></tr>
+ <tr><td class="tall">{currentConcerns}</td></tr>
+ <tr><td align="center">See chart for continuation<br>[currentConcernsNo] No &nbsp; [currentConcernsYes] Yes</td></tr>
+ </table>
+</td>
+<td>
+ <table>
+ <tr><td colspan="4"><b>SYSTEMS REVIEW:</b></td></tr>
+ <tr><td><b>N</b></td><td colspan="3"><b>AbN</b></td></tr>
+ <tr><td>[headN]</td><td>[headAbN]</td><td class="line">Head &amp; Neck:</td><td>{head}</td></tr>
+ <tr><td>[respN]</td><td>[respAbN]</td><td>Resp:</td><td>{resp}</td></tr>
+ <tr><td>[cardioN]</td><td>[cardioAbN]</td><td>Cardio:</td><td>{cardio}</td></tr>
+ <tr><td>[giN]</td><td>[giAbN]</td><td>G.I.:</td><td>{gi}</td></tr>
+ <tr><td>[guN]</td><td>[guAbN]</td><td>G.U.:</td><td>{gu}</td></tr>
+ <tr><td>[skinN]</td><td>[skinAbN]</td><td>Skin:</td><td>{skin}</td></tr>
+ <tr><td>[mskN]</td><td>[mskAbN]</td><td>MSK:</td><td>{msk}</td></tr>
+ <tr><td>[endocrinN]</td><td>[endocrinAbN]</td><td>Endocrin:</td><td>{endocrin}</td></tr>
+ <tr><td>[otherN]</td><td>[otherAbN]</td><td>OTHER:</td><td>{other}</td></tr>
+ </table>
+</td>
+</tr>
+<tr><td>
+ <table class="wide">
+ <tr><td class="mark"></td><td class="mark"></td><td class="line">GTPAL Revisions? [noGtpalRevisions] No [yesGtpalRevisions] Yes<br>[frontSheet] Front Sheet Updated</td></tr>
+ <tr><td></td><td></td><td>LMP<small>(yyyy/mm/dd)</small>: {lmp}<br>Menopause: {menopause} /yrs.</td></tr>
+ <tr><td>[papSmearsN]</td><td>[papSmearsAbN]</td><td>Previous Pap. Smears: {papSmears}</td></tr>
+ </table>
+</td></tr>
+<tr><td>
+ <table>
+ <tr><td class="mark"></td><td colspan="4">REVIEW:</td></tr>
+ <tr><td></td><td>[drugs]</td><td>Drugs</td><td align="right">[medSheet]</td><td>Med. Sheet Updated</td></tr>
+ <tr><td></td><td>[allergies]</td><td class="line">Allergies &amp; Drug Reactions</td><td align="right">[frontSheet1]</td><td>Front Sheet Updated</td></tr>
+ <tr><td></td><td>[familyHistory]</td><td>Family History</td><td align="right">[frontSheet2]</td><td>Front Sheet Updated</td></tr>
+ </table>
+</td></tr></table>
+<table class="wide"><tr>
+<td class="half dashed">
+ <table>
+ <tr><td colspan="3" class="line"><b>LIFESTYLE REVIEW:</b></td><td><b><i><small>("Any concerns with ...?")</small></i></b></td></tr>
+ <tr><td>No</td><td colspan="3">Yes</td></tr>
+ <tr><td>[smokingNo]</td><td>[smokingYes]</td><td>Smoking:</td><td>{smoking}</td></tr>
+ <tr><td>[alcoholNo]</td><td>[alcoholYes]</td><td>Alcohol:</td><td>{alcohol}</td></tr>
+ <tr><td>[otcNo]</td><td>[otcYes]</td><td>OTC/Illicit Drugs:</td><td>{otc}</td></tr>
+ <tr><td>[exerciseNo]</td><td>[exerciseYes]</td><td>Exercise/Sports</td><td>{exercise}</td></tr>
+ <tr><td>[nutritionNo]</td><td>[nutritionYes]</td><td>Nutrition:</td><td>{nutrition}</td></tr>
+ <tr><td>[dentalNo]</td><td>[dentalYes]</td><td>Dental Hygiene:</td><td>{dental}</td></tr>
+ <tr><td>[relationshipNo]</td><td>[relationshipYes]</td><td>Relationship Issues:</td><td>{relationship}</td></tr>
+ <tr><td>[sexualityNo]</td><td>[sexualityYes]</td><td class="line">Sexuality Risks (STD/HIV):</td><td>{sexuality}</td></tr>
+ <tr><td>[occupationalNo]</td><td>[occupationalYes]</td><td class="line">Occupational Risks:</td><td>{occupational}</td></tr>
+ <tr><td>[drivingNo]</td><td>[drivingYes]</td><td class="line">Driving Safety:</td><td>{driving}</td></tr>
+ <tr><td>[travelNo]</td><td>[travelYes]</td><td class="line">Foreign Travel (in last yr.):</td><td>{travel}</td></tr>
+ <tr><td>[otherNo]</td><td>[otherYes]</td><td class="line">OTHER:</td><td>{otherLifestyle}</td></tr>
+ </table>
+</td>
+<td class="dashed">
+ <table class="wide">
+ <tr><td colspan="2"><b>SCREENING REVIEW:</b></td></tr>
+ <tr><td class="mark">[mammogram]</td><td>Mammogram</td></tr>
+ <tr><td>[breast]</td><td>Breast-Self Exam</td></tr>
+ <tr><td>[pap]</td><td>Pap Smear</td></tr>
+ <tr><td>[femaleImmunization]</td><td>Immunization</td></tr>
+ <tr><td>[precontraceptive]</td><td>Precontraceptive Councelling (Rubella, Folate)</td></tr>
+ <tr><td>[femaleCardiac]</td><td>Cardiac Risk Factors</td></tr>
+ <tr><td>[osteoporosis]</td><td>Osteoporosis Risk</td></tr>
+ <tr><td>[femaleOther1c]</td><td>{femaleOther1}</td></tr>
+ <tr><td>[femaleOther2c]</td><td>{femaleOther2}</td></tr>
+ </table>
+</td>
+</tr></table>
+<table class="wide solid">
+<tr><td colspan="7"><b>PHYSICAL EXAM:</b></td></tr>
+<tr><td><b>VITALS:</b></td><td>B.P: {bprTop}/ {bprBottom} (R)</td><td align="right">Pulse:</td><td>{pulse} /min</td><td align="right">Height:</td><td>{height} cm.</td><td align="right">Weight: {weight} Kg.</td></tr>
+<tr><td></td><td>B.P: {bplTop}/ {bplBottom} (L)</td><td align="right">Rhythm:</td><td>{rhythm}</td><td align="right">Urine Dipstick:</td><td colspan="2">{urine}</td></tr>
+</table>
+<table class="wide dashed next-page">
+<tr><td><b>PHYSICAL SIGNS:</b></td></tr>
+<tr><td class="signs">{physicalSigns}</td></tr>
+</table>
+<table class="wide solid">
+<tr><td class="half"><b>ASSESSMENT</b></td><td class="half"><b>PLAN</b></td></tr>
+<tr><td class="signs">{assessment}</td><td class="signs">{plan}</td></tr>
+<tr><td colspan="2" align="right">Signature: {signature}</td></tr>
+</table>

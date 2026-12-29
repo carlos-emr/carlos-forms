@@ -1,0 +1,1582 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "#212529",
+      "display": "flow-root",
+      "font-family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "font-size": "16px",
+      "line-height": "24px",
+      "margin-left": "20px",
+      "margin-right": "20px"
+    }
+  },
+  "styles": [
+    {"select": "label", "set": {"display": "inline-block"}},
+    {"select": "strong", "set": {"font-weight": "bolder"}},
+    {"select": "table", "set": {"width": "100%", "border-collapse": "collapse", "line-height": "normal"}},
+    {"select": "td", "set": {"padding": "3px 5px", "box-sizing": "border-box", "text-align": "left", "vertical-align": "top"}},
+    {
+      "select": "th",
+      "set": {
+        "padding": "3px 5px",
+        "background-color": "#cccccc",
+        "box-sizing": "border-box",
+        "text-align": "left",
+        "vertical-align": "top",
+        "border-left-style": "solid",
+        "border-left-width": "thin",
+        "border-right-style": "solid",
+        "border-right-width": "thin",
+        "border-top-style": "solid",
+        "border-top-width": "thin"
+      }
+    },
+    {"select": ".div-wide", "set": {"float": "left", "width": "100%", "margin-bottom": "10px"}},
+    {"select": ".red", "set": {"color": "red", "font-weight": "bold"}},
+    {"select": ".smalltext", "set": {"display": "block", "font-size": "13px", "font-weight": "normal"}},
+    {"select": ".table-ruled", "set": {"border-style": "solid", "border-width": "thin"}},
+    {"select": ".table-shaded", "set": {"background-color": "#cccccc", "border-style": "solid", "border-width": "thin"}},
+    {
+      "select": ".columntitle",
+      "set": {"width": "10%", "border-style": "solid", "border-width": "thin", "font-weight": "500", "text-align": "right"}
+    },
+    {"select": ".cell-ruled", "set": {"border-style": "solid", "border-width": "thin"}},
+    {
+      "select": ".cell-ruled-2",
+      "set": {"border-bottom-style": "solid", "border-bottom-width": "thin", "border-top-style": "solid", "border-top-width": "thin"}
+    },
+    {"select": ".columntitle-2", "set": {"width": "25%", "border-style": "solid", "border-width": "thin", "font-weight": "bold"}},
+    {"select": ".head-ruled", "set": {"border-bottom-style": "solid", "border-bottom-width": "thin"}},
+    {"select": "textarea", "set": {"width": "100%", "box-sizing": "border-box", "font-family": "inherit", "font-size": "inherit"}},
+    {"select": ".kept-lines", "set": {"white-space": "pre-wrap"}},
+    {"select": ".cell-missing", "set": {"border": "medium solid red"}},
+    {"select": ".allergy-list", "set": {"margin": "0", "padding-left": "1.5em"}},
+    {"select": ".line", "set": {"display": "block"}}
+  ],
+  "actions": {"placement": "none", "items": []},
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Best Possible Medication History (BPMH)",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {
+            "float": "left",
+            "width": "100%",
+            "box-sizing": "border-box",
+            "margin-bottom": "10px",
+            "padding-bottom": "10px",
+            "border-bottom-style": "solid",
+            "border-bottom-width": "2px"
+          },
+          "items": [
+            {
+              "kind": "element",
+              "tag": "h1",
+              "style": {"float": "left", "font-size": "2.1em", "font-weight": "500", "line-height": "1.2", "margin-bottom": "0", "margin-top": "0"},
+              "items": [{"kind": "text", "text": {"text": "formBPMH.title"}}]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"float": "left", "width": "33%", "margin-left": "25px"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "classes": ["line"],
+                  "items": [
+                    {"kind": "text", "text": {"text": "formBPMH.preparedby"}},
+                    " ",
+                    {
+                      "kind": "element",
+                      "tag": "span",
+                      "when": {"answered": {"derived": "preparedBy"}},
+                      "items": [
+                        {"kind": "value", "value": {"derived": "preparedBy"}},
+                        " (",
+                        {"kind": "value", "value": {"derived": "preparedNumber"}, "empty": {"text": "formBPMH.error.unknown"}},
+                        ")"
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "span",
+                      "classes": ["red"],
+                      "when": {"missing": {"derived": "preparedBy"}},
+                      "items": [
+                        {"kind": "text", "text": {"text": "formBPMH.error.unknown"}},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"not": {"record": "isNew"}},
+                          "items": [" (", {"kind": "value", "value": {"record": "author"}}, ")"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "classes": ["line"],
+                  "styleWhen": [{"when": {"missing": {"if": [{"record": "isNew"}, {"fact": "today"}, {"record": "created"}]}}, "classes": ["red"]}],
+                  "items": [
+                    {"kind": "text", "text": {"text": "formBPMH.preparedon"}},
+                    " ",
+                    {
+                      "kind": "value",
+                      "value": {"format": [{"if": [{"record": "isNew"}, {"fact": "today"}, {"record": "created"}]}, "dd/MM/yyyy"]}
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "classes": ["line"],
+                  "when": {"answered": {"record": "edited"}},
+                  "items": [
+                    {"kind": "text", "text": {"text": "formBPMH.savedon"}},
+                    " ",
+                    {"kind": "value", "value": {"format": [{"record": "edited"}, "dd/MM/yyyy"]}}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["table-ruled"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "classes": ["head-ruled"],
+                      "attributes": {"colspan": "6"},
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient"}}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "attributes": {"rowspan": "2"},
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.name"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled"],
+                      "attributes": {"rowspan": "2"},
+                      "items": [{"kind": "value", "value": {"fact": "patient.fullName"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.insurance"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled"],
+                      "items": [{"kind": "value", "value": {"fact": "patient.hin"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.gender"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled"],
+                      "items": [{"kind": "value", "value": {"fact": "patient.sex"}}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.dob"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled"],
+                      "items": [{"kind": "value", "value": {"format": [{"fact": "patient.birthDate"}, "yyyy-MM-dd"]}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.phone"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled"],
+                      "items": [{"kind": "value", "value": {"fact": "patient.phone"}}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "style": {"border-style": "solid", "border-width": "thin", "margin-top": "5px"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "style": {"width": "20%", "border-style": "solid", "border-width": "thin", "font-weight": "500", "text-align": "right"},
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.patient.allergies"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "ol",
+                          "classes": ["allergy-list"],
+                          "items": [
+                            {
+                              "kind": "repeat",
+                              "group": "allergies",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "li",
+                                  "items": [
+                                    {"kind": "field", "item": "allergy.description"},
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "when": {"answered": {"item": "allergy.reaction"}},
+                                      "items": [" , RX: ", {"kind": "field", "item": "allergy.reaction"}]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "classes": ["red"],
+                                      "when": {
+                                        "and": [
+                                          {"record": "isNew"},
+                                          {
+                                            "and": [
+                                              {"answered": {"item": "allergy.id"}},
+                                              {
+                                                "not": {
+                                                  "contains": [
+                                                    {"derived": "chartAllergies"},
+                                                    {
+                                                      "concat": [
+                                                        "[",
+                                                        {"item": "allergy.id"},
+                                                        "] ",
+                                                        {"item": "allergy.description"},
+                                                        " / ",
+                                                        {"item": "allergy.reaction"},
+                                                        ";"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "items": [
+                                        " ",
+                                        {"kind": "element", "tag": "strong", "items": ["Not in the chart any more as it is shown here."]},
+                                        " ",
+                                        {"kind": "button", "command": {"name": "rowRemove", "with": {"group": "allergies"}}}
+                                      ]
+                                    },
+                                    {"kind": "field", "item": "allergy.id"},
+                                    {"kind": "field", "item": "allergy.severityOfReactionDesc"},
+                                    {"kind": "field", "item": "allergy.severityOfReaction"},
+                                    {"kind": "field", "item": "allergy.typeDesc"},
+                                    {"kind": "field", "item": "allergy.typeCode"},
+                                    {"kind": "field", "item": "allergy.onSetOfReactionDesc"},
+                                    {"kind": "field", "item": "allergy.onsetOfReaction"},
+                                    {"kind": "field", "item": "allergy.startDateFormatted"},
+                                    {"kind": "field", "item": "allergy.startDate"},
+                                    {"kind": "field", "item": "allergy.startDateFormat"},
+                                    {"kind": "field", "item": "allergy.ageOfOnset"},
+                                    {"kind": "field", "item": "allergy.lifeStageDesc"},
+                                    {"kind": "field", "item": "allergy.lifeStage"},
+                                    {"kind": "field", "item": "allergy.entryDate"},
+                                    {"kind": "field", "item": "allergy.providerNo"},
+                                    {"kind": "field", "item": "allergy.lastUpdateDate"},
+                                    {"kind": "field", "item": "allergy.archived"},
+                                    {"kind": "field", "item": "allergy.position"},
+                                    {"kind": "field", "item": "allergy.demographicNo"},
+                                    {"kind": "field", "item": "allergy.allergyId"},
+                                    {"kind": "field", "item": "allergy.drugrefId"},
+                                    {"kind": "field", "item": "allergy.hiclSeqno"},
+                                    {"kind": "field", "item": "allergy.hicSeqno"},
+                                    {"kind": "field", "item": "allergy.agcsp"},
+                                    {"kind": "field", "item": "allergy.agccs"},
+                                    {"kind": "field", "item": "allergy.regionalIdentifier"},
+                                    {"kind": "field", "item": "allergy.integratorResult"},
+                                    {"kind": "field", "item": "allergy.auditString"},
+                                    {"kind": "field", "item": "allergy.allergyDisp"},
+                                    {"kind": "field", "item": "allergy.nonDrug"},
+                                    {"kind": "field", "item": "allergy.reactionType"},
+                                    {"kind": "field", "item": "allergy.atc"},
+                                    {"kind": "field", "item": "allergy.pharmacological"},
+                                    {"kind": "field", "item": "allergy.chemical"},
+                                    {"kind": "field", "item": "allergy.substance"},
+                                    {"kind": "field", "item": "allergy.persistent"}
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind": "each", "from": {"where": [{"result": "allergies"}, false]}, "items": [""]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["table-ruled"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "attributes": {"colspan": "7"},
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.familyDr"}}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.familyDr.name"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled-2"],
+                      "items": [
+                        {"kind": "field", "item": "familyDrName"},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["red"],
+                          "when": {
+                            "and": [
+                              {"missing": {"item": "familyDrName"}},
+                              {"or": [{"not": {"record": "isNew"}}, {"ge": [{"countRows": [{"result": "familyDoctor"}]}, 0]}]}
+                            ]
+                          },
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.error.unknown"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.familyDr.phone"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled-2"],
+                      "items": [
+                        {"kind": "field", "item": "familyDrPhone"},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["red"],
+                          "when": {
+                            "and": [
+                              {"missing": {"item": "familyDrPhone"}},
+                              {"or": [{"not": {"record": "isNew"}}, {"ge": [{"countRows": [{"result": "familyDoctor"}]}, 0]}]}
+                            ]
+                          },
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.error.unknown"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle"],
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.familyDr.fax"}}]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["cell-ruled-2"],
+                      "items": [
+                        {"kind": "field", "item": "familyDrFax"},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["red"],
+                          "when": {
+                            "and": [
+                              {"missing": {"item": "familyDrFax"}},
+                              {"or": [{"not": {"record": "isNew"}}, {"ge": [{"countRows": [{"result": "familyDoctor"}]}, 0]}]}
+                            ]
+                          },
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.error.unknown"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "when": {"record": "isNew"},
+                      "style": {"width": "10%", "background-color": "#cccccc", "text-align": "center"},
+                      "items": [{"kind": "button", "command": "editCareTeam", "label": "edit"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["table-ruled"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "th",
+                      "classes": ["head-ruled"],
+                      "attributes": {"colspan": "4"},
+                      "items": [{"kind": "text", "text": {"text": "formBPMH.drugs"}}]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle-2"],
+                      "items": [
+                        {"kind": "text", "text": {"text": "formBPMH.drugs.what"}},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["smalltext"],
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.drugs.what.sub"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle-2"],
+                      "items": [
+                        {"kind": "text", "text": {"text": "formBPMH.drugs.how"}},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["smalltext"],
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.drugs.how.sub"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle-2"],
+                      "items": [
+                        {"kind": "text", "text": {"text": "formBPMH.drugs.why"}},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["smalltext"],
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.drugs.why.sub"}}]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "classes": ["columntitle-2"],
+                      "items": [
+                        {"kind": "text", "text": {"text": "formBPMH.drugs.instructions"}},
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "classes": ["smalltext"],
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.drugs.instructions.sub"}}]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "repeat",
+                      "group": "medicines",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "classes": ["cell-ruled"],
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {"answered": {"item": "medicine.what"}},
+                                  "items": [{"kind": "field", "item": "medicine.what", "classes": ["kept-lines"]}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "and": [
+                                      {"missing": {"item": "medicine.what"}},
+                                      {
+                                        "not": {
+                                          "or": [
+                                            {"answered": {"item": "medicine.reportedMedication"}},
+                                            {"and": [{"record": "isNew"}, {"not": {"answered": {"item": "medicine.reviewedVersion"}}}]}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "items": [{"kind": "text", "text": {"text": "formBPMH.review.unknown"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "or": [
+                                      {"answered": {"item": "medicine.reportedMedication"}},
+                                      {"and": [{"record": "isNew"}, {"not": {"answered": {"item": "medicine.reviewedVersion"}}}]}
+                                    ]
+                                  },
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "label",
+                                      "for": "medicine.reportedMedication",
+                                      "items": [{"kind": "text", "text": {"text": "formBPMH.reported.medication"}}]
+                                    },
+                                    {"kind": "field", "item": "medicine.reportedMedication"}
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "classes": ["red"],
+                                  "when": {
+                                    "and": [
+                                      {"record": "isNew"},
+                                      {"answered": {"item": "medicine.reviewChanged"}},
+                                      {
+                                        "not": {
+                                          "and": [
+                                            {"record": "isNew"},
+                                            {
+                                              "and": [
+                                                {"answered": {"item": "medicine.reviewedVersion"}},
+                                                {"not": {"contains": [{"derived": "chartMedicines"}, {"item": "medicine.reviewedVersion"}]}}
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "strong",
+                                      "items": [{"kind": "text", "text": {"text": "formBPMH.review.rowChanged"}}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "classes": ["red"],
+                                  "when": {
+                                    "and": [
+                                      {"record": "isNew"},
+                                      {
+                                        "and": [
+                                          {"answered": {"item": "medicine.reviewedVersion"}},
+                                          {"not": {"contains": [{"derived": "chartMedicines"}, {"item": "medicine.reviewedVersion"}]}}
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "items": [{"kind": "element", "tag": "strong", "items": ["Not in the chart any more as it is shown here."]}]
+                                },
+                                {"kind": "field", "item": "medicine.id"},
+                                {"kind": "field", "item": "medicine.dispenseUnitUnconfirmed"},
+                                {"kind": "field", "item": "medicine.conflictingWrittenQuantity"},
+                                {"kind": "field", "item": "medicine.conflictingChartQuantity"},
+                                {"kind": "field", "item": "medicine.recordedMinimumOnly"},
+                                {"kind": "field", "item": "medicine.recordedMaximumOnly"},
+                                {"kind": "field", "item": "medicine.special"},
+                                {"kind": "field", "item": "medicine.repeat"},
+                                {"kind": "field", "item": "medicine.reviewedVersion"},
+                                {"kind": "field", "item": "medicine.reviewChanged"},
+                                {"kind": "field", "item": "medicine.conflictingWrittenRepeats"},
+                                {"kind": "field", "item": "medicine.conflictingChartRepeats"},
+                                {"kind": "field", "item": "medicine.genericName"},
+                                {"kind": "field", "item": "medicine.customName"},
+                                {"kind": "field", "item": "medicine.dosage"},
+                                {"kind": "field", "item": "medicine.drugForm"},
+                                {"kind": "field", "item": "medicine.takeMin"},
+                                {"kind": "field", "item": "medicine.takeMax"},
+                                {"kind": "field", "item": "medicine.unit"},
+                                {"kind": "field", "item": "medicine.method"},
+                                {"kind": "field", "item": "medicine.route"},
+                                {"kind": "field", "item": "medicine.freqCode"},
+                                {"kind": "field", "item": "medicine.prn"},
+                                {"kind": "field", "item": "medicine.duration"},
+                                {"kind": "field", "item": "medicine.durUnit"},
+                                {"kind": "field", "item": "medicine.quantity"},
+                                {"kind": "field", "item": "medicine.special_instruction"},
+                                {"kind": "field", "item": "medicine.customInstructions"},
+                                {"kind": "field", "item": "medicine.customNote"},
+                                {"kind": "field", "item": "medicine.comment"},
+                                {"kind": "field", "item": "medicine.comments"},
+                                {"kind": "field", "item": "medicine.codingSystem"},
+                                {"kind": "field", "item": "medicine.code"},
+                                {"kind": "field", "item": "medicine.atc"},
+                                {"kind": "field", "item": "medicine.position"},
+                                {"kind": "field", "item": "medicine.demographicId"},
+                                {"kind": "field", "item": "medicine.outsideProviderName"},
+                                {"kind": "field", "item": "medicine.outsideProviderOhip"}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "classes": ["cell-ruled"],
+                              "styleWhen": [
+                                {
+                                  "when": {
+                                    "and": [
+                                      {"record": "isNew"},
+                                      {"answered": {"item": "medicine.reviewedVersion"}},
+                                      {
+                                        "not": {
+                                          "anyAnswered": [
+                                            {"item": "medicine.how"},
+                                            {"item": "medicine.recordedMinimumOnly"},
+                                            {"item": "medicine.recordedMaximumOnly"}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "classes": ["cell-missing"]
+                                }
+                              ],
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {"eq": [{"item": "medicine.dispenseUnitUnconfirmed"}, "true"]},
+                                  "attributes": {"role": "note"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "strong",
+                                      "items": [{"kind": "text", "text": {"text": "formBPMH.review.unconfirmedDispenseUnit"}}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "allAnswered": [{"item": "medicine.conflictingWrittenQuantity"}, {"item": "medicine.conflictingChartQuantity"}]
+                                  },
+                                  "attributes": {"role": "note"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "strong",
+                                      "items": [
+                                        {
+                                          "kind": "text",
+                                          "text": {
+                                            "text": "formBPMH.review.dispenseConflict",
+                                            "with": {
+                                              "first": {"item": "medicine.conflictingWrittenQuantity"},
+                                              "second": {"item": "medicine.conflictingChartQuantity"}
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "allAnswered": [{"item": "medicine.conflictingWrittenRepeats"}, {"item": "medicine.conflictingChartRepeats"}]
+                                  },
+                                  "attributes": {"role": "note"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "strong",
+                                      "items": [
+                                        {
+                                          "kind": "text",
+                                          "text": {
+                                            "text": "formBPMH.review.repeatConflict",
+                                            "with": {
+                                              "first": {"item": "medicine.conflictingWrittenRepeats"},
+                                              "second": {"item": "medicine.conflictingChartRepeats"}
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "and": [
+                                      {"not": {"record": "isNew"}},
+                                      {
+                                        "answered": {
+                                          "if": [
+                                            {
+                                              "missing": {
+                                                "at": [
+                                                  {
+                                                    "split": [
+                                                      {
+                                                        "replace": [
+                                                          {
+                                                            "replace": [
+                                                              {
+                                                                "replace": [
+                                                                  {"replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]},
+                                                                  "Repite:",
+                                                                  "Repeats:"
+                                                                ]
+                                                              },
+                                                              "Repetições:",
+                                                              "Repeats:"
+                                                            ]
+                                                          },
+                                                          "ponownie:",
+                                                          "Repeats:"
+                                                        ]
+                                                      },
+                                                      "Repeats:"
+                                                    ]
+                                                  },
+                                                  2
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "at": [
+                                                {
+                                                  "split": [
+                                                    {
+                                                      "trim": {
+                                                        "at": [
+                                                          {
+                                                            "lines": {
+                                                              "at": [
+                                                                {
+                                                                  "split": [
+                                                                    {
+                                                                      "replace": [
+                                                                        {
+                                                                          "replace": [
+                                                                            {
+                                                                              "replace": [
+                                                                                {
+                                                                                  "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                                },
+                                                                                "Repite:",
+                                                                                "Repeats:"
+                                                                              ]
+                                                                            },
+                                                                            "Repetições:",
+                                                                            "Repeats:"
+                                                                          ]
+                                                                        },
+                                                                        "ponownie:",
+                                                                        "Repeats:"
+                                                                      ]
+                                                                    },
+                                                                    "Repeats:"
+                                                                  ]
+                                                                },
+                                                                1
+                                                              ]
+                                                            }
+                                                          },
+                                                          0
+                                                        ]
+                                                      }
+                                                    },
+                                                    " "
+                                                  ]
+                                                },
+                                                0
+                                              ]
+                                            },
+                                            null
+                                          ]
+                                        }
+                                      },
+                                      {"answered": {"number": {"item": "medicine.repeat"}}},
+                                      {
+                                        "not": {
+                                          "eq": [
+                                            {
+                                              "number": {
+                                                "if": [
+                                                  {
+                                                    "missing": {
+                                                      "at": [
+                                                        {
+                                                          "split": [
+                                                            {
+                                                              "replace": [
+                                                                {
+                                                                  "replace": [
+                                                                    {
+                                                                      "replace": [
+                                                                        {
+                                                                          "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                        },
+                                                                        "Repite:",
+                                                                        "Repeats:"
+                                                                      ]
+                                                                    },
+                                                                    "Repetições:",
+                                                                    "Repeats:"
+                                                                  ]
+                                                                },
+                                                                "ponownie:",
+                                                                "Repeats:"
+                                                              ]
+                                                            },
+                                                            "Repeats:"
+                                                          ]
+                                                        },
+                                                        2
+                                                      ]
+                                                    }
+                                                  },
+                                                  {
+                                                    "at": [
+                                                      {
+                                                        "split": [
+                                                          {
+                                                            "trim": {
+                                                              "at": [
+                                                                {
+                                                                  "lines": {
+                                                                    "at": [
+                                                                      {
+                                                                        "split": [
+                                                                          {
+                                                                            "replace": [
+                                                                              {
+                                                                                "replace": [
+                                                                                  {
+                                                                                    "replace": [
+                                                                                      {
+                                                                                        "replace": [
+                                                                                          {"item": "medicine.special"},
+                                                                                          "Répétitions:",
+                                                                                          "Repeats:"
+                                                                                        ]
+                                                                                      },
+                                                                                      "Repite:",
+                                                                                      "Repeats:"
+                                                                                    ]
+                                                                                  },
+                                                                                  "Repetições:",
+                                                                                  "Repeats:"
+                                                                                ]
+                                                                              },
+                                                                              "ponownie:",
+                                                                              "Repeats:"
+                                                                            ]
+                                                                          },
+                                                                          "Repeats:"
+                                                                        ]
+                                                                      },
+                                                                      1
+                                                                    ]
+                                                                  }
+                                                                },
+                                                                0
+                                                              ]
+                                                            }
+                                                          },
+                                                          " "
+                                                        ]
+                                                      },
+                                                      0
+                                                    ]
+                                                  },
+                                                  null
+                                                ]
+                                              }
+                                            },
+                                            {"number": {"item": "medicine.repeat"}}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "attributes": {"role": "note"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "strong",
+                                      "items": [
+                                        {
+                                          "kind": "text",
+                                          "text": {
+                                            "text": "formBPMH.review.repeatConflict",
+                                            "with": {
+                                              "first": {
+                                                "if": [
+                                                  {
+                                                    "missing": {
+                                                      "at": [
+                                                        {
+                                                          "split": [
+                                                            {
+                                                              "replace": [
+                                                                {
+                                                                  "replace": [
+                                                                    {
+                                                                      "replace": [
+                                                                        {
+                                                                          "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                        },
+                                                                        "Repite:",
+                                                                        "Repeats:"
+                                                                      ]
+                                                                    },
+                                                                    "Repetições:",
+                                                                    "Repeats:"
+                                                                  ]
+                                                                },
+                                                                "ponownie:",
+                                                                "Repeats:"
+                                                              ]
+                                                            },
+                                                            "Repeats:"
+                                                          ]
+                                                        },
+                                                        2
+                                                      ]
+                                                    }
+                                                  },
+                                                  {
+                                                    "at": [
+                                                      {
+                                                        "split": [
+                                                          {
+                                                            "trim": {
+                                                              "at": [
+                                                                {
+                                                                  "lines": {
+                                                                    "at": [
+                                                                      {
+                                                                        "split": [
+                                                                          {
+                                                                            "replace": [
+                                                                              {
+                                                                                "replace": [
+                                                                                  {
+                                                                                    "replace": [
+                                                                                      {
+                                                                                        "replace": [
+                                                                                          {"item": "medicine.special"},
+                                                                                          "Répétitions:",
+                                                                                          "Repeats:"
+                                                                                        ]
+                                                                                      },
+                                                                                      "Repite:",
+                                                                                      "Repeats:"
+                                                                                    ]
+                                                                                  },
+                                                                                  "Repetições:",
+                                                                                  "Repeats:"
+                                                                                ]
+                                                                              },
+                                                                              "ponownie:",
+                                                                              "Repeats:"
+                                                                            ]
+                                                                          },
+                                                                          "Repeats:"
+                                                                        ]
+                                                                      },
+                                                                      1
+                                                                    ]
+                                                                  }
+                                                                },
+                                                                0
+                                                              ]
+                                                            }
+                                                          },
+                                                          " "
+                                                        ]
+                                                      },
+                                                      0
+                                                    ]
+                                                  },
+                                                  null
+                                                ]
+                                              },
+                                              "second": {"item": "medicine.repeat"}
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {"answered": {"item": "medicine.how"}},
+                                  "items": [{"kind": "field", "item": "medicine.how", "classes": ["kept-lines"]}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "and": [
+                                      {"missing": {"item": "medicine.how"}},
+                                      {
+                                        "not": {
+                                          "not": {
+                                            "anyAnswered": [
+                                              {"item": "medicine.how"},
+                                              {"item": "medicine.recordedMinimumOnly"},
+                                              {"item": "medicine.recordedMaximumOnly"}
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "items": [
+                                    {"kind": "text", "text": {"text": "formBPMH.review.directionsUnconfirmed"}},
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "classes": ["smalltext"],
+                                      "when": {"allAnswered": [{"item": "medicine.recordedMinimumOnly"}]},
+                                      "items": [
+                                        {
+                                          "kind": "text",
+                                          "text": {
+                                            "text": "formBPMH.review.minimumOnly",
+                                            "with": {"first": {"item": "medicine.recordedMinimumOnly"}}
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "span",
+                                      "classes": ["smalltext"],
+                                      "when": {"allAnswered": [{"item": "medicine.recordedMaximumOnly"}]},
+                                      "items": [
+                                        {
+                                          "kind": "text",
+                                          "text": {
+                                            "text": "formBPMH.review.maximumOnly",
+                                            "with": {"first": {"item": "medicine.recordedMaximumOnly"}}
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "and": [
+                                      {
+                                        "not": {
+                                          "anyAnswered": [
+                                            {"item": "medicine.how"},
+                                            {"item": "medicine.recordedMinimumOnly"},
+                                            {"item": "medicine.recordedMaximumOnly"}
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "not": {
+                                          "or": [
+                                            {"answered": {"item": "medicine.reportedMedication"}},
+                                            {"and": [{"record": "isNew"}, {"not": {"answered": {"item": "medicine.reviewedVersion"}}}]}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "items": [{"kind": "text", "text": {"text": "formBPMH.review.unknown"}}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {"or": [{"record": "isNew"}, {"answered": {"item": "medicine.patientReportedUse"}}]},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "label",
+                                      "for": "medicine.patientReportedUse",
+                                      "items": [{"kind": "text", "text": {"text": "formBPMH.reported.use"}}]
+                                    },
+                                    {"kind": "field", "item": "medicine.patientReportedUse"}
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "classes": ["cell-ruled"],
+                              "styleWhen": [
+                                {
+                                  "when": {
+                                    "and": [
+                                      {"record": "isNew"},
+                                      {"answered": {"item": "medicine.reviewedVersion"}},
+                                      {"missing": {"item": "medicine.why"}}
+                                    ]
+                                  },
+                                  "classes": ["cell-missing"]
+                                }
+                              ],
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {"answered": {"item": "medicine.why"}},
+                                  "items": [{"kind": "field", "item": "medicine.why", "classes": ["kept-lines"]}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "div",
+                                  "when": {
+                                    "and": [
+                                      {"missing": {"item": "medicine.why"}},
+                                      {
+                                        "not": {
+                                          "or": [
+                                            {"answered": {"item": "medicine.reportedMedication"}},
+                                            {"and": [{"record": "isNew"}, {"not": {"answered": {"item": "medicine.reviewedVersion"}}}]}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "items": [{"kind": "text", "text": {"text": "formBPMH.review.unknown"}}]
+                                },
+                                {
+                                  "kind": "button",
+                                  "command": {"name": "rowRemove", "with": {"group": "medicines"}},
+                                  "label": {"text": "formBPMH.reported.remove"},
+                                  "when": {
+                                    "and": [
+                                      {"record": "isNew"},
+                                      {
+                                        "or": [
+                                          {"not": {"answered": {"item": "medicine.reviewedVersion"}}},
+                                          {
+                                            "and": [
+                                              {"record": "isNew"},
+                                              {
+                                                "and": [
+                                                  {"answered": {"item": "medicine.reviewedVersion"}},
+                                                  {
+                                                    "not": {"contains": [{"derived": "chartMedicines"}, {"item": "medicine.reviewedVersion"}]}
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "classes": ["cell-ruled"],
+                              "items": [{"kind": "field", "item": "medicine.instruction"}]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "each",
+                      "from": {"where": [{"result": "medicines"}, false]},
+                      "items": [{"kind": "element", "tag": "tr", "items": [{"kind": "element", "tag": "td", "attributes": {"colspan": "4"}}]}]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "button",
+              "command": {"name": "rowAdd", "with": {"group": "medicines"}},
+              "label": {"text": "formBPMH.reported.add"},
+              "when": {"record": "isNew"}
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["table-shaded"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "label",
+                          "items": [{"kind": "field", "item": "form.confirm"}, " ", {"kind": "text", "text": {"text": "formBPMH.confirm"}}]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "span",
+                          "when": {"and": [{"not": {"record": "isNew"}}, {"missing": {"item": "form.confirm"}}]},
+                          "items": [" (not recorded)"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": [{"kind": "text", "text": {"text": "formBPMH.notes"}}]}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [{"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "form.note"}]}]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["div-wide"],
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "classes": ["table-shaded"],
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tr",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "td",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["red"],
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {
+                                "gt": [
+                                  {
+                                    "countRows": [
+                                      "medicines",
+                                      {
+                                        "and": [
+                                          {"answered": {"var": "row", "field": "medicine.reviewedVersion"}},
+                                          {
+                                            "or": [
+                                              {
+                                                "not": {
+                                                  "anyAnswered": [
+                                                    {"var": "row", "field": "medicine.how"},
+                                                    {"var": "row", "field": "medicine.recordedMinimumOnly"},
+                                                    {"var": "row", "field": "medicine.recordedMaximumOnly"}
+                                                  ]
+                                                }
+                                              },
+                                              {"missing": {"var": "row", "field": "medicine.why"}}
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  0
+                                ]
+                              }
+                            ]
+                          },
+                          "items": [{"kind": "text", "text": {"text": "bpmh.missingMedicationData"}}]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["red"],
+                          "when": {
+                            "and": [
+                              {"record": "isNew"},
+                              {"and": [{"eq": [{"countRows": ["allergies"]}, 0]}, {"ge": [{"countRows": [{"result": "allergies"}]}, 0]}]}
+                            ]
+                          },
+                          "items": [{"kind": "text", "text": {"text": "bpmh.allergyNotationRequired"}}]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "classes": ["red"],
+                          "when": {"and": [{"record": "isNew"}, {"missing": {"fact": "provider.formattedName"}}]},
+                          "items": [{"kind": "text", "text": {"text": "formBPMH.error.missing.provider"}}]
+                        },
+                        {"kind": "button", "command": "printList", "label": {"text": "formBPMH.print"}},
+                        " ",
+                        {"kind": "button", "command": "save", "label": {"text": "formBPMH.save"}, "when": {"record": "isNew"}},
+                        " ",
+                        {"kind": "button", "command": "readAgain", "label": {"text": "formBPMH.review.retry"}, "when": {"record": "isNew"}}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "style": {
+            "float": "left",
+            "width": "100%",
+            "box-sizing": "border-box",
+            "margin-bottom": "10px",
+            "border-top-style": "solid",
+            "border-top-width": "2px"
+          },
+          "items": [{"kind": "element", "tag": "span", "items": [{"kind": "text", "text": {"text": "formBPMH.formowner"}}]}]
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "allergy.id": {"control": "hidden", "group": "details"},
+    "allergy.severityOfReactionDesc": {"control": "hidden", "group": "details"},
+    "allergy.severityOfReaction": {"control": "hidden", "group": "details"},
+    "allergy.typeDesc": {"control": "hidden", "group": "details"},
+    "allergy.typeCode": {"control": "hidden", "group": "details"},
+    "allergy.onSetOfReactionDesc": {"control": "hidden", "group": "details"},
+    "allergy.onsetOfReaction": {"control": "hidden", "group": "details"},
+    "allergy.startDateFormatted": {"control": "hidden", "group": "details"},
+    "allergy.startDate": {"control": "hidden", "group": "details"},
+    "allergy.startDateFormat": {"control": "hidden", "group": "details"},
+    "allergy.ageOfOnset": {"control": "hidden", "group": "details"},
+    "allergy.lifeStageDesc": {"control": "hidden", "group": "details"},
+    "allergy.lifeStage": {"control": "hidden", "group": "details"},
+    "allergy.entryDate": {"control": "hidden", "group": "details"},
+    "allergy.providerNo": {"control": "hidden", "group": "details"},
+    "allergy.lastUpdateDate": {"control": "hidden", "group": "details"},
+    "allergy.archived": {"control": "hidden", "group": "details"},
+    "allergy.position": {"control": "hidden", "group": "details"},
+    "allergy.demographicNo": {"control": "hidden", "group": "details"},
+    "allergy.allergyId": {"control": "hidden", "group": "details"},
+    "allergy.drugrefId": {"control": "hidden", "group": "details"},
+    "allergy.hiclSeqno": {"control": "hidden", "group": "details"},
+    "allergy.hicSeqno": {"control": "hidden", "group": "details"},
+    "allergy.agcsp": {"control": "hidden", "group": "details"},
+    "allergy.agccs": {"control": "hidden", "group": "details"},
+    "allergy.regionalIdentifier": {"control": "hidden", "group": "details"},
+    "allergy.integratorResult": {"control": "hidden", "group": "details"},
+    "allergy.auditString": {"control": "hidden", "group": "details"},
+    "allergy.allergyDisp": {"control": "hidden", "group": "details"},
+    "allergy.nonDrug": {"control": "hidden", "group": "details"},
+    "allergy.reactionType": {"control": "hidden", "group": "details"},
+    "allergy.atc": {"control": "hidden", "group": "details"},
+    "allergy.pharmacological": {"control": "hidden", "group": "details"},
+    "allergy.chemical": {"control": "hidden", "group": "details"},
+    "allergy.substance": {"control": "hidden", "group": "details"},
+    "allergy.persistent": {"control": "hidden", "group": "details"},
+    "allergy.description": {"control": "readout"},
+    "allergy.reaction": {"control": "readout"},
+    "familyDrName": {"control": "readout"},
+    "familyDrPhone": {"control": "readout"},
+    "familyDrFax": {"control": "readout"},
+    "medicine.what": {"control": "readout"},
+    "medicine.how": {"control": "readout"},
+    "medicine.why": {"control": "readout"},
+    "medicine.id": {"control": "hidden", "group": "details"},
+    "medicine.dispenseUnitUnconfirmed": {"control": "hidden", "group": "details"},
+    "medicine.conflictingWrittenQuantity": {"control": "hidden", "group": "details"},
+    "medicine.conflictingChartQuantity": {"control": "hidden", "group": "details"},
+    "medicine.recordedMinimumOnly": {"control": "hidden", "group": "details"},
+    "medicine.recordedMaximumOnly": {"control": "hidden", "group": "details"},
+    "medicine.special": {"control": "hidden", "group": "details"},
+    "medicine.repeat": {"control": "hidden", "group": "details"},
+    "medicine.reviewedVersion": {"control": "hidden", "group": "details"},
+    "medicine.reviewChanged": {"control": "hidden", "group": "details"},
+    "medicine.conflictingWrittenRepeats": {"control": "hidden", "group": "details"},
+    "medicine.conflictingChartRepeats": {"control": "hidden", "group": "details"},
+    "medicine.genericName": {"control": "hidden", "group": "details"},
+    "medicine.customName": {"control": "hidden", "group": "details"},
+    "medicine.dosage": {"control": "hidden", "group": "details"},
+    "medicine.drugForm": {"control": "hidden", "group": "details"},
+    "medicine.takeMin": {"control": "hidden", "group": "details"},
+    "medicine.takeMax": {"control": "hidden", "group": "details"},
+    "medicine.unit": {"control": "hidden", "group": "details"},
+    "medicine.method": {"control": "hidden", "group": "details"},
+    "medicine.route": {"control": "hidden", "group": "details"},
+    "medicine.freqCode": {"control": "hidden", "group": "details"},
+    "medicine.prn": {"control": "hidden", "group": "details"},
+    "medicine.duration": {"control": "hidden", "group": "details"},
+    "medicine.durUnit": {"control": "hidden", "group": "details"},
+    "medicine.quantity": {"control": "hidden", "group": "details"},
+    "medicine.special_instruction": {"control": "hidden", "group": "details"},
+    "medicine.customInstructions": {"control": "hidden", "group": "details"},
+    "medicine.customNote": {"control": "hidden", "group": "details"},
+    "medicine.comment": {"control": "hidden", "group": "details"},
+    "medicine.comments": {"control": "hidden", "group": "details"},
+    "medicine.codingSystem": {"control": "hidden", "group": "details"},
+    "medicine.code": {"control": "hidden", "group": "details"},
+    "medicine.atc": {"control": "hidden", "group": "details"},
+    "medicine.position": {"control": "hidden", "group": "details"},
+    "medicine.demographicId": {"control": "hidden", "group": "details"},
+    "medicine.outsideProviderName": {"control": "hidden", "group": "details"},
+    "medicine.outsideProviderOhip": {"control": "hidden", "group": "details"},
+    "medicine.reportedMedication": {"control": "textarea", "rows": 1, "autoGrow": true, "label": {"text": "formBPMH.reported.medication"}},
+    "medicine.patientReportedUse": {"control": "textarea", "rows": 2, "autoGrow": true, "label": {"text": "formBPMH.reported.use"}},
+    "medicine.instruction": {"control": "textarea", "rows": 2, "autoGrow": true, "label": {"text": "formBPMH.drugs.instructions"}},
+    "form.confirm": {"control": "checkbox"},
+    "form.note": {"control": "textarea", "rows": 4, "autoGrow": true, "label": {"text": "formBPMH.notes"}}
+  }
+}

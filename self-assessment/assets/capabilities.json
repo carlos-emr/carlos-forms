@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "form": "self-assessment",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "date-normalization",
+    "provider-prefill",
+    "shared-grid",
+    "static-fields"
+  ],
+  "checks": [
+    {
+      "feature": "static-fields",
+      "event": "open",
+      "fields": [
+        "name",
+        "sex",
+        "p_birthdate"
+      ],
+      "when": "Open an imported record through the direct route and compare the three read-only identifiers with stored values.",
+      "expect": "Keep original identifiers read-only. Authorize access for the selected patient and version and do not replace unknown values on reopen."
+    },
+    {
+      "feature": "shared-grid",
+      "event": "save",
+      "fields": [
+        "TraumaEmotional",
+        "PastPSYCHIATRICTraumaEmotional",
+        "FamilyDepression",
+        "Depression",
+        "Suicidal",
+        "Smoker",
+        "SmokeQty",
+        "DrinkAlcoholWeekly"
+      ],
+      "when": "Enter different current, past and family history text and leave the tobacco quantity empty. Save and reopen.",
+      "expect": "Retain the exact text in each section and keep the quantity empty. Do not infer checkbox values or create separate encounter records."
+    },
+    {
+      "feature": "provider-prefill",
+      "event": "cancel",
+      "fields": [
+        "AcademicYear",
+        "Roommates",
+        "GeneralOther"
+      ],
+      "when": "Open an unvalidated record, make an edit and confirm Exit without saving.",
+      "expect": "Preserve the provider validation state. Close without appending or printing. Save and Save and Exit must remain separate actions."
+    }
+  ],
+  "gaps": []
+}

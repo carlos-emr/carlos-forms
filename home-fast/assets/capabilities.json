@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "form": "home-fast",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "edition-layout",
+    "exclusive-choice",
+    "historical-provenance",
+    "multi-page",
+    "page-completion",
+    "repeat-groups",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "exclusive-choice",
+      "event": "change",
+      "fields": [
+        "floor4NA",
+        "floor4N",
+        "floor4Y",
+        "floor1N"
+      ],
+      "when": "Choose N/A on floor item 4, clear it and choose No. Compare with item 1.",
+      "expect": "Keep N/A, blank and No distinct. Only item 4 of the two offers N/A."
+    },
+    {
+      "feature": "sequential-pages",
+      "event": "navigate",
+      "fields": [
+        "lighting9NA",
+        "bathroom10N"
+      ],
+      "when": "Advance to page three and go back to page two, then forward again.",
+      "expect": "Return without a script error. The last lighting answer and first bathroom answer survive both transitions."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "stairway21NA",
+        "mobility25NA",
+        "mobility25N"
+      ],
+      "when": "Mark N/A on eligible stairway and mobility items. Reopen and print their respective pages.",
+      "expect": "Retain the selected marks in history and print. No alternative is marked in those groups."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "lighting9Y",
+        "lighting9N",
+        "lighting9NA"
+      ],
+      "when": "Open and print a new visit, an unmarked visit, a continuation and an archived revision. Compare instructions, answers and control labels.",
+      "expect": "Use the full home definition and ask whether outdoor routes are well lit. Identify uncertain scope and lighting criteria for visits without a verified edition. Preserve all lighting answers and the prior wording of verified editions."
+    }
+  ],
+  "gaps": []
+}

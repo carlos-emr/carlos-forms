@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "form": "internet-access",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "browser-print",
+    "choice-group",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-select",
+    "numeric-precision",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "multi-select",
+      "event": "change",
+      "fields": [
+        "computerY",
+        "computerN",
+        "internetY",
+        "internetN",
+        "internetHome",
+        "internetWork"
+      ],
+      "when": "Select internet at home and at work while changing the independent computer response.",
+      "expect": "Allow both locations together. Enforce exclusivity separately for computer and internet."
+    },
+    {
+      "feature": "exclusive-choice",
+      "event": "save",
+      "fields": [
+        "internetOther",
+        "internetOtherTx",
+        "infoY",
+        "infoN"
+      ],
+      "when": "Enter a quoted Other location, then attempt both information choices.",
+      "expect": "Check the final Yes and No pair independently. Retain the location text after correction."
+    },
+    {
+      "feature": "numeric-precision",
+      "event": "reopen",
+      "fields": [
+        "timeDaily",
+        "timeWeekly"
+      ],
+      "when": "Save a weekly entry of 120 and leave the daily field blank.",
+      "expect": "Retain the three-digit weekly entry and an empty daily entry. No completion prompt is required."
+    }
+  ],
+  "gaps": []
+}

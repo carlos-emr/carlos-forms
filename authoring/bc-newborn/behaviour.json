@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {"item": "c_city", "value": {"fact": "patient.city"}},
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+    {"item": "c_motherName", "value": {"join": [" ", {"fact": "patient.firstName"}, {"fact": "patient.lastName"}]}},
+    {"item": "c_phone", "value": {"fact": "patient.phone"}},
+    {"item": "c_postal", "value": {"fact": "patient.postal"}},
+    {"item": "c_province", "value": {"fact": "patient.province"}},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+    {"item": "pg1_formDate", "value": {"fact": "today"}},
+    {"item": "pg2_formDate", "value": {"fact": "today"}},
+    {"item": "pg3_formDate", "value": {"fact": "today"}}
+  ],
+  "chartRefresh": {
+    "mode": "command",
+    "items": [
+      {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+      {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+      {"item": "c_address", "value": {"fact": "patient.address"}},
+      {"item": "c_city", "value": {"fact": "patient.city"}},
+      {"item": "c_province", "value": {"fact": "patient.province"}},
+      {"item": "c_postal", "value": {"fact": "patient.postal"}},
+      {"item": "c_phone", "value": {"fact": "patient.phone"}}
+    ]
+  },
+  "checks": [
+    {
+      "id": "time-pg1_delRomBirthTime",
+      "valid": {
+        "or": [
+          {"missing": {"item": "pg1_delRomBirthTime"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "pg1_delRomBirthTime"}, "0123456789:"]},
+              {"contains": [{"item": "pg1_delRomBirthTime"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_delRomBirthTime"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["pg1_delRomBirthTime"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "Time of birth: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-pg1_routProEyeTime",
+      "valid": {
+        "or": [
+          {"missing": {"item": "pg1_routProEyeTime"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "pg1_routProEyeTime"}, "0123456789:"]},
+              {"contains": [{"item": "pg1_routProEyeTime"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_routProEyeTime"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["pg1_routProEyeTime"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "Eye prophylaxis time: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-pg1_routProVitTime",
+      "valid": {
+        "or": [
+          {"missing": {"item": "pg1_routProVitTime"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "pg1_routProVitTime"}, "0123456789:"]},
+              {"contains": [{"item": "pg1_routProVitTime"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_routProVitTime"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["pg1_routProVitTime"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "Vitamin K time: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-pg1_Time",
+      "valid": {
+        "or": [
+          {"missing": {"item": "pg1_Time"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "pg1_Time"}, "0123456789:"]},
+              {"contains": [{"item": "pg1_Time"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "pg1_Time"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["pg1_Time"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "Physical examination: time: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-ar2_9Test1Time",
+      "valid": {
+        "or": [
+          {"missing": {"item": "ar2_9Test1Time"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "ar2_9Test1Time"}, "0123456789:"]},
+              {"contains": [{"item": "ar2_9Test1Time"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "ar2_9Test1Time"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["ar2_9Test1Time"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "PKU, TSH, galactosemia: time: type the time as hours and minutes, for example 14:05."
+    }
+  ],
+  "commands": {
+    "choosePractitioner": {
+      "arguments": {"target": "item"},
+      "steps": [
+        {"do": "invoke", "operation": "practitioners", "as": "found"},
+        {
+          "do": "choose",
+          "title": "Provider List",
+          "from": {"var": "found"},
+          "label": {"concat": [{"var": "row", "field": "firstName"}, " ", {"var": "row", "field": "lastName"}]},
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "target"},
+              "value": {"concat": [{"var": "chosen", "field": "firstName"}, " ", {"var": "chosen", "field": "lastName"}]}
+            }
+          ]
+        }
+      ]
+    },
+    "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
+    "printPage2": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page2", "save": "never"}]},
+    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]},
+    "writeHospital": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"answered": {"fact": "site.setting.BCAR_hospital"}},
+          "assign": [{"item": "c_hospitalName", "value": {"fact": "site.setting.BCAR_hospital"}}]
+        }
+      ]
+    },
+    "completeTime": {
+      "arguments": {"time": "item"},
+      "steps": [
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {"contains": [{"var": "time"}, ":"]},
+              {"missing": {"at": [{"split": [{"var": "time"}, ":"]}, 2]}},
+              {
+                "ne": [
+                  {"var": "time"},
+                  {
+                    "concat": [
+                      {"trim": {"first": [{"at": [{"split": [{"var": "time"}, ":"]}, 0]}, "0"]}},
+                      ":",
+                      {"padLeft": [{"trim": {"first": [{"at": [{"split": [{"var": "time"}, ":"]}, 1]}, "0"]}}, 2, "0"]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": {"var": "time"},
+              "value": {
+                "concat": [
+                  {"trim": {"first": [{"at": [{"split": [{"var": "time"}, ":"]}, 0]}, "0"]}},
+                  ":",
+                  {"padLeft": [{"trim": {"first": [{"at": [{"split": [{"var": "time"}, ":"]}, 1]}, "0"]}}, 2, "0"]}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["c_hospitalName"], "command": "writeHospital"},
+    {"on": "change", "items": ["pg1_delRomBirthTime"], "command": {"name": "completeTime", "with": {"time": "pg1_delRomBirthTime"}}},
+    {"on": "change", "items": ["pg1_routProEyeTime"], "command": {"name": "completeTime", "with": {"time": "pg1_routProEyeTime"}}},
+    {"on": "change", "items": ["pg1_routProVitTime"], "command": {"name": "completeTime", "with": {"time": "pg1_routProVitTime"}}},
+    {"on": "change", "items": ["pg1_Time"], "command": {"name": "completeTime", "with": {"time": "pg1_Time"}}},
+    {"on": "change", "items": ["ar2_9Test1Time"], "command": {"name": "completeTime", "with": {"time": "ar2_9Test1Time"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["c_hospitalName"], "command": "writeHospital"}
+  ],
+  "operations": {
+    "practitioners": {
+      "operation": "directory.provider@1",
+      "load": "demand",
+      "unavailable": "The list of practitioners is not available. Type the name.",
+      "input": {"active": true, "withNumber": ["ohipNumber", "rmaNumber", "billingNumber", "hsoNumber"]}
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

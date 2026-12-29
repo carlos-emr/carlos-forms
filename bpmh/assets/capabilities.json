@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "form": "bpmh",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "opaque-payload",
+    "prescription-read",
+    "provider-prefill",
+    "read-only-history",
+    "repeat-groups",
+    "report-generation",
+    "save-and-print"
+  ],
+  "checks": [
+    {
+      "feature": "repeat-groups",
+      "event": "change",
+      "fields": [
+        "bpmhReportedMedication",
+        "bpmhReportedUse",
+        "bpmhInstruction"
+      ],
+      "when": "Add, edit and remove a reported medicine. Reach 256 reported rows, then remove one.",
+      "expect": "Keep the remaining medicine and use pairs aligned, prevent a 257th reported row and re-enable adding after removal. Do not modify active prescriptions."
+    },
+    {
+      "feature": "prescription-read",
+      "event": "save",
+      "fields": [
+        "bpmhInstruction",
+        "form.confirm",
+        "form.note"
+      ],
+      "when": "Change a prescription in the chart between review and save.",
+      "expect": "Require a fresh medication review for the changed prescription before storing the pharmacist confirmation or instructions."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "form.confirm",
+        "form.note",
+        "bpmhReportedMedication"
+      ],
+      "when": "Print a new reviewed history, retry after a lost response, then reprint the stored history.",
+      "expect": "Persist one exact snapshot matching the first print. Reprinting uses that snapshot without creating another history."
+    },
+    {
+      "feature": "opaque-payload",
+      "event": "reopen",
+      "fields": [
+        "form.confirm",
+        "form.note"
+      ],
+      "when": "Open a historical array, a versioned medication payload, then an unreadable payload.",
+      "expect": "Display saved medication rows and provider identity in read-only mode when valid. Report unreadable history without rebuilding it from current prescriptions."
+    }
+  ],
+  "gaps": []
+}

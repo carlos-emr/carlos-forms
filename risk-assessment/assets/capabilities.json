@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "form": "risk-assessment",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "edition-layout",
+    "exclusive-choice",
+    "historical-provenance",
+    "shared-grid",
+    "static-fields",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "change",
+      "fields": [
+        "stayInHospNo",
+        "stayInHospMore3",
+        "visitPhyNo",
+        "visitPhyMore3"
+      ],
+      "when": "Set zero hospital stays and the highest physician visit band. Clear only the hospital response.",
+      "expect": "Distinguish zero stays from no answer and preserve the physician visit band."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "healthEx",
+        "healthP",
+        "relativeTakeCareY",
+        "relativeTakeCareN"
+      ],
+      "when": "Leave the relationship question blank with the other eight groups complete. Compare the two save actions.",
+      "expect": "Only Save and Exit requests acknowledgement of the missing relationship answer."
+    },
+    {
+      "feature": "demographic-prefill",
+      "event": "reopen",
+      "fields": [
+        "sex",
+        "dob",
+        "heartDiseaseY",
+        "anginaPectorisN",
+        "myocardialInfarctionN",
+        "anyHeartAttackY"
+      ],
+      "when": "Continue a record after a chart update and change only the angina response.",
+      "expect": "Read the original sex and date of birth from the stored record. Keep the other cardiac responses independent."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "reopen",
+      "fields": [
+        "stayInHospNo",
+        "stayInHosp1",
+        "stayInHosp2Or3",
+        "stayInHospMore3",
+        "visitPhyNo",
+        "visitPhy1",
+        "visitPhy2Or3",
+        "visitPhyMore3",
+        "diabetesY",
+        "diabetesN",
+        "heartDiseaseY",
+        "heartDiseaseN",
+        "anginaPectorisY",
+        "anginaPectorisN",
+        "myocardialInfarctionY",
+        "myocardialInfarctionN",
+        "anyHeartAttackY",
+        "anyHeartAttackN",
+        "relativeTakeCareY",
+        "relativeTakeCareN"
+      ],
+      "when": "Open a new form, a record without a verified edition, its continuation and an archived revision. Review screen, accessible names and print.",
+      "expect": "Use the original 12-month questions for new forms. Explain uncertain wording on questions 2, 3, 4, 5 and 7 for records without a verified edition and their continuations. Keep the verified wording and responses of archived records."
+    }
+  ],
+  "gaps": []
+}

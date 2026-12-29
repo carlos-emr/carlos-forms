@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "form": "grip-strength",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "arithmetic-mean",
+    "browser-print",
+    "completion-prompt",
+    "missing-value-policy",
+    "numeric-precision",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "arithmetic-mean",
+      "event": "change",
+      "fields": [
+        "dom1",
+        "dom2",
+        "dom3",
+        "domAvg",
+        "nonDom1",
+        "nonDom2",
+        "nonDom3",
+        "nonDomAvg"
+      ],
+      "when": "Enter 10, 20 and 30 for one hand and 1, 2 and 3 for the other. Change the first reading to zero.",
+      "expect": "Recalculate only the edited hand on change. Initial means are 20 and 2. Zero counts as a reading."
+    },
+    {
+      "feature": "missing-value-policy",
+      "event": "change",
+      "fields": [
+        "dom1",
+        "dom2",
+        "dom3",
+        "domAvg"
+      ],
+      "when": "Clear a trial after calculating a mean, then enter nonnumeric text.",
+      "expect": "Never retain a stale mean, treat a missing trial as zero or store a nonnumeric result. Explain what needs correction."
+    },
+    {
+      "feature": "numeric-precision",
+      "event": "reopen",
+      "fields": [
+        "nonDom1",
+        "nonDom2",
+        "nonDom3",
+        "nonDomAvg"
+      ],
+      "when": "Reopen a rounded legacy average, then change the trials to 1, 2 and 4.",
+      "expect": "Leave prior precision untouched on open. Apply only an approved rounding rule to the repeating decimal before save."
+    }
+  ],
+  "gaps": []
+}

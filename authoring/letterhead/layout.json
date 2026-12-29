@@ -1,0 +1,456 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "black", "display": "flow-root", "margin": "8px", "font-family": "\"Times New Roman\", serif", "font-size": "16px"}
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"border": "0", "width": "100%", "font-size": "13px", "text-decoration": "underline"}},
+    {"select": "table", "set": {"margin-left": "auto", "margin-right": "auto"}},
+    {"select": "textarea", "set": {"font-size": "13px", "vertical-align": "top"}},
+    {"select": ".actions-wide", "set": {"gap": "4.46px", "width": "100%", "align-items": "center"}},
+    {
+      "select": ".referral",
+      "set": {
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "Arial, Helvetica, sans-serif",
+        "font-size": "smaller",
+        "text-decoration": "underline"
+      }
+    },
+    {"select": ".referral:disabled", "set": {"color": "#555555", "cursor": "not-allowed", "text-decoration": "none"}},
+    {"select": ".button", "set": {"width": "auto"}},
+    {"select": ".center", "set": {"text-align": "center"}},
+    {
+      "select": ".date-tool-date-label",
+      "set": {
+        "border": "0",
+        "color": "#0000ee",
+        "cursor": "pointer",
+        "padding": "0",
+        "background-color": "transparent",
+        "font-family": "Arial, Helvetica, sans-serif",
+        "font-size": "smaller",
+        "text-decoration": "underline"
+      }
+    },
+    {"select": "input[type=text].underlined", "set": {"width": "90%"}},
+    {"select": ".table-ruled", "set": {"border-style": "solid", "border-width": "1px"}},
+    {"select": ".cell-right", "set": {"text-align": "right"}},
+    {"select": ".cell-left", "set": {"text-align": "left"}},
+    {"select": ".actions-wide", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-wide", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".referral", "set": {"display": "none"}, "media": "print"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool-date-label", "set": {"display": "none"}, "media": "print"},
+    {"select": ".notice", "set": {"display": "none"}, "media": "print"},
+    {"select": "textarea.letter", "set": {"border-color": "black", "border-style": "dotted"}},
+    {"select": "textarea.letter", "set": {"border": "0"}, "media": "print"}
+  ],
+  "actions": {
+    "placement": "bottom",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]},
+      {"kind": "button", "command": "print", "classes": ["button"]}
+    ],
+    "classes": ["actions-wide"]
+  },
+  "controls": {
+    "doc_name": {"control": "readout"},
+    "cl_name": {"control": "readout"},
+    "cl_address1": {"control": "readout"},
+    "cl_phone": {"control": "readout"},
+    "cl_address2": {"control": "readout"},
+    "cl_fax": {"control": "readout"},
+    "consultTime": {"date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "billingreferral_no": {"control": "hidden", "group": "details"},
+    "t_address1": {"rows": 3, "autoGrow": true},
+    "comments": {"rows": 3, "autoGrow": true}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Letterhead",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [{"kind": "element", "tag": "b", "items": [{"kind": "field", "item": "doc_name"}]}],
+              "classes": ["center"]
+            }
+          ],
+          "style": {"font-family": "Arial, Helvetica, sans-serif", "font-size": "24px"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [{"kind": "element", "tag": "b", "items": [{"kind": "element", "tag": "i", "items": [{"kind": "field", "item": "cl_name"}]}]}],
+              "classes": ["center"]
+            }
+          ],
+          "style": {"font-family": "Arial, Helvetica, sans-serif", "font-size": "19px"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "100%", "cellpadding": "0", "cellspacing": "0"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cl_address1"}]},
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": ["Phone: ", {"kind": "field", "item": "cl_phone"}],
+                          "classes": ["cell-right"]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "cl_address2"}]},
+                        {"kind": "element", "tag": "td", "items": ["Fax: ", {"kind": "field", "item": "cl_fax"}], "classes": ["cell-right"]}
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "style": {"border-spacing": "0", "font-size": "13px"}
+            }
+          ],
+          "style": {"font-family": "Arial, Helvetica, sans-serif"}
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "classes": ["notice"],
+          "attributes": {"role": "note"},
+          "when": {"and": [{"eq": [{"result": "referring", "field": "warning"}, "sharedNumber"]}, {"missing": {"item": "t_name"}}]},
+          "items": [
+            {
+              "kind": "text",
+              "text": {
+                "value": {
+                  "concat": [
+                    "More than one specialist in the directory has the referral number of the referring doctor in the chart, ",
+                    {"fact": "patient.familyDoctor.number"},
+                    ". Choose the right one with \"Search #\"."
+                  ]
+                }
+              }
+            }
+          ],
+          "style": {
+            "border": "1px solid #b45f06",
+            "background-color": "#fff4e5",
+            "padding": "4px 8px",
+            "margin": "4px 0",
+            "font-family": "Arial, Helvetica, sans-serif",
+            "font-size": "13px",
+            "text-align": "start"
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "100%"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "20%"},
+                                          "items": ["Date:"],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {"kind": "field", "item": "consultTime", "style": {"width": "80%", "font-size": "12px"}},
+                                            {
+                                              "kind": "icon",
+                                              "icon": "calendar",
+                                              "calendar": "consultTime",
+                                              "label": "Select Date",
+                                              "classes": ["date-tool-date-label"]
+                                            }
+                                          ],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": ["To:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {"kind": "field", "item": "t_name", "style": {"width": "80%"}},
+                                            " ",
+                                            {"kind": "button", "command": "findSpecialist", "label": "Search #", "classes": ["referral"]}
+                                          ],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": ["Address:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "t_address1",
+                                              "style": {"width": "90%", "text-decoration": "underline"}
+                                            }
+                                          ],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "element", "tag": "label", "for": "t_phone", "items": ["Phone:"]}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "t_phone", "classes": ["underlined"]}, " "],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "element", "tag": "label", "for": "t_fax", "items": ["Fax:"]}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "t_fax", "classes": ["underlined"]}, " "],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table-ruled"]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"width": "40%"},
+                                          "items": ["Patient:"],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_name", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": ["Address:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_address1", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": [" "], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_address2", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "td", "items": ["Phone:"], "classes": ["cell-left"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_phone", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "consultant.birthdate"}}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_birthdate", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "text", "text": {"text": "consultant.healthCardNo"}}],
+                                          "classes": ["cell-left"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [{"kind": "field", "item": "p_healthcard", "style": {"width": "99%"}}],
+                                          "classes": ["cell-left"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table-ruled"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "style": {"border-spacing": "2px", "font-family": "Arial, Helvetica, sans-serif", "font-size": "13px", "text-align": "start"}
+            }
+          ],
+          "classes": ["center"]
+        },
+        {"kind": "element", "tag": "br"},
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "field",
+              "item": "comments",
+              "style": {"display": "block", "width": "100%", "font-family": "Arial, Helvetica, sans-serif"},
+              "classes": ["letter"]
+            }
+          ]
+        },
+        {"kind": "field", "item": "billingreferral_no"}
+      ]
+    }
+  ]
+}

@@ -54,7 +54,10 @@
       "type": "text",
       "size": 8,
       "maxlength": 10,
-      "readOnly": true
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "invoiceTo": {
       "page": 1,
@@ -73,7 +76,10 @@
       "type": "text",
       "size": 8,
       "maxlength": 10,
-      "readOnly": true
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "serviceType": {
       "page": 1,
@@ -85,7 +91,8 @@
       "page": 1,
       "type": "text",
       "size": 10,
-      "maxlength": 10
+      "maxlength": 10,
+      "valueType": "decimal"
     },
     "comments": {
       "page": 1,
@@ -104,7 +111,10 @@
       "type": "text",
       "size": 8,
       "maxlength": 10,
-      "readOnly": true
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     }
   },
   "pages": [
@@ -310,6 +320,11 @@
                                 {
                                   "kind": "field",
                                   "key": "date_invoice"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "date_invoice",
+                                  "icon": "calendar"
                                 }
                               ]
                             }
@@ -379,6 +394,11 @@
                                 {
                                   "kind": "field",
                                   "key": "date_service"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "date_service",
+                                  "icon": "calendar"
                                 }
                               ]
                             }
@@ -492,6 +512,11 @@
                                 {
                                   "kind": "field",
                                   "key": "date_signature"
+                                },
+                                {
+                                  "kind": "icon",
+                                  "target": "date_signature",
+                                  "icon": "calendar"
                                 }
                               ]
                             }
@@ -524,6 +549,9 @@
     }
   ],
   "actions": [
-    "exit"
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
   ]
 }

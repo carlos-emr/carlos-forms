@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "form": "mental-health-form1",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill",
+    "edition-layout",
+    "provider-signature",
+    "save-and-print",
+    "static-fields",
+    "template-print"
+  ],
+  "checks": [
+    {
+      "feature": "date-normalization",
+      "event": "save",
+      "fields": [
+        "onDate",
+        "todayDate",
+        "todayTime"
+      ],
+      "when": "Enter a valid examination date, an impossible signing date and a separate signing time.",
+      "expect": "Identify the signing date and keep both other inputs unchanged. Do not append until the date is corrected."
+    },
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "threatened",
+        "attempted",
+        "observation",
+        "facts",
+        "observation2",
+        "facts2",
+        "harmHimselfB",
+        "harmHimselfB2",
+        "observationB",
+        "factsB"
+      ],
+      "when": "Load a partial historical record with independent narrative continuations and different marks in the two repeated risk blocks.",
+      "expect": "Retain each narrative and mark separately with no inferred branch, default selection or loss of a continuation."
+    },
+    {
+      "feature": "provider-signature",
+      "event": "sign",
+      "fields": [
+        "physicianName",
+        "physicianAddress",
+        "telephoneNumber",
+        "faxNumber",
+        "signature",
+        "datetimeOfDetention",
+        "signature1",
+        "datetimeOfDelivered",
+        "signature2"
+      ],
+      "when": "Enter three distinct signature texts and separate detention and delivery times. Reopen under a different provider.",
+      "expect": "Keep the examining physician and all three signature fields paired with their original events, including an intentionally blank value."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "observation",
+        "facts2",
+        "harmHimselfB2",
+        "deteriorationB2",
+        "signature2"
+      ],
+      "when": "Print with a long continuation and one later risk mark. Simulate an interrupted print after commit and retry.",
+      "expect": "Generate the three ordered PDF sheets for the same saved revision, detect misplaced marks or clipped text, and avoid a duplicate append on retry."
+    }
+  ],
+  "gaps": []
+}

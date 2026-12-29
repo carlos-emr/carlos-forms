@@ -9,7 +9,11 @@
   "fields": {
     "consultTime": {
       "page": 1,
-      "type": "text"
+      "type": "text",
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "t_name": {
       "page": 1,
@@ -17,7 +21,8 @@
     },
     "t_address1": {
       "page": 1,
-      "type": "textarea"
+      "type": "textarea",
+      "rows": 3
     },
     "t_phone": {
       "page": 1,
@@ -54,7 +59,11 @@
     "comments": {
       "page": 1,
       "type": "textarea",
-      "rows": 60
+      "rows": 3
+    },
+    "billingreferral_no": {
+      "type": "text",
+      "page": 1
     }
   },
   "pages": [
@@ -126,6 +135,11 @@
                               "key": "consultTime"
                             },
                             {
+                              "kind": "icon",
+                              "target": "consultTime",
+                              "icon": "calendar"
+                            },
+                            {
                               "kind": "span",
                               "items": [
                                 {
@@ -157,6 +171,10 @@
                             {
                               "kind": "field",
                               "key": "t_name"
+                            },
+                            {
+                              "kind": "field",
+                              "key": "billingreferral_no"
                             },
                             {
                               "kind": "span",
@@ -394,6 +412,7 @@
         {
           "kind": "block",
           "items": [
+            "Letter",
             {
               "kind": "field",
               "key": "comments"
@@ -404,6 +423,9 @@
     }
   ],
   "actions": [
-    "exit"
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
   ]
 }

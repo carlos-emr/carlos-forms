@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "formInternetAccess",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "computerY": {"column": "computerY", "cleared": "zero", "unset": "zero"},
+    "computerN": {"column": "computerN", "cleared": "zero", "unset": "zero"},
+    "internetY": {"column": "internetY", "cleared": "zero", "unset": "zero"},
+    "internetN": {"column": "internetN", "cleared": "zero", "unset": "zero"},
+    "internetHome": {"column": "internetHome", "cleared": "zero", "unset": "zero"},
+    "internetWork": {"column": "internetWork", "cleared": "zero", "unset": "zero"},
+    "internetOther": {"column": "internetOther", "cleared": "zero", "unset": "zero"},
+    "internetOtherTx": {"column": "internetOtherTx", "unset": "blank"},
+    "timeDaily": {"column": "timeDaily", "unset": "blank"},
+    "timeWeekly": {"column": "timeWeekly", "unset": "blank"},
+    "infoY": {"column": "infoY", "cleared": "zero", "unset": "zero"},
+    "infoN": {"column": "infoN", "cleared": "zero", "unset": "zero"},
+    "studyID": {"column": "studyID"}
+  },
+  "xmlArchive": true
+}

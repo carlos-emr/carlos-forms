@@ -1,0 +1,1766 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_address", "value": {"fact": "patient.address"}},
+    {"item": "c_city", "value": {"fact": "patient.city"}},
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+    {"item": "c_phn", "value": {"fact": "patient.hin"}},
+    {"item": "c_phone", "value": {"fact": "patient.phone"}},
+    {"item": "c_postal", "value": {"fact": "patient.postal"}},
+    {"item": "c_province", "value": {"fact": "patient.province"}},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+    {"item": "pg1_formDate", "value": {"fact": "today"}}
+  ],
+  "chartRefresh": {
+    "mode": "command",
+    "items": [
+      {"item": "c_surname", "value": {"fact": "patient.lastName"}},
+      {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+      {"item": "c_address", "value": {"fact": "patient.address"}},
+      {"item": "c_city", "value": {"fact": "patient.city"}},
+      {"item": "c_province", "value": {"fact": "patient.province"}},
+      {"item": "c_postal", "value": {"fact": "patient.postal"}},
+      {"item": "c_phn", "value": {"fact": "patient.hin"}},
+      {"item": "c_phone", "value": {"fact": "patient.phone"}}
+    ]
+  },
+  "checks": [
+    {
+      "id": "time-birTimeHour1",
+      "valid": {
+        "or": [
+          {"missing": {"item": "birTimeHour1"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "birTimeHour1"}, "0123456789:"]},
+              {"contains": [{"item": "birTimeHour1"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["birTimeHour1"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "MEMBRANES RUPTURED HOURS:MINS: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-birTimeHour2",
+      "valid": {
+        "or": [
+          {"missing": {"item": "birTimeHour2"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "birTimeHour2"}, "0123456789:"]},
+              {"contains": [{"item": "birTimeHour2"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["birTimeHour2"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "1st STAGE HOURS:MINS: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-birTimeHour3",
+      "valid": {
+        "or": [
+          {"missing": {"item": "birTimeHour3"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "birTimeHour3"}, "0123456789:"]},
+              {"contains": [{"item": "birTimeHour3"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["birTimeHour3"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "2nd STAGE HOURS:MINS: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-birTimeHour4",
+      "valid": {
+        "or": [
+          {"missing": {"item": "birTimeHour4"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "birTimeHour4"}, "0123456789:"]},
+              {"contains": [{"item": "birTimeHour4"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["birTimeHour4"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "NEWBORN DELIVERED HOURS:MINS: type the time as hours and minutes, for example 14:05."
+    },
+    {
+      "id": "time-birTimeHour5",
+      "valid": {
+        "or": [
+          {"missing": {"item": "birTimeHour5"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "birTimeHour5"}, "0123456789:"]},
+              {"contains": [{"item": "birTimeHour5"}, ":"]},
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]}}, 23]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}},
+                  {
+                    "and": [
+                      {"answered": {"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}}},
+                      {"ge": [{"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}}, 0]},
+                      {"le": [{"number": {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}}, 59]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": ["birTimeHour5"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "message": "PLACENTA DELIVERED HOURS:MINS: type the time as hours and minutes, for example 14:05."
+    }
+  ],
+  "commands": {
+    "choosePractitioner": {
+      "arguments": {"target": "item"},
+      "steps": [
+        {"do": "invoke", "operation": "practitioners", "as": "found"},
+        {
+          "do": "choose",
+          "title": "Provider List",
+          "from": {"var": "found"},
+          "label": {"concat": [{"var": "row", "field": "firstName"}, " ", {"var": "row", "field": "lastName"}]},
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "target"},
+              "value": {"concat": [{"var": "chosen", "field": "firstName"}, " ", {"var": "chosen", "field": "lastName"}]}
+            }
+          ]
+        }
+      ]
+    },
+    "enterMoment": {
+      "arguments": {"moment": "item"},
+      "steps": [
+        {"do": "ask", "message": "Date", "type": "date", "value": {"fact": "today"}, "as": "day"},
+        {"do": "stop", "when": {"missing": {"var": "day"}}},
+        {"do": "ask", "message": "Time (hours:minutes)", "type": "text", "as": "time"},
+        {
+          "do": "alert",
+          "when": {"missing": {"minutes": {"var": "time"}}},
+          "message": "Type the time as hours and minutes, for example 14:05.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "moment"}, "value": {"concat": [{"format": [{"var": "day"}, "dd/MM/yyyy"]}, " ", {"var": "time"}]}}]
+        }
+      ]
+    },
+    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]},
+    "calculateFirstStage": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate2"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate2"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate3"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate3"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): 1st stage; 2nd stage. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate2"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate2"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): 1st stage. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate3"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate3"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): 2nd stage. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"item": "birTimeDate2"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"item": "birTimeDate3"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "2nd stage is earlier than 1st stage. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "idiv": [
+                      {
+                        "elapsed": [
+                          {"item": "birTimeDate2"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          },
+                          {"item": "birTimeDate3"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          }
+                        ]
+                      },
+                      60
+                    ]
+                  }
+                }
+              },
+              2
+            ]
+          },
+          "message": "The time from 1st stage to 2nd stage is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "birDurHour1",
+              "value": {
+                "text": {
+                  "idiv": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate2"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate3"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            },
+            {
+              "item": "birDurMin1",
+              "value": {
+                "text": {
+                  "mod": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate2"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour2"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate3"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateSecondStage": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate3"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate3"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): 2nd stage; Newborn delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate3"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate3"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): 2nd stage. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Newborn delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"item": "birTimeDate3"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"item": "birTimeDate4"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "Newborn delivered is earlier than 2nd stage. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "idiv": [
+                      {
+                        "elapsed": [
+                          {"item": "birTimeDate3"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          },
+                          {"item": "birTimeDate4"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          }
+                        ]
+                      },
+                      60
+                    ]
+                  }
+                }
+              },
+              2
+            ]
+          },
+          "message": "The time from 2nd stage to Newborn delivered is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "birDurHour2",
+              "value": {
+                "text": {
+                  "idiv": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate3"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate4"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            },
+            {
+              "item": "birDurMin2",
+              "value": {
+                "text": {
+                  "mod": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate3"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour3"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate4"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateThirdStage": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate5"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate5"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Newborn delivered; Placenta delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Newborn delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate5"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate5"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Placenta delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"item": "birTimeDate4"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"item": "birTimeDate5"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "Placenta delivered is earlier than Newborn delivered. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "idiv": [
+                      {
+                        "elapsed": [
+                          {"item": "birTimeDate4"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          },
+                          {"item": "birTimeDate5"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          }
+                        ]
+                      },
+                      60
+                    ]
+                  }
+                }
+              },
+              2
+            ]
+          },
+          "message": "The time from Newborn delivered to Placenta delivered is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "birDurHour3",
+              "value": {
+                "text": {
+                  "idiv": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate4"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate5"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            },
+            {
+              "item": "birDurMin3",
+              "value": {
+                "text": {
+                  "mod": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate4"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"item": "birTimeDate5"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateRupture": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate1"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate1"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate4"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Membranes ruptured; Newborn delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate1"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate1"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Membranes ruptured. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate4"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Newborn delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"item": "birTimeDate1"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"item": "birTimeDate4"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "Newborn delivered is earlier than Membranes ruptured. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "concat": [
+                    {
+                      "text": {
+                        "idiv": [
+                          {
+                            "elapsed": [
+                              {"item": "birTimeDate1"},
+                              {
+                                "concat": [
+                                  {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                                  ":",
+                                  {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                                ]
+                              },
+                              {"item": "birTimeDate4"},
+                              {
+                                "concat": [
+                                  {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                                  ":",
+                                  {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                                ]
+                              }
+                            ]
+                          },
+                          60
+                        ]
+                      }
+                    },
+                    ":",
+                    {
+                      "padLeft": [
+                        {
+                          "text": {
+                            "mod": [
+                              {
+                                "elapsed": [
+                                  {"item": "birTimeDate1"},
+                                  {
+                                    "concat": [
+                                      {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                                      ":",
+                                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                                    ]
+                                  },
+                                  {"item": "birTimeDate4"},
+                                  {
+                                    "concat": [
+                                      {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                                      ":",
+                                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                                    ]
+                                  }
+                                ]
+                              },
+                              60
+                            ]
+                          }
+                        },
+                        2,
+                        "0"
+                      ]
+                    }
+                  ]
+                }
+              },
+              5
+            ]
+          },
+          "message": "The time from Membranes ruptured to Newborn delivered is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "birDurRupHour",
+              "value": {
+                "concat": [
+                  {
+                    "text": {
+                      "idiv": [
+                        {
+                          "elapsed": [
+                            {"item": "birTimeDate1"},
+                            {
+                              "concat": [
+                                {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                                ":",
+                                {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                              ]
+                            },
+                            {"item": "birTimeDate4"},
+                            {
+                              "concat": [
+                                {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                                ":",
+                                {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                              ]
+                            }
+                          ]
+                        },
+                        60
+                      ]
+                    }
+                  },
+                  ":",
+                  {
+                    "padLeft": [
+                      {
+                        "text": {
+                          "mod": [
+                            {
+                              "elapsed": [
+                                {"item": "birTimeDate1"},
+                                {
+                                  "concat": [
+                                    {"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 0]},
+                                    ":",
+                                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour1"}, ":"]}, 1]}, 2, "0"]}
+                                  ]
+                                },
+                                {"item": "birTimeDate4"},
+                                {
+                                  "concat": [
+                                    {"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 0]},
+                                    ":",
+                                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour4"}, ":"]}, 1]}, 2, "0"]}
+                                  ]
+                                }
+                              ]
+                            },
+                            60
+                          ]
+                        }
+                      },
+                      2,
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateStayAfterBirth": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"item": "birTimeDate5"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"item": "birTimeDate5"},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Placenta delivered; Discharge date and time. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"item": "birTimeDate5"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"item": "birTimeDate5"},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Placenta delivered. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Discharge date and time. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"item": "birTimeDate5"},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "Discharge date and time is earlier than Placenta delivered. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "idiv": [
+                      {
+                        "elapsed": [
+                          {"item": "birTimeDate5"},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          },
+                          {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          }
+                        ]
+                      },
+                      60
+                    ]
+                  }
+                }
+              },
+              3
+            ]
+          },
+          "message": "The time from Placenta delivered to Discharge date and time is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "ppLos",
+              "value": {
+                "text": {
+                  "idiv": [
+                    {
+                      "elapsed": [
+                        {"item": "birTimeDate5"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"item": "birTimeHour5"}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "calculateStay": {
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "and": [
+              {
+                "missing": {
+                  "elapsed": [
+                    {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "missing": {
+                  "elapsed": [
+                    {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    },
+                    {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                    {
+                      "concat": [
+                        {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                        ":",
+                        {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Admission date and time; Discharge date and time. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Admission date and time. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "missing": {
+              "elapsed": [
+                {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                },
+                {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                {
+                  "concat": [
+                    {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                    ":",
+                    {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "No complete date and time (dd/mm/yyyy and hours:minutes): Discharge date and time. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "lt": [
+              {
+                "elapsed": [
+                  {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  },
+                  {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                  {
+                    "concat": [
+                      {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                      ":",
+                      {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          "message": "Discharge date and time is earlier than Admission date and time. Check both dates and times. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {
+            "gt": [
+              {
+                "length": {
+                  "text": {
+                    "idiv": [
+                      {
+                        "elapsed": [
+                          {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          },
+                          {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                          {
+                            "concat": [
+                              {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                              ":",
+                              {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                            ]
+                          }
+                        ]
+                      },
+                      60
+                    ]
+                  }
+                }
+              },
+              3
+            ]
+          },
+          "message": "The time from Admission date and time to Discharge date and time is longer than this box can hold. Check both dates. Nothing was calculated.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": "conLos",
+              "value": {
+                "text": {
+                  "idiv": [
+                    {
+                      "elapsed": [
+                        {"toDate": [{"slice": [{"item": "admisDateTime"}, 0, 10]}, "day-first"]},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"slice": [{"item": "admisDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        },
+                        {"toDate": [{"slice": [{"item": "dischargeDateTime"}, 0, 10]}, "day-first"]},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 0]},
+                            ":",
+                            {"padLeft": [{"at": [{"split": [{"slice": [{"item": "dischargeDateTime"}, 11]}, ":"]}, 1]}, 2, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["birDurHour1"], "command": "calculateFirstStage"},
+    {"on": "doubleClick", "items": ["birDurHour2"], "command": "calculateSecondStage"},
+    {"on": "doubleClick", "items": ["birDurHour3"], "command": "calculateThirdStage"},
+    {"on": "doubleClick", "items": ["birDurRupHour"], "command": "calculateRupture"},
+    {"on": "doubleClick", "items": ["ppLos"], "command": "calculateStayAfterBirth"},
+    {"on": "doubleClick", "items": ["conLos"], "command": "calculateStay"},
+    {"on": "key", "key": "Alt+Enter", "items": ["birDurHour1"], "command": "calculateFirstStage"},
+    {"on": "key", "key": "Alt+Enter", "items": ["birDurHour2"], "command": "calculateSecondStage"},
+    {"on": "key", "key": "Alt+Enter", "items": ["birDurHour3"], "command": "calculateThirdStage"},
+    {"on": "key", "key": "Alt+Enter", "items": ["birDurRupHour"], "command": "calculateRupture"},
+    {"on": "key", "key": "Alt+Enter", "items": ["ppLos"], "command": "calculateStayAfterBirth"},
+    {"on": "key", "key": "Alt+Enter", "items": ["conLos"], "command": "calculateStay"}
+  ],
+  "operations": {
+    "practitioners": {
+      "operation": "directory.provider@1",
+      "load": "demand",
+      "unavailable": "The list of practitioners is not available. Type the name.",
+      "input": {"active": true, "withNumber": ["ohipNumber", "rmaNumber", "billingNumber", "hsoNumber"]}
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

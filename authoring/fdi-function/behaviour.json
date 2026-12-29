@@ -1,0 +1,1884 @@
+{
+  "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
+  "derived": {
+    "conflict": {
+      "type": "boolean",
+      "value": {
+        "or": [
+          {"gt": [{"count": {"items": ["F1None", "F1ALittle", "F1Some", "F1ALot", "F1Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F2None", "F2ALittle", "F2Some", "F2ALot", "F2Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F3None", "F3ALittle", "F3Some", "F3ALot", "F3Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F4None", "F4ALittle", "F4Some", "F4ALot", "F4Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F5None", "F5ALittle", "F5Some", "F5ALot", "F5Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F6None", "F6ALittle", "F6Some", "F6ALot", "F6Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F7None", "F7ALittle", "F7Some", "F7ALot", "F7Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F8None", "F8ALittle", "F8Some", "F8ALot", "F8Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F9None", "F9ALittle", "F9Some", "F9ALot", "F9Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F10None", "F10ALittle", "F10Some", "F10ALot", "F10Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F11None", "F11ALittle", "F11Some", "F11ALot", "F11Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F12None", "F12ALittle", "F12Some", "F12ALot", "F12Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F13None", "F13ALittle", "F13Some", "F13ALot", "F13Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F14None", "F14ALittle", "F14Some", "F14ALot", "F14Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F15None", "F15ALittle", "F15Some", "F15ALot", "F15Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F16None", "F16ALittle", "F16Some", "F16ALot", "F16Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F17None", "F17ALittle", "F17Some", "F17ALot", "F17Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F18None", "F18ALittle", "F18Some", "F18ALot", "F18Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F19None", "F19ALittle", "F19Some", "F19ALot", "F19Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F20None", "F20ALittle", "F20Some", "F20ALot", "F20Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F21None", "F21ALittle", "F21Some", "F21ALot", "F21Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F22None", "F22ALittle", "F22Some", "F22ALot", "F22Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F23None", "F23ALittle", "F23Some", "F23ALot", "F23Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F24None", "F24ALittle", "F24Some", "F24ALot", "F24Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F25None", "F25ALittle", "F25Some", "F25ALot", "F25Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F26None", "F26ALittle", "F26Some", "F26ALot", "F26Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F27None", "F27ALittle", "F27Some", "F27ALot", "F27Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F28None", "F28ALittle", "F28Some", "F28ALot", "F28Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F29None", "F29ALittle", "F29Some", "F29ALot", "F29Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F30None", "F30ALittle", "F30Some", "F30ALot", "F30Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F31None", "F31ALittle", "F31Some", "F31ALot", "F31Cannot"]}}, 1]},
+          {"gt": [{"count": {"items": ["F32None", "F32ALittle", "F32Some", "F32ALot", "F32Cannot"]}}, 1]}
+        ]
+      }
+    },
+    "total": {
+      "type": "decimal",
+      "value": {
+        "if": [
+          {
+            "or": [
+              {"derived": "conflict"},
+              {
+                "eq": [
+                  {
+                    "count": {
+                      "items": [
+                        "F1None",
+                        "F1ALittle",
+                        "F1Some",
+                        "F1ALot",
+                        "F1Cannot",
+                        "F2None",
+                        "F2ALittle",
+                        "F2Some",
+                        "F2ALot",
+                        "F2Cannot",
+                        "F3None",
+                        "F3ALittle",
+                        "F3Some",
+                        "F3ALot",
+                        "F3Cannot",
+                        "F4None",
+                        "F4ALittle",
+                        "F4Some",
+                        "F4ALot",
+                        "F4Cannot",
+                        "F5None",
+                        "F5ALittle",
+                        "F5Some",
+                        "F5ALot",
+                        "F5Cannot",
+                        "F6None",
+                        "F6ALittle",
+                        "F6Some",
+                        "F6ALot",
+                        "F6Cannot",
+                        "F7None",
+                        "F7ALittle",
+                        "F7Some",
+                        "F7ALot",
+                        "F7Cannot",
+                        "F8None",
+                        "F8ALittle",
+                        "F8Some",
+                        "F8ALot",
+                        "F8Cannot",
+                        "F9None",
+                        "F9ALittle",
+                        "F9Some",
+                        "F9ALot",
+                        "F9Cannot",
+                        "F10None",
+                        "F10ALittle",
+                        "F10Some",
+                        "F10ALot",
+                        "F10Cannot",
+                        "F11None",
+                        "F11ALittle",
+                        "F11Some",
+                        "F11ALot",
+                        "F11Cannot",
+                        "F12None",
+                        "F12ALittle",
+                        "F12Some",
+                        "F12ALot",
+                        "F12Cannot",
+                        "F13None",
+                        "F13ALittle",
+                        "F13Some",
+                        "F13ALot",
+                        "F13Cannot",
+                        "F14None",
+                        "F14ALittle",
+                        "F14Some",
+                        "F14ALot",
+                        "F14Cannot",
+                        "F15None",
+                        "F15ALittle",
+                        "F15Some",
+                        "F15ALot",
+                        "F15Cannot",
+                        "F16None",
+                        "F16ALittle",
+                        "F16Some",
+                        "F16ALot",
+                        "F16Cannot",
+                        "F17None",
+                        "F17ALittle",
+                        "F17Some",
+                        "F17ALot",
+                        "F17Cannot",
+                        "F18None",
+                        "F18ALittle",
+                        "F18Some",
+                        "F18ALot",
+                        "F18Cannot",
+                        "F19None",
+                        "F19ALittle",
+                        "F19Some",
+                        "F19ALot",
+                        "F19Cannot",
+                        "F20None",
+                        "F20ALittle",
+                        "F20Some",
+                        "F20ALot",
+                        "F20Cannot",
+                        "F21None",
+                        "F21ALittle",
+                        "F21Some",
+                        "F21ALot",
+                        "F21Cannot",
+                        "F22None",
+                        "F22ALittle",
+                        "F22Some",
+                        "F22ALot",
+                        "F22Cannot",
+                        "F23None",
+                        "F23ALittle",
+                        "F23Some",
+                        "F23ALot",
+                        "F23Cannot",
+                        "F24None",
+                        "F24ALittle",
+                        "F24Some",
+                        "F24ALot",
+                        "F24Cannot",
+                        "F25None",
+                        "F25ALittle",
+                        "F25Some",
+                        "F25ALot",
+                        "F25Cannot",
+                        "F26None",
+                        "F26ALittle",
+                        "F26Some",
+                        "F26ALot",
+                        "F26Cannot",
+                        "F27None",
+                        "F27ALittle",
+                        "F27Some",
+                        "F27ALot",
+                        "F27Cannot",
+                        "F28None",
+                        "F28ALittle",
+                        "F28Some",
+                        "F28ALot",
+                        "F28Cannot",
+                        "F29None",
+                        "F29ALittle",
+                        "F29Some",
+                        "F29ALot",
+                        "F29Cannot",
+                        "F30None",
+                        "F30ALittle",
+                        "F30Some",
+                        "F30ALot",
+                        "F30Cannot",
+                        "F31None",
+                        "F31ALittle",
+                        "F31Some",
+                        "F31ALot",
+                        "F31Cannot",
+                        "F32None",
+                        "F32ALittle",
+                        "F32Some",
+                        "F32ALot",
+                        "F32Cannot"
+                      ]
+                    }
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          null,
+          {
+            "add": [
+              {
+                "cases": [
+                  [{"item": "F1None"}, 5],
+                  [{"item": "F1ALittle"}, 4],
+                  [{"item": "F1Some"}, 3],
+                  [{"item": "F1ALot"}, 2],
+                  [{"item": "F1Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F2None"}, 5],
+                  [{"item": "F2ALittle"}, 4],
+                  [{"item": "F2Some"}, 3],
+                  [{"item": "F2ALot"}, 2],
+                  [{"item": "F2Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F3None"}, 5],
+                  [{"item": "F3ALittle"}, 4],
+                  [{"item": "F3Some"}, 3],
+                  [{"item": "F3ALot"}, 2],
+                  [{"item": "F3Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F4None"}, 5],
+                  [{"item": "F4ALittle"}, 4],
+                  [{"item": "F4Some"}, 3],
+                  [{"item": "F4ALot"}, 2],
+                  [{"item": "F4Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F5None"}, 5],
+                  [{"item": "F5ALittle"}, 4],
+                  [{"item": "F5Some"}, 3],
+                  [{"item": "F5ALot"}, 2],
+                  [{"item": "F5Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F6None"}, 5],
+                  [{"item": "F6ALittle"}, 4],
+                  [{"item": "F6Some"}, 3],
+                  [{"item": "F6ALot"}, 2],
+                  [{"item": "F6Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F7None"}, 5],
+                  [{"item": "F7ALittle"}, 4],
+                  [{"item": "F7Some"}, 3],
+                  [{"item": "F7ALot"}, 2],
+                  [{"item": "F7Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F8None"}, 5],
+                  [{"item": "F8ALittle"}, 4],
+                  [{"item": "F8Some"}, 3],
+                  [{"item": "F8ALot"}, 2],
+                  [{"item": "F8Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F9None"}, 5],
+                  [{"item": "F9ALittle"}, 4],
+                  [{"item": "F9Some"}, 3],
+                  [{"item": "F9ALot"}, 2],
+                  [{"item": "F9Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F10None"}, 5],
+                  [{"item": "F10ALittle"}, 4],
+                  [{"item": "F10Some"}, 3],
+                  [{"item": "F10ALot"}, 2],
+                  [{"item": "F10Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F11None"}, 5],
+                  [{"item": "F11ALittle"}, 4],
+                  [{"item": "F11Some"}, 3],
+                  [{"item": "F11ALot"}, 2],
+                  [{"item": "F11Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F12None"}, 5],
+                  [{"item": "F12ALittle"}, 4],
+                  [{"item": "F12Some"}, 3],
+                  [{"item": "F12ALot"}, 2],
+                  [{"item": "F12Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F13None"}, 5],
+                  [{"item": "F13ALittle"}, 4],
+                  [{"item": "F13Some"}, 3],
+                  [{"item": "F13ALot"}, 2],
+                  [{"item": "F13Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F14None"}, 5],
+                  [{"item": "F14ALittle"}, 4],
+                  [{"item": "F14Some"}, 3],
+                  [{"item": "F14ALot"}, 2],
+                  [{"item": "F14Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F15None"}, 5],
+                  [{"item": "F15ALittle"}, 4],
+                  [{"item": "F15Some"}, 3],
+                  [{"item": "F15ALot"}, 2],
+                  [{"item": "F15Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F16None"}, 5],
+                  [{"item": "F16ALittle"}, 4],
+                  [{"item": "F16Some"}, 3],
+                  [{"item": "F16ALot"}, 2],
+                  [{"item": "F16Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F17None"}, 5],
+                  [{"item": "F17ALittle"}, 4],
+                  [{"item": "F17Some"}, 3],
+                  [{"item": "F17ALot"}, 2],
+                  [{"item": "F17Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F18None"}, 5],
+                  [{"item": "F18ALittle"}, 4],
+                  [{"item": "F18Some"}, 3],
+                  [{"item": "F18ALot"}, 2],
+                  [{"item": "F18Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F19None"}, 5],
+                  [{"item": "F19ALittle"}, 4],
+                  [{"item": "F19Some"}, 3],
+                  [{"item": "F19ALot"}, 2],
+                  [{"item": "F19Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F20None"}, 5],
+                  [{"item": "F20ALittle"}, 4],
+                  [{"item": "F20Some"}, 3],
+                  [{"item": "F20ALot"}, 2],
+                  [{"item": "F20Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F21None"}, 5],
+                  [{"item": "F21ALittle"}, 4],
+                  [{"item": "F21Some"}, 3],
+                  [{"item": "F21ALot"}, 2],
+                  [{"item": "F21Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F22None"}, 5],
+                  [{"item": "F22ALittle"}, 4],
+                  [{"item": "F22Some"}, 3],
+                  [{"item": "F22ALot"}, 2],
+                  [{"item": "F22Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F23None"}, 5],
+                  [{"item": "F23ALittle"}, 4],
+                  [{"item": "F23Some"}, 3],
+                  [{"item": "F23ALot"}, 2],
+                  [{"item": "F23Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F24None"}, 5],
+                  [{"item": "F24ALittle"}, 4],
+                  [{"item": "F24Some"}, 3],
+                  [{"item": "F24ALot"}, 2],
+                  [{"item": "F24Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F25None"}, 5],
+                  [{"item": "F25ALittle"}, 4],
+                  [{"item": "F25Some"}, 3],
+                  [{"item": "F25ALot"}, 2],
+                  [{"item": "F25Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F26None"}, 5],
+                  [{"item": "F26ALittle"}, 4],
+                  [{"item": "F26Some"}, 3],
+                  [{"item": "F26ALot"}, 2],
+                  [{"item": "F26Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F27None"}, 5],
+                  [{"item": "F27ALittle"}, 4],
+                  [{"item": "F27Some"}, 3],
+                  [{"item": "F27ALot"}, 2],
+                  [{"item": "F27Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F28None"}, 5],
+                  [{"item": "F28ALittle"}, 4],
+                  [{"item": "F28Some"}, 3],
+                  [{"item": "F28ALot"}, 2],
+                  [{"item": "F28Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F29None"}, 5],
+                  [{"item": "F29ALittle"}, 4],
+                  [{"item": "F29Some"}, 3],
+                  [{"item": "F29ALot"}, 2],
+                  [{"item": "F29Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F30None"}, 5],
+                  [{"item": "F30ALittle"}, 4],
+                  [{"item": "F30Some"}, 3],
+                  [{"item": "F30ALot"}, 2],
+                  [{"item": "F30Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F31None"}, 5],
+                  [{"item": "F31ALittle"}, 4],
+                  [{"item": "F31Some"}, 3],
+                  [{"item": "F31ALot"}, 2],
+                  [{"item": "F31Cannot"}, 1],
+                  0
+                ]
+              },
+              {
+                "cases": [
+                  [{"item": "F32None"}, 5],
+                  [{"item": "F32ALittle"}, 4],
+                  [{"item": "F32Some"}, 3],
+                  [{"item": "F32ALot"}, 2],
+                  [{"item": "F32Cannot"}, 1],
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "choices": [
+    {"members": ["F1None", "F1ALittle", "F1Some", "F1ALot", "F1Cannot"], "relation": "exclusive"},
+    {"members": ["F2None", "F2ALittle", "F2Some", "F2ALot", "F2Cannot"], "relation": "exclusive"},
+    {"members": ["F3None", "F3ALittle", "F3Some", "F3ALot", "F3Cannot"], "relation": "exclusive"},
+    {"members": ["F4None", "F4ALittle", "F4Some", "F4ALot", "F4Cannot"], "relation": "exclusive"},
+    {"members": ["F5None", "F5ALittle", "F5Some", "F5ALot", "F5Cannot"], "relation": "exclusive"},
+    {"members": ["F6None", "F6ALittle", "F6Some", "F6ALot", "F6Cannot"], "relation": "exclusive"},
+    {"members": ["F7None", "F7ALittle", "F7Some", "F7ALot", "F7Cannot"], "relation": "exclusive"},
+    {"members": ["F8None", "F8ALittle", "F8Some", "F8ALot", "F8Cannot"], "relation": "exclusive"},
+    {"members": ["F9None", "F9ALittle", "F9Some", "F9ALot", "F9Cannot"], "relation": "exclusive"},
+    {"members": ["F10None", "F10ALittle", "F10Some", "F10ALot", "F10Cannot"], "relation": "exclusive"},
+    {"members": ["F11None", "F11ALittle", "F11Some", "F11ALot", "F11Cannot"], "relation": "exclusive"},
+    {"members": ["F12None", "F12ALittle", "F12Some", "F12ALot", "F12Cannot"], "relation": "exclusive"},
+    {"members": ["F13None", "F13ALittle", "F13Some", "F13ALot", "F13Cannot"], "relation": "exclusive"},
+    {"members": ["F14None", "F14ALittle", "F14Some", "F14ALot", "F14Cannot"], "relation": "exclusive"},
+    {"members": ["F15None", "F15ALittle", "F15Some", "F15ALot", "F15Cannot"], "relation": "exclusive"},
+    {"members": ["F16None", "F16ALittle", "F16Some", "F16ALot", "F16Cannot"], "relation": "exclusive"},
+    {"members": ["F17None", "F17ALittle", "F17Some", "F17ALot", "F17Cannot"], "relation": "exclusive"},
+    {"members": ["F18None", "F18ALittle", "F18Some", "F18ALot", "F18Cannot"], "relation": "exclusive"},
+    {"members": ["F19None", "F19ALittle", "F19Some", "F19ALot", "F19Cannot"], "relation": "exclusive"},
+    {"members": ["F20None", "F20ALittle", "F20Some", "F20ALot", "F20Cannot"], "relation": "exclusive"},
+    {"members": ["F21None", "F21ALittle", "F21Some", "F21ALot", "F21Cannot"], "relation": "exclusive"},
+    {"members": ["F22None", "F22ALittle", "F22Some", "F22ALot", "F22Cannot"], "relation": "exclusive"},
+    {"members": ["F23None", "F23ALittle", "F23Some", "F23ALot", "F23Cannot"], "relation": "exclusive"},
+    {"members": ["F24None", "F24ALittle", "F24Some", "F24ALot", "F24Cannot"], "relation": "exclusive"},
+    {"members": ["F25None", "F25ALittle", "F25Some", "F25ALot", "F25Cannot"], "relation": "exclusive"},
+    {"members": ["F26None", "F26ALittle", "F26Some", "F26ALot", "F26Cannot"], "relation": "exclusive"},
+    {"members": ["F27None", "F27ALittle", "F27Some", "F27ALot", "F27Cannot"], "relation": "exclusive"},
+    {"members": ["F28None", "F28ALittle", "F28Some", "F28ALot", "F28Cannot"], "relation": "exclusive"},
+    {"members": ["F29None", "F29ALittle", "F29Some", "F29ALot", "F29Cannot"], "relation": "exclusive"},
+    {"members": ["F30None", "F30ALittle", "F30Some", "F30ALot", "F30Cannot"], "relation": "exclusive"},
+    {"members": ["F31None", "F31ALittle", "F31Some", "F31ALot", "F31Cannot"], "relation": "exclusive"},
+    {"members": ["F32None", "F32ALittle", "F32Some", "F32ALot", "F32Cannot"], "relation": "exclusive"},
+    {"members": ["FD7None", "FD7ALittle", "FD7Some", "FD7ALot", "FD7Cannot"], "relation": "exclusive"},
+    {"members": ["FD8None", "FD8ALittle", "FD8Some", "FD8ALot", "FD8Cannot"], "relation": "exclusive"},
+    {"members": ["FD14None", "FD14ALittle", "FD14Some", "FD14ALot", "FD14Cannot"], "relation": "exclusive"},
+    {"members": ["FD15None", "FD15ALittle", "FD15Some", "FD15ALot", "FD15Cannot"], "relation": "exclusive"},
+    {"members": ["FD26None", "FD26ALittle", "FD26Some", "FD26ALot", "FD26Cannot"], "relation": "exclusive"},
+    {"members": ["FD29None", "FD29ALittle", "FD29Some", "FD29ALot", "FD29Cannot"], "relation": "exclusive"},
+    {"members": ["FD30None", "FD30ALittle", "FD30Some", "FD30ALot", "FD30Cannot"], "relation": "exclusive"},
+    {"members": ["FD32None", "FD32ALittle", "FD32Some", "FD32ALot", "FD32Cannot"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "page-2-complete",
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F1None",
+                    "F1ALittle",
+                    "F1Some",
+                    "F1ALot",
+                    "F1Cannot",
+                    "F2None",
+                    "F2ALittle",
+                    "F2Some",
+                    "F2ALot",
+                    "F2Cannot",
+                    "F3None",
+                    "F3ALittle",
+                    "F3Some",
+                    "F3ALot",
+                    "F3Cannot",
+                    "F4None",
+                    "F4ALittle",
+                    "F4Some",
+                    "F4ALot",
+                    "F4Cannot",
+                    "F5None",
+                    "F5ALittle",
+                    "F5Some",
+                    "F5ALot",
+                    "F5Cannot",
+                    "F6None",
+                    "F6ALittle",
+                    "F6Some",
+                    "F6ALot",
+                    "F6Cannot",
+                    "F7None",
+                    "F7ALittle",
+                    "F7Some",
+                    "F7ALot",
+                    "F7Cannot",
+                    "F8None",
+                    "F8ALittle",
+                    "F8Some",
+                    "F8ALot",
+                    "F8Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["nextPage", "complete"],
+      "scope": "always",
+      "items": ["F1None"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-3-complete",
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F9None",
+                    "F9ALittle",
+                    "F9Some",
+                    "F9ALot",
+                    "F9Cannot",
+                    "F10None",
+                    "F10ALittle",
+                    "F10Some",
+                    "F10ALot",
+                    "F10Cannot",
+                    "F11None",
+                    "F11ALittle",
+                    "F11Some",
+                    "F11ALot",
+                    "F11Cannot",
+                    "F12None",
+                    "F12ALittle",
+                    "F12Some",
+                    "F12ALot",
+                    "F12Cannot",
+                    "F13None",
+                    "F13ALittle",
+                    "F13Some",
+                    "F13ALot",
+                    "F13Cannot",
+                    "F14None",
+                    "F14ALittle",
+                    "F14Some",
+                    "F14ALot",
+                    "F14Cannot",
+                    "F15None",
+                    "F15ALittle",
+                    "F15Some",
+                    "F15ALot",
+                    "F15Cannot",
+                    "F16None",
+                    "F16ALittle",
+                    "F16Some",
+                    "F16ALot",
+                    "F16Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["nextPage", "complete"],
+      "scope": "always",
+      "items": ["F9None"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-4-complete",
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F17None",
+                    "F17ALittle",
+                    "F17Some",
+                    "F17ALot",
+                    "F17Cannot",
+                    "F18None",
+                    "F18ALittle",
+                    "F18Some",
+                    "F18ALot",
+                    "F18Cannot",
+                    "F19None",
+                    "F19ALittle",
+                    "F19Some",
+                    "F19ALot",
+                    "F19Cannot",
+                    "F20None",
+                    "F20ALittle",
+                    "F20Some",
+                    "F20ALot",
+                    "F20Cannot",
+                    "F21None",
+                    "F21ALittle",
+                    "F21Some",
+                    "F21ALot",
+                    "F21Cannot",
+                    "F22None",
+                    "F22ALittle",
+                    "F22Some",
+                    "F22ALot",
+                    "F22Cannot",
+                    "F23None",
+                    "F23ALittle",
+                    "F23Some",
+                    "F23ALot",
+                    "F23Cannot",
+                    "F24None",
+                    "F24ALittle",
+                    "F24Some",
+                    "F24ALot",
+                    "F24Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["nextPage", "complete"],
+      "scope": "always",
+      "items": ["F17None"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-5-complete",
+      "valid": {
+        "or": [
+          {"eq": [{"record": "page"}, "page-7"]},
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "F25None",
+                    "F25ALittle",
+                    "F25Some",
+                    "F25ALot",
+                    "F25Cannot",
+                    "F26None",
+                    "F26ALittle",
+                    "F26Some",
+                    "F26ALot",
+                    "F26Cannot",
+                    "F27None",
+                    "F27ALittle",
+                    "F27Some",
+                    "F27ALot",
+                    "F27Cannot",
+                    "F28None",
+                    "F28ALittle",
+                    "F28Some",
+                    "F28ALot",
+                    "F28Cannot",
+                    "F29None",
+                    "F29ALittle",
+                    "F29Some",
+                    "F29ALot",
+                    "F29Cannot",
+                    "F30None",
+                    "F30ALittle",
+                    "F30Some",
+                    "F30ALot",
+                    "F30Cannot",
+                    "F31None",
+                    "F31ALittle",
+                    "F31Some",
+                    "F31ALot",
+                    "F31Cannot",
+                    "F32None",
+                    "F32ALittle",
+                    "F32Some",
+                    "F32ALot",
+                    "F32Cannot"
+                  ]
+                }
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["nextPage", "complete"],
+      "scope": "always",
+      "items": ["F25None"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    },
+    {
+      "id": "page-7-complete",
+      "valid": {
+        "ge": [
+          {
+            "count": {
+              "items": [
+                "FD7None",
+                "FD7ALittle",
+                "FD7Some",
+                "FD7ALot",
+                "FD7Cannot",
+                "FD8None",
+                "FD8ALittle",
+                "FD8Some",
+                "FD8ALot",
+                "FD8Cannot",
+                "FD14None",
+                "FD14ALittle",
+                "FD14Some",
+                "FD14ALot",
+                "FD14Cannot",
+                "FD15None",
+                "FD15ALittle",
+                "FD15Some",
+                "FD15ALot",
+                "FD15Cannot",
+                "FD26None",
+                "FD26ALittle",
+                "FD26Some",
+                "FD26ALot",
+                "FD26Cannot",
+                "FD29None",
+                "FD29ALittle",
+                "FD29Some",
+                "FD29ALot",
+                "FD29Cannot",
+                "FD30None",
+                "FD30ALittle",
+                "FD30Some",
+                "FD30ALot",
+                "FD30Cannot",
+                "FD32None",
+                "FD32ALittle",
+                "FD32Some",
+                "FD32ALot",
+                "FD32Cannot"
+              ]
+            }
+          },
+          8
+        ]
+      },
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["FD7None"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ],
+  "commands": {
+    "aid1": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "help",
+          "title": "Visual Aid 1",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"color": "black", "width": "735px"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "table",
+                  "style": {"height": "95vh", "width": "735px", "border-spacing": "1px"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tbody",
+                      "style": {},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "style": {},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2"},
+                              "style": {"padding": "0", "vertical-align": "top"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "table",
+                                  "style": {"height": "10%", "width": "100%", "border-spacing": "0", "min-width": "735px"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "style": {},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"scope": "col"},
+                                          "style": {"height": "auto", "padding": "0", "text-align": "center"},
+                                          "items": [
+                                            {"kind": "text", "text": {"text": "lateLifeFDI.function.heading"}},
+                                            {"kind": "element", "tag": "br", "style": {}}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "style": {},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "style": {"padding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "table",
+                                  "style": {"height": "100%", "width": "100%", "border-spacing": "0"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tbody",
+                                      "style": {},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "style": {},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "style": {"padding": "0", "text-align": "left", "vertical-align": "top"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "style": {"height": "85%", "width": "100%", "border-spacing": "0"},
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "style": {},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"colspan": "2"},
+                                                          "style": {"padding": "0", "vertical-align": "top"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "table",
+                                                              "style": {"height": "590px", "width": "100%", "border-spacing": "1px"},
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "th",
+                                                                      "attributes": {"scope": "col", "colspan": "5"},
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box", "text-align": "center"},
+                                                                      "items": ["Function Visual Aid #1"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "5"},
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box"},
+                                                                      "items": [
+                                                                        "Currently, how much difficulty do you have in doing the activity without the help of someone else, and without the use of a cane, walker or any other assistive walking device?",
+                                                                        {"kind": "element", "tag": "br", "style": {}},
+                                                                        {"kind": "element", "tag": "br", "style": {}}
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "11%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/none.png",
+                                                                          "alt": "None",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "20%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/little.png",
+                                                                          "alt": "A little",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "25%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/some.png",
+                                                                          "alt": "Some",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "30%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/quitealot.png",
+                                                                          "alt": "Quite a lot",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "34%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/cannotdo.png",
+                                                                          "alt": "Cannot do",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "10%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["You have no difficulty doing the activity alone"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "20%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["You can do it alone with a little bit of difficult"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "25%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": [
+                                                                        "You can do it, but you have a moderate amount of difficulty doing it alone"
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "31%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": [
+                                                                        "You can manage without help, but you have quite a lot of difficulty doing it"
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "34%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["It is so difficult, that you cannot do it unless you have help"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box"},
+                                                                      "items": [" "]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "border-style": "solid",
+                                                                        "border-width": "1px",
+                                                                        "box-sizing": "border-box"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "table",
+                                                                          "style": {"border-spacing": "2px"},
+                                                                          "items": [
+                                                                            {
+                                                                              "kind": "element",
+                                                                              "tag": "tr",
+                                                                              "style": {},
+                                                                              "items": [
+                                                                                {
+                                                                                  "kind": "element",
+                                                                                  "tag": "td",
+                                                                                  "style": {"width": "3%", "box-sizing": "border-box"}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "element",
+                                                                                  "tag": "td",
+                                                                                  "style": {"box-sizing": "border-box"},
+                                                                                  "items": [
+                                                                                    "Factors that may influence your level of difficulty:",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Pain",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Fatigue",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Soreness",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Ailments",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Disabilities"
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "style": {},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "style": {"padding": "0", "text-align": "left", "vertical-align": "top"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "style": {"height": "15%", "width": "100%", "border-spacing": "2px", "vertical-align": "bottom"},
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "style": {},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "style": {"box-sizing": "border-box", "line-height": "0"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "style": {"font-size": "70%", "line-height": "normal"},
+                                                              "items": ["© Copyright 2002 Trustees of Boston University, All Right Reserved"]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "window": {"width": 640, "height": 768}
+        }
+      ]
+    },
+    "aid2": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "help",
+          "title": "Visual Aid 2",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "style": {"color": "black", "width": "735px"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "table",
+                  "style": {"height": "95vh", "width": "735px", "border-spacing": "1px"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tbody",
+                      "style": {},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "style": {},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2"},
+                              "style": {"padding": "0", "vertical-align": "top"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "table",
+                                  "style": {"height": "10%", "width": "100%", "border-spacing": "0", "min-width": "735px"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "style": {},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"scope": "col"},
+                                          "style": {"height": "auto", "padding": "0", "text-align": "center"},
+                                          "items": [
+                                            {"kind": "text", "text": {"text": "lateLifeFDI.function.heading"}},
+                                            {"kind": "element", "tag": "br", "style": {}}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "style": {},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "style": {"padding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "table",
+                                  "style": {"height": "100%", "width": "100%", "border-spacing": "0"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tbody",
+                                      "style": {},
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "style": {},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "style": {"padding": "0", "text-align": "left", "vertical-align": "top"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "style": {"height": "85%", "width": "100%", "border-spacing": "0"},
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "style": {},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "attributes": {"colspan": "2"},
+                                                          "style": {"padding": "0", "vertical-align": "top"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "table",
+                                                              "style": {"height": "590px", "width": "100%", "border-spacing": "1px"},
+                                                              "items": [
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "th",
+                                                                      "attributes": {"scope": "col", "colspan": "5"},
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box", "text-align": "center"},
+                                                                      "items": [
+                                                                        "Function Visual Aid #2 ",
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "span",
+                                                                          "style": {"font-size": "80%"},
+                                                                          "items": [
+                                                                            {
+                                                                              "kind": "element",
+                                                                              "tag": "b",
+                                                                              "style": {"font-weight": "bolder"},
+                                                                              "items": ["(For users of canes or walkers only)"]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "5"},
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box"},
+                                                                      "items": [
+                                                                        "Currently, how much difficulty do you have in doing the activity when you use your cane, walker or any other assistive walking device?",
+                                                                        {"kind": "element", "tag": "br", "style": {}},
+                                                                        {"kind": "element", "tag": "br", "style": {}}
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "11%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/none.png",
+                                                                          "alt": "None",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "20%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/little.png",
+                                                                          "alt": "A little",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "25%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/some.png",
+                                                                          "alt": "Some",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "30%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/quitealot.png",
+                                                                          "alt": "Quite a lot",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "34%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "image",
+                                                                          "asset": "assets/cannotdo.png",
+                                                                          "alt": "Cannot do",
+                                                                          "style": {"max-width": "none", "vertical-align": "middle"}
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "10%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["You have no difficulty doing the activity alone"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "20%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["You can do it alone with a little bit of difficult"]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "25%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": [
+                                                                        "You can do it, but you have a moderate amount of difficulty doing it alone"
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "31%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": [
+                                                                        "You can manage without help, but you have quite a lot of difficulty doing it"
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "width": "34%",
+                                                                        "box-sizing": "border-box",
+                                                                        "text-align": "center",
+                                                                        "vertical-align": "top"
+                                                                      },
+                                                                      "items": ["It is so difficult, that you cannot do it unless you have help"]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box"},
+                                                                      "items": [" "]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "style": {
+                                                                        "padding": "2px",
+                                                                        "border-style": "solid",
+                                                                        "border-width": "1px",
+                                                                        "box-sizing": "border-box"
+                                                                      },
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "table",
+                                                                          "style": {"border-spacing": "2px"},
+                                                                          "items": [
+                                                                            {
+                                                                              "kind": "element",
+                                                                              "tag": "tr",
+                                                                              "style": {},
+                                                                              "items": [
+                                                                                {
+                                                                                  "kind": "element",
+                                                                                  "tag": "td",
+                                                                                  "style": {"width": "3%", "box-sizing": "border-box"}
+                                                                                },
+                                                                                {
+                                                                                  "kind": "element",
+                                                                                  "tag": "td",
+                                                                                  "style": {"box-sizing": "border-box"},
+                                                                                  "items": [
+                                                                                    "Factors that may influence your level of difficulty:",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Pain",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Fatigue",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Soreness",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Ailments",
+                                                                                    {"kind": "element", "tag": "br", "style": {}},
+                                                                                    "Disabilities"
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "kind": "element",
+                                                                  "tag": "tr",
+                                                                  "style": {},
+                                                                  "items": [
+                                                                    {
+                                                                      "kind": "element",
+                                                                      "tag": "td",
+                                                                      "attributes": {"colspan": "3"},
+                                                                      "style": {"padding": "2px", "box-sizing": "border-box"},
+                                                                      "items": [
+                                                                        {
+                                                                          "kind": "element",
+                                                                          "tag": "table",
+                                                                          "style": {"height": "8px", "border-spacing": "2px"},
+                                                                          "items": [
+                                                                            {
+                                                                              "kind": "element",
+                                                                              "tag": "tr",
+                                                                              "style": {},
+                                                                              "items": [
+                                                                                {
+                                                                                  "kind": "element",
+                                                                                  "tag": "td",
+                                                                                  "style": {"box-sizing": "border-box"}
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "tr",
+                                          "style": {},
+                                          "items": [
+                                            {
+                                              "kind": "element",
+                                              "tag": "td",
+                                              "style": {"padding": "0", "text-align": "left", "vertical-align": "top"},
+                                              "items": [
+                                                {
+                                                  "kind": "element",
+                                                  "tag": "table",
+                                                  "style": {"height": "15%", "width": "100%", "border-spacing": "2px", "vertical-align": "bottom"},
+                                                  "items": [
+                                                    {
+                                                      "kind": "element",
+                                                      "tag": "tr",
+                                                      "style": {},
+                                                      "items": [
+                                                        {
+                                                          "kind": "element",
+                                                          "tag": "td",
+                                                          "style": {"box-sizing": "border-box", "line-height": "0"},
+                                                          "items": [
+                                                            {
+                                                              "kind": "element",
+                                                              "tag": "span",
+                                                              "style": {"font-size": "70%", "line-height": "normal"},
+                                                              "items": ["© Copyright 2002 Trustees of Boston University, All Right Reserved"]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "window": {"width": 640, "height": 768}
+        }
+      ]
+    },
+    "sections": {"readOnly": true, "steps": [{"do": "toggle", "regions": ["sections"]}]}
+  },
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

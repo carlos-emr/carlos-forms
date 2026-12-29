@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "prefill": [{"item": "pName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}}],
+  "commands": {
+    "openPain": {"readOnly": true, "steps": [{"do": "open", "link": "pain"}]},
+    "openGi": {"readOnly": true, "steps": [{"do": "open", "link": "gi"}]},
+    "openGu": {"readOnly": true, "steps": [{"do": "open", "link": "gu"}]},
+    "openSkin": {"readOnly": true, "steps": [{"do": "open", "link": "skin"}]},
+    "openPsych": {"readOnly": true, "steps": [{"do": "open", "link": "psych"}]},
+    "openResp": {"readOnly": true, "steps": [{"do": "open", "link": "resp"}]},
+    "openOther": {"readOnly": true, "steps": [{"do": "open", "link": "other"}]}
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {
+    "pain": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/pain"}},
+    "gi": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/gi"}},
+    "gu": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/gu"}},
+    "skin": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/skin"}},
+    "psych": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/psych"}},
+    "resp": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/resp"}},
+    "other": {"to": "reference", "width": 960, "height": 700, "with": {"name": "clinical-resources", "topic": "PalliativeCare/other"}}
+  }
+}

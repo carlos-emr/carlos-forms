@@ -1,0 +1,2025 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {
+      "color": "black",
+      "display": "flow-root",
+      "background-color": "#bbccff",
+      "font-family": "\"Times New Roman\", serif",
+      "font-size": "16px",
+      "margin-bottom": "1em",
+      "margin-left": "1px",
+      "margin-right": "1px"
+    }
+  },
+  "styles": [
+    {"select": "input[type=text]", "set": {"box-sizing": "border-box"}},
+    {"select": "table", "set": {"border-spacing": "1px"}},
+    {"select": "th", "set": {"font-weight": "bold", "text-align": "center"}},
+    {
+      "select": ".actions-shaded",
+      "set": {
+        "gap": "4.46px",
+        "padding": "6px 3px",
+        "width": "100%",
+        "align-items": "center",
+        "background-color": "#bbbbbb",
+        "box-sizing": "border-box",
+        "font-family": "Arial, sans-serif",
+        "max-width": "940px"
+      }
+    },
+    {"select": ".button", "set": {"width": "100px"}},
+    {
+      "select": ".date-tool",
+      "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent", "font-family": "inherit", "line-height": "0"}
+    },
+    {
+      "select": ".table-sized",
+      "set": {"border-spacing": "0", "font-family": "Helvetica, Arial, Verdana, Tahoma, sans-serif", "font-size": "10pt"}
+    },
+    {"select": ".table", "set": {"border-spacing": "0"}},
+    {"select": ".reference-colour", "set": {"background-color": "#dddddd"}},
+    {"select": ".cell", "set": {"white-space": "nowrap"}},
+    {"select": ".cell-center", "set": {"text-align": "center"}},
+    {"select": ".row-center", "set": {"text-align": "center"}},
+    {"select": ".print-row", "set": {"background-color": "#bbbbbb", "font-size": "12pt"}},
+    {"select": ".actions-shaded", "set": {"display": "none"}, "media": "print"},
+    {"select": ".actions-shaded", "set": {"display": "flex"}, "media": "screen"},
+    {"select": ".button", "set": {"display": "none"}, "media": "print"},
+    {"select": ".date-tool", "set": {"display": "none"}, "media": "print"},
+    {"select": ".undecided", "set": {"background-color": "#dddddd"}},
+    {"select": ".girls", "set": {"background-color": "#ffccff"}},
+    {"select": ".boys", "set": {"background-color": "#99ccff"}}
+  ],
+  "actions": {
+    "placement": "both",
+    "items": [
+      {"kind": "button", "command": "save", "classes": ["button"]},
+      {"kind": "button", "command": "saveExit", "label": {"text": "global.saveExit"}, "classes": ["button"]},
+      {"kind": "button", "command": "exit", "classes": ["button"]}
+    ],
+    "classes": ["actions-shaded"]
+  },
+  "controls": {
+    "patientName": {"size": 50},
+    "recordNo": {"size": 10},
+    "motherStature": {"size": 50},
+    "fatherStature": {"size": 50},
+    "date_1": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_1": {"size": 1},
+    "stature_1": {"size": 3},
+    "weight_1": {"size": 3},
+    "comment_1": {"size": 20},
+    "bmi_1": {"size": 1},
+    "date_2": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_2": {"size": 1},
+    "stature_2": {"size": 3},
+    "weight_2": {"size": 3},
+    "comment_2": {"size": 20},
+    "bmi_2": {"size": 1},
+    "date_3": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_3": {"size": 1},
+    "stature_3": {"size": 3},
+    "weight_3": {"size": 3},
+    "comment_3": {"size": 20},
+    "bmi_3": {"size": 1},
+    "date_4": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_4": {"size": 1},
+    "stature_4": {"size": 3},
+    "weight_4": {"size": 3},
+    "comment_4": {"size": 20},
+    "bmi_4": {"size": 1},
+    "date_5": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_5": {"size": 1},
+    "stature_5": {"size": 3},
+    "weight_5": {"size": 3},
+    "comment_5": {"size": 20},
+    "bmi_5": {"size": 1},
+    "date_6": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_6": {"size": 1},
+    "stature_6": {"size": 3},
+    "weight_6": {"size": 3},
+    "comment_6": {"size": 20},
+    "bmi_6": {"size": 1},
+    "date_7": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_7": {"size": 1},
+    "stature_7": {"size": 3},
+    "weight_7": {"size": 3},
+    "comment_7": {"size": 20},
+    "bmi_7": {"size": 1},
+    "date_8": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_8": {"size": 1},
+    "stature_8": {"size": 3},
+    "weight_8": {"size": 3},
+    "comment_8": {"size": 20},
+    "bmi_8": {"size": 1},
+    "date_9": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_9": {"size": 1},
+    "stature_9": {"size": 3},
+    "weight_9": {"size": 3},
+    "comment_9": {"size": 20},
+    "bmi_9": {"size": 1},
+    "date_10": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_10": {"size": 1},
+    "stature_10": {"size": 3},
+    "weight_10": {"size": 3},
+    "comment_10": {"size": 20},
+    "bmi_10": {"size": 1},
+    "date_11": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_11": {"size": 1},
+    "stature_11": {"size": 3},
+    "weight_11": {"size": 3},
+    "comment_11": {"size": 20},
+    "bmi_11": {"size": 1},
+    "date_12": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_12": {"size": 1},
+    "stature_12": {"size": 3},
+    "weight_12": {"size": 3},
+    "comment_12": {"size": 20},
+    "bmi_12": {"size": 1},
+    "date_13": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_13": {"size": 1},
+    "stature_13": {"size": 3},
+    "weight_13": {"size": 3},
+    "comment_13": {"size": 20},
+    "bmi_13": {"size": 1},
+    "date_14": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_14": {"size": 1},
+    "stature_14": {"size": 3},
+    "weight_14": {"size": 3},
+    "comment_14": {"size": 20},
+    "bmi_14": {"size": 1},
+    "date_15": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_15": {"size": 1},
+    "stature_15": {"size": 3},
+    "weight_15": {"size": 3},
+    "comment_15": {"size": 20},
+    "bmi_15": {"size": 1},
+    "date_16": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_16": {"size": 1},
+    "stature_16": {"size": 3},
+    "weight_16": {"size": 3},
+    "comment_16": {"size": 20},
+    "bmi_16": {"size": 1},
+    "date_17": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_17": {"size": 1},
+    "stature_17": {"size": 3},
+    "weight_17": {"size": 3},
+    "comment_17": {"size": 20},
+    "bmi_17": {"size": 1},
+    "date_18": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_18": {"size": 1},
+    "stature_18": {"size": 3},
+    "weight_18": {"size": 3},
+    "comment_18": {"size": 20},
+    "bmi_18": {"size": 1},
+    "date_19": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_19": {"size": 1},
+    "stature_19": {"size": 3},
+    "weight_19": {"size": 3},
+    "comment_19": {"size": 20},
+    "bmi_19": {"size": 1},
+    "date_20": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_20": {"size": 1},
+    "stature_20": {"size": 3},
+    "weight_20": {"size": 3},
+    "comment_20": {"size": 20},
+    "bmi_20": {"size": 1},
+    "date_21": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_21": {"size": 1},
+    "stature_21": {"size": 3},
+    "weight_21": {"size": 3},
+    "comment_21": {"size": 20},
+    "bmi_21": {"size": 1},
+    "date_22": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_22": {"size": 1},
+    "stature_22": {"size": 3},
+    "weight_22": {"size": 3},
+    "comment_22": {"size": 20},
+    "bmi_22": {"size": 1},
+    "date_23": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_23": {"size": 1},
+    "stature_23": {"size": 3},
+    "weight_23": {"size": 3},
+    "comment_23": {"size": 20},
+    "bmi_23": {"size": 1},
+    "date_24": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_24": {"size": 1},
+    "stature_24": {"size": 3},
+    "weight_24": {"size": 3},
+    "comment_24": {"size": 20},
+    "bmi_24": {"size": 1},
+    "date_25": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_25": {"size": 1},
+    "stature_25": {"size": 3},
+    "weight_25": {"size": 3},
+    "comment_25": {"size": 20},
+    "bmi_25": {"size": 1},
+    "date_26": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_26": {"size": 1},
+    "stature_26": {"size": 3},
+    "weight_26": {"size": 3},
+    "comment_26": {"size": 20},
+    "bmi_26": {"size": 1},
+    "date_27": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_27": {"size": 1},
+    "stature_27": {"size": 3},
+    "weight_27": {"size": 3},
+    "comment_27": {"size": 20},
+    "bmi_27": {"size": 1},
+    "date_28": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_28": {"size": 1},
+    "stature_28": {"size": 3},
+    "weight_28": {"size": 3},
+    "comment_28": {"size": 20},
+    "bmi_28": {"size": 1},
+    "date_29": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_29": {"size": 1},
+    "stature_29": {"size": 3},
+    "weight_29": {"size": 3},
+    "comment_29": {"size": 20},
+    "bmi_29": {"size": 1},
+    "date_30": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_30": {"size": 1},
+    "stature_30": {"size": 3},
+    "weight_30": {"size": 3},
+    "comment_30": {"size": 20},
+    "bmi_30": {"size": 1},
+    "date_31": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_31": {"size": 1},
+    "stature_31": {"size": 3},
+    "weight_31": {"size": 3},
+    "comment_31": {"size": 20},
+    "bmi_31": {"size": 1},
+    "date_32": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_32": {"size": 1},
+    "stature_32": {"size": 3},
+    "weight_32": {"size": 3},
+    "comment_32": {"size": 20},
+    "bmi_32": {"size": 1},
+    "date_33": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_33": {"size": 1},
+    "stature_33": {"size": 3},
+    "weight_33": {"size": 3},
+    "comment_33": {"size": 20},
+    "bmi_33": {"size": 1},
+    "date_34": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_34": {"size": 1},
+    "stature_34": {"size": 3},
+    "weight_34": {"size": 3},
+    "comment_34": {"size": 20},
+    "bmi_34": {"size": 1},
+    "date_35": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_35": {"size": 1},
+    "stature_35": {"size": 3},
+    "weight_35": {"size": 3},
+    "comment_35": {"size": 20},
+    "bmi_35": {"size": 1},
+    "date_36": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_36": {"size": 1},
+    "stature_36": {"size": 3},
+    "weight_36": {"size": 3},
+    "comment_36": {"size": 20},
+    "bmi_36": {"size": 1},
+    "date_37": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_37": {"size": 1},
+    "stature_37": {"size": 3},
+    "weight_37": {"size": 3},
+    "comment_37": {"size": 20},
+    "bmi_37": {"size": 1},
+    "date_38": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_38": {"size": 1},
+    "stature_38": {"size": 3},
+    "weight_38": {"size": 3},
+    "comment_38": {"size": 20},
+    "bmi_38": {"size": 1},
+    "date_39": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_39": {"size": 1},
+    "stature_39": {"size": 3},
+    "weight_39": {"size": 3},
+    "comment_39": {"size": 20},
+    "bmi_39": {"size": 1},
+    "date_40": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_40": {"size": 1},
+    "stature_40": {"size": 3},
+    "weight_40": {"size": 3},
+    "comment_40": {"size": 20},
+    "bmi_40": {"size": 1},
+    "date_41": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_41": {"size": 1},
+    "stature_41": {"size": 3},
+    "weight_41": {"size": 3},
+    "comment_41": {"size": 20},
+    "bmi_41": {"size": 1},
+    "date_42": {"size": 8, "date": {"order": "year-first", "separator": "/", "minYear": 1900, "maxYear": 3100}},
+    "age_42": {"size": 1},
+    "stature_42": {"size": 3},
+    "weight_42": {"size": 3},
+    "comment_42": {"size": 20},
+    "bmi_42": {"size": 1}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "WHO Growth Charts",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "items": [
+                                            {
+                                              "kind": "value",
+                                              "value": {"map": [{"fact": "patient.sex"}, {"F": "GIRLS:", "M": "BOYS:"}, "Unspecified:"]}
+                                            },
+                                            " 2 TO 19 YEARS",
+                                            {"kind": "element", "tag": "br"},
+                                            "WHO GROWTH CHARTS"
+                                          ],
+                                          "style": {"text-align": "left"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "style": {"border-spacing": "0"},
+                              "classes": ["undecided"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "items": [
+                                            "Name ",
+                                            {"kind": "field", "item": "patientName"},
+                                            " Record # ",
+                                            {"kind": "field", "item": "recordNo"}
+                                          ],
+                                          "style": {"text-align": "right"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table"]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"border": "0", "cellspacing": "0", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Mother's Stature"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "motherStature"}]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": ["Father's Stature"],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "fatherStature"}]}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["table"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-sized"]
+            },
+            {
+              "kind": "element",
+              "tag": "table",
+              "attributes": {"width": "100%", "border": "0", "cellspacing": "0", "cellpadding": "1"},
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "tbody",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "attributes": {"width": "50%"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_1",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_1", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_1"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_1"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_1"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_1"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_1"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_2",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_2", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_2"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_2"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_2"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_2"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_2"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_3",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_3", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_3"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_3"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_3"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_3"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_3"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_4",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_4", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_4"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_4"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_4"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_4"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_4"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_5",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_5", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_5"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_5"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_5"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_5"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_5"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_6",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_6", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_6"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_6"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_6"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_6"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_6"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_7",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_7", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_7"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_7"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_7"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_7"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_7"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature1", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi1", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_8",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_8", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_8"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_8"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_8"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_8"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_8"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_9",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_9", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_9"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_9"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_9"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_9"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_9"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_10",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_10", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_10"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_10"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_10"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_10"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_10"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_11",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_11", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_11"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_11"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_11"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_11"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_11"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_12",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_12", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_12"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_12"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_12"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_12"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_12"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_13",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_13", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_13"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_13"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_13"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_13"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_13"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_14",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_14", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_14"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_14"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_14"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_14"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_14"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature2", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi2", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_15",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_15", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_15"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_15"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_15"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_15"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_15"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_16",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_16", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_16"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_16"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_16"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_16"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_16"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_17",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_17", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_17"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_17"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_17"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_17"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_17"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_18",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_18", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_18"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_18"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_18"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_18"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_18"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_19",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_19", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_19"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_19"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_19"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_19"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_19"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_20",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_20", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_20"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_20"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_20"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_20"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_20"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_21",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_21", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_21"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_21"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_21"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_21"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_21"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature3", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi3", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_22",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_22", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_22"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_22"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_22"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_22"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_22"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_23",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_23", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_23"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_23"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_23"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_23"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_23"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_24",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_24", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_24"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_24"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_24"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_24"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_24"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_25",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_25", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_25"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_25"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_25"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_25"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_25"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_26",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_26", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_26"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_26"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_26"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_26"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_26"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_27",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_27", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_27"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_27"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_27"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_27"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_27"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_28",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_28", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_28"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_28"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_28"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_28"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_28"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature4", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi4", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "tag": "tr",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_29",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_29", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_29"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_29"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_29"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_29"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_29"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_30",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_30", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_30"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_30"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_30"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_30"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_30"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_31",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_31", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_31"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_31"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_31"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_31"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_31"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_32",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_32", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_32"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_32"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_32"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_32"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_32"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_33",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_33", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_33"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_33"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_33"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_33"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_33"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_34",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_34", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_34"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_34"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_34"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_34"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_34"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_35",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_35", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_35"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_35"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_35"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_35"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_35"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature5", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi5", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "td",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "table",
+                              "attributes": {"width": "100%", "border": "1", "cellspacing": "1", "cellpadding": "0"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "tbody",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "10%"}, "items": ["Date"]},
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "5%"}, "items": ["Age"]},
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Stature", {"kind": "element", "tag": "br"}, "(cm)"]
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "tag": "th",
+                                          "attributes": {"width": "10%"},
+                                          "items": ["Weight", {"kind": "element", "tag": "br"}, "(kg)"]
+                                        },
+                                        {"kind": "element", "tag": "th", "attributes": {"width": "40%"}, "items": ["Comment"]},
+                                        {"kind": "element", "tag": "th", "items": ["BMI"]}
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_36",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_36", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_36"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_36"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_36"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_36"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_36"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_37",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_37", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_37"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_37"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_37"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_37"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_37"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_38",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_38", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_38"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_38"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_38"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_38"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_38"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_39",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_39", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_39"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_39"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_39"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_39"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_39"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_40",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_40", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_40"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_40"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_40"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_40"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_40"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_41",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_41", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_41"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_41"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_41"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_41"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_41"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"nowrap": "nowrap"},
+                                          "items": [
+                                            {
+                                              "kind": "field",
+                                              "item": "date_42",
+                                              "attributes": {"title": "Use the calendar or press Delete to clear."}
+                                            },
+                                            " ",
+                                            {"kind": "icon", "icon": "calendar", "calendar": "date_42", "classes": ["date-tool"]}
+                                          ],
+                                          "classes": ["cell"]
+                                        },
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "age_42"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "stature_42"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "weight_42"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "comment_42"}]},
+                                        {"kind": "element", "tag": "td", "items": [{"kind": "field", "item": "bmi_42"}]}
+                                      ],
+                                      "classes": ["row-center"]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "tr",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "td",
+                                          "attributes": {"colspan": "6"},
+                                          "items": [
+                                            {"kind": "button", "command": "printStature6", "label": "Print Growth", "classes": ["button"]},
+                                            " ",
+                                            {"kind": "button", "command": "printBmi6", "label": "Print BMI", "classes": ["button"]}
+                                          ],
+                                          "classes": ["cell-center"]
+                                        }
+                                      ],
+                                      "classes": ["print-row"]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classes": ["reference-colour"],
+                              "styleWhen": [
+                                {"when": {"eq": [{"fact": "patient.sex"}, "F"]}, "classes": ["girls"]},
+                                {"when": {"eq": [{"fact": "patient.sex"}, "M"]}, "classes": ["boys"]}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "classes": ["table-sized"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

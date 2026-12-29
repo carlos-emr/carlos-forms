@@ -1,0 +1,406 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "dob",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "motherSurname", "value": {"fact": "patient.lastName"}},
+    {"item": "motherFirstname", "value": {"fact": "patient.firstName"}},
+    {"item": "motherHIN", "value": {"fact": "patient.hin"}},
+    {"item": "motherVC", "value": {"fact": "patient.hinVersion"}},
+    {"item": "motherAddress", "value": {"fact": "patient.address"}},
+    {"item": "motherCity", "value": {"fact": "patient.city"}},
+    {"item": "motherProvince", "value": {"fact": "patient.province"}},
+    {"item": "motherPostalCode", "value": {"fact": "patient.postal"}},
+    {
+      "item": "motherABO",
+      "value": {"map": [{"lower": {"trim": {"result": "bloodGroup", "field": "value"}}}, {"a": "A", "b": "B", "o": "o", "ab": "AB"}]}
+    },
+    {"item": "motherRHtype", "value": {"map": [{"lower": {"trim": {"result": "rhFactor", "field": "value"}}}, {"n": "N", "p": "P"}]}},
+    {"item": "state", "value": {"derived": "pregnancyState"}},
+    {"item": "workflowId", "value": {"number": {"derived": "pregnancy"}}}
+  ],
+  "live": [
+    {"item": "state", "value": {"derived": "pregnancyState"}},
+    {"item": "workflowId", "value": {"first": [{"number": {"derived": "pregnancy"}}, {"stored": "workflowId"}]}}
+  ],
+  "derived": {
+    "pregnancy": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {
+                "where": [
+                  {"result": "pregnancies"},
+                  {
+                    "eq": [
+                      {"var": "row", "field": "id"},
+                      {
+                        "if": [
+                          {"answered": {"parameter": "workflowId"}},
+                          {"parameter": "workflowId"},
+                          {
+                            "if": [
+                              {"eq": [{"countRows": [{"result": "pregnancies"}]}, 1]},
+                              {"at": [{"each": [{"result": "pregnancies"}, {"var": "row", "field": "id"}]}, 0]},
+                              null
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"var": "row", "field": "id"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "pregnancyState": {
+      "type": "text",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "pregnancies"}, {"eq": [{"var": "row", "field": "id"}, {"derived": "pregnancy"}]}]},
+              {"var": "row", "field": "state"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "pregnancyDue": {
+      "type": "date",
+      "value": {
+        "at": [
+          {
+            "each": [
+              {"where": [{"result": "pregnancies"}, {"eq": [{"var": "row", "field": "id"}, {"derived": "pregnancy"}]}]},
+              {"var": "row", "field": "dueDate"}
+            ]
+          },
+          0
+        ]
+      }
+    },
+    "dueDateChanged": {
+      "type": "boolean",
+      "value": {
+        "not": {"or": [{"eq": [{"item": "edd"}, {"stored": "edd"}]}, {"and": [{"missing": {"item": "edd"}}, {"missing": {"stored": "edd"}}]}]}
+      }
+    },
+    "injectionsOf": {
+      "type": "text",
+      "value": {"first": [{"derived": "pregnancy"}, {"if": [{"gt": [{"stored": "workflowId"}, 0]}, {"text": {"stored": "workflowId"}}, null]}]}
+    }
+  },
+  "calculations": [
+    {"item": "workflowId", "value": {"number": {"derived": "pregnancy"}}, "missing": "keep"},
+    {"item": "state", "value": {"derived": "pregnancyState"}, "override": "allowed", "missing": "keep"}
+  ],
+  "checks": [
+    {
+      "id": "severalPregnancies",
+      "valid": {"or": [{"answered": {"derived": "pregnancy"}}, {"eq": [{"countRows": [{"result": "pregnancies"}]}, 0]}]},
+      "severity": "confirm",
+      "on": ["save"],
+      "scope": "always",
+      "message": "The form is saved, but the Rh work list is not changed, because this form is not tied to one of the open pregnancies. To change the work list, open the form from the Rh work list. Save only the form?"
+    }
+  ],
+  "commands": {
+    "saveRecord": {
+      "steps": [
+        {"do": "submit", "submission": "save"},
+        {"do": "invoke", "operation": "pregnancies"},
+        {"do": "invoke", "when": {"answered": {"derived": "injectionsOf"}}, "operation": "injections"}
+      ]
+    },
+    "deleteInjection": {
+      "arguments": {"injection": "text"},
+      "steps": [
+        {"do": "confirm", "message": "Delete this injection from the chart?"},
+        {"do": "invoke", "operation": "deleteInjection", "input": {"id": {"var": "injection"}}},
+        {"do": "invoke", "operation": "injections"}
+      ]
+    },
+    "addInjection": {
+      "steps": [
+        {
+          "do": "enter",
+          "title": {"text": "addRhInjection.title"},
+          "as": "injection",
+          "sections": [
+            {
+              "title": {"text": "addRhInjection.legend"},
+              "fields": [
+                {
+                  "id": "status",
+                  "label": {"text": "addRhInjection.legend"},
+                  "type": "choice",
+                  "control": "radio",
+                  "value": "given",
+                  "required": true,
+                  "options": [
+                    {"label": {"text": "addRhInjection.completed"}, "value": "given"},
+                    {"label": {"text": "addRhInjection.refused"}, "value": "refused"}
+                  ]
+                },
+                {"id": "date", "label": {"text": "addRhInjection.date"}, "type": "date", "value": {"fact": "today"}, "required": true},
+                {
+                  "id": "provider",
+                  "label": {"text": "addRhInjection.provider"},
+                  "type": "choice",
+                  "required": true,
+                  "value": {"fact": "provider.number"},
+                  "from": {
+                    "rows": {"result": "colleagues"},
+                    "label": {"var": "row", "field": "formattedName"},
+                    "value": {"var": "row", "field": "number"}
+                  },
+                  "options": [{"label": {"text": "addRhInjection.reason.other"}, "value": "-1"}]
+                },
+                {
+                  "id": "providerName",
+                  "label": {"text": "addRhInjection.provider"},
+                  "type": "text",
+                  "maxLength": 100,
+                  "required": true,
+                  "when": {"eq": [{"var": "injection", "field": "provider"}, "-1"]}
+                }
+              ]
+            },
+            {
+              "title": {"text": "addRhInjection.result"},
+              "fields": [
+                {
+                  "id": "location",
+                  "label": {"text": "addRhInjection.hospitalClinic"},
+                  "type": "text",
+                  "maxLength": 255,
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                },
+                {
+                  "id": "route",
+                  "label": {"text": "addRhInjection.route"},
+                  "type": "text",
+                  "maxLength": 100,
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                },
+                {
+                  "id": "lot",
+                  "label": {"text": "addRhInjection.lotNo"},
+                  "type": "text",
+                  "maxLength": 100,
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                },
+                {
+                  "id": "product",
+                  "label": {"text": "addRhInjection.product"},
+                  "type": "text",
+                  "maxLength": 100,
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                },
+                {
+                  "id": "manufacture",
+                  "label": {"text": "addRhInjection.manufacture"},
+                  "type": "text",
+                  "maxLength": 100,
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                },
+                {
+                  "id": "dosage",
+                  "label": {"text": "addRhInjection.dosage"},
+                  "type": "text",
+                  "maxLength": 50,
+                  "unit": {"text": "addRhInjection.unitsMcg"},
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]}
+                }
+              ]
+            },
+            {
+              "title": {"text": "addRhInjection.reasonLegend"},
+              "fields": [
+                {
+                  "id": "reason",
+                  "label": {"text": "addRhInjection.reasonLegend"},
+                  "type": "choice",
+                  "control": "radio",
+                  "value": "Antepartum",
+                  "when": {"eq": [{"var": "injection", "field": "status"}, "given"]},
+                  "options": [
+                    {"label": {"text": "addRhInjection.reason.antepartum"}, "value": "Antepartum"},
+                    {"label": {"text": "addRhInjection.amniocentesis"}, "value": "Amniocentesis"},
+                    {"label": {"text": "addRhInjection.reason.ectopicPregnancy"}, "value": "Ectopic pregnancy"},
+                    {"label": {"text": "addRhInjection.antenatalBleeding"}, "value": "Antenatal bleeding (threatened abortion)"},
+                    {"label": {"text": "addRhInjection.reason.spontaneousAbortion"}, "value": "Spontaneous abortion"},
+                    {"label": {"text": "addRhInjection.reason.therapeuticAbortion"}, "value": "Therapeutic abortion"},
+                    {"label": {"text": "addRhInjection.reason.plateletTransfusion"}, "value": "Platelet transfusion"},
+                    {"label": {"text": "addRhInjection.postpartum"}, "value": "Postpartum"},
+                    {"label": {"text": "addRhInjection.reason.other"}, "value": "Other"}
+                  ]
+                },
+                {
+                  "id": "reasonOther",
+                  "label": {"text": "addRhInjection.reason.other"},
+                  "type": "text",
+                  "maxLength": 255,
+                  "required": true,
+                  "when": {
+                    "and": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"eq": [{"var": "injection", "field": "reason"}, "Other"]}]
+                  }
+                }
+              ]
+            }
+          ],
+          "accept": {"text": "addRhInjection.saveInjection"},
+          "operation": "addInjection",
+          "input": {
+            "status": {"var": "injection", "field": "status"},
+            "date": {"var": "injection", "field": "date"},
+            "provider": {"var": "injection", "field": "provider"},
+            "extension.providerName": {"if": [{"eq": [{"var": "injection", "field": "provider"}, "-1"]}, {"var": "injection", "field": "providerName"}, null]},
+            "extension.location": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "location"}, null]},
+            "extension.route": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "route"}, null]},
+            "extension.lot": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "lot"}, null]},
+            "extension.product": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "product"}, null]},
+            "extension.manufacture": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "manufacture"}, null]},
+            "extension.dosage": {"if": [{"eq": [{"var": "injection", "field": "status"}, "given"]}, {"var": "injection", "field": "dosage"}, null]},
+            "extension.reason": {
+              "if": [
+                {"eq": [{"var": "injection", "field": "status"}, "given"]},
+                {
+                  "if": [
+                    {"eq": [{"var": "injection", "field": "reason"}, "Other"]},
+                    {"var": "injection", "field": "reasonOther"},
+                    {"var": "injection", "field": "reason"}
+                  ]
+                },
+                null
+              ]
+            }
+          }
+        },
+        {"do": "invoke", "operation": "injections"}
+      ]
+    }
+  },
+  "operations": {
+    "pregnancies": {
+      "operation": "episode.list@1",
+      "load": "open",
+      "input": {"type": "RH"},
+      "unavailable": "The Rh work list could not be read. The form can be saved, but the pregnancy on the work list is not changed."
+    },
+    "injections": {
+      "operation": "prevention.list@1",
+      "load": "open",
+      "when": {"answered": {"derived": "injectionsOf"}},
+      "input": {"types": ["RH"], "withExtension": "workflowId", "extensionValue": {"derived": "injectionsOf"}, "order": "oldest"},
+      "unavailable": {"text": "injections.unreadable"}
+    },
+    "deleteInjection": {
+      "operation": "prevention.retire@1",
+      "load": "demand",
+      "unavailable": "The injection was not deleted.",
+      "input": {"types": ["RH"], "withExtension": "workflowId", "episodeType": "RH", "extensionValue": {"derived": "pregnancy"}}
+    },
+    "colleagues": {
+      "operation": "directory.provider@1",
+      "load": "open",
+      "input": {},
+      "unavailable": "The provider directory could not be read. Choose Other and enter the provider name."
+    },
+    "addInjection": {
+      "operation": "prevention.append@1",
+      "load": "demand",
+      "unavailable": "The injection was not saved.",
+      "input": {"type": "RH", "unlisted": true, "withExtension": "workflowId", "episodeType": "RH", "extension.workflowId": {"derived": "pregnancy"}}
+    },
+    "bloodGroup": {
+      "operation": "measurement.latest@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"types": ["BLDT"], "instructions": ["unitless"], "by": "observed"},
+      "unavailable": "The blood group and the Rh factor could not be read from the measurements of the chart."
+    },
+    "rhFactor": {
+      "operation": "measurement.latest@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"types": ["RHT"], "instructions": ["unitless"], "by": "observed"},
+      "unavailable": "The blood group and the Rh factor could not be read from the measurements of the chart."
+    }
+  },
+  "effects": [
+    {
+      "id": "openPregnancy",
+      "operation": "episode.advance@1",
+      "on": ["save", "saveExit"],
+      "when": {"eq": [{"countRows": [{"result": "pregnancies"}]}, 0]},
+      "input": {"type": "RH", "states": ["1", "2", "3", "4", "5", "C"], "state": "1", "dueDate": {"item": "edd"}}
+    },
+    {
+      "id": "keepDueDate",
+      "operation": "episode.advance@1",
+      "on": ["save", "saveExit"],
+      "when": {"and": [{"answered": {"derived": "pregnancy"}}, {"not": {"derived": "dueDateChanged"}}]},
+      "input": {
+        "type": "RH",
+        "states": ["1", "2", "3", "4", "5", "C"],
+        "id": {"derived": "pregnancy"},
+        "state": {"first": [{"item": "state"}, {"derived": "pregnancyState"}]}
+      }
+    },
+    {
+      "id": "changeDueDate",
+      "operation": "episode.advance@1",
+      "on": ["save", "saveExit"],
+      "when": {"and": [{"answered": {"derived": "pregnancy"}}, {"derived": "dueDateChanged"}]},
+      "input": {
+        "type": "RH",
+        "states": ["1", "2", "3", "4", "5", "C"],
+        "id": {"derived": "pregnancy"},
+        "state": {"first": [{"item": "state"}, {"derived": "pregnancyState"}]},
+        "dueDate": {"item": "edd"},
+        "setsDueDate": true
+      }
+    }
+  ],
+  "lifecycle": {"saveWhen": "always"}
+}

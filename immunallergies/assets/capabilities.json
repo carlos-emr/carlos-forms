@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "form": "immunallergies",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "browser-print",
+    "choice-group",
+    "date-normalization",
+    "demographic-prefill"
+  ],
+  "checks": [
+    {
+      "feature": "date-normalization",
+      "event": "save",
+      "fields": [
+        "dateAdmin",
+        "expiDate",
+        "tradeName",
+        "manufacturer",
+        "lot"
+      ],
+      "when": "Enter distinct administration and expiry dates. Attempt to save an invalid leap day in either date.",
+      "expect": "Block the invalid date. On correction save one form revision with product, manufacturer and lot intact. Do not create unrelated prevention or allergy entries."
+    },
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "doseAdminSC",
+        "doseAdminIM",
+        "doseAdminml",
+        "doseAdminTxtml",
+        "locLtDel",
+        "locRtDel",
+        "locLtDelOUQ",
+        "locRtDelOUQ",
+        "locOther"
+      ],
+      "when": "Reopen examples for each route with an additional volume and different left or right sites.",
+      "expect": "Keep the volume flag and text distinct. Retain all stored site and route flags, including unusual historical combinations."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "InstrStay20",
+        "InstrExpectLoc",
+        "InstrFU",
+        "disChNoComp"
+      ],
+      "when": "Print selected instructions and a blank discharge response.",
+      "expect": "Print selected instructions independently and retain the blank response without a write."
+    }
+  ],
+  "gaps": []
+}

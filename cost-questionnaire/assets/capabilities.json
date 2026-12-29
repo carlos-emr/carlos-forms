@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "form": "cost-questionnaire",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "multi-page",
+    "numeric-precision",
+    "page-completion",
+    "range-validation",
+    "round-decimal",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "round-decimal",
+      "event": "change",
+      "fields": [
+        "paidServiceCost1",
+        "paidServiceCost2",
+        "paidServiceCost3"
+      ],
+      "when": "Enter 12.49, 12.50 and a blank on the three paid-service rows and leave each field.",
+      "expect": "Round the first two amounts to 12 and 13. A blank remains distinct from zero."
+    },
+    {
+      "feature": "range-validation",
+      "event": "navigate",
+      "fields": [
+        "paidServiceCost1",
+        "paidServiceHour1",
+        "paidService1"
+      ],
+      "when": "Enter 10000 as a paid-service cost and advance. Correct it to 9999.",
+      "expect": "Enforce the 0–9999 range on forward navigation. Keep the service and hours tied to the same row."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "plannedHospN",
+        "plannedHospY",
+        "plannedHospDays",
+        "emergency911",
+        "emergencyAmbulance"
+      ],
+      "when": "Choose the negative planned-admission option and record emergency transport. Revisit page two and use Save and Exit.",
+      "expect": "Count either admission choice consistently across navigation and final review. Keep the emergency transport fields independent."
+    }
+  ],
+  "gaps": []
+}

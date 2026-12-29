@@ -1,0 +1,4692 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_givenName", "value": {"fact": "patient.firstName"}},
+    {"item": "c_phone1", "value": {"fact": "patient.phone"}},
+    {"item": "c_phone2", "value": {"fact": "patient.phoneWork"}},
+    {"item": "c_surname", "value": {"fact": "patient.lastName"}}
+  ],
+  "derived": {
+    "onSheet": {
+      "type": "text",
+      "value": {
+        "concat": [
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date1"}}, {"answered": {"item": "inr1"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date1"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr1"}}, 0]}}, {"trim": {"item": "inr1"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date2"}}, {"answered": {"item": "inr2"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date2"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr2"}}, 0]}}, {"trim": {"item": "inr2"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date3"}}, {"answered": {"item": "inr3"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date3"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr3"}}, 0]}}, {"trim": {"item": "inr3"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date4"}}, {"answered": {"item": "inr4"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date4"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr4"}}, 0]}}, {"trim": {"item": "inr4"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date5"}}, {"answered": {"item": "inr5"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date5"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr5"}}, 0]}}, {"trim": {"item": "inr5"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date6"}}, {"answered": {"item": "inr6"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date6"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr6"}}, 0]}}, {"trim": {"item": "inr6"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date7"}}, {"answered": {"item": "inr7"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date7"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr7"}}, 0]}}, {"trim": {"item": "inr7"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date8"}}, {"answered": {"item": "inr8"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date8"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr8"}}, 0]}}, {"trim": {"item": "inr8"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date9"}}, {"answered": {"item": "inr9"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date9"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr9"}}, 0]}}, {"trim": {"item": "inr9"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date10"}}, {"answered": {"item": "inr10"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date10"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr10"}}, 0]}}, {"trim": {"item": "inr10"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date11"}}, {"answered": {"item": "inr11"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date11"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr11"}}, 0]}}, {"trim": {"item": "inr11"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date12"}}, {"answered": {"item": "inr12"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date12"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr12"}}, 0]}}, {"trim": {"item": "inr12"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date13"}}, {"answered": {"item": "inr13"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date13"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr13"}}, 0]}}, {"trim": {"item": "inr13"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date14"}}, {"answered": {"item": "inr14"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date14"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr14"}}, 0]}}, {"trim": {"item": "inr14"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date15"}}, {"answered": {"item": "inr15"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date15"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr15"}}, 0]}}, {"trim": {"item": "inr15"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date16"}}, {"answered": {"item": "inr16"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date16"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr16"}}, 0]}}, {"trim": {"item": "inr16"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date17"}}, {"answered": {"item": "inr17"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date17"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr17"}}, 0]}}, {"trim": {"item": "inr17"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date18"}}, {"answered": {"item": "inr18"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date18"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr18"}}, 0]}}, {"trim": {"item": "inr18"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date19"}}, {"answered": {"item": "inr19"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date19"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr19"}}, 0]}}, {"trim": {"item": "inr19"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {"and": [{"answered": {"item": "date20"}}, {"answered": {"item": "inr20"}}]},
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date20"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr20"}}, 0]}}, {"trim": {"item": "inr20"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "notStored": {
+      "type": "text",
+      "value": {
+        "concat": [
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date1"}}, {"missing": {"stored": "inr1"}}]},
+                  {"and": [{"answered": {"item": "date1"}}, {"answered": {"item": "inr1"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date1"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr1"}}, 0]}}, {"trim": {"item": "inr1"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date2"}}, {"missing": {"stored": "inr2"}}]},
+                  {"and": [{"answered": {"item": "date2"}}, {"answered": {"item": "inr2"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date2"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr2"}}, 0]}}, {"trim": {"item": "inr2"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date3"}}, {"missing": {"stored": "inr3"}}]},
+                  {"and": [{"answered": {"item": "date3"}}, {"answered": {"item": "inr3"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date3"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr3"}}, 0]}}, {"trim": {"item": "inr3"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date4"}}, {"missing": {"stored": "inr4"}}]},
+                  {"and": [{"answered": {"item": "date4"}}, {"answered": {"item": "inr4"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date4"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr4"}}, 0]}}, {"trim": {"item": "inr4"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date5"}}, {"missing": {"stored": "inr5"}}]},
+                  {"and": [{"answered": {"item": "date5"}}, {"answered": {"item": "inr5"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date5"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr5"}}, 0]}}, {"trim": {"item": "inr5"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date6"}}, {"missing": {"stored": "inr6"}}]},
+                  {"and": [{"answered": {"item": "date6"}}, {"answered": {"item": "inr6"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date6"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr6"}}, 0]}}, {"trim": {"item": "inr6"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date7"}}, {"missing": {"stored": "inr7"}}]},
+                  {"and": [{"answered": {"item": "date7"}}, {"answered": {"item": "inr7"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date7"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr7"}}, 0]}}, {"trim": {"item": "inr7"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date8"}}, {"missing": {"stored": "inr8"}}]},
+                  {"and": [{"answered": {"item": "date8"}}, {"answered": {"item": "inr8"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date8"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr8"}}, 0]}}, {"trim": {"item": "inr8"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date9"}}, {"missing": {"stored": "inr9"}}]},
+                  {"and": [{"answered": {"item": "date9"}}, {"answered": {"item": "inr9"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date9"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr9"}}, 0]}}, {"trim": {"item": "inr9"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date10"}}, {"missing": {"stored": "inr10"}}]},
+                  {"and": [{"answered": {"item": "date10"}}, {"answered": {"item": "inr10"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date10"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr10"}}, 0]}}, {"trim": {"item": "inr10"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date11"}}, {"missing": {"stored": "inr11"}}]},
+                  {"and": [{"answered": {"item": "date11"}}, {"answered": {"item": "inr11"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date11"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr11"}}, 0]}}, {"trim": {"item": "inr11"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date12"}}, {"missing": {"stored": "inr12"}}]},
+                  {"and": [{"answered": {"item": "date12"}}, {"answered": {"item": "inr12"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date12"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr12"}}, 0]}}, {"trim": {"item": "inr12"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date13"}}, {"missing": {"stored": "inr13"}}]},
+                  {"and": [{"answered": {"item": "date13"}}, {"answered": {"item": "inr13"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date13"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr13"}}, 0]}}, {"trim": {"item": "inr13"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date14"}}, {"missing": {"stored": "inr14"}}]},
+                  {"and": [{"answered": {"item": "date14"}}, {"answered": {"item": "inr14"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date14"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr14"}}, 0]}}, {"trim": {"item": "inr14"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date15"}}, {"missing": {"stored": "inr15"}}]},
+                  {"and": [{"answered": {"item": "date15"}}, {"answered": {"item": "inr15"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date15"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr15"}}, 0]}}, {"trim": {"item": "inr15"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date16"}}, {"missing": {"stored": "inr16"}}]},
+                  {"and": [{"answered": {"item": "date16"}}, {"answered": {"item": "inr16"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date16"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr16"}}, 0]}}, {"trim": {"item": "inr16"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date17"}}, {"missing": {"stored": "inr17"}}]},
+                  {"and": [{"answered": {"item": "date17"}}, {"answered": {"item": "inr17"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date17"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr17"}}, 0]}}, {"trim": {"item": "inr17"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date18"}}, {"missing": {"stored": "inr18"}}]},
+                  {"and": [{"answered": {"item": "date18"}}, {"answered": {"item": "inr18"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date18"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr18"}}, 0]}}, {"trim": {"item": "inr18"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date19"}}, {"missing": {"stored": "inr19"}}]},
+                  {"and": [{"answered": {"item": "date19"}}, {"answered": {"item": "inr19"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date19"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr19"}}, 0]}}, {"trim": {"item": "inr19"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          },
+          {
+            "if": [
+              {
+                "and": [
+                  {"and": [{"missing": {"stored": "date20"}}, {"missing": {"stored": "inr20"}}]},
+                  {"and": [{"answered": {"item": "date20"}}, {"answered": {"item": "inr20"}}]}
+                ]
+              },
+              {
+                "concat": [
+                  "\n",
+                  {"text": {"item": "date20"}},
+                  "|",
+                  {"first": [{"text": {"add": [{"number": {"item": "inr20"}}, 0]}}, {"trim": {"item": "inr20"}}]},
+                  "\n"
+                ]
+              },
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "latestDate": {
+      "type": "date",
+      "value": {
+        "first": [
+          {
+            "max": [
+              {"stored": "date1"},
+              {"stored": "date2"},
+              {"stored": "date3"},
+              {"stored": "date4"},
+              {"stored": "date5"},
+              {"stored": "date6"},
+              {"stored": "date7"},
+              {"stored": "date8"},
+              {"stored": "date9"},
+              {"stored": "date10"},
+              {"stored": "date11"},
+              {"stored": "date12"},
+              {"stored": "date13"},
+              {"stored": "date14"},
+              {"stored": "date15"},
+              {"stored": "date16"},
+              {"stored": "date17"},
+              {"stored": "date18"},
+              {"stored": "date19"},
+              {"stored": "date20"}
+            ]
+          },
+          {"date": [2002, 4, 20]}
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "future-1",
+      "items": ["date1"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date1"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 1: the date ",
+            {"format": [{"item": "date1"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-2",
+      "items": ["date2"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date2"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 2: the date ",
+            {"format": [{"item": "date2"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-3",
+      "items": ["date3"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date3"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 3: the date ",
+            {"format": [{"item": "date3"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-4",
+      "items": ["date4"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date4"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 4: the date ",
+            {"format": [{"item": "date4"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-5",
+      "items": ["date5"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date5"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 5: the date ",
+            {"format": [{"item": "date5"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-6",
+      "items": ["date6"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date6"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 6: the date ",
+            {"format": [{"item": "date6"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-7",
+      "items": ["date7"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date7"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 7: the date ",
+            {"format": [{"item": "date7"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-8",
+      "items": ["date8"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date8"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 8: the date ",
+            {"format": [{"item": "date8"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-9",
+      "items": ["date9"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date9"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 9: the date ",
+            {"format": [{"item": "date9"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-10",
+      "items": ["date10"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date10"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 10: the date ",
+            {"format": [{"item": "date10"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-11",
+      "items": ["date11"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date11"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 11: the date ",
+            {"format": [{"item": "date11"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-12",
+      "items": ["date12"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date12"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 12: the date ",
+            {"format": [{"item": "date12"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-13",
+      "items": ["date13"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date13"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 13: the date ",
+            {"format": [{"item": "date13"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-14",
+      "items": ["date14"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date14"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 14: the date ",
+            {"format": [{"item": "date14"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-15",
+      "items": ["date15"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date15"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 15: the date ",
+            {"format": [{"item": "date15"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-16",
+      "items": ["date16"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date16"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 16: the date ",
+            {"format": [{"item": "date16"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-17",
+      "items": ["date17"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date17"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 17: the date ",
+            {"format": [{"item": "date17"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-18",
+      "items": ["date18"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date18"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 18: the date ",
+            {"format": [{"item": "date18"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-19",
+      "items": ["date19"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date19"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 19: the date ",
+            {"format": [{"item": "date19"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    },
+    {
+      "id": "future-20",
+      "items": ["date20"],
+      "severity": "warning",
+      "on": ["open", "change"],
+      "scope": "always",
+      "valid": {"le": [{"item": "date20"}, {"fact": "today"}]},
+      "message": {
+        "value": {
+          "concat": [
+            "Row 20: the date ",
+            {"format": [{"item": "date20"}, "dd/MM/yyyy"]},
+            " is after today. The sheet offers only laboratory results after its latest date, so no new result is offered before that day. Check the date."
+          ]
+        }
+      }
+    }
+  ],
+  "commands": {
+    "setToday": {"arguments": {"date": "item"}, "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"fact": "today"}}]}]},
+    "takeResults": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date1"}}, {"missing": {"stored": "inr1"}}]},
+                  {"missing": {"item": "inr1"}}
+                ]
+              },
+              {"missing": {"item": "date1"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date1",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date1"}}, {"missing": {"stored": "inr1"}}]},
+                  {"missing": {"item": "inr1"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date1"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr1",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date2"}}, {"missing": {"stored": "inr2"}}]},
+                  {"missing": {"item": "inr2"}}
+                ]
+              },
+              {"missing": {"item": "date2"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date2",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date2"}}, {"missing": {"stored": "inr2"}}]},
+                  {"missing": {"item": "inr2"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date2"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr2",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date3"}}, {"missing": {"stored": "inr3"}}]},
+                  {"missing": {"item": "inr3"}}
+                ]
+              },
+              {"missing": {"item": "date3"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date3",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date3"}}, {"missing": {"stored": "inr3"}}]},
+                  {"missing": {"item": "inr3"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date3"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr3",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date4"}}, {"missing": {"stored": "inr4"}}]},
+                  {"missing": {"item": "inr4"}}
+                ]
+              },
+              {"missing": {"item": "date4"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date4",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date4"}}, {"missing": {"stored": "inr4"}}]},
+                  {"missing": {"item": "inr4"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date4"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr4",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date5"}}, {"missing": {"stored": "inr5"}}]},
+                  {"missing": {"item": "inr5"}}
+                ]
+              },
+              {"missing": {"item": "date5"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date5",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date5"}}, {"missing": {"stored": "inr5"}}]},
+                  {"missing": {"item": "inr5"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date5"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr5",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date6"}}, {"missing": {"stored": "inr6"}}]},
+                  {"missing": {"item": "inr6"}}
+                ]
+              },
+              {"missing": {"item": "date6"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date6",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date6"}}, {"missing": {"stored": "inr6"}}]},
+                  {"missing": {"item": "inr6"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date6"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr6",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date7"}}, {"missing": {"stored": "inr7"}}]},
+                  {"missing": {"item": "inr7"}}
+                ]
+              },
+              {"missing": {"item": "date7"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date7",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date7"}}, {"missing": {"stored": "inr7"}}]},
+                  {"missing": {"item": "inr7"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date7"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr7",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date8"}}, {"missing": {"stored": "inr8"}}]},
+                  {"missing": {"item": "inr8"}}
+                ]
+              },
+              {"missing": {"item": "date8"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date8",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date8"}}, {"missing": {"stored": "inr8"}}]},
+                  {"missing": {"item": "inr8"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date8"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr8",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date9"}}, {"missing": {"stored": "inr9"}}]},
+                  {"missing": {"item": "inr9"}}
+                ]
+              },
+              {"missing": {"item": "date9"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date9",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date9"}}, {"missing": {"stored": "inr9"}}]},
+                  {"missing": {"item": "inr9"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date9"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr9",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date10"}}, {"missing": {"stored": "inr10"}}]},
+                  {"missing": {"item": "inr10"}}
+                ]
+              },
+              {"missing": {"item": "date10"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date10",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date10"}}, {"missing": {"stored": "inr10"}}]},
+                  {"missing": {"item": "inr10"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date10"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr10",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date11"}}, {"missing": {"stored": "inr11"}}]},
+                  {"missing": {"item": "inr11"}}
+                ]
+              },
+              {"missing": {"item": "date11"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date11",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date11"}}, {"missing": {"stored": "inr11"}}]},
+                  {"missing": {"item": "inr11"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date11"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr11",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date12"}}, {"missing": {"stored": "inr12"}}]},
+                  {"missing": {"item": "inr12"}}
+                ]
+              },
+              {"missing": {"item": "date12"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date12",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date12"}}, {"missing": {"stored": "inr12"}}]},
+                  {"missing": {"item": "inr12"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date12"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr12",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date13"}}, {"missing": {"stored": "inr13"}}]},
+                  {"missing": {"item": "inr13"}}
+                ]
+              },
+              {"missing": {"item": "date13"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date13",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date13"}}, {"missing": {"stored": "inr13"}}]},
+                  {"missing": {"item": "inr13"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date13"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr13",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date14"}}, {"missing": {"stored": "inr14"}}]},
+                  {"missing": {"item": "inr14"}}
+                ]
+              },
+              {"missing": {"item": "date14"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date14",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date14"}}, {"missing": {"stored": "inr14"}}]},
+                  {"missing": {"item": "inr14"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date14"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr14",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date15"}}, {"missing": {"stored": "inr15"}}]},
+                  {"missing": {"item": "inr15"}}
+                ]
+              },
+              {"missing": {"item": "date15"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date15",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date15"}}, {"missing": {"stored": "inr15"}}]},
+                  {"missing": {"item": "inr15"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date15"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr15",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date16"}}, {"missing": {"stored": "inr16"}}]},
+                  {"missing": {"item": "inr16"}}
+                ]
+              },
+              {"missing": {"item": "date16"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date16",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date16"}}, {"missing": {"stored": "inr16"}}]},
+                  {"missing": {"item": "inr16"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date16"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr16",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date17"}}, {"missing": {"stored": "inr17"}}]},
+                  {"missing": {"item": "inr17"}}
+                ]
+              },
+              {"missing": {"item": "date17"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date17",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date17"}}, {"missing": {"stored": "inr17"}}]},
+                  {"missing": {"item": "inr17"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date17"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr17",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date18"}}, {"missing": {"stored": "inr18"}}]},
+                  {"missing": {"item": "inr18"}}
+                ]
+              },
+              {"missing": {"item": "date18"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date18",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date18"}}, {"missing": {"stored": "inr18"}}]},
+                  {"missing": {"item": "inr18"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date18"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr18",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date19"}}, {"missing": {"stored": "inr19"}}]},
+                  {"missing": {"item": "inr19"}}
+                ]
+              },
+              {"missing": {"item": "date19"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date19",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date19"}}, {"missing": {"stored": "inr19"}}]},
+                  {"missing": {"item": "inr19"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date19"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr19",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date20"}}, {"missing": {"stored": "inr20"}}]},
+                  {"missing": {"item": "inr20"}}
+                ]
+              },
+              {"missing": {"item": "date20"}}
+            ]
+          },
+          "assign": [
+            {
+              "item": "date20",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "date"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        },
+        {
+          "do": "assign",
+          "when": {
+            "and": [
+              {
+                "and": [
+                  {"not": {"record": "isReadOnly"}},
+                  {"and": [{"missing": {"stored": "date20"}}, {"missing": {"stored": "inr20"}}]},
+                  {"missing": {"item": "inr20"}}
+                ]
+              },
+              {
+                "eq": [
+                  {"item": "date20"},
+                  {
+                    "at": [
+                      {
+                        "each": [
+                          {
+                            "where": [
+                              {"result": "results"},
+                              {
+                                "and": [
+                                  {"missing": {"var": "row", "field": "issue"}},
+                                  {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                                  {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                                  {
+                                    "not": {
+                                      "contains": [
+                                        {"derived": "onSheet"},
+                                        {
+                                          "concat": [
+                                            "\n",
+                                            {"text": {"var": "row", "field": "date"}},
+                                            "|",
+                                            {
+                                              "first": [
+                                                {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                                {"trim": {"var": "row", "field": "value"}}
+                                              ]
+                                            },
+                                            "\n"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {"var": "row", "field": "date"}
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "assign": [
+            {
+              "item": "inr20",
+              "value": {
+                "at": [
+                  {
+                    "each": [
+                      {
+                        "where": [
+                          {"result": "results"},
+                          {
+                            "and": [
+                              {"missing": {"var": "row", "field": "issue"}},
+                              {"le": [{"length": {"var": "row", "field": "value"}}, 6]},
+                              {"gt": [{"var": "row", "field": "date"}, {"derived": "latestDate"}]},
+                              {
+                                "not": {
+                                  "contains": [
+                                    {"derived": "onSheet"},
+                                    {
+                                      "concat": [
+                                        "\n",
+                                        {"text": {"var": "row", "field": "date"}},
+                                        "|",
+                                        {
+                                          "first": [
+                                            {"text": {"add": [{"number": {"var": "row", "field": "value"}}, 0]}},
+                                            {"trim": {"var": "row", "field": "value"}}
+                                          ]
+                                        },
+                                        "\n"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {"var": "row", "field": "value"}
+                    ]
+                  },
+                  0
+                ]
+              },
+              "ifEmpty": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["date1"], "command": {"name": "setToday", "with": {"date": "date1"}}},
+    {"on": "doubleClick", "items": ["date2"], "command": {"name": "setToday", "with": {"date": "date2"}}},
+    {"on": "doubleClick", "items": ["date3"], "command": {"name": "setToday", "with": {"date": "date3"}}},
+    {"on": "doubleClick", "items": ["date4"], "command": {"name": "setToday", "with": {"date": "date4"}}},
+    {"on": "doubleClick", "items": ["date5"], "command": {"name": "setToday", "with": {"date": "date5"}}},
+    {"on": "doubleClick", "items": ["date6"], "command": {"name": "setToday", "with": {"date": "date6"}}},
+    {"on": "doubleClick", "items": ["date7"], "command": {"name": "setToday", "with": {"date": "date7"}}},
+    {"on": "doubleClick", "items": ["date8"], "command": {"name": "setToday", "with": {"date": "date8"}}},
+    {"on": "doubleClick", "items": ["date9"], "command": {"name": "setToday", "with": {"date": "date9"}}},
+    {"on": "doubleClick", "items": ["date10"], "command": {"name": "setToday", "with": {"date": "date10"}}},
+    {"on": "doubleClick", "items": ["date11"], "command": {"name": "setToday", "with": {"date": "date11"}}},
+    {"on": "doubleClick", "items": ["date12"], "command": {"name": "setToday", "with": {"date": "date12"}}},
+    {"on": "doubleClick", "items": ["date13"], "command": {"name": "setToday", "with": {"date": "date13"}}},
+    {"on": "doubleClick", "items": ["date14"], "command": {"name": "setToday", "with": {"date": "date14"}}},
+    {"on": "doubleClick", "items": ["date15"], "command": {"name": "setToday", "with": {"date": "date15"}}},
+    {"on": "doubleClick", "items": ["date16"], "command": {"name": "setToday", "with": {"date": "date16"}}},
+    {"on": "doubleClick", "items": ["date17"], "command": {"name": "setToday", "with": {"date": "date17"}}},
+    {"on": "doubleClick", "items": ["date18"], "command": {"name": "setToday", "with": {"date": "date18"}}},
+    {"on": "doubleClick", "items": ["date19"], "command": {"name": "setToday", "with": {"date": "date19"}}},
+    {"on": "doubleClick", "items": ["date20"], "command": {"name": "setToday", "with": {"date": "date20"}}},
+    {"on": "open", "command": "takeResults"},
+    {"on": "key", "key": "Alt+Enter", "items": ["date1"], "command": {"name": "setToday", "with": {"date": "date1"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date2"], "command": {"name": "setToday", "with": {"date": "date2"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date3"], "command": {"name": "setToday", "with": {"date": "date3"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date4"], "command": {"name": "setToday", "with": {"date": "date4"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date5"], "command": {"name": "setToday", "with": {"date": "date5"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date6"], "command": {"name": "setToday", "with": {"date": "date6"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date7"], "command": {"name": "setToday", "with": {"date": "date7"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date8"], "command": {"name": "setToday", "with": {"date": "date8"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date9"], "command": {"name": "setToday", "with": {"date": "date9"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date10"], "command": {"name": "setToday", "with": {"date": "date10"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date11"], "command": {"name": "setToday", "with": {"date": "date11"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date12"], "command": {"name": "setToday", "with": {"date": "date12"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date13"], "command": {"name": "setToday", "with": {"date": "date13"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date14"], "command": {"name": "setToday", "with": {"date": "date14"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date15"], "command": {"name": "setToday", "with": {"date": "date15"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date16"], "command": {"name": "setToday", "with": {"date": "date16"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date17"], "command": {"name": "setToday", "with": {"date": "date17"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date18"], "command": {"name": "setToday", "with": {"date": "date18"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date19"], "command": {"name": "setToday", "with": {"date": "date19"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["date20"], "command": {"name": "setToday", "with": {"date": "date20"}}}
+  ],
+  "operations": {
+    "results": {
+      "operation": "lab.results@1",
+      "load": "open",
+      "when": {"not": {"record": "isNew"}},
+      "input": {
+        "codes": ["INR"],
+        "origin": "reports",
+        "since": {
+          "first": [
+            {
+              "min": [
+                {"stored": "date1"},
+                {"stored": "date2"},
+                {"stored": "date3"},
+                {"stored": "date4"},
+                {"stored": "date5"},
+                {"stored": "date6"},
+                {"stored": "date7"},
+                {"stored": "date8"},
+                {"stored": "date9"},
+                {"stored": "date10"},
+                {"stored": "date11"},
+                {"stored": "date12"},
+                {"stored": "date13"},
+                {"stored": "date14"},
+                {"stored": "date15"},
+                {"stored": "date16"},
+                {"stored": "date17"},
+                {"stored": "date18"},
+                {"stored": "date19"},
+                {"stored": "date20"}
+              ]
+            },
+            {"date": [2002, 4, 21]}
+          ]
+        },
+        "limit": 1000
+      },
+      "unavailable": "The INR results of the laboratory could not be read. Look at the laboratory reports."
+    }
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

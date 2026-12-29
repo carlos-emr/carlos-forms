@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "form": "bc-ar",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "bmi",
+    "chart-graph",
+    "choice-group",
+    "date-arithmetic",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "gestational-age",
+    "mirrored-fields",
+    "multi-page",
+    "print-selection",
+    "range-validation",
+    "repeating-rows",
+    "shared-grid",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "unsaved-navigation",
+    "variant-storage",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "date-arithmetic",
+      "event": "calculate",
+      "fields": [
+        "pg1_lmp",
+        "pg1_eddByDate",
+        "pg1_eddByUs"
+      ],
+      "when": "Calculate the menstrual due date across a leap day.",
+      "expect": "Add 280 calendar days and preserve the separate ultrasound estimate."
+    },
+    {
+      "feature": "gestational-age",
+      "event": "calculate",
+      "fields": [
+        "c_EDD",
+        "c_EDD_2",
+        "pg2_date17",
+        "pg2_gest17",
+        "pg3_date17",
+        "pg3_gest17"
+      ],
+      "when": "Double-click the final week fields on both visit pages after entering distinct dates.",
+      "expect": "Use the shared due date and the visit date from the correct row for each result."
+    },
+    {
+      "feature": "mirrored-fields",
+      "event": "navigate",
+      "fields": [
+        "ar2_riskPPHemo",
+        "ar2_riskPPHemo_2",
+        "ar2_riskPPHemo_3",
+        "pg1_disVbac"
+      ],
+      "when": "Set the hemorrhage risk and change the VBAC discussion flag, then reopen all three pages.",
+      "expect": "The three controls show one stored risk flag. The VBAC choice retains its original column spelling."
+    },
+    {
+      "feature": "chart-graph",
+      "event": "print",
+      "fields": [
+        "c_ppWt",
+        "c_ppHt",
+        "c_ppBMI",
+        "c_EDD",
+        "pg2_date17",
+        "pg2_wt17"
+      ],
+      "when": "Print a visit report with baseline weight and a later visit weight.",
+      "expect": "Use the selected version and its dated weight series for the plot without creating a new record."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "ar2_riskPPHemo"
+      ],
+      "when": "Print the first page and then the risk sheet.",
+      "expect": "Select distinct original backgrounds and render the flag on its designated sheet."
+    }
+  ],
+  "gaps": []
+}

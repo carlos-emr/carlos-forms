@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Invoice",
+      "file": "invoice",
+      "shows": "current",
+      "origin": "top",
+      "font": {"family": "sans", "size": 12},
+      "sheets": [
+        {
+          "id": "page1",
+          "size": [612, 792],
+          "background": {"asset": "assets/print/invoice.pdf", "page": 1},
+          "marks": [
+            {"kind": "caption", "text": "INVOICE", "x": 250, "y": 203, "font": {"size": 20}},
+            {"kind": "text", "value": {"item": "patientName"}, "x": 370, "y": 67, "width": 232, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "c_address"}, "x": 370, "y": 80, "width": 232, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "c_address2"}, "x": 370, "y": 93, "width": 232, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "c_phone"}, "x": 370, "y": 106, "width": 232, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "dateOfBirth"}, "x": 370, "y": 119, "width": 78, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "patientSex"}, "x": 450, "y": 119, "width": 152, "minSize": 6, "font": {"size": 11}},
+            {"kind": "text", "value": {"item": "c_phn"}, "x": 370, "y": 132, "width": 232, "minSize": 6, "font": {"size": 11}},
+            {"kind": "caption", "text": "Date", "x": 60, "y": 250},
+            {"kind": "caption", "text": ":", "x": 145, "y": 250},
+            {"kind": "text", "value": {"item": "date_invoice"}, "x": 150, "y": 250, "width": 452, "minSize": 6},
+            {"kind": "caption", "text": "To", "x": 60, "y": 265},
+            {"kind": "caption", "text": ":", "x": 145, "y": 265},
+            {"kind": "text", "value": {"item": "invoiceTo"}, "x": 150, "y": 265, "width": 452, "minSize": 6},
+            {"kind": "caption", "text": "Ref.", "x": 60, "y": 280},
+            {"kind": "caption", "text": ":", "x": 145, "y": 280},
+            {"kind": "text", "value": {"item": "invoiceRef"}, "x": 150, "y": 280, "width": 452, "minSize": 6},
+            {"kind": "caption", "text": "Service date", "x": 60, "y": 295},
+            {"kind": "caption", "text": ":", "x": 145, "y": 295},
+            {"kind": "text", "value": {"item": "date_service"}, "x": 150, "y": 295, "width": 452, "minSize": 6},
+            {"kind": "caption", "text": "Service type", "x": 60, "y": 310},
+            {"kind": "caption", "text": ":", "x": 145, "y": 310},
+            {"kind": "text", "value": {"item": "serviceType"}, "x": 150, "y": 310, "width": 452, "minSize": 6},
+            {"kind": "caption", "text": "Amount billed", "x": 60, "y": 325},
+            {"kind": "caption", "text": ": $", "x": 145, "y": 325},
+            {"kind": "text", "value": {"item": "amountBilled"}, "x": 160, "y": 325, "width": 442, "minSize": 6},
+            {"kind": "caption", "text": "Comments", "x": 60, "y": 355},
+            {"kind": "caption", "text": ":", "x": 145, "y": 355},
+            {
+              "kind": "text",
+              "value": {"item": "comments"},
+              "x": 150,
+              "y": 377,
+              "width": 370,
+              "leading": 12,
+              "wrap": true,
+              "height": 278.07,
+              "minSize": 6,
+              "font": {"family": "serif"}
+            },
+            {"kind": "caption", "text": "Dr.", "x": 60, "y": 660},
+            {"kind": "text", "value": {"item": "signature"}, "x": 100, "y": 660, "width": 502, "minSize": 6},
+            {"kind": "caption", "text": "Date:", "x": 60, "y": 675},
+            {"kind": "text", "value": {"item": "date_signature"}, "x": 100, "y": 675, "width": 502, "minSize": 6}
+          ]
+        }
+      ],
+      "continuation": {"header": [{"label": "Patient", "value": {"item": "patientName"}}]}
+    }
+  }
+}

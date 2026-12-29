@@ -1,0 +1,3111 @@
+{
+  "format": 1,
+  "prefill": [
+    {
+      "item": "birthDate",
+      "value": {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+      "overflow": "cut",
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "pName", "value": {"join": [", ", {"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, "overflow": "cut"}
+  ],
+  "derived": {"egfrAge": {"value": {"sub": [{"year": {"fact": "today"}}, {"number": {"slice": [{"item": "birthDate"}, 0, 4]}}]}, "type": "decimal"}},
+  "calculations": [
+    {
+      "item": "eGFR1",
+      "value": {
+        "if": [
+          {
+            "and": [
+              {
+                "and": [
+                  {"consistsOf": [{"item": "creat1"}, "0123456789"]},
+                  {"ge": [{"length": {"item": "creat1"}}, 2]},
+                  {"le": [{"length": {"item": "creat1"}}, 3]},
+                  {"gt": [{"number": {"item": "creat1"}}, 0]}
+                ]
+              },
+              {"ge": [{"derived": "egfrAge"}, 18]},
+              {"le": [{"derived": "egfrAge"}, 85]}
+            ]
+          },
+          {
+            "text": {
+              "round": [
+                {
+                  "min2": [
+                    {
+                      "mul": [
+                        186,
+                        {"pow": [{"div": [{"number": {"item": "creat1"}}, 88.4]}, -1.154]},
+                        {"pow": [{"derived": "egfrAge"}, -0.203]},
+                        {"map": [{"fact": "patient.sex"}, {"F": 0.742, "M": 1}]}
+                      ]
+                    },
+                    90
+                  ]
+                },
+                0
+              ]
+            }
+          },
+          null
+        ]
+      },
+      "mode": "automatic",
+      "override": "allowed",
+      "missing": "clear"
+    },
+    {
+      "item": "eGFR2",
+      "value": {
+        "if": [
+          {
+            "and": [
+              {
+                "and": [
+                  {"consistsOf": [{"item": "creat2"}, "0123456789"]},
+                  {"ge": [{"length": {"item": "creat2"}}, 2]},
+                  {"le": [{"length": {"item": "creat2"}}, 3]},
+                  {"gt": [{"number": {"item": "creat2"}}, 0]}
+                ]
+              },
+              {"ge": [{"derived": "egfrAge"}, 18]},
+              {"le": [{"derived": "egfrAge"}, 85]}
+            ]
+          },
+          {
+            "text": {
+              "round": [
+                {
+                  "min2": [
+                    {
+                      "mul": [
+                        186,
+                        {"pow": [{"div": [{"number": {"item": "creat2"}}, 88.4]}, -1.154]},
+                        {"pow": [{"derived": "egfrAge"}, -0.203]},
+                        {"map": [{"fact": "patient.sex"}, {"F": 0.742, "M": 1}]}
+                      ]
+                    },
+                    90
+                  ]
+                },
+                0
+              ]
+            }
+          },
+          null
+        ]
+      },
+      "mode": "automatic",
+      "override": "allowed",
+      "missing": "clear"
+    },
+    {
+      "item": "eGFR3",
+      "value": {
+        "if": [
+          {
+            "and": [
+              {
+                "and": [
+                  {"consistsOf": [{"item": "creat3"}, "0123456789"]},
+                  {"ge": [{"length": {"item": "creat3"}}, 2]},
+                  {"le": [{"length": {"item": "creat3"}}, 3]},
+                  {"gt": [{"number": {"item": "creat3"}}, 0]}
+                ]
+              },
+              {"ge": [{"derived": "egfrAge"}, 18]},
+              {"le": [{"derived": "egfrAge"}, 85]}
+            ]
+          },
+          {
+            "text": {
+              "round": [
+                {
+                  "min2": [
+                    {
+                      "mul": [
+                        186,
+                        {"pow": [{"div": [{"number": {"item": "creat3"}}, 88.4]}, -1.154]},
+                        {"pow": [{"derived": "egfrAge"}, -0.203]},
+                        {"map": [{"fact": "patient.sex"}, {"F": 0.742, "M": 1}]}
+                      ]
+                    },
+                    90
+                  ]
+                },
+                0
+              ]
+            }
+          },
+          null
+        ]
+      },
+      "mode": "automatic",
+      "override": "allowed",
+      "missing": "clear"
+    }
+  ],
+  "choices": [
+    {"members": ["NYHAI1", "NYHAII1", "NYHAIII1", "NYHAIV1"], "relation": "exclusive", "clearable": true},
+    {"members": ["JVPyes1", "JVPno1"], "relation": "exclusive", "clearable": true},
+    {"members": ["edemayes1", "edemano1"], "relation": "exclusive", "clearable": true},
+    {"members": ["cracklesyes1", "cracklesno1"], "relation": "exclusive", "clearable": true},
+    {"members": ["ACEtargetY1", "ACEtargetN1"], "relation": "exclusive", "clearable": true},
+    {"members": ["bbtargetY1", "bbtargetN1"], "relation": "exclusive", "clearable": true},
+    {"members": ["ARBtargetY1", "ARBtargetN1"], "relation": "exclusive", "clearable": true},
+    {"members": ["NYHAI2", "NYHAII2", "NYHAIII2", "NYHAIV2"], "relation": "exclusive", "clearable": true},
+    {"members": ["JVPyes2", "JVPno2"], "relation": "exclusive", "clearable": true},
+    {"members": ["edemayes2", "edemano2"], "relation": "exclusive", "clearable": true},
+    {"members": ["cracklesyes2", "cracklesno2"], "relation": "exclusive", "clearable": true},
+    {"members": ["ACEtargetY2", "ACEtargetN2"], "relation": "exclusive", "clearable": true},
+    {"members": ["bbtargetY2", "bbtargetN2"], "relation": "exclusive", "clearable": true},
+    {"members": ["ARBtargetY2", "ARBtargetN2"], "relation": "exclusive", "clearable": true},
+    {"members": ["NYHAI3", "NYHAII3", "NYHAIII3", "NYHAIV3"], "relation": "exclusive", "clearable": true},
+    {"members": ["JVPyes3", "JVPno3"], "relation": "exclusive", "clearable": true},
+    {"members": ["edemayes3", "edemano3"], "relation": "exclusive", "clearable": true},
+    {"members": ["cracklesyes3", "cracklesno3"], "relation": "exclusive", "clearable": true},
+    {"members": ["ACEtargetY3", "ACEtargetN3"], "relation": "exclusive", "clearable": true},
+    {"members": ["bbtargetY3", "bbtargetN3"], "relation": "exclusive", "clearable": true},
+    {"members": ["ARBtargetY3", "ARBtargetN3"], "relation": "exclusive", "clearable": true}
+  ],
+  "checks": [
+    {
+      "id": "format-creat1",
+      "items": ["creat1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "creat1"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "creat1"}, "0123456789"]},
+              {"ge": [{"length": {"item": "creat1"}}, 2]},
+              {"le": [{"length": {"item": "creat1"}}, 3]},
+              {"gt": [{"number": {"item": "creat1"}}, 0]}
+            ]
+          }
+        ]
+      },
+      "message": "Creatinine is usually between 62-115! Please use just numbers in the format NN or NNN"
+    },
+    {
+      "id": "sex-creat1",
+      "items": ["creat1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {"consistsOf": [{"item": "creat1"}, "0123456789"]},
+                {"ge": [{"length": {"item": "creat1"}}, 2]},
+                {"le": [{"length": {"item": "creat1"}}, 3]},
+                {"gt": [{"number": {"item": "creat1"}}, 0]}
+              ]
+            }
+          },
+          {"in": [{"fact": "patient.sex"}, ["F", "M"]]}
+        ]
+      },
+      "message": "The eGFR is not calculated, because the sex in the patient's chart is neither F nor M."
+    },
+    {
+      "id": "format-creat2",
+      "items": ["creat2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "creat2"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "creat2"}, "0123456789"]},
+              {"ge": [{"length": {"item": "creat2"}}, 2]},
+              {"le": [{"length": {"item": "creat2"}}, 3]},
+              {"gt": [{"number": {"item": "creat2"}}, 0]}
+            ]
+          }
+        ]
+      },
+      "message": "Creatinine is usually between 62-115! Please use just numbers in the format NN or NNN"
+    },
+    {
+      "id": "sex-creat2",
+      "items": ["creat2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {"consistsOf": [{"item": "creat2"}, "0123456789"]},
+                {"ge": [{"length": {"item": "creat2"}}, 2]},
+                {"le": [{"length": {"item": "creat2"}}, 3]},
+                {"gt": [{"number": {"item": "creat2"}}, 0]}
+              ]
+            }
+          },
+          {"in": [{"fact": "patient.sex"}, ["F", "M"]]}
+        ]
+      },
+      "message": "The eGFR is not calculated, because the sex in the patient's chart is neither F nor M."
+    },
+    {
+      "id": "format-creat3",
+      "items": ["creat3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "creat3"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "creat3"}, "0123456789"]},
+              {"ge": [{"length": {"item": "creat3"}}, 2]},
+              {"le": [{"length": {"item": "creat3"}}, 3]},
+              {"gt": [{"number": {"item": "creat3"}}, 0]}
+            ]
+          }
+        ]
+      },
+      "message": "Creatinine is usually between 62-115! Please use just numbers in the format NN or NNN"
+    },
+    {
+      "id": "sex-creat3",
+      "items": ["creat3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {"consistsOf": [{"item": "creat3"}, "0123456789"]},
+                {"ge": [{"length": {"item": "creat3"}}, 2]},
+                {"le": [{"length": {"item": "creat3"}}, 3]},
+                {"gt": [{"number": {"item": "creat3"}}, 0]}
+              ]
+            }
+          },
+          {"in": [{"fact": "patient.sex"}, ["F", "M"]]}
+        ]
+      },
+      "message": "The eGFR is not calculated, because the sex in the patient's chart is neither F nor M."
+    },
+    {
+      "id": "format-dateFlu",
+      "items": ["dateFlu"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateFlu"}},
+          {"and": [{"ge": [{"year": {"item": "dateFlu"}}, 2000]}, {"le": [{"year": {"item": "dateFlu"}}, 2099]}]}
+        ]
+      },
+      "message": "The immunisation date should be in the format 20YY/MM/DD"
+    },
+    {
+      "id": "format-dateEcho",
+      "items": ["dateEcho"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateEcho"}},
+          {"and": [{"ge": [{"year": {"item": "dateEcho"}}, 1900]}, {"le": [{"year": {"item": "dateEcho"}}, 2099]}]}
+        ]
+      },
+      "message": "The echocardiography date should be in the format YYYY/MM/DD"
+    },
+    {
+      "id": "format-dateCXR",
+      "items": ["dateCXR"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateCXR"}},
+          {"and": [{"ge": [{"year": {"item": "dateCXR"}}, 1900]}, {"le": [{"year": {"item": "dateCXR"}}, 2099]}]}
+        ]
+      },
+      "message": "The radiography date should be in the format YYYY/MM/DD"
+    },
+    {
+      "id": "format-dateEKG",
+      "items": ["dateEKG"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "dateEKG"}},
+          {"and": [{"ge": [{"year": {"item": "dateEKG"}}, 1900]}, {"le": [{"year": {"item": "dateEKG"}}, 2099]}]}
+        ]
+      },
+      "message": "The electrocardiography date should be in the format YYYY/MM/DD"
+    },
+    {
+      "id": "format-weight1",
+      "items": ["weight1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight1"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "weight1"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "weight1"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "weight1"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "weight1"}, {"at": [{"split": [{"item": "weight1"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "weight1"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [{"length": {"item": "weight1"}}, {"add": [{"length": {"at": [{"split": [{"item": "weight1"}, "."]}, 0]}}, 2]}]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Adult weight in kilograms is usually between 40 and 150 (enter just the number)"
+    },
+    {
+      "id": "format-weight2",
+      "items": ["weight2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight2"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "weight2"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "weight2"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "weight2"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "weight2"}, {"at": [{"split": [{"item": "weight2"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "weight2"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [{"length": {"item": "weight2"}}, {"add": [{"length": {"at": [{"split": [{"item": "weight2"}, "."]}, 0]}}, 2]}]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Adult weight in kilograms is usually between 40 and 150 (enter just the number)"
+    },
+    {
+      "id": "format-weight3",
+      "items": ["weight3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "weight3"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "weight3"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "weight3"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "weight3"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "weight3"}, {"at": [{"split": [{"item": "weight3"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "weight3"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [{"length": {"item": "weight3"}}, {"add": [{"length": {"at": [{"split": [{"item": "weight3"}, "."]}, 0]}}, 2]}]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Adult weight in kilograms is usually between 40 and 150 (enter just the number)"
+    },
+    {
+      "id": "format-BP1",
+      "items": ["BP1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "BP1"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "BP1"}, "/"]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 0]}}, 3]},
+              {"consistsOf": [{"at": [{"split": [{"item": "BP1"}, "/"]}, 1]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 1]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 1]}}, 3]},
+              {
+                "eq": [
+                  {"length": {"item": "BP1"}},
+                  {
+                    "add": [
+                      {"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 0]}},
+                      {"length": {"at": [{"split": [{"item": "BP1"}, "/"]}, 1]}},
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "BPs should be numbers in the format NNN/NN"
+    },
+    {
+      "id": "format-BP2",
+      "items": ["BP2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "BP2"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "BP2"}, "/"]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 0]}}, 3]},
+              {"consistsOf": [{"at": [{"split": [{"item": "BP2"}, "/"]}, 1]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 1]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 1]}}, 3]},
+              {
+                "eq": [
+                  {"length": {"item": "BP2"}},
+                  {
+                    "add": [
+                      {"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 0]}},
+                      {"length": {"at": [{"split": [{"item": "BP2"}, "/"]}, 1]}},
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "BPs should be numbers in the format NNN/NN"
+    },
+    {
+      "id": "format-BP3",
+      "items": ["BP3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "BP3"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "BP3"}, "/"]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 0]}}, 3]},
+              {"consistsOf": [{"at": [{"split": [{"item": "BP3"}, "/"]}, 1]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 1]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 1]}}, 3]},
+              {
+                "eq": [
+                  {"length": {"item": "BP3"}},
+                  {
+                    "add": [
+                      {"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 0]}},
+                      {"length": {"at": [{"split": [{"item": "BP3"}, "/"]}, 1]}},
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "BPs should be numbers in the format NNN/NN"
+    },
+    {
+      "id": "format-Na1",
+      "items": ["Na1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "Na1"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "Na1"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "Na1"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "Na1"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "Na1"}, {"at": [{"split": [{"item": "Na1"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "Na1"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "Na1"}}, {"add": [{"length": {"at": [{"split": [{"item": "Na1"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Sodium normal range is 137-145! Please use just numbers in the format NNN"
+    },
+    {
+      "id": "format-Na2",
+      "items": ["Na2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "Na2"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "Na2"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "Na2"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "Na2"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "Na2"}, {"at": [{"split": [{"item": "Na2"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "Na2"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "Na2"}}, {"add": [{"length": {"at": [{"split": [{"item": "Na2"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Sodium normal range is 137-145! Please use just numbers in the format NNN"
+    },
+    {
+      "id": "format-Na3",
+      "items": ["Na3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "Na3"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "Na3"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "Na3"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "Na3"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "Na3"}, {"at": [{"split": [{"item": "Na3"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "Na3"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "Na3"}}, {"add": [{"length": {"at": [{"split": [{"item": "Na3"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Sodium normal range is 137-145! Please use just numbers in the format NNN"
+    },
+    {
+      "id": "format-K1",
+      "items": ["K1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "K1"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "K1"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "K1"}, "."]}, 0]}}, 1]},
+              {"le": [{"length": {"at": [{"split": [{"item": "K1"}, "."]}, 0]}}, 1]},
+              {
+                "or": [
+                  {"eq": [{"item": "K1"}, {"at": [{"split": [{"item": "K1"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "K1"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "K1"}}, {"add": [{"length": {"at": [{"split": [{"item": "K1"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Potassium is usually between 3.5-5.1! Please use just numbers in the format N or N.N"
+    },
+    {
+      "id": "format-K2",
+      "items": ["K2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "K2"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "K2"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "K2"}, "."]}, 0]}}, 1]},
+              {"le": [{"length": {"at": [{"split": [{"item": "K2"}, "."]}, 0]}}, 1]},
+              {
+                "or": [
+                  {"eq": [{"item": "K2"}, {"at": [{"split": [{"item": "K2"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "K2"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "K2"}}, {"add": [{"length": {"at": [{"split": [{"item": "K2"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Potassium is usually between 3.5-5.1! Please use just numbers in the format N or N.N"
+    },
+    {
+      "id": "format-K3",
+      "items": ["K3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "K3"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "K3"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "K3"}, "."]}, 0]}}, 1]},
+              {"le": [{"length": {"at": [{"split": [{"item": "K3"}, "."]}, 0]}}, 1]},
+              {
+                "or": [
+                  {"eq": [{"item": "K3"}, {"at": [{"split": [{"item": "K3"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "K3"}, "."]}, 1]}, "0123456789"]},
+                      {"eq": [{"length": {"item": "K3"}}, {"add": [{"length": {"at": [{"split": [{"item": "K3"}, "."]}, 0]}}, 2]}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "Potassium is usually between 3.5-5.1! Please use just numbers in the format N or N.N"
+    },
+    {
+      "id": "format-eGFR1",
+      "items": ["eGFR1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "eGFR1"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "eGFR1"}, "0123456789"]},
+              {"ge": [{"length": {"item": "eGFR1"}}, 2]},
+              {"le": [{"length": {"item": "eGFR1"}}, 3]}
+            ]
+          }
+        ]
+      },
+      "message": "The glomerular filtration rate is usually between 30-100! Please type just numbers"
+    },
+    {
+      "id": "format-eGFR2",
+      "items": ["eGFR2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "eGFR2"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "eGFR2"}, "0123456789"]},
+              {"ge": [{"length": {"item": "eGFR2"}}, 2]},
+              {"le": [{"length": {"item": "eGFR2"}}, 3]}
+            ]
+          }
+        ]
+      },
+      "message": "The glomerular filtration rate is usually between 30-100! Please type just numbers"
+    },
+    {
+      "id": "format-eGFR3",
+      "items": ["eGFR3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "eGFR3"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "eGFR3"}, "0123456789"]},
+              {"ge": [{"length": {"item": "eGFR3"}}, 2]},
+              {"le": [{"length": {"item": "eGFR3"}}, 3]}
+            ]
+          }
+        ]
+      },
+      "message": "The glomerular filtration rate is usually between 30-100! Please type just numbers"
+    },
+    {
+      "id": "format-spironolactone1",
+      "items": ["spironolactone1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "spironolactone1"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "spironolactone1"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "spironolactone1"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "spironolactone1"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "spironolactone1"}, {"at": [{"split": [{"item": "spironolactone1"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "spironolactone1"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [
+                          {"length": {"item": "spironolactone1"}},
+                          {"add": [{"length": {"at": [{"split": [{"item": "spironolactone1"}, "."]}, 0]}}, 2]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "The daily Spironolactone dose usually is between 12.5 and 200 (enter just the number)"
+    },
+    {
+      "id": "format-spironolactone2",
+      "items": ["spironolactone2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "spironolactone2"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "spironolactone2"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "spironolactone2"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "spironolactone2"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "spironolactone2"}, {"at": [{"split": [{"item": "spironolactone2"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "spironolactone2"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [
+                          {"length": {"item": "spironolactone2"}},
+                          {"add": [{"length": {"at": [{"split": [{"item": "spironolactone2"}, "."]}, 0]}}, 2]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "The daily Spironolactone dose usually is between 12.5 and 200 (enter just the number)"
+    },
+    {
+      "id": "format-spironolactone3",
+      "items": ["spironolactone3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "spironolactone3"}},
+          {
+            "and": [
+              {"consistsOf": [{"at": [{"split": [{"item": "spironolactone3"}, "."]}, 0]}, "0123456789"]},
+              {"ge": [{"length": {"at": [{"split": [{"item": "spironolactone3"}, "."]}, 0]}}, 2]},
+              {"le": [{"length": {"at": [{"split": [{"item": "spironolactone3"}, "."]}, 0]}}, 3]},
+              {
+                "or": [
+                  {"eq": [{"item": "spironolactone3"}, {"at": [{"split": [{"item": "spironolactone3"}, "."]}, 0]}]},
+                  {
+                    "and": [
+                      {"consistsOf": [{"at": [{"split": [{"item": "spironolactone3"}, "."]}, 1]}, "0123456789"]},
+                      {
+                        "eq": [
+                          {"length": {"item": "spironolactone3"}},
+                          {"add": [{"length": {"at": [{"split": [{"item": "spironolactone3"}, "."]}, 0]}}, 2]}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "message": "The daily Spironolactone dose usually is between 12.5 and 200 (enter just the number)"
+    },
+    {
+      "id": "format-digoxin1",
+      "items": ["digoxin1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "digoxin1"}},
+          {
+            "and": [
+              {"startsWith": [{"item": "digoxin1"}, "0."]},
+              {"consistsOf": [{"slice": [{"item": "digoxin1"}, 2]}, "0123456789"]},
+              {"ge": [{"length": {"slice": [{"item": "digoxin1"}, 2]}}, 3]},
+              {"le": [{"length": {"slice": [{"item": "digoxin1"}, 2]}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily Digoxin dose usually is between 0.0625 and 0.250 (enter just the number)"
+    },
+    {
+      "id": "format-digoxin2",
+      "items": ["digoxin2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "digoxin2"}},
+          {
+            "and": [
+              {"startsWith": [{"item": "digoxin2"}, "0."]},
+              {"consistsOf": [{"slice": [{"item": "digoxin2"}, 2]}, "0123456789"]},
+              {"ge": [{"length": {"slice": [{"item": "digoxin2"}, 2]}}, 3]},
+              {"le": [{"length": {"slice": [{"item": "digoxin2"}, 2]}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily Digoxin dose usually is between 0.0625 and 0.250 (enter just the number)"
+    },
+    {
+      "id": "format-digoxin3",
+      "items": ["digoxin3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "digoxin3"}},
+          {
+            "and": [
+              {"startsWith": [{"item": "digoxin3"}, "0."]},
+              {"consistsOf": [{"slice": [{"item": "digoxin3"}, 2]}, "0123456789"]},
+              {"ge": [{"length": {"slice": [{"item": "digoxin3"}, 2]}}, 3]},
+              {"le": [{"length": {"slice": [{"item": "digoxin3"}, 2]}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily Digoxin dose usually is between 0.0625 and 0.250 (enter just the number)"
+    },
+    {
+      "id": "format-ASA1",
+      "items": ["ASA1"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "ASA1"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "ASA1"}, "0123456789"]},
+              {"ge": [{"length": {"item": "ASA1"}}, 2]},
+              {"le": [{"length": {"item": "ASA1"}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily aspirin dose usually is between 80 and 325 (enter just the number)"
+    },
+    {
+      "id": "format-ASA2",
+      "items": ["ASA2"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "ASA2"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "ASA2"}, "0123456789"]},
+              {"ge": [{"length": {"item": "ASA2"}}, 2]},
+              {"le": [{"length": {"item": "ASA2"}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily aspirin dose usually is between 80 and 325 (enter just the number)"
+    },
+    {
+      "id": "format-ASA3",
+      "items": ["ASA3"],
+      "severity": "warning",
+      "on": ["change"],
+      "scope": "edited",
+      "valid": {
+        "or": [
+          {"missing": {"item": "ASA3"}},
+          {
+            "and": [
+              {"consistsOf": [{"item": "ASA3"}, "0123456789"]},
+              {"ge": [{"length": {"item": "ASA3"}}, 2]},
+              {"le": [{"length": {"item": "ASA3"}}, 4]}
+            ]
+          }
+        ]
+      },
+      "message": "The daily aspirin dose usually is between 80 and 325 (enter just the number)"
+    },
+    {
+      "id": "year-dateFlu",
+      "items": ["dateFlu"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "dateFlu"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "dateFlu"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-datePneumo",
+      "items": ["datePneumo"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "datePneumo"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "datePneumo"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-dateEcho",
+      "items": ["dateEcho"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "dateEcho"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "dateEcho"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-dateCXR",
+      "items": ["dateCXR"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "dateCXR"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "dateCXR"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-dateEKG",
+      "items": ["dateEKG"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "dateEKG"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "dateEKG"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-date1",
+      "items": ["date1"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "date1"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "date1"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-date2",
+      "items": ["date2"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "date2"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "date2"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    },
+    {
+      "id": "year-date3",
+      "items": ["date3"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "edited",
+      "valid": {
+        "and": [
+          {"ge": [{"year": {"item": "date3"}}, {"sub": [{"year": {"fact": "today"}}, 20]}]},
+          {"le": [{"year": {"item": "date3"}}, {"year": {"fact": "today"}}]}
+        ]
+      },
+      "message": {
+        "value": {
+          "concat": [
+            "The year has to be between ",
+            {"text": {"sub": [{"year": {"fact": "today"}}, 20]}},
+            " and ",
+            {"text": {"year": {"fact": "today"}}},
+            ". Type the date as YYYY/MM/DD."
+          ]
+        }
+      }
+    }
+  ],
+  "commands": {
+    "enterPounds": {
+      "arguments": {"weight": "item"},
+      "steps": [
+        {"do": "ask", "message": "Weight in pounds", "type": "decimal", "as": "pounds"},
+        {"do": "stop", "when": {"missing": {"var": "pounds"}}},
+        {
+          "do": "alert",
+          "when": {"le": [{"var": "pounds"}, 5]},
+          "message": "Type a weight of more than 5 pounds. The weight in kilograms is unchanged.",
+          "stop": true
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "weight"}, "value": {"text": {"div": [{"round": [{"mul": [{"var": "pounds"}, 10, 0.4536]}, 0]}, 10]}}}]
+        }
+      ]
+    },
+    "pickAceInhibitor": {
+      "arguments": {"drug": "item", "reached": "item", "missed": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "- pick ACE / dose / frequency -",
+          "options": [
+            "Captopril 12.5mg tid",
+            "Captopril 25mg tid",
+            "Captopril 50mg tid",
+            "Enalapril 1.25mg bid",
+            "Enalapril 2.5mg bid",
+            "Enalapril 5mg bid",
+            "Enalapril 10mg bid",
+            "Ramipril 1.25mg bid",
+            "Ramipril 2.5mg bid",
+            "Ramipril 5mg bid",
+            "Lisinopril 2.5mg od",
+            "Lisinopril 5mg od",
+            "Lisinopril 10mg od",
+            "Lisinopril 20mg od"
+          ],
+          "as": "dose"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": {"var": "drug"}, "value": {"var": "dose"}},
+            {
+              "item": {"var": "reached"},
+              "value": true,
+              "when": {
+                "in": [
+                  {"var": "dose"},
+                  [
+                    "Captopril 25mg tid",
+                    "Captopril 50mg tid",
+                    "Enalapril 5mg bid",
+                    "Enalapril 10mg bid",
+                    "Ramipril 5mg bid",
+                    "Lisinopril 20mg od"
+                  ]
+                ]
+              }
+            },
+            {
+              "item": {"var": "missed"},
+              "value": true,
+              "when": {
+                "not": {
+                  "in": [
+                    {"var": "dose"},
+                    [
+                      "Captopril 25mg tid",
+                      "Captopril 50mg tid",
+                      "Enalapril 5mg bid",
+                      "Enalapril 10mg bid",
+                      "Ramipril 5mg bid",
+                      "Lisinopril 20mg od"
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pickBetaBlocker": {
+      "arguments": {"drug": "item", "reached": "item", "missed": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "pick βblocker/dose/frequency",
+          "options": [
+            "Metoprolol 12.5mg bid",
+            "Metoprolol 25mg bid",
+            "Metoprolol 50mg bid",
+            "Metoprolol 100mg bid",
+            "Bisoprolol 2.5mg od",
+            "Bisoprolol 5mg od",
+            "Bisoprolol 10mg od",
+            "Carvedilol 3.125mg bid",
+            "Carvedilol 6.25mg bid",
+            "Carvedilol 12.5mg bid",
+            "Carvedilol 25mg bid"
+          ],
+          "as": "dose"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": {"var": "drug"}, "value": {"var": "dose"}},
+            {
+              "item": {"var": "reached"},
+              "value": true,
+              "when": {"in": [{"var": "dose"}, ["Metoprolol 50mg bid", "Metoprolol 100mg bid", "Bisoprolol 10mg od", "Carvedilol 25mg bid"]]}
+            },
+            {
+              "item": {"var": "missed"},
+              "value": true,
+              "when": {
+                "not": {"in": [{"var": "dose"}, ["Metoprolol 50mg bid", "Metoprolol 100mg bid", "Bisoprolol 10mg od", "Carvedilol 25mg bid"]]}
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pickArb": {
+      "arguments": {"drug": "item", "reached": "item", "missed": "item"},
+      "steps": [
+        {
+          "do": "choose",
+          "title": "- pick ARB / dose / frequency -",
+          "options": [
+            "Candesartan 4mg od",
+            "Candesartan 8mg od",
+            "Candesartan 16mg od",
+            "Candesartan 32mg od",
+            "Valsartan 40mg bid",
+            "Valsartan 80mg bid",
+            "Valsartan 160mg bid"
+          ],
+          "as": "dose"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": {"var": "drug"}, "value": {"var": "dose"}},
+            {"item": {"var": "reached"}, "value": true, "when": {"in": [{"var": "dose"}, ["Candesartan 32mg od", "Valsartan 160mg bid"]]}},
+            {
+              "item": {"var": "missed"},
+              "value": true,
+              "when": {"not": {"in": [{"var": "dose"}, ["Candesartan 32mg od", "Valsartan 160mg bid"]]}}
+            }
+          ]
+        }
+      ]
+    },
+    "showTips": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "help",
+          "title": "Tips",
+          "items": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "attributes": {"align": "center"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "attributes": {"border": "2", "cellspacing": "0"},
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "bgcolor": "#E6E6E6", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": ["Evidence-based drugs and oral doses for Systolic Heart Failure "]
+                                    },
+                                    {"kind": "element", "tag": "sup", "items": [{"kind": "element", "tag": "b", "items": ["1"]}]}
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["Drug"]}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["Start Dose"]}]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {"kind": "element", "tag": "b", "items": ["Effective Target Dose Range"]},
+                                    {"kind": "element", "tag": "sup", "items": [{"kind": "element", "tag": "b", "items": ["2"]}]}
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "bgcolor": "#F3F3F3", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["ACEI"]}]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Captopril"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["6.25mg - 12.5 mg tid"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["25mg - 50mg tid"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Enalapril"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["1.25mg - 2.5mg bid"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["10mg bid"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Ramipril"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["1.25mg - 2.5mg bid"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["5mg bid"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Lisinopril"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["2.5mg - 5mg od"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["20mg - 35mg od"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "bgcolor": "#F3F3F3", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["β -Blocker"]}]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Metoprolol tartrate"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["12.5mg/day (given bid)"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["100 - 200 mg/day (given bid)"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Bisoprolol "]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["1.25mg od"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["10mg od"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Carvedilol * "]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["3.125mg bid"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["25mg bid"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "bgcolor": "#F3F3F3", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["ARB"]}]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Candesartan **"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["4mg od"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["32mg od"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Valsartan"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["40mg bid"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["160mg bid"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "bgcolor": "#F3F3F3", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [{"kind": "element", "tag": "b", "items": ["Aldosterone antagonist"]}]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Spironolactone ***"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "33%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["12.5mg od"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "32%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["50mg od"]}]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "colspan": "3"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["* Contained within the American College of Cardiology/American Heart Association Practice Guidelines"]
+                                },
+                                {"kind": "element", "tag": "br"},
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["** Not recommended for heart failure with PSF"]
+                                },
+                                {"kind": "element", "tag": "br"},
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    "***Spironolactone can increase serum potassium, especially during an acute dehydrating illness where renal dysfunction can worsen. "
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "br"},
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "attributes": {"align": "left"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2", "width": "100%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "u",
+                                          "items": ["Polypharmacy Combinations and Potential Drug Interactions:"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Amiodarone φ / β -Blocker"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can increase the effect of the β -Blocker "]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Amiodarone φ / Warfarin"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can increase the effect of Warfarin"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Amiodarone φ / Digoxin"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can increase serum Digoxin levels ~ 2 fold"]
+                                },
+                                {"kind": "element", "tag": "br"}
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Digoxin / β -Blocker"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Carvedilol may increase Digoxin levels ~25%; added pharmacological effect on heart rate"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Digoxin / Loop Diuretics"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can increase the Digoxin effect"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Digoxin / Spironolactone"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["May increase Digoxin levels"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Spironolactone /ACEI or ARB"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can elevate serum potassium levels"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["ACEI / ARB "]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    "This combination is indicated in patients with impaired LVSF when they remain symptomatic (i.e. NYHA II-IV) despite OPTIMAL dosage of ACEI and β -blockers. Close monitoring of renal function is required due to increased risk. "
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Calcium channel blockers and/or NSAIDs"]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Can exacerbate heart failure and should be avoided"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"colspan": "2"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["φ Close monitoring of TSH and LFT is recommended to avoid Amiodarone toxicity"]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "br"},
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "attributes": {"align": "left"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [{"kind": "element", "tag": "u", "items": ["Indications of Pharmacologic Intolerance:"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "ul",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Symptomatic hypotension: Check blood pressure supine and erect to determine if present, may require slower uptitration"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Renal dysfunction: An increase in serum potassium and creatinine beyond an acceptable elevation threshold"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": ["Bradycardia"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "br"},
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "attributes": {"align": "left"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%", "colspan": "2"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [{"kind": "element", "tag": "u", "items": ["Treatment of Heart Failure with PSF"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "font",
+                                      "attributes": {"size": "1", "face": "Arial"},
+                                      "items": [
+                                        "Recommendations for treatment of this condition remain speculative because of the limited data available on various therapies however, the Canadian Cardiovascular Society endorses the following: "
+                                      ]
+                                    },
+                                    " ",
+                                    {"kind": "element", "tag": "br"},
+                                    " "
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "p",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "font",
+                                      "attributes": {"size": "1", "face": "Arial"},
+                                      "items": [{"kind": "element", "tag": "b", "items": ["Practical Tips:"]}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "tag": "ul",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "It is very important to control the co-morbidities, such as hypertension and diabetes mellitus, that are often associated with heart failure with PSF"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Diuretics should not be used excessively due to risk of decreasing cardiac output and compromise of renal function"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["ACEI"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["May improve relaxation and cardiac distensibility directly and should be considered for most patients "]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["β -Blocker"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    "May be useful to improve symptoms by decreasing heart rate and increasing diastolic filling time and should be considered for most patients "
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["ARBs"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["May be considered to reduce heart failure hospitalizations "]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Diuretics"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Should be used to control pulmonary congestion and peripheral edema "]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["Calcium channel blockers "]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["May be considered to minimize symptoms of heart failure"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "20%"},
+                              "items": [{"kind": "element", "tag": "font", "attributes": {"size": "1", "face": "Arial"}, "items": ["Digoxin"]}]
+                            },
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "79%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": ["May be considered to minimize symptoms of heart failure "]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind": "element", "tag": "br"},
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "attributes": {"align": "left"},
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "table",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "attributes": {"width": "100%"},
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {"kind": "element", "tag": "u", "items": ["Recommendations on the use of "]},
+                                        "β ",
+                                        {"kind": "element", "tag": "u", "items": ["-Blockers"]}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "ul",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "All heart failure patients with an LVEF equal to or less than 40% should receive a b-blocker proven to be beneficial in large-scale clinical trials "
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Patients with NYHA class I or II can be safely initiated and titrated with a β -blocker by non-specialist physicians"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Patients with NYHA class III - IV symptoms, close monitoring is required by a physician experienced in the care of heart failure patients"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": ["Patients with NYHA class IV symptoms should be stabilized before initiation of a β -blocker"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Therapy should be initiated at a low dose and ",
+                                            {"kind": "element", "tag": "u", "items": ["slowly"]},
+                                            " titrated to the target dose used in large-scale clinical trials or the maximum tolerated dose if less than the target dose "
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "If concomitant reactive airways disease is present, consider using more selective β 1 blockade (eg. Bisoprolol, Metoprolol)"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "If the patient is hypotensive, consider reducing the dose of other medications or change the timing of medications before reducing the b-blocker dosage."
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "If AV block is present, consider decreasing other AV blocking drugs, such as digoxin or amiodarone."
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {"kind": "element", "tag": "br"},
+                                {
+                                  "kind": "element",
+                                  "tag": "font",
+                                  "attributes": {"size": "1", "face": "Arial"},
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "b",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "u",
+                                          "items": ["β -Blockers are contraindicated in patients with the following conditions:"]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "tr",
+                          "attributes": {"valign": "top"},
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "td",
+                              "items": [
+                                {
+                                  "kind": "element",
+                                  "tag": "ul",
+                                  "items": [
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": ["Symptomatic hypotension despite adjustment of other therapies"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": [
+                                            "Severe reactive airways disease (stable chronic obstructive pulmonary disease is not a contraindication) "
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": ["Symptomatic bradycardia"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "tag": "li",
+                                      "items": [
+                                        {
+                                          "kind": "element",
+                                          "tag": "font",
+                                          "attributes": {"size": "1", "face": "Arial"},
+                                          "items": ["Significant atrioventricular block without a permanent pacemaker "]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "openRequisition": {
+      "readOnly": true,
+      "steps": [
+        {"do": "alert", "message": "There is no list of tests for heart failure yet. The laboratory requisition opens empty."},
+        {"do": "open", "link": "requisition"}
+      ]
+    },
+    "classify": {
+      "arguments": {
+        "fatigue": "item",
+        "dizzy": "item",
+        "SOBOE": "item",
+        "SOBresting": "item",
+        "orthopnea": "item",
+        "PND": "item",
+        "NYHAI": "item",
+        "NYHAII": "item",
+        "NYHAIII": "item",
+        "NYHAIV": "item"
+      },
+      "steps": [
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "NYHAI"},
+              "value": true,
+              "when": {
+                "not": {
+                  "or": [
+                    {"or": [{"eq": [{"var": "SOBresting"}, true]}, {"eq": [{"var": "orthopnea"}, true]}, {"eq": [{"var": "PND"}, true]}]},
+                    {"or": [{"eq": [{"var": "SOBOE"}, true]}]},
+                    {"or": [{"eq": [{"var": "fatigue"}, true]}, {"eq": [{"var": "dizzy"}, true]}]}
+                  ]
+                }
+              }
+            },
+            {
+              "item": {"var": "NYHAII"},
+              "value": true,
+              "when": {
+                "and": [
+                  {"or": [{"eq": [{"var": "fatigue"}, true]}, {"eq": [{"var": "dizzy"}, true]}]},
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "or": [{"eq": [{"var": "SOBresting"}, true]}, {"eq": [{"var": "orthopnea"}, true]}, {"eq": [{"var": "PND"}, true]}]
+                        },
+                        {"or": [{"eq": [{"var": "SOBOE"}, true]}]}
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "item": {"var": "NYHAIII"},
+              "value": true,
+              "when": {
+                "and": [
+                  {"or": [{"eq": [{"var": "SOBOE"}, true]}]},
+                  {
+                    "not": {"or": [{"eq": [{"var": "SOBresting"}, true]}, {"eq": [{"var": "orthopnea"}, true]}, {"eq": [{"var": "PND"}, true]}]}
+                  }
+                ]
+              }
+            },
+            {
+              "item": {"var": "NYHAIV"},
+              "value": true,
+              "when": {"or": [{"eq": [{"var": "SOBresting"}, true]}, {"eq": [{"var": "orthopnea"}, true]}, {"eq": [{"var": "PND"}, true]}]}
+            }
+          ]
+        }
+      ]
+    },
+    "answerOther": {
+      "arguments": {"box": "item", "other": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "other"}, "value": true, "when": {"not": {"eq": [{"var": "box"}, true]}}}]}]
+    }
+  },
+  "events": [
+    {
+      "on": "change",
+      "items": ["fatigue1", "dizzy1", "SOBOE1", "SOBresting1", "orthopnea1", "PND1"],
+      "command": {
+        "name": "classify",
+        "with": {
+          "fatigue": "fatigue1",
+          "dizzy": "dizzy1",
+          "SOBOE": "SOBOE1",
+          "SOBresting": "SOBresting1",
+          "orthopnea": "orthopnea1",
+          "PND": "PND1",
+          "NYHAI": "NYHAI1",
+          "NYHAII": "NYHAII1",
+          "NYHAIII": "NYHAIII1",
+          "NYHAIV": "NYHAIV1"
+        }
+      }
+    },
+    {"on": "change", "items": ["JVPyes1"], "command": {"name": "answerOther", "with": {"box": "JVPyes1", "other": "JVPno1"}}},
+    {"on": "change", "items": ["JVPno1"], "command": {"name": "answerOther", "with": {"box": "JVPno1", "other": "JVPyes1"}}},
+    {"on": "change", "items": ["edemayes1"], "command": {"name": "answerOther", "with": {"box": "edemayes1", "other": "edemano1"}}},
+    {"on": "change", "items": ["edemano1"], "command": {"name": "answerOther", "with": {"box": "edemano1", "other": "edemayes1"}}},
+    {"on": "change", "items": ["cracklesyes1"], "command": {"name": "answerOther", "with": {"box": "cracklesyes1", "other": "cracklesno1"}}},
+    {"on": "change", "items": ["cracklesno1"], "command": {"name": "answerOther", "with": {"box": "cracklesno1", "other": "cracklesyes1"}}},
+    {"on": "change", "items": ["ACEtargetY1"], "command": {"name": "answerOther", "with": {"box": "ACEtargetY1", "other": "ACEtargetN1"}}},
+    {"on": "change", "items": ["ACEtargetN1"], "command": {"name": "answerOther", "with": {"box": "ACEtargetN1", "other": "ACEtargetY1"}}},
+    {"on": "change", "items": ["bbtargetY1"], "command": {"name": "answerOther", "with": {"box": "bbtargetY1", "other": "bbtargetN1"}}},
+    {"on": "change", "items": ["bbtargetN1"], "command": {"name": "answerOther", "with": {"box": "bbtargetN1", "other": "bbtargetY1"}}},
+    {"on": "change", "items": ["ARBtargetY1"], "command": {"name": "answerOther", "with": {"box": "ARBtargetY1", "other": "ARBtargetN1"}}},
+    {"on": "change", "items": ["ARBtargetN1"], "command": {"name": "answerOther", "with": {"box": "ARBtargetN1", "other": "ARBtargetY1"}}},
+    {
+      "on": "change",
+      "items": ["fatigue2", "dizzy2", "SOBOE2", "SOBresting2", "orthopnea2", "PND2"],
+      "command": {
+        "name": "classify",
+        "with": {
+          "fatigue": "fatigue2",
+          "dizzy": "dizzy2",
+          "SOBOE": "SOBOE2",
+          "SOBresting": "SOBresting2",
+          "orthopnea": "orthopnea2",
+          "PND": "PND2",
+          "NYHAI": "NYHAI2",
+          "NYHAII": "NYHAII2",
+          "NYHAIII": "NYHAIII2",
+          "NYHAIV": "NYHAIV2"
+        }
+      }
+    },
+    {"on": "change", "items": ["JVPyes2"], "command": {"name": "answerOther", "with": {"box": "JVPyes2", "other": "JVPno2"}}},
+    {"on": "change", "items": ["JVPno2"], "command": {"name": "answerOther", "with": {"box": "JVPno2", "other": "JVPyes2"}}},
+    {"on": "change", "items": ["edemayes2"], "command": {"name": "answerOther", "with": {"box": "edemayes2", "other": "edemano2"}}},
+    {"on": "change", "items": ["edemano2"], "command": {"name": "answerOther", "with": {"box": "edemano2", "other": "edemayes2"}}},
+    {"on": "change", "items": ["cracklesyes2"], "command": {"name": "answerOther", "with": {"box": "cracklesyes2", "other": "cracklesno2"}}},
+    {"on": "change", "items": ["cracklesno2"], "command": {"name": "answerOther", "with": {"box": "cracklesno2", "other": "cracklesyes2"}}},
+    {"on": "change", "items": ["ACEtargetY2"], "command": {"name": "answerOther", "with": {"box": "ACEtargetY2", "other": "ACEtargetN2"}}},
+    {"on": "change", "items": ["ACEtargetN2"], "command": {"name": "answerOther", "with": {"box": "ACEtargetN2", "other": "ACEtargetY2"}}},
+    {"on": "change", "items": ["bbtargetY2"], "command": {"name": "answerOther", "with": {"box": "bbtargetY2", "other": "bbtargetN2"}}},
+    {"on": "change", "items": ["bbtargetN2"], "command": {"name": "answerOther", "with": {"box": "bbtargetN2", "other": "bbtargetY2"}}},
+    {"on": "change", "items": ["ARBtargetY2"], "command": {"name": "answerOther", "with": {"box": "ARBtargetY2", "other": "ARBtargetN2"}}},
+    {"on": "change", "items": ["ARBtargetN2"], "command": {"name": "answerOther", "with": {"box": "ARBtargetN2", "other": "ARBtargetY2"}}},
+    {
+      "on": "change",
+      "items": ["fatigue3", "dizzy3", "SOBOE3", "SOBresting3", "orthopnea3", "PND3"],
+      "command": {
+        "name": "classify",
+        "with": {
+          "fatigue": "fatigue3",
+          "dizzy": "dizzy3",
+          "SOBOE": "SOBOE3",
+          "SOBresting": "SOBresting3",
+          "orthopnea": "orthopnea3",
+          "PND": "PND3",
+          "NYHAI": "NYHAI3",
+          "NYHAII": "NYHAII3",
+          "NYHAIII": "NYHAIII3",
+          "NYHAIV": "NYHAIV3"
+        }
+      }
+    },
+    {"on": "change", "items": ["JVPyes3"], "command": {"name": "answerOther", "with": {"box": "JVPyes3", "other": "JVPno3"}}},
+    {"on": "change", "items": ["JVPno3"], "command": {"name": "answerOther", "with": {"box": "JVPno3", "other": "JVPyes3"}}},
+    {"on": "change", "items": ["edemayes3"], "command": {"name": "answerOther", "with": {"box": "edemayes3", "other": "edemano3"}}},
+    {"on": "change", "items": ["edemano3"], "command": {"name": "answerOther", "with": {"box": "edemano3", "other": "edemayes3"}}},
+    {"on": "change", "items": ["cracklesyes3"], "command": {"name": "answerOther", "with": {"box": "cracklesyes3", "other": "cracklesno3"}}},
+    {"on": "change", "items": ["cracklesno3"], "command": {"name": "answerOther", "with": {"box": "cracklesno3", "other": "cracklesyes3"}}},
+    {"on": "change", "items": ["ACEtargetY3"], "command": {"name": "answerOther", "with": {"box": "ACEtargetY3", "other": "ACEtargetN3"}}},
+    {"on": "change", "items": ["ACEtargetN3"], "command": {"name": "answerOther", "with": {"box": "ACEtargetN3", "other": "ACEtargetY3"}}},
+    {"on": "change", "items": ["bbtargetY3"], "command": {"name": "answerOther", "with": {"box": "bbtargetY3", "other": "bbtargetN3"}}},
+    {"on": "change", "items": ["bbtargetN3"], "command": {"name": "answerOther", "with": {"box": "bbtargetN3", "other": "bbtargetY3"}}},
+    {"on": "change", "items": ["ARBtargetY3"], "command": {"name": "answerOther", "with": {"box": "ARBtargetY3", "other": "ARBtargetN3"}}},
+    {"on": "change", "items": ["ARBtargetN3"], "command": {"name": "answerOther", "with": {"box": "ARBtargetN3", "other": "ARBtargetY3"}}}
+  ],
+  "lifecycle": {"confirmSave": {"saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {"requisition": {"to": "form", "with": {"name": "Lab Req 2007"}}}
+}

@@ -1,0 +1,510 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "w_side", "value": "N"},
+    {"item": "w_reporttype", "value": "F"},
+    {"item": "w_rphysician", "value": "Y"},
+    {"item": "w_duration", "value": "1"},
+    {"item": "w_work", "value": "Y"},
+    {"item": "w_capability", "value": "Y"},
+    {"item": "w_estimate", "value": "0"},
+    {"item": "w_rehab", "value": "N"},
+    {"item": "w_tofollow", "value": "N"},
+    {"item": "w_wcbadvisor", "value": "N"},
+    {"item": "formNeeded", "value": true},
+    {"item": "w_lname", "value": {"fact": "patient.lastName"}},
+    {"item": "w_fname", "value": {"fact": "patient.firstName"}},
+    {"item": "w_gender", "value": {"fact": "patient.sex"}, "overflow": "cut"},
+    {"item": "w_phn", "value": {"fact": "patient.hin"}},
+    {
+      "item": "w_dob",
+      "value": {"fact": "patient.birthDate"},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {"item": "w_address", "value": {"fact": "patient.address"}},
+    {"item": "w_city", "value": {"fact": "patient.city"}},
+    {"item": "w_opcity", "value": {"fact": "patient.city"}},
+    {"item": "w_postal", "value": {"replace": [{"fact": "patient.postal"}, " ", ""]}},
+    {"item": "w_servicedate", "value": {"fact": "today"}},
+    {
+      "item": "w_pracno",
+      "value": {"if": [{"answered": {"parameter": "provNo"}}, {"result": "practitioner", "field": "ohipNumber"}, {"fact": "provider.ohipNumber"}]},
+      "overflow": "blank"
+    },
+    {
+      "item": "w_payeeno",
+      "value": {
+        "if": [{"answered": {"parameter": "provNo"}}, {"result": "practitioner", "field": "billingNumber"}, {"fact": "provider.billingNumber"}]
+      },
+      "overflow": "blank"
+    },
+    {"item": "w_area", "value": {"part": [{"derived": "phoneNational"}, 0, 3]}},
+    {"item": "w_phone", "value": {"part": [{"derived": "phoneNational"}, 3]}}
+  ],
+  "derived": {
+    "phoneDigits": {
+      "type": "text",
+      "value": {
+        "replace": [
+          {
+            "replace": [
+              {
+                "replace": [
+                  {"replace": [{"replace": [{"replace": [{"replace": [{"fact": "patient.phone"}, " ", ""]}, "-", ""]}, "(", ""]}, ")", ""]},
+                  ".",
+                  ""
+                ]
+              },
+              "+",
+              ""
+            ]
+          },
+          "/",
+          ""
+        ]
+      }
+    },
+    "phoneNational": {
+      "type": "text",
+      "value": {
+        "cases": [
+          [{"not": {"consistsOf": [{"derived": "phoneDigits"}, "0123456789"]}}, null],
+          [{"eq": [{"length": {"derived": "phoneDigits"}}, 10]}, {"derived": "phoneDigits"}],
+          [
+            {"and": [{"eq": [{"length": {"derived": "phoneDigits"}}, 11]}, {"startsWith": [{"derived": "phoneDigits"}, "1"]}]},
+            {"part": [{"derived": "phoneDigits"}, 1]}
+          ]
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "missing-w-doi",
+      "valid": {"answered": {"item": "w_doi"}},
+      "items": ["w_doi"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Enter the date of injury."
+    },
+    {
+      "id": "missing-w-servicedate",
+      "valid": {"answered": {"item": "w_servicedate"}},
+      "items": ["w_servicedate"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Enter the date of service."
+    },
+    {
+      "id": "missing-w-dob",
+      "valid": {"answered": {"item": "w_dob"}},
+      "items": ["w_dob"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "The chart has no complete date of birth. The report cannot be saved without it. Correct it in the chart, then open a new report."
+    },
+    {
+      "id": "claim-number",
+      "valid": {"or": [{"missing": {"item": "w_wcbno"}}, {"consistsOf": [{"item": "w_wcbno"}, "0123456789"]}]},
+      "items": ["w_wcbno"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Claim # has to be numeric"
+    },
+    {
+      "id": "characters-w-problem",
+      "valid": {
+        "or": [
+          {"missing": {"item": "w_problem"}},
+          {
+            "consistsOf": [{"item": "w_problem"}, "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"]
+          }
+        ]
+      },
+      "items": ["w_problem"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Prior/Other Problems: this text contains a character that cannot be sent to WorkSafeBC. Only plain letters without accents, digits and ordinary signs are permitted."
+    },
+    {
+      "id": "characters-w-diagnosis",
+      "valid": {
+        "or": [
+          {"missing": {"item": "w_diagnosis"}},
+          {
+            "consistsOf": [
+              {"item": "w_diagnosis"},
+              "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            ]
+          }
+        ]
+      },
+      "items": ["w_diagnosis"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Diagnosis: this text contains a character that cannot be sent to WorkSafeBC. Only plain letters without accents, digits and ordinary signs are permitted."
+    },
+    {
+      "id": "characters-w-clinicinfo",
+      "valid": {
+        "or": [
+          {"missing": {"item": "w_clinicinfo"}},
+          {
+            "consistsOf": [
+              {"item": "w_clinicinfo"},
+              "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            ]
+          }
+        ]
+      },
+      "items": ["w_clinicinfo"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Clinical Information: this text contains a character that cannot be sent to WorkSafeBC. Only plain letters without accents, digits and ordinary signs are permitted."
+    },
+    {
+      "id": "characters-w-capreason",
+      "valid": {
+        "or": [
+          {"missing": {"item": "w_capreason"}},
+          {
+            "consistsOf": [
+              {"item": "w_capreason"},
+              "\r\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            ]
+          }
+        ]
+      },
+      "items": ["w_capreason"],
+      "severity": "error",
+      "on": ["save"],
+      "scope": "always",
+      "message": "Restrictions: this text contains a character that cannot be sent to WorkSafeBC. Only plain letters without accents, digits and ordinary signs are permitted."
+    }
+  ],
+  "commands": {
+    "searchFee": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {"do": "ask", "when": {"missing": {"var": "box"}}, "message": "Billing Fee Items: a code or a word", "type": "text", "as": "typed"},
+        {"do": "invoke", "operation": "searchFee", "input": {"query": {"first": [{"var": "box"}, {"var": "typed"}]}}, "as": "found"},
+        {
+          "do": "alert",
+          "when": {"eq": [{"countRows": [{"var": "found"}]}, 0]},
+          "message": "Billing Fee Items: nothing was found. Search with at least two characters of a code or of a word.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"eq": [{"var": "found", "field": "more"}, true]},
+          "message": "There are more codes than can be listed. Search again with more of the word if yours is missing."
+        },
+        {
+          "do": "choose",
+          "title": "Billing Fee Items",
+          "from": {"var": "found"},
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "code"},
+              {"var": "row", "field": "group"},
+              {"var": "row", "field": "description"},
+              {"var": "row", "field": "note"}
+            ]
+          },
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "box"}, "value": {"var": "chosen", "field": "code"}}]}
+      ]
+    },
+    "searchDiagnosis": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {
+          "do": "ask",
+          "when": {"missing": {"var": "box"}},
+          "message": "Diagnostic Codes (ICD9): a code or a word",
+          "type": "text",
+          "as": "typed"
+        },
+        {"do": "invoke", "operation": "searchDiagnosis", "input": {"query": {"first": [{"var": "box"}, {"var": "typed"}]}}, "as": "found"},
+        {
+          "do": "alert",
+          "when": {"eq": [{"countRows": [{"var": "found"}]}, 0]},
+          "message": "Diagnostic Codes (ICD9): nothing was found. Search with at least two characters of a code or of a word.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"eq": [{"var": "found", "field": "more"}, true]},
+          "message": "There are more codes than can be listed. Search again with more of the word if yours is missing."
+        },
+        {
+          "do": "choose",
+          "title": "Diagnostic Codes (ICD9)",
+          "from": {"var": "found"},
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "code"},
+              {"var": "row", "field": "group"},
+              {"var": "row", "field": "description"},
+              {"var": "row", "field": "note"}
+            ]
+          },
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "box"}, "value": {"var": "chosen", "field": "code"}}]}
+      ]
+    },
+    "searchBodyPart": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {"do": "ask", "when": {"missing": {"var": "box"}}, "message": "Body Parts: a code or a word", "type": "text", "as": "typed"},
+        {"do": "invoke", "operation": "searchBodyPart", "input": {"query": {"first": [{"var": "box"}, {"var": "typed"}]}}, "as": "found"},
+        {
+          "do": "alert",
+          "when": {"eq": [{"countRows": [{"var": "found"}]}, 0]},
+          "message": "Body Parts: nothing was found. Search with at least two characters of a code or of a word.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"eq": [{"var": "found", "field": "more"}, true]},
+          "message": "There are more codes than can be listed. Search again with more of the word if yours is missing."
+        },
+        {
+          "do": "choose",
+          "title": "Body Parts",
+          "from": {"var": "found"},
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "code"},
+              {"var": "row", "field": "group"},
+              {"var": "row", "field": "description"},
+              {"var": "row", "field": "note"}
+            ]
+          },
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "box"}, "value": {"var": "chosen", "field": "code"}}]}
+      ]
+    },
+    "searchInjury": {
+      "arguments": {"box": "item"},
+      "steps": [
+        {"do": "ask", "when": {"missing": {"var": "box"}}, "message": "Nature of Injury: a code or a word", "type": "text", "as": "typed"},
+        {"do": "invoke", "operation": "searchInjury", "input": {"query": {"first": [{"var": "box"}, {"var": "typed"}]}}, "as": "found"},
+        {
+          "do": "alert",
+          "when": {"eq": [{"countRows": [{"var": "found"}]}, 0]},
+          "message": "Nature of Injury: nothing was found. Search with at least two characters of a code or of a word.",
+          "stop": true
+        },
+        {
+          "do": "alert",
+          "when": {"eq": [{"var": "found", "field": "more"}, true]},
+          "message": "There are more codes than can be listed. Search again with more of the word if yours is missing."
+        },
+        {
+          "do": "choose",
+          "title": "Nature of Injury",
+          "from": {"var": "found"},
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "code"},
+              {"var": "row", "field": "group"},
+              {"var": "row", "field": "description"},
+              {"var": "row", "field": "note"}
+            ]
+          },
+          "as": "chosen"
+        },
+        {"do": "assign", "assign": [{"item": {"var": "box"}, "value": {"var": "chosen", "field": "code"}}]}
+      ]
+    },
+    "chooseFee": {
+      "steps": [
+        {
+          "do": "choose",
+          "title": "WCB code:",
+          "options": [
+            {"label": "19937 WCB FIRST TELEPLAN E-FORM REPORT OF INJURY", "value": "19937"},
+            {"label": "19938 WCB TELEPLAN E-FORM REC'D WITHIN 6-7 DAYS", "value": "19938"},
+            {"label": "19939 WCB TELEPLAN E-FORM 8 REC'D WITHIN 10 DAYS OF FAX", "value": "19939"},
+            {"label": "19940 WCB TELEPLAN E-FORM 11 REC'D WITHIN 5 DAYS OF SERV", "value": "19940"},
+            {"label": "19941 WCB TELEPLAN E-FORM 11 REC'D WITHIN 6-7 DAYS", "value": "19941"},
+            {"label": "19943 WCB E-FORM 8 RESUBMISSION, NO CHARGE", "value": "19943"},
+            {"label": "19944 WCB E-FORM 11 SUBMISSION", "value": "19944"}
+          ],
+          "as": "code"
+        },
+        {"do": "assign", "assign": [{"item": "w_feeitem", "value": {"var": "code"}}]}
+      ]
+    },
+    "chooseClaim": {
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Claim #",
+          "from": {"result": "claims"},
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "number"},
+              {"format": [{"var": "row", "field": "injuryDate"}, "yyyy-MM-dd"]},
+              {"var": "row", "field": "employer"}
+            ]
+          },
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "w_wcbno", "value": {"var": "chosen", "field": "number"}},
+            {"item": "w_icd9", "value": {"var": "chosen", "field": "diagnosis"}},
+            {"item": "w_bp", "value": {"var": "chosen", "field": "bodyPart"}},
+            {"item": "w_noi", "value": {"var": "chosen", "field": "natureOfInjury"}},
+            {"item": "w_doi", "value": {"var": "chosen", "field": "injuryDate"}},
+            {"item": "w_side", "value": {"var": "chosen", "field": "side"}},
+            {"item": "w_empname", "value": {"var": "chosen", "field": "employer"}},
+            {"item": "w_opaddress", "value": {"var": "chosen", "field": "employerAddress"}},
+            {"item": "w_opcity", "value": {"var": "chosen", "field": "employerCity"}},
+            {"item": "w_emparea", "value": {"var": "chosen", "field": "employerArea"}},
+            {"item": "w_empphone", "value": {"var": "chosen", "field": "employerPhone"}}
+          ]
+        }
+      ]
+    },
+    "chooseEmployer": {
+      "steps": [
+        {
+          "do": "choose",
+          "title": "Employer's Name",
+          "from": {"result": "employers"},
+          "as": "chosen",
+          "label": {
+            "join": [
+              " · ",
+              {"var": "row", "field": "name"},
+              {"var": "row", "field": "address"},
+              {"var": "row", "field": "city"},
+              {"join": ["-", {"var": "row", "field": "area"}, {"var": "row", "field": "phone"}]}
+            ]
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {"item": "w_empname", "value": {"var": "chosen", "field": "name"}},
+            {"item": "w_opaddress", "value": {"var": "chosen", "field": "address"}},
+            {"item": "w_opcity", "value": {"var": "chosen", "field": "city"}},
+            {"item": "w_emparea", "value": {"var": "chosen", "field": "area"}},
+            {"item": "w_empphone", "value": {"var": "chosen", "field": "phone"}}
+          ]
+        }
+      ]
+    },
+    "moveServiceCode": {
+      "steps": [
+        {
+          "do": "assign",
+          "when": {"and": [{"not": {"item": "formNeeded"}}, {"missing": {"item": "w_feeitem"}}, {"answered": {"item": "w_extrafeeitem"}}]},
+          "assign": [{"item": "w_feeitem", "value": {"item": "w_extrafeeitem"}}, {"item": "w_extrafeeitem", "value": null}]
+        }
+      ]
+    },
+    "bill": {"readOnly": true, "steps": [{"do": "open", "link": "bill", "saved": true}]}
+  },
+  "events": [
+    {"on": "key", "key": "Enter", "items": ["w_feeitem"], "command": {"name": "searchFee", "with": {"box": "w_feeitem"}}},
+    {"on": "key", "key": "Enter", "items": ["w_extrafeeitem"], "command": {"name": "searchFee", "with": {"box": "w_extrafeeitem"}}},
+    {"on": "key", "key": "Enter", "items": ["w_icd9"], "command": {"name": "searchDiagnosis", "with": {"box": "w_icd9"}}},
+    {"on": "key", "key": "Enter", "items": ["w_bp"], "command": {"name": "searchBodyPart", "with": {"box": "w_bp"}}},
+    {"on": "key", "key": "Enter", "items": ["w_noi"], "command": {"name": "searchInjury", "with": {"box": "w_noi"}}},
+    {"on": "change", "items": ["formNeeded"], "command": "moveServiceCode"}
+  ],
+  "operations": {
+    "practitioner": {
+      "operation": "directory.provider@1",
+      "load": "open",
+      "when": {"and": [{"record": "isNew"}, {"answered": {"parameter": "provNo"}}]},
+      "input": {"number": {"parameter": "provNo"}},
+      "unavailable": "The payee number and the provider number could not be read."
+    },
+    "searchFee": {
+      "operation": "code.search@1",
+      "load": "demand",
+      "input": {"system": "fee"},
+      "unavailable": "The list \"Billing Fee Items\" is not available. Type the code."
+    },
+    "searchDiagnosis": {
+      "operation": "code.search@1",
+      "load": "demand",
+      "input": {"system": "diagnosis"},
+      "unavailable": "The list \"Diagnostic Codes (ICD9)\" is not available. Type the code."
+    },
+    "searchBodyPart": {
+      "operation": "code.search@1",
+      "load": "demand",
+      "input": {"system": "bodyPart"},
+      "unavailable": "The list \"Body Parts\" is not available. Type the code."
+    },
+    "searchInjury": {
+      "operation": "code.search@1",
+      "load": "demand",
+      "input": {"system": "natureOfInjury"},
+      "unavailable": "The list \"Nature of Injury\" is not available. Type the code."
+    },
+    "claims": {
+      "operation": "billing.claims@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "unavailable": "The earlier reports of this patient could not be read."
+    },
+    "employers": {
+      "operation": "billing.employers@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "unavailable": "The earlier reports of this patient could not be read."
+    }
+  },
+  "lifecycle": {"readOnlyAfterSave": true, "saveWhen": "always", "autosave": {"mode": "draft"}},
+  "links": {"bill": {"to": "billing.new", "with": {"claimReport": {"record": "id"}}, "width": 960, "height": 700}}
+}

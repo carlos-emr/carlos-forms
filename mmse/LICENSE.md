@@ -1,10 +1,28 @@
 # MMSE
 
+## Original CARLOS contributions
+
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+[CARLOS form definitions and source](https://github.com/carlos-emr/carlos-forms)
+
+The [GNU Affero General Public License, version 3 only](../LICENSE) applies to
+original CARLOS contributions to the form definitions and documentation.
+Inherited software and third-party clinical content retain their own terms.
+
+## Clinical material and inherited rights
+
 LicenseRef-Clinical-Instrument-Review
 
 The clinical wording, instruments, marks and artwork retain their original rights. This extracted data grants no independent permission to use those instruments. Check the conditions set by the applicable rights holders before deployment. CARLOS software retains its original notices.
 
 ## Sources
+
+The bundled copying exercise is a lossless PNG conversion of the original [MMSEpentagons.bmp](https://github.com/carlos-emr/carlos/blob/d09ece3dacb5cb3c127aa31cbb79ed88452aeb0c/src/main/webapp/form/graphics/MMSEpentagons.bmp). All rights to the original clinical artwork are reserved.
+
+The registration prompt in 1.2.1 restores the [earlier CARLOS instruction](https://github.com/carlos-emr/carlos/blob/116e90b15895a56dc1aba591b04bcc1a45ef1d84/src/main/webapp/WEB-INF/jsp/form/formmmse.jsp#L206-L209). It matches the corresponding [OSCAR 19 Stable 2026 form](https://bitbucket.org/oscaremr/oscar/src/b425be066fa17f7dff0a4e0ee58e41bf89b83d81/src/main/webapp/form/formmmse.jsp). The score and the stored answers retain their original meaning.
 
 Static layout and control names were extracted from the following CARLOS sources. Dynamic logic is excluded.
 

@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "form": "self-management",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "arithmetic-mean",
+    "band-score",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "count-checked",
+    "demographic-prefill",
+    "exclusive-choice",
+    "mapped-sum",
+    "missing-value-policy",
+    "multi-page",
+    "numeric-precision",
+    "page-completion",
+    "range-validation",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "mapped-sum",
+      "event": "change",
+      "fields": [
+        "ex1",
+        "ex2",
+        "ex3",
+        "ex4",
+        "ex5",
+        "ex6",
+        "ex6Spec",
+        "exTime1",
+        "exTime2To6"
+      ],
+      "when": "Enter category 4 for the first exercise and categories 0 through 4 in order for the remaining five. Edit only the Other description.",
+      "expect": "Map the first category to 180 minutes and the next five to 360 minutes. Exclude the description from all arithmetic."
+    },
+    {
+      "feature": "arithmetic-mean",
+      "event": "change",
+      "fields": [
+        "cog1",
+        "cog2",
+        "cog3",
+        "cog4",
+        "cog5",
+        "cog6",
+        "cogScore"
+      ],
+      "when": "Give four cognitive responses of 3 and leave two blank. Clear a third response.",
+      "expect": "Use all six item positions. The original fixed-divisor result is 2 with two omissions. Three omissions produce a missing result."
+    },
+    {
+      "feature": "band-score",
+      "event": "calculate",
+      "fields": [
+        "mentalStressTimes",
+        "mentalStressScore",
+        "healthEducationY",
+        "healthEducationHours",
+        "healthEducationScore",
+        "exercisePrgmY",
+        "exercisePrgmHours",
+        "exercisePrgmScore"
+      ],
+      "when": "Compare stress frequencies 7 and 8, education hours 5 and 6, and exercise hours 18 and 19 with each relevant Yes selected.",
+      "expect": "Each result independently moves from band 2 to 3. Re-evaluate dependent bands when the matching participation answer changes."
+    },
+    {
+      "feature": "count-checked",
+      "event": "change",
+      "fields": [
+        "tangibleHelpHouseY",
+        "tangibleHelpHouseN",
+        "tangibleHelpTransportY",
+        "emotionalSupportY",
+        "emotionalSupportScore",
+        "tangibleHelpScore"
+      ],
+      "when": "Choose household and transport help and emotional support. Change household help to No.",
+      "expect": "The tangible count drops from two to one without changing the independent emotional support score."
+    },
+    {
+      "feature": "missing-value-policy",
+      "event": "save",
+      "fields": [
+        "communicate1",
+        "communicate2",
+        "communicate3",
+        "communicateScore"
+      ],
+      "when": "Enter two communication ratings of 3, then remove one.",
+      "expect": "Use divisor three with one omission. Two omissions exceed the limit. Keep the missing result distinct from zero and reject any truncation."
+    }
+  ],
+  "gaps": []
+}

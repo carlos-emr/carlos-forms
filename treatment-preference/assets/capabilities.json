@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "form": "treatment-preference",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "browser-print",
+    "choice-group",
+    "demographic-prefill",
+    "exclusive-choice",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "exclusive-choice",
+      "event": "change",
+      "fields": [
+        "treatmentGr",
+        "controlGr",
+        "eitherGr"
+      ],
+      "when": "Choose treatment, then control and then either on successive saved versions.",
+      "expect": "Allow one selection each time, including the first alternative. Preserve each earlier version."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "treatmentGr",
+        "controlGr",
+        "eitherGr"
+      ],
+      "when": "Reopen and print the first version after changing the preference twice.",
+      "expect": "Mark only the original treatment choice. Viewing or printing does not append a version."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "form": "lab-req",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "date-normalization",
+    "demographic-prefill",
+    "lab-presets",
+    "provider-prefill",
+    "save-and-print",
+    "template-print",
+    "variant-storage"
+  ],
+  "checks": [
+    {
+      "feature": "provider-prefill",
+      "event": "open",
+      "fields": [
+        "ohip",
+        "thirdParty",
+        "wcb",
+        "orn",
+        "paymentProgram"
+      ],
+      "when": "Start an order on the Ontario and BC routes with distinct patient and provider defaults.",
+      "expect": "Keep the referring and ordering identities and payer flags tied to the selected chart and provider. Do not overwrite a reopened order with current defaults."
+    },
+    {
+      "feature": "lab-presets",
+      "event": "reopen",
+      "fields": [
+        "b_glucose",
+        "b_creatine",
+        "otherTest"
+      ],
+      "when": "Open a new order with a configured lab type and reopen that order with a different type.",
+      "expect": "Apply the initial preset only to a new order. Retain saved selections and free-text tests on reopen."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "formDate",
+        "h_otherC",
+        "h_other",
+        "i_otherC",
+        "i_other",
+        "otherTest"
+      ],
+      "when": "Request the PDF and alternate lab print path separately with a mixture of unchecked and free-text tests.",
+      "expect": "Each save-and-print uses its committed revision. Identify a downstream print failure separately so retrying the output cannot duplicate the order."
+    }
+  ],
+  "gaps": [
+    "Resolve both historical print handlers and the saved row ID used for output. Confirm which clinics use the alternate print path and check both provincial launch routes."
+  ]
+}

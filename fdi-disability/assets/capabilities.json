@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "form": "fdi-disability",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "demographic-prefill",
+    "exclusive-choice",
+    "helper-images",
+    "multi-page",
+    "page-completion",
+    "repeat-groups",
+    "sequential-pages",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "helper-images",
+      "event": "navigate",
+      "fields": [
+        "D1VeryOften",
+        "D1Completely"
+      ],
+      "when": "Choose opposite ends of the two scales for the first activity. Open and close both illustrated aids.",
+      "expect": "Show the correct aid for each scale and restore focus, position and both responses."
+    },
+    {
+      "feature": "page-completion",
+      "event": "navigate",
+      "fields": [
+        "D6Never",
+        "D6Not",
+        "D7VeryOften",
+        "D7Little"
+      ],
+      "when": "Answer only the frequency question for activity six, advance, then return and add its limitation.",
+      "expect": "Treat frequency and limitation separately. The three response pages require 12, 10 and 10 independent groups."
+    },
+    {
+      "feature": "exclusive-choice",
+      "event": "reopen",
+      "fields": [
+        "D16Never",
+        "D16VeryOften",
+        "D16Not",
+        "D16Completely"
+      ],
+      "when": "Switch only the frequency on the final activity and save.",
+      "expect": "Reopen with the changed frequency and unchanged limitation. No illustrated aid contributes a stored answer."
+    }
+  ],
+  "gaps": []
+}

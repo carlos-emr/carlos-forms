@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "form": "chart-checklist",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "browser-print",
+    "clinic-prefill",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "explicit-defaults",
+    "historical-defaults",
+    "repeating-rows"
+  ],
+  "checks": [
+    {
+      "feature": "explicit-defaults",
+      "event": "open",
+      "fields": [
+        "statusCon0",
+        "status3rd26",
+        "status3rd2a1",
+        "status3rd2a2",
+        "statusOther6"
+      ],
+      "when": "Open an empty checklist and inspect all 107 status selectors.",
+      "expect": "Start each selector blank. Restrict risk choices to their designated row and delayed status to its eligible rows. Do not insert a default clinical result."
+    },
+    {
+      "feature": "historical-defaults",
+      "event": "reopen",
+      "fields": [
+        "status3rd26",
+        "date3rd26",
+        "c3rd26",
+        "status3rd2a1",
+        "date3rd2a1",
+        "c3rd2a1"
+      ],
+      "when": "Reopen mixed-case historical statuses, change a third-trimester status and clear a neighboring date.",
+      "expect": "Match known codes case-insensitively, preserve untouched spellings and comments, and retain the selected risk level."
+    },
+    {
+      "feature": "date-shortcut",
+      "event": "change",
+      "fields": [
+        "dateOther6",
+        "descOther6",
+        "dateCon0"
+      ],
+      "when": "Double-click the final additional date and then try an impossible date.",
+      "expect": "Fill only the target with the current day in day-first format. Reject an invalid edit before saving."
+    },
+    {
+      "feature": "clinic-prefill",
+      "event": "print",
+      "fields": [
+        "c_givenName",
+        "c_surname"
+      ],
+      "when": "Print a saved checklist with an established clinic heading.",
+      "expect": "Include the appropriate clinic and patient names without exposing commented-out address or synchronization controls."
+    }
+  ],
+  "gaps": []
+}

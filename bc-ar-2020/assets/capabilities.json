@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "form": "bc-ar-2020",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "age-at-date",
+    "attachments",
+    "bmi",
+    "bulk-choice",
+    "chart-import",
+    "copy-fields",
+    "date-arithmetic",
+    "date-normalization",
+    "date-picker",
+    "demographic-prefill",
+    "dependent-fields",
+    "exclusive-choice",
+    "gestational-age",
+    "measurement-read",
+    "measurement-write",
+    "multi-page",
+    "multi-select",
+    "numeric-precision",
+    "parent-children",
+    "print-selection",
+    "repeating-rows",
+    "shared-grid",
+    "static-fields",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "unsaved-navigation",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "date-arithmetic",
+      "event": "calculate",
+      "fields": [
+        "d_LMP",
+        "d_EDDByLMP",
+        "d_confirmedEDD",
+        "t_ageAtEDD",
+        "t_patientDOB"
+      ],
+      "when": "Calculate a due date across a leap day and age at the confirmed due date.",
+      "expect": "Add 280 calendar days. Derive age from the confirmed date without replacing that date."
+    },
+    {
+      "feature": "gestational-age",
+      "event": "calculate",
+      "fields": [
+        "d_confirmedEDD",
+        "d_confirmedEDD_2",
+        "d_prenatalVisitDate1",
+        "t_prenatalVisitGA1",
+        "d_prenatalVisitDate42",
+        "t_prenatalVisitGA42"
+      ],
+      "when": "Calculate visit one 280 days before the due date and visit 42 on the due date.",
+      "expect": "Return zero weeks and zero days and 40 weeks and zero days respectively from the same global date."
+    },
+    {
+      "feature": "dependent-fields",
+      "event": "change",
+      "fields": [
+        "c_presentPregnancyBleedingYes",
+        "c_presentPregnancyBleedingNo",
+        "t_presentPregnancyBleedingDetails"
+      ],
+      "when": "Reopen imported bleeding details and select the negative response.",
+      "expect": "Keep existing detail visible and require explicit reconciliation before saving."
+    },
+    {
+      "feature": "bulk-choice",
+      "event": "change",
+      "fields": [
+        "c_presentPregnancyARTNo",
+        "c_presentPregnancyBleedingNo",
+        "c_presentPregnancyNauseaNo",
+        "c_presentPregnancyTravelNo",
+        "c_presentPregnancyInfectionNo",
+        "c_presentPregnancyOtherNo"
+      ],
+      "when": "Apply the negative bulk choice to the pregnancy group.",
+      "expect": "Select the six intended flags and preserve unrelated history and user-entered details."
+    },
+    {
+      "feature": "parent-children",
+      "event": "save",
+      "fields": [
+        "c_1st3rdTrimesterNutrition",
+        "c_1st3rdTrimesterNutrition_2",
+        "mt_attAdditionalInfo"
+      ],
+      "when": "Clear the page four nutrition flag while page five is checked and long attachment text exists.",
+      "expect": "Append one header and retain page five, long text, unknown rows and unchanged authors and timestamps. A failed child write rolls back the version."
+    },
+    {
+      "feature": "measurement-read",
+      "event": "cancel",
+      "fields": [
+        "t_initialExamBP",
+        "t_initialExamHR",
+        "t_initialExamHT",
+        "t_initialExamWT",
+        "t_initialExamBMI"
+      ],
+      "when": "Open a measurement chooser and cancel a proposed observation.",
+      "expect": "Retrieve only this chart and leave measurements, examination values and BMI unchanged."
+    },
+    {
+      "feature": "chart-import",
+      "event": "import",
+      "fields": [
+        "mt_attMedications",
+        "mt_attAllergies",
+        "mt_attAdditionalInfo"
+      ],
+      "when": "Import medications, allergies and encounter notes into populated attachment boxes.",
+      "expect": "Append each selection in the right box. Report denied access, missing data or size errors without overwriting existing text."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "t_prenatalVisitComments1",
+        "t_prenatalVisitComments42",
+        "mt_attAdditionalInfo"
+      ],
+      "when": "Print a subset of visits and attachments, then all six pages.",
+      "expect": "Include selected areas and the mandatory privacy statement. The full report shows both ends of the visit series."
+    }
+  ],
+  "gaps": [
+    "The six-page candidate needs populated and denied imports, measurement writes and long report overflow checks.",
+    "Verify the parent and both child tables during migration. The Ontario target lacks this set."
+  ]
+}

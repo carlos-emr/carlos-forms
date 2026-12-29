@@ -1,0 +1,926 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Best Possible Medication History (BPMH)",
+      "file": "bpmh",
+      "shows": "saved",
+      "origin": "top",
+      "font": {"size": 8},
+      "continuation": {
+        "header": [
+          {"label": "Patient", "value": {"fact": "patient.fullName"}},
+          {"label": "Date of birth", "value": {"fact": "patient.birthDate"}},
+          {"label": "PHN", "value": {"fact": "patient.hin"}}
+        ]
+      },
+      "sheets": [
+        {
+          "id": "page-1",
+          "size": [612, 792],
+          "background": {"asset": "assets/bpmh.pdf", "page": 1},
+          "marks": [
+            {
+              "kind": "text",
+              "value": {"first": [{"derived": "preparedBy"}, {"concat": ["Unknown (", {"record": "author"}, ")"]}]},
+              "x": 436,
+              "y": 38,
+              "anchor": "top",
+              "width": 91,
+              "height": 12,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"derived": "preparedNumber"}, "Unknown"]},
+              "x": 531,
+              "y": 38,
+              "anchor": "top",
+              "width": 57,
+              "height": 12,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"record": "created"}, "dd/MM/yyyy"]},
+              "x": 435.2,
+              "y": 54,
+              "anchor": "top",
+              "width": 124.7,
+              "height": 11,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"fact": "patient.fullName"},
+              "x": 84,
+              "y": 102,
+              "anchor": "top",
+              "width": 173,
+              "height": 33,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"fact": "patient.hin"},
+              "x": 322.8,
+              "y": 101,
+              "anchor": "top",
+              "width": 106.8,
+              "height": 12,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"fact": "patient.sex"},
+              "x": 499.2,
+              "y": 101,
+              "anchor": "top",
+              "width": 88.0,
+              "height": 12,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"fact": "patient.birthDate"}, "yyyy-MM-dd"]},
+              "x": 323.6,
+              "y": 117.4,
+              "anchor": "top",
+              "width": 106.0,
+              "height": 17.2,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"fact": "patient.phone"},
+              "x": 500,
+              "y": 117.4,
+              "anchor": "top",
+              "width": 87.2,
+              "height": 17.2,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"derived": "allergyLine"},
+              "x": 154,
+              "y": 138,
+              "anchor": "top",
+              "width": 435,
+              "height": 16,
+              "leading": 7.6,
+              "wrap": true,
+              "minSize": 5,
+              "overflow": "continue",
+              "item": ["allergy.description", "allergy.reaction"],
+              "font": {"size": 7}
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"item": "familyDrName"}, "Unknown"]},
+              "x": 80.9,
+              "y": 167,
+              "anchor": "top",
+              "width": 178.0,
+              "height": 16,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"item": "familyDrPhone"}, "Unknown"]},
+              "x": 322.8,
+              "y": 167,
+              "anchor": "top",
+              "width": 106.8,
+              "height": 16,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"item": "familyDrFax"}, "Unknown"]},
+              "x": 499.2,
+              "y": 167,
+              "anchor": "top",
+              "width": 88.0,
+              "height": 16,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            },
+            {
+              "kind": "rows",
+              "from": {"rows": "medicines"},
+              "step": 18.52,
+              "max": 17,
+              "overflow": "continue",
+              "marks": [
+                {
+                  "kind": "text",
+                  "value": {
+                    "join": [
+                      "\n",
+                      {
+                        "first": [{"item": "medicine.what"}, {"if": [{"answered": {"item": "medicine.reportedMedication"}}, null, "Unavailable"]}]
+                      },
+                      {
+                        "if": [
+                          {"answered": {"item": "medicine.reportedMedication"}},
+                          {"concat": ["Patient-reported medicine: ", {"item": "medicine.reportedMedication"}]},
+                          null
+                        ]
+                      }
+                    ]
+                  },
+                  "x": 25.5,
+                  "y": 271.4,
+                  "anchor": "top",
+                  "width": 172.2,
+                  "height": 16.6,
+                  "leading": 7.6,
+                  "wrap": true,
+                  "minSize": 5,
+                  "overflow": "continue",
+                  "font": {"size": 7}
+                },
+                {
+                  "kind": "text",
+                  "value": {
+                    "concat": [
+                      {
+                        "first": [
+                          {"item": "medicine.how"},
+                          {
+                            "if": [
+                              {"answered": {"item": "medicine.recordedMinimumOnly"}},
+                              {
+                                "concat": [
+                                  "Directions unconfirmed. Recorded minimum: ",
+                                  {"item": "medicine.recordedMinimumOnly"},
+                                  ". Maximum unconfirmed."
+                                ]
+                              },
+                              null
+                            ]
+                          },
+                          {
+                            "if": [
+                              {"answered": {"item": "medicine.recordedMaximumOnly"}},
+                              {
+                                "concat": [
+                                  "Directions unconfirmed. Recorded maximum: ",
+                                  {"item": "medicine.recordedMaximumOnly"},
+                                  ". Minimum unconfirmed."
+                                ]
+                              },
+                              null
+                            ]
+                          },
+                          {"if": [{"answered": {"item": "medicine.reportedMedication"}}, null, "Unavailable"]}
+                        ]
+                      },
+                      {
+                        "if": [
+                          {"eq": [{"item": "medicine.dispenseUnitUnconfirmed"}, "true"]},
+                          "\nVerify the dispensing unit against the original prescription.",
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {"allAnswered": [{"item": "medicine.conflictingWrittenQuantity"}, {"item": "medicine.conflictingChartQuantity"}]},
+                          {
+                            "concat": [
+                              "\nVerify dispensing quantity. Written: ",
+                              {"item": "medicine.conflictingWrittenQuantity"},
+                              ". Chart: ",
+                              {"item": "medicine.conflictingChartQuantity"},
+                              "."
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {"allAnswered": [{"item": "medicine.conflictingWrittenRepeats"}, {"item": "medicine.conflictingChartRepeats"}]},
+                          {
+                            "concat": [
+                              "\nVerify repeats. Written: ",
+                              {"item": "medicine.conflictingWrittenRepeats"},
+                              ". Chart: ",
+                              {"item": "medicine.conflictingChartRepeats"},
+                              "."
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {"not": {"record": "isNew"}},
+                              {
+                                "answered": {
+                                  "if": [
+                                    {
+                                      "missing": {
+                                        "at": [
+                                          {
+                                            "split": [
+                                              {
+                                                "replace": [
+                                                  {
+                                                    "replace": [
+                                                      {
+                                                        "replace": [
+                                                          {"replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]},
+                                                          "Repite:",
+                                                          "Repeats:"
+                                                        ]
+                                                      },
+                                                      "Repetições:",
+                                                      "Repeats:"
+                                                    ]
+                                                  },
+                                                  "ponownie:",
+                                                  "Repeats:"
+                                                ]
+                                              },
+                                              "Repeats:"
+                                            ]
+                                          },
+                                          2
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "trim": {
+                                                "at": [
+                                                  {
+                                                    "lines": {
+                                                      "at": [
+                                                        {
+                                                          "split": [
+                                                            {
+                                                              "replace": [
+                                                                {
+                                                                  "replace": [
+                                                                    {
+                                                                      "replace": [
+                                                                        {
+                                                                          "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                        },
+                                                                        "Repite:",
+                                                                        "Repeats:"
+                                                                      ]
+                                                                    },
+                                                                    "Repetições:",
+                                                                    "Repeats:"
+                                                                  ]
+                                                                },
+                                                                "ponownie:",
+                                                                "Repeats:"
+                                                              ]
+                                                            },
+                                                            "Repeats:"
+                                                          ]
+                                                        },
+                                                        1
+                                                      ]
+                                                    }
+                                                  },
+                                                  0
+                                                ]
+                                              }
+                                            },
+                                            " "
+                                          ]
+                                        },
+                                        0
+                                      ]
+                                    },
+                                    null
+                                  ]
+                                }
+                              },
+                              {"answered": {"number": {"item": "medicine.repeat"}}},
+                              {
+                                "not": {
+                                  "eq": [
+                                    {
+                                      "number": {
+                                        "if": [
+                                          {
+                                            "missing": {
+                                              "at": [
+                                                {
+                                                  "split": [
+                                                    {
+                                                      "replace": [
+                                                        {
+                                                          "replace": [
+                                                            {
+                                                              "replace": [
+                                                                {"replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]},
+                                                                "Repite:",
+                                                                "Repeats:"
+                                                              ]
+                                                            },
+                                                            "Repetições:",
+                                                            "Repeats:"
+                                                          ]
+                                                        },
+                                                        "ponownie:",
+                                                        "Repeats:"
+                                                      ]
+                                                    },
+                                                    "Repeats:"
+                                                  ]
+                                                },
+                                                2
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "at": [
+                                              {
+                                                "split": [
+                                                  {
+                                                    "trim": {
+                                                      "at": [
+                                                        {
+                                                          "lines": {
+                                                            "at": [
+                                                              {
+                                                                "split": [
+                                                                  {
+                                                                    "replace": [
+                                                                      {
+                                                                        "replace": [
+                                                                          {
+                                                                            "replace": [
+                                                                              {
+                                                                                "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                              },
+                                                                              "Repite:",
+                                                                              "Repeats:"
+                                                                            ]
+                                                                          },
+                                                                          "Repetições:",
+                                                                          "Repeats:"
+                                                                        ]
+                                                                      },
+                                                                      "ponownie:",
+                                                                      "Repeats:"
+                                                                    ]
+                                                                  },
+                                                                  "Repeats:"
+                                                                ]
+                                                              },
+                                                              1
+                                                            ]
+                                                          }
+                                                        },
+                                                        0
+                                                      ]
+                                                    }
+                                                  },
+                                                  " "
+                                                ]
+                                              },
+                                              0
+                                            ]
+                                          },
+                                          null
+                                        ]
+                                      }
+                                    },
+                                    {"number": {"item": "medicine.repeat"}}
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "concat": [
+                              "\nVerify repeats. Written: ",
+                              {
+                                "if": [
+                                  {
+                                    "missing": {
+                                      "at": [
+                                        {
+                                          "split": [
+                                            {
+                                              "replace": [
+                                                {
+                                                  "replace": [
+                                                    {
+                                                      "replace": [
+                                                        {"replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]},
+                                                        "Repite:",
+                                                        "Repeats:"
+                                                      ]
+                                                    },
+                                                    "Repetições:",
+                                                    "Repeats:"
+                                                  ]
+                                                },
+                                                "ponownie:",
+                                                "Repeats:"
+                                              ]
+                                            },
+                                            "Repeats:"
+                                          ]
+                                        },
+                                        2
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "at": [
+                                      {
+                                        "split": [
+                                          {
+                                            "trim": {
+                                              "at": [
+                                                {
+                                                  "lines": {
+                                                    "at": [
+                                                      {
+                                                        "split": [
+                                                          {
+                                                            "replace": [
+                                                              {
+                                                                "replace": [
+                                                                  {
+                                                                    "replace": [
+                                                                      {
+                                                                        "replace": [{"item": "medicine.special"}, "Répétitions:", "Repeats:"]
+                                                                      },
+                                                                      "Repite:",
+                                                                      "Repeats:"
+                                                                    ]
+                                                                  },
+                                                                  "Repetições:",
+                                                                  "Repeats:"
+                                                                ]
+                                                              },
+                                                              "ponownie:",
+                                                              "Repeats:"
+                                                            ]
+                                                          },
+                                                          "Repeats:"
+                                                        ]
+                                                      },
+                                                      1
+                                                    ]
+                                                  }
+                                                },
+                                                0
+                                              ]
+                                            }
+                                          },
+                                          " "
+                                        ]
+                                      },
+                                      0
+                                    ]
+                                  },
+                                  null
+                                ]
+                              },
+                              ". Chart: ",
+                              {"item": "medicine.repeat"},
+                              "."
+                            ]
+                          },
+                          null
+                        ]
+                      },
+                      {
+                        "if": [
+                          {"answered": {"item": "medicine.patientReportedUse"}},
+                          {"concat": ["\nPatient-reported use: ", {"item": "medicine.patientReportedUse"}]},
+                          null
+                        ]
+                      }
+                    ]
+                  },
+                  "x": 202.6,
+                  "y": 271.4,
+                  "anchor": "top",
+                  "width": 172.2,
+                  "height": 16.6,
+                  "leading": 7.6,
+                  "wrap": true,
+                  "minSize": 5,
+                  "overflow": "continue",
+                  "item": ["medicine.how", "medicine.patientReportedUse"],
+                  "font": {"size": 7}
+                },
+                {
+                  "kind": "text",
+                  "value": {
+                    "first": [{"item": "medicine.why"}, {"if": [{"answered": {"item": "medicine.reportedMedication"}}, null, "Unavailable"]}]
+                  },
+                  "x": 379,
+                  "y": 271.4,
+                  "anchor": "top",
+                  "width": 116.1,
+                  "height": 16.6,
+                  "leading": 7.6,
+                  "wrap": true,
+                  "minSize": 5,
+                  "overflow": "continue",
+                  "font": {"size": 7}
+                },
+                {
+                  "kind": "text",
+                  "value": {"item": "medicine.instruction"},
+                  "x": 499.2,
+                  "y": 271.4,
+                  "anchor": "top",
+                  "width": 89.5,
+                  "height": 16.6,
+                  "leading": 7.6,
+                  "wrap": true,
+                  "minSize": 5,
+                  "overflow": "continue",
+                  "font": {"size": 7}
+                }
+              ]
+            },
+            {
+              "kind": "mark",
+              "when": {"eq": [{"item": "form.confirm"}, true]},
+              "x": 50.4,
+              "y": 589.3,
+              "size": 8,
+              "symbol": "check",
+              "align": "center",
+              "anchor": "middle"
+            },
+            {
+              "kind": "caption",
+              "text": "(not recorded)",
+              "x": 448,
+              "y": 592,
+              "font": {"size": 7},
+              "when": {"missing": {"item": "form.confirm"}}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "form.note"},
+              "x": 27.6,
+              "y": 604.8,
+              "anchor": "top",
+              "width": 559.6,
+              "height": 51.8,
+              "leading": 8,
+              "wrap": true,
+              "minSize": 5.5,
+              "overflow": "continue"
+            }
+          ]
+        }
+      ],
+      "unplaced": [
+        {
+          "item": "allergy.description",
+          "print": "omit",
+          "reason": "It stands in the line of allergies.",
+          "when": {"answered": {"derived": "allergyLine"}}
+        },
+        {
+          "item": "allergy.reaction",
+          "print": "omit",
+          "reason": "It stands in the line of allergies.",
+          "when": {"answered": {"derived": "allergyLine"}}
+        },
+        {"item": "medicine.id", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "medicine.dispenseUnitUnconfirmed", "print": "omit", "reason": "The words in the column HOW say it."},
+        {"item": "medicine.conflictingWrittenQuantity", "print": "omit", "reason": "The words in the column HOW say it."},
+        {"item": "medicine.conflictingChartQuantity", "print": "omit", "reason": "The words in the column HOW say it."},
+        {"item": "medicine.recordedMinimumOnly", "print": "omit", "reason": "The words in the column HOW say it."},
+        {"item": "medicine.recordedMaximumOnly", "print": "omit", "reason": "The words in the column HOW say it."},
+        {
+          "item": "medicine.special",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.repeat",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.reviewedVersion",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {
+          "item": "medicine.reviewChanged",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "medicine.conflictingWrittenRepeats", "print": "omit", "reason": "The words in the column HOW say it."},
+        {"item": "medicine.conflictingChartRepeats", "print": "omit", "reason": "The words in the column HOW say it."},
+        {
+          "item": "medicine.genericName",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.customName",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.dosage",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.drugForm",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.takeMin",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.takeMax",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.unit",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.method",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.route",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.freqCode",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.prn",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.duration",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.durUnit",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.quantity",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.special_instruction",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.customInstructions",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.customNote",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.comment",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.comments",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.codingSystem",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.code",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.atc",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.position",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.demographicId",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.outsideProviderName",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {
+          "item": "medicine.outsideProviderOhip",
+          "print": "omit",
+          "reason": "Neither program printed it. The columns WHAT and HOW were made of it when the list was saved."
+        },
+        {"item": "allergy.id", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.severityOfReactionDesc",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {
+          "item": "allergy.severityOfReaction",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.typeDesc", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.typeCode", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.onSetOfReactionDesc",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {
+          "item": "allergy.onsetOfReaction",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {
+          "item": "allergy.startDateFormatted",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.startDate", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.startDateFormat",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.ageOfOnset", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.lifeStageDesc",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.lifeStage", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.entryDate", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.providerNo", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.lastUpdateDate",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.archived", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.position", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.demographicNo",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.allergyId", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.drugrefId", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.hiclSeqno", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.hicSeqno", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.agcsp", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.agccs", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.regionalIdentifier",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {
+          "item": "allergy.integratorResult",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.auditString", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.allergyDisp", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.nonDrug", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.reactionType",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.atc", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {
+          "item": "allergy.pharmacological",
+          "print": "omit",
+          "reason": "Neither program printed it: it says how the entry stands in the chart."
+        },
+        {"item": "allergy.chemical", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.substance", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."},
+        {"item": "allergy.persistent", "print": "omit", "reason": "Neither program printed it: it says how the entry stands in the chart."}
+      ]
+    }
+  }
+}

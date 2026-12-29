@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "prefill": [{"item": "studyID", "value": {"first": [{"result": "study", "field": "id"}, "N/A"]}, "record": "always", "overflow": "blank"}],
+  "choices": [
+    {"members": ["Q1tried", "Q1FullTandem3To9", "Q1SideBySide10", "Q1FullTandem10", "Q1SemiTandem10"], "relation": "exclusive"},
+    {"members": ["Q3Unable", "Q3From11To13s", "Q3LessThan16s", "Q3LessThan11s", "Q3From13To16s"], "relation": "exclusive"}
+  ],
+  "dependencies": [{"items": ["distance"], "when": true, "effect": "require", "on": ["complete"], "message": "The input distance must be in ####.# format"}],
+  "checks": [
+    {
+      "id": "distance-format",
+      "valid": {
+        "or": [
+          {"missing": {"item": "distance"}},
+          {
+            "and": [
+              {"ge": [{"length": {"item": "distance"}}, 3]},
+              {"le": [{"length": {"item": "distance"}}, 6]},
+              {"consistsOf": [{"slice": [{"item": "distance"}, 0, {"sub": [{"length": {"item": "distance"}}, 2]}]}, "0123456789"]},
+              {
+                "eq": [
+                  {
+                    "slice": [{"item": "distance"}, {"sub": [{"length": {"item": "distance"}}, 2]}, {"sub": [{"length": {"item": "distance"}}, 1]}]
+                  },
+                  "."
+                ]
+              },
+              {"consistsOf": [{"slice": [{"item": "distance"}, {"sub": [{"length": {"item": "distance"}}, 1]}]}, "0123456789"]}
+            ]
+          }
+        ]
+      },
+      "items": ["distance"],
+      "severity": "error",
+      "on": ["complete"],
+      "scope": "edited",
+      "message": "The input distance must be in ####.# format"
+    },
+    {
+      "id": "complete",
+      "valid": {
+        "and": [
+          {
+            "ge": [
+              {
+                "count": {
+                  "items": [
+                    "Q1tried",
+                    "Q1FullTandem3To9",
+                    "Q1SideBySide10",
+                    "Q1FullTandem10",
+                    "Q1SemiTandem10",
+                    "Q3Unable",
+                    "Q3From11To13s",
+                    "Q3LessThan16s",
+                    "Q3LessThan11s",
+                    "Q3From13To16s"
+                  ]
+                }
+              },
+              2
+            ]
+          },
+          {
+            "ge": [
+              {
+                "count": [
+                  {"answered": {"item": "distance"}},
+                  {"answered": {"item": "Q1Cmt"}},
+                  {"answered": {"item": "Q2time1"}},
+                  {"answered": {"item": "Q2time2"}},
+                  {"answered": {"item": "Q2Cmt"}},
+                  {"answered": {"item": "Q3Cmt"}}
+                ]
+              },
+              3
+            ]
+          }
+        ]
+      },
+      "severity": "confirm",
+      "on": ["complete"],
+      "scope": "always",
+      "items": ["Q1tried", "Q2time1"],
+      "message": "You have not filled in all the question(s). Are you sure you want to continue?"
+    }
+  ],
+  "operations": {
+    "study": {
+      "operation": "form.recorded@1",
+      "load": "open",
+      "when": {"record": "isNew"},
+      "input": {"source": "rehabStudy2004", "order": "oldest"},
+      "unavailable": "The study number could not be read."
+    }
+  },
+  "lifecycle": {"completeOn": ["save", "saveExit"], "confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}}
+}

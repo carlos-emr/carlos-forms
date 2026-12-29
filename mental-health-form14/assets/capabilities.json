@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "form": "mental-health-form14",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "date-normalization",
+    "demographic-prefill",
+    "edition-layout",
+    "save-and-print",
+    "signature-text",
+    "static-fields",
+    "template-print"
+  ],
+  "checks": [
+    {
+      "feature": "static-fields",
+      "event": "reopen",
+      "fields": [
+        "name",
+        "address",
+        "physicianName",
+        "nameOfFacility"
+      ],
+      "when": "Open a saved document after the patient address and birth date in the chart have changed.",
+      "expect": "Display the original client identity independently of the editable name, address, physician and facility. Keep the historical version unchanged."
+    },
+    {
+      "feature": "signature-text",
+      "event": "sign",
+      "fields": [
+        "witness",
+        "signature",
+        "relationship",
+        "signatureDate"
+      ],
+      "when": "Enter the witness and relationship while leaving the signature blank. Then enter a different signer and an invalid date.",
+      "expect": "Preserve the distinction between signer and witness. Do not infer a signature. Reject the invalid date on save without losing the other entries."
+    },
+    {
+      "feature": "save-and-print",
+      "event": "print",
+      "fields": [
+        "nameOfFacility",
+        "signature",
+        "relationship",
+        "witness",
+        "signatureDate"
+      ],
+      "when": "Print the completed document with a long facility name and distinct signer and witness.",
+      "expect": "Use the single ordered template mapping, check text fit and place the signature, relationship and date in their own positions. A retry must reuse the saved version."
+    }
+  ],
+  "gaps": []
+}

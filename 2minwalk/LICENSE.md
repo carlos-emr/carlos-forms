@@ -1,5 +1,19 @@
 # 2-Minute Walk Test · English Canadian legacy assessment
 
+## Original CARLOS contributions
+
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+[CARLOS form definitions and source](https://github.com/carlos-emr/carlos-forms)
+
+The [GNU Affero General Public License, version 3 only](../LICENSE) applies to
+original CARLOS contributions to the form definitions and documentation.
+Inherited software and third-party clinical content retain their own terms.
+
+## Existing GPL terms for the assessment
+
 SPDX-License-Identifier: GPL-2.0-or-later
 
 The form definition preserves the clinical fields, English text and layout

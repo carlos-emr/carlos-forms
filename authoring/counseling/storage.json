@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "backend": "mapped",
+  "source": "formCounseling",
+  "record": {
+    "id": "ID",
+    "patient": "demographic_no",
+    "author": {"column": "provider_no", "set": "revision"},
+    "created": {"column": "formCreated", "codec": "date", "set": "create", "item": "visitCreated"},
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+  },
+  "fields": {
+    "p_name": {"column": "p_name", "unset": "blank"},
+    "p_address1": {"column": "p_address1", "unset": "blank"},
+    "p_address2": {"column": "p_address2", "unset": "blank"},
+    "p_phone": {"column": "p_phone", "unset": "blank"},
+    "p_birthdate": {"column": "p_birthdate", "unset": "blank"},
+    "p_healthcard": {"column": "p_healthcard", "unset": "blank"},
+    "comments": {"column": "comments", "unset": "blank"},
+    "cl_name": {"column": "cl_name", "unset": "blank"},
+    "cl_address1": {"column": "cl_address1", "unset": "blank"},
+    "cl_phone": {"column": "cl_phone", "unset": "blank"},
+    "cl_address2": {"column": "cl_address2", "unset": "blank"},
+    "cl_fax": {"column": "cl_fax", "unset": "blank"}
+  },
+  "retained": [
+    {"column": "doc_name", "label": "Name of the clinician", "group": "details"},
+    {"column": "billingreferral_no", "label": "Referral number of the specialist"},
+    {"column": "t_name", "label": "To"},
+    {"column": "t_name2", "label": "To, second line"},
+    {"column": "t_address1", "label": "To: address"},
+    {"column": "t_address2", "label": "To: address, second line"},
+    {"column": "t_phone", "label": "To: phone"},
+    {"column": "t_fax", "label": "To: fax"},
+    {"column": "consultTime", "label": "Date of the consultation"}
+  ],
+  "xmlArchive": true
+}

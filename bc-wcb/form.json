@@ -156,19 +156,28 @@
     "w_problem": {
       "page": 1,
       "type": "textarea",
-      "cols": 50
+      "cols": 50,
+      "maxlength": 160
     },
     "w_servicedate": {
       "page": 1,
       "type": "text",
       "size": 10,
-      "readOnly": true
+      "maxlength": 10,
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "w_doi": {
       "page": 1,
       "type": "text",
       "size": 12,
-      "readOnly": true
+      "maxlength": 10,
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "w_diagnosis": {
       "page": 1,
@@ -201,9 +210,26 @@
       "maxlength": 5
     },
     "w_side": {
+      "type": "select",
       "page": 1,
-      "type": "text",
-      "readOnly": true
+      "options": [
+        [
+          "N",
+          "Not Applicable"
+        ],
+        [
+          "L",
+          "Left"
+        ],
+        [
+          "R",
+          "Right"
+        ],
+        [
+          "B",
+          "Left and Right"
+        ]
+      ]
     },
     "w_noi": {
       "page": 1,
@@ -224,11 +250,17 @@
     "w_workdate": {
       "page": 1,
       "type": "text",
-      "readOnly": true
+      "size": 20,
+      "maxlength": 10,
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "w_clinicinfo": {
       "page": 1,
-      "type": "textarea"
+      "type": "textarea",
+      "maxlength": 800
     },
     "w_capability": {
       "page": 1,
@@ -242,7 +274,8 @@
     },
     "w_capreason": {
       "page": 1,
-      "type": "textarea"
+      "type": "textarea",
+      "maxlength": 240
     },
     "w_estimate": {
       "page": 1,
@@ -302,7 +335,12 @@
     "w_estimatedate": {
       "page": 1,
       "type": "text",
-      "readOnly": true
+      "size": 20,
+      "maxlength": 10,
+      "valueType": "date",
+      "dateFormat": "yyyy/mm/dd",
+      "minYear": 1900,
+      "maxYear": 3100
     },
     "w_tofollow": {
       "page": 1,
@@ -1714,6 +1752,9 @@
     }
   ],
   "actions": [
-    "exit"
+    "save",
+    "saveExit",
+    "exit",
+    "browserPrint"
   ]
 }

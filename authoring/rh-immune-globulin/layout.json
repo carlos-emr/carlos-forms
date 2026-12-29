@@ -1,0 +1,894 @@
+{
+  "sheet": {
+    "look": "plain",
+    "style": {"color": "black", "display": "flow-root", "font-family": "Verdana, Helvetica, sans-serif", "font-size": "16px"}
+  },
+  "styles": [
+    {"select": "select:disabled", "set": {"opacity": "1"}},
+    {"select": "span", "set": {"margin-right": "20px"}},
+    {"select": ".event-calendar", "set": {"border": "0", "cursor": "pointer", "padding": "0", "background-color": "transparent"}}
+  ],
+  "actions": {"placement": "none", "items": []},
+  "controls": {
+    "state": {"label": "State of the pregnancy on the Rh work list"},
+    "dateOfReferral": {"size": 9, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100}, "label": "Date of referral"},
+    "edd": {"size": 9, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100}, "label": "EDD"},
+    "motherSurname": {"label": "Mother: last name"},
+    "motherFirstname": {"label": "Mother: first name"},
+    "dob": {"size": 9, "date": {"order": "year-first", "separator": "-", "minYear": 1900, "maxYear": 3100}, "label": "Mother: date of birth"},
+    "motherHIN": {"label": "Mother: health card number"},
+    "motherVC": {"size": 3, "label": "Mother: health card version code"},
+    "motherAddress": {"label": "Mother: address"},
+    "motherCity": {"label": "Mother: city"},
+    "motherProvince": {"label": "Mother: province"},
+    "motherPostalCode": {"label": "Mother: postal code"},
+    "motherABO": {"blank": "Not Set", "label": "Mother: ABO"},
+    "motherRHtype": {"blank": "Not Set", "label": "Mother: Rh type"},
+    "motherAntibodies": {"blank": "Not Set", "label": "Mother: antibodies detected"},
+    "hospitalForDelivery": {"label": "Hospital for delivery"},
+    "refPhySurname": {"label": "Physician (OB) or midwife: last name"},
+    "refPhyFirstname": {"label": "Physician (OB) or midwife: first name"},
+    "refPhyAddress": {"size": 20, "label": "Physician (OB) or midwife: address"},
+    "refPhyCity": {"label": "Physician (OB) or midwife: city"},
+    "refPhyProvince": {"label": "Physician (OB) or midwife: province"},
+    "refPhyPostalCode": {"label": "Physician (OB) or midwife: postal code"},
+    "refPhyPhone": {"label": "Physician (OB) or midwife: phone"},
+    "refPhyFax": {"label": "Physician (OB) or midwife: fax"},
+    "famPhySurname": {"label": "Family doctor: last name"},
+    "famPhyFirstname": {"label": "Family doctor: first name"},
+    "famPhyAddress": {"size": 20, "label": "Family doctor: address"},
+    "famPhyCity": {"label": "Family doctor: city"},
+    "famPhyProvince": {"label": "Family doctor: province"},
+    "famPhyPostalCode": {"label": "Family doctor: postal code"},
+    "famPhyPhone": {"label": "Family doctor: phone"},
+    "famPhyFax": {"label": "Family doctor: fax"},
+    "obsHisG": {"size": 2, "label": "G"},
+    "obsHisP": {"size": 2, "label": "P"},
+    "obsHisT": {"size": 2, "label": "T"},
+    "obsHisA": {"size": 2, "label": "A"},
+    "obsHisL": {"size": 2, "label": "L"},
+    "obsHisTubMolPregYes": {"control": "checkbox", "label": "Any previous tubal or molar pregnancy? Yes"},
+    "obsHisTubMolPregNo": {"control": "checkbox", "label": "Any previous tubal or molar pregnancy? No"},
+    "obsHisMisAbortionYes": {"control": "checkbox", "label": "Any previous miscarriage, pregnancy loss, or therapeutic abortions? Yes"},
+    "obsHisMisAbortionNo": {"control": "checkbox", "label": "Any previous miscarriage, pregnancy loss, or therapeutic abortions? No"},
+    "obsHisReceiveAntiDYes": {"control": "checkbox", "label": "Did you receive Anti-D during each of these pregnancies or following the pregnancy loss? Yes"},
+    "obsHisReceiveAntiDNo": {"control": "checkbox", "label": "Did you receive Anti-D during each of these pregnancies or following the pregnancy loss? No"},
+    "pmHisBlClDisordersYes": {"control": "checkbox", "label": "Do you have any bleeding or clotting disorders? Yes"},
+    "pmHisBlClDisordersNo": {"control": "checkbox", "label": "Do you have any bleeding or clotting disorders? No"},
+    "pmHisBlClDisordersComment": {"label": "Do you have any bleeding or clotting disorders?"},
+    "pmHisBlPlTransfusYes": {"control": "checkbox", "label": "Have you had any blood or platelet transfusions? Yes"},
+    "pmHisBlPlTransfusNo": {"control": "checkbox", "label": "Have you had any blood or platelet transfusions? No"},
+    "pmHisBlPlTransfusComment": {"label": "Have you had any blood or platelet transfusions?"},
+    "allReactionsYes": {"control": "checkbox", "label": "Any adverse reactions to previous immune globulin or other blood products? Yes"},
+    "allReactionsNo": {"control": "checkbox", "label": "Any adverse reactions to previous immune globulin or other blood products? No"},
+    "allReactionsComment": {"label": "Any adverse reactions to previous immune globulin or other blood products?"},
+    "fatherABO": {"blank": "Not Set", "label": "Father: ABO"},
+    "fatherRHtype": {"blank": "Not Set", "label": "Father: Rh type"},
+    "curPregDueDateChangeYes": {"control": "checkbox", "label": "Has your due date changed during this pregnancy? Yes"},
+    "curPregDueDateChangeNo": {"control": "checkbox", "label": "Has your due date changed during this pregnancy? No"},
+    "curPregDueDateChangeComment": {"label": "Has your due date changed during this pregnancy?"},
+    "curPregProceduresYes": {
+      "control": "checkbox",
+      "label": "Any procedures during this pregnancy such as amniocentesis, chorionic villous sampling, cordocentesis, or external cephalic version? Yes"
+    },
+    "curPregProceduresNo": {
+      "control": "checkbox",
+      "label": "Any procedures during this pregnancy such as amniocentesis, chorionic villous sampling, cordocentesis, or external cephalic version? No"
+    },
+    "curPregProceduresComment": {
+      "label": "Any procedures during this pregnancy such as amniocentesis, chorionic villous sampling, cordocentesis, or external cephalic version?"
+    },
+    "curPregBleedingYes": {"control": "checkbox", "label": "Any bleeding or threatened miscarriage during this pregnancy? Yes"},
+    "curPregBleedingNo": {"control": "checkbox", "label": "Any bleeding or threatened miscarriage during this pregnancy? No"},
+    "curPregBleedingComment": {"label": "Cur Preg Bleeding Comment"},
+    "curPregBleedingContYes": {"control": "checkbox", "label": "Has the bleeding continued? Yes"},
+    "curPregBleedingContNo": {"control": "checkbox", "label": "Has the bleeding continued? No"},
+    "curPregTraumaYes": {"control": "checkbox", "label": "Any abdominal trauma, serious fall or car accident? Yes"},
+    "curPregTraumaNo": {"control": "checkbox", "label": "Any abdominal trauma, serious fall or car accident? No"},
+    "curPregAntiDYes": {"control": "checkbox", "label": "Have you received any Anti-D during this pregnancy? Yes"},
+    "curPregAntiDNo": {"control": "checkbox", "label": "Have you received any Anti-D during this pregnancy? No"},
+    "curPregAntiDComment": {"label": "Have you received any Anti-D during this pregnancy?"},
+    "curPregAntiDReactionYes": {"control": "checkbox", "label": "Any adverse reaction? Yes"},
+    "curPregAntiDReactionNo": {"control": "checkbox", "label": "Any adverse reaction? No"},
+    "curPregBloodDrawnYes": {"control": "checkbox", "label": "Blood sample drawn? Yes"},
+    "curPregBloodDrawnNo": {"control": "checkbox", "label": "Blood sample drawn? No"},
+    "comments": {"label": "Comments"},
+    "workflowId": {"control": "hidden", "group": "details"}
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "label": "Rh Immune Globulin Injection Reporting Form · 1",
+      "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "items": [
+            {"kind": "element", "tag": "div", "items": ["Rh Immune Globulin Injection Reporting Form"]},
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Current Pregnancy"]},
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "when": {"answered": {"derived": "pregnancy"}},
+                  "items": ["EDD: ", {"kind": "value", "value": {"format": [{"derived": "pregnancyDue"}, "yyyy-MM-dd"]}}]
+                },
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "when": {"answered": {"derived": "pregnancy"}},
+                  "items": [
+                    "Current State:",
+                    {
+                      "kind": "value",
+                      "value": {
+                        "map": [
+                          {"derived": "pregnancyState"},
+                          {
+                            "1": "No Appt made",
+                            "2": "Appt Booked",
+                            "3": "Injection 28",
+                            "4": "Requires Another Injection",
+                            "5": "Missed Appt",
+                            "C": "Closed"
+                          },
+                          {"derived": "pregnancyState"}
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "when": {"answered": {"derived": "pregnancy"}},
+                  "items": [
+                    "Weeks: ",
+                    {
+                      "kind": "value",
+                      "value": {
+                        "if": [
+                          {"ge": [{"days": [{"addDays": [{"derived": "pregnancyDue"}, -280]}, {"fact": "today"}]}, 0]},
+                          {"text": {"idiv": [{"days": [{"addDays": [{"derived": "pregnancyDue"}, -280]}, {"fact": "today"}]}, 7]}},
+                          null
+                        ]
+                      },
+                      "empty": "Unknown"
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "when": {"eq": [{"countRows": [{"result": "pregnancies"}]}, 0]},
+                  "items": ["No Current Pregnancy"]
+                },
+                {"kind": "element", "tag": "br", "items": []},
+                {
+                  "kind": "element",
+                  "tag": "span",
+                  "when": {"answered": {"derived": "pregnancy"}},
+                  "style": {"margin-right": "0"},
+                  "items": [
+                    {"kind": "element", "tag": "label", "for": "state", "items": ["Change State: "]},
+                    " ",
+                    {"kind": "field", "item": "state"}
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "classes": ["notice"],
+                  "attributes": {"role": "note"},
+                  "when": {"eq": [{"countRows": [{"result": "pregnancies"}]}, 0]},
+                  "items": [
+                    "No pregnancy of this patient is open on the Rh work list. Saving this form opens a new one there, with the EDD of this form. ",
+                    {
+                      "kind": "element",
+                      "tag": "span",
+                      "when": {"lt": [{"item": "edd"}, {"fact": "today"}]},
+                      "style": {"margin-right": "0"},
+                      "items": [
+                        "The EDD of this form, ",
+                        {"kind": "value", "value": {"format": [{"item": "edd"}, "yyyy-MM-dd"]}},
+                        ", has passed and will be used."
+                      ]
+                    }
+                  ],
+                  "style": {
+                    "border": "1px solid #b45f06",
+                    "background-color": "#fff4e5",
+                    "padding": "4px 8px",
+                    "margin": "4px 0",
+                    "font-family": "Arial, Helvetica, sans-serif",
+                    "font-size": "13px",
+                    "text-align": "start"
+                  }
+                },
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "classes": ["notice"],
+                  "attributes": {"role": "note"},
+                  "when": {"not": {"or": [{"answered": {"derived": "pregnancy"}}, {"eq": [{"countRows": [{"result": "pregnancies"}]}, 0]}]}},
+                  "items": [
+                    "This form is not tied to one of the open pregnancies of this patient, so a save does not change the Rh work list. Open the form from the Rh work list. Open pregnancies:",
+                    {
+                      "kind": "element",
+                      "tag": "ul",
+                      "items": [
+                        {
+                          "kind": "each",
+                          "from": {"result": "pregnancies"},
+                          "as": "pregnancy",
+                          "items": [
+                            {
+                              "kind": "element",
+                              "tag": "li",
+                              "items": [
+                                "EDD: ",
+                                {
+                                  "kind": "value",
+                                  "value": {"format": [{"var": "pregnancy", "field": "dueDate"}, "yyyy-MM-dd"]},
+                                  "empty": "Unknown"
+                                },
+                                ", ",
+                                {
+                                  "kind": "value",
+                                  "value": {
+                                    "map": [
+                                      {"var": "pregnancy", "field": "state"},
+                                      {
+                                        "1": "No Appt made",
+                                        "2": "Appt Booked",
+                                        "3": "Injection 28",
+                                        "4": "Requires Another Injection",
+                                        "5": "Missed Appt",
+                                        "C": "Closed"
+                                      },
+                                      {"var": "pregnancy", "field": "state"}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "style": {
+                    "border": "1px solid #b45f06",
+                    "background-color": "#fff4e5",
+                    "padding": "4px 8px",
+                    "margin": "4px 0",
+                    "font-family": "Arial, Helvetica, sans-serif",
+                    "font-size": "13px",
+                    "text-align": "start"
+                  }
+                },
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "classes": ["notice"],
+                  "attributes": {"role": "note"},
+                  "when": {
+                    "and": [
+                      {"not": {"record": "isNew"}},
+                      {"answered": {"derived": "pregnancy"}},
+                      {"not": {"eq": [{"item": "workflowId"}, {"stored": "workflowId"}]}}
+                    ]
+                  },
+                  "items": ["The Rh work list does not open this form yet. Save it once more."],
+                  "style": {
+                    "border": "1px solid #b45f06",
+                    "background-color": "#fff4e5",
+                    "padding": "4px 8px",
+                    "margin": "4px 0",
+                    "font-family": "Arial, Helvetica, sans-serif",
+                    "font-size": "13px",
+                    "text-align": "start"
+                  }
+                }
+              ],
+              "style": {"padding-bottom": "1.625em"}
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Mother's Information"]},
+                {"kind": "element", "tag": "label", "for": "dateOfReferral", "items": ["Date of Referral:"]},
+                " ",
+                {"kind": "field", "item": "dateOfReferral"},
+                " ",
+                {"kind": "icon", "icon": "calendar", "calendar": "dateOfReferral", "classes": ["event-calendar"]},
+                " ",
+                {"kind": "element", "tag": "label", "for": "edd", "items": ["EDD:"]},
+                " ",
+                {"kind": "field", "item": "edd"},
+                " ",
+                {"kind": "icon", "icon": "calendar", "calendar": "edd", "classes": ["event-calendar"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "motherSurname", "items": ["Last Name:"]},
+                " ",
+                {"kind": "field", "item": "motherSurname"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherFirstname", "items": ["First Name:"]},
+                " ",
+                {"kind": "field", "item": "motherFirstname"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "dob", "items": ["Date of Birth:"]},
+                " ",
+                {"kind": "field", "item": "dob"},
+                " ",
+                {"kind": "icon", "icon": "calendar", "calendar": "dob", "classes": ["event-calendar"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "motherHIN", "items": ["Health Card #:"]},
+                " ",
+                {"kind": "field", "item": "motherHIN"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherVC", "items": ["VC:"]},
+                " ",
+                {"kind": "field", "item": "motherVC"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "motherAddress", "items": ["Address:"]},
+                " ",
+                {"kind": "field", "item": "motherAddress"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherCity", "items": ["City:"]},
+                " ",
+                {"kind": "field", "item": "motherCity"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "motherProvince", "items": ["Province:"]},
+                " ",
+                {"kind": "field", "item": "motherProvince"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherPostalCode", "items": ["Postal Code:"]},
+                " ",
+                {"kind": "field", "item": "motherPostalCode"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "motherABO", "items": ["ABO:"]},
+                " ",
+                {"kind": "field", "item": "motherABO"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherRHtype", "items": ["Rh type:"]},
+                " ",
+                {"kind": "field", "item": "motherRHtype"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "motherAntibodies", "items": ["Antibodies Detected:"]},
+                " ",
+                {"kind": "field", "item": "motherAntibodies"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "hospitalForDelivery", "items": ["Hospital for Delivery:"]},
+                " ",
+                {"kind": "field", "item": "hospitalForDelivery"},
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "classes": ["notice"],
+                  "attributes": {"role": "note"},
+                  "when": {
+                    "and": [{"record": "isNew"}, {"answered": {"result": "bloodGroup", "field": "value"}}, {"missing": {"item": "motherABO"}}]
+                  },
+                  "items": [
+                    "The last blood group in the measurements of the chart is \"",
+                    {"kind": "value", "value": {"result": "bloodGroup", "field": "value"}},
+                    "\" (",
+                    {
+                      "kind": "value",
+                      "value": {"format": [{"result": "bloodGroup", "field": "date"}, "yyyy-MM-dd"]},
+                      "empty": "without a date"
+                    },
+                    "). It is none of the choices here. Choose it yourself."
+                  ],
+                  "style": {
+                    "border": "1px solid #b45f06",
+                    "background-color": "#fff4e5",
+                    "padding": "4px 8px",
+                    "margin": "4px 0",
+                    "font-family": "Arial, Helvetica, sans-serif",
+                    "font-size": "13px",
+                    "text-align": "start"
+                  }
+                },
+                {
+                  "kind": "element",
+                  "tag": "div",
+                  "classes": ["notice"],
+                  "attributes": {"role": "note"},
+                  "when": {
+                    "and": [{"record": "isNew"}, {"answered": {"result": "rhFactor", "field": "value"}}, {"missing": {"item": "motherRHtype"}}]
+                  },
+                  "items": [
+                    "The last Rh factor in the measurements of the chart is \"",
+                    {"kind": "value", "value": {"result": "rhFactor", "field": "value"}},
+                    "\" (",
+                    {
+                      "kind": "value",
+                      "value": {"format": [{"result": "rhFactor", "field": "date"}, "yyyy-MM-dd"]},
+                      "empty": "without a date"
+                    },
+                    "). It is none of the choices here. Choose it yourself."
+                  ],
+                  "style": {
+                    "border": "1px solid #b45f06",
+                    "background-color": "#fff4e5",
+                    "padding": "4px 8px",
+                    "margin": "4px 0",
+                    "font-family": "Arial, Helvetica, sans-serif",
+                    "font-size": "13px",
+                    "text-align": "start"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Physician (OB) / Midwife"]},
+                {"kind": "element", "tag": "label", "for": "refPhySurname", "items": ["Last Name:"]},
+                " ",
+                {"kind": "field", "item": "refPhySurname"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "refPhyFirstname", "items": ["First Name:"]},
+                " ",
+                {"kind": "field", "item": "refPhyFirstname"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "refPhyAddress", "items": ["Address:"]},
+                " ",
+                {"kind": "field", "item": "refPhyAddress"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "refPhyCity", "items": ["City:"]},
+                " ",
+                {"kind": "field", "item": "refPhyCity"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "refPhyProvince", "items": ["Province:"]},
+                " ",
+                {"kind": "field", "item": "refPhyProvince"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "refPhyPostalCode", "items": ["Postal Code:"]},
+                " ",
+                {"kind": "field", "item": "refPhyPostalCode"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "refPhyPhone", "items": ["Telephone:"]},
+                " ",
+                {"kind": "field", "item": "refPhyPhone"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "refPhyFax", "items": ["Fax:"]},
+                " ",
+                {"kind": "field", "item": "refPhyFax"},
+                {"kind": "element", "tag": "br"}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Family Doctor"]},
+                {"kind": "element", "tag": "label", "for": "famPhySurname", "items": ["Last Name:"]},
+                " ",
+                {"kind": "field", "item": "famPhySurname"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "famPhyFirstname", "items": ["First Name:"]},
+                " ",
+                {"kind": "field", "item": "famPhyFirstname"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "famPhyAddress", "items": ["Address:"]},
+                " ",
+                {"kind": "field", "item": "famPhyAddress"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "famPhyCity", "items": ["City:"]},
+                " ",
+                {"kind": "field", "item": "famPhyCity"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "famPhyProvince", "items": ["Province:"]},
+                " ",
+                {"kind": "field", "item": "famPhyProvince"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "famPhyPostalCode", "items": ["Postal Code:"]},
+                " ",
+                {"kind": "field", "item": "famPhyPostalCode"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "element", "tag": "label", "for": "famPhyPhone", "items": ["Telephone:"]},
+                " ",
+                {"kind": "field", "item": "famPhyPhone"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "famPhyFax", "items": ["Fax:"]},
+                " ",
+                {"kind": "field", "item": "famPhyFax"},
+                {"kind": "element", "tag": "br"}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Obstetrical History"]},
+                {"kind": "element", "tag": "label", "for": "obsHisG", "items": ["G"]},
+                " ",
+                {"kind": "field", "item": "obsHisG"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "obsHisP", "items": ["P"]},
+                " ",
+                {"kind": "field", "item": "obsHisP"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "obsHisT", "items": ["T"]},
+                " ",
+                {"kind": "field", "item": "obsHisT"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "obsHisA", "items": ["A"]},
+                " ",
+                {"kind": "field", "item": "obsHisA"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "obsHisL", "items": ["L"]},
+                " ",
+                {"kind": "field", "item": "obsHisL"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "obsHisTubMolPregYes"},
+                "Yes ",
+                {"kind": "field", "item": "obsHisTubMolPregNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Any previous tubal or molar pregnancy?"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "obsHisMisAbortionYes"},
+                "Yes ",
+                {"kind": "field", "item": "obsHisMisAbortionNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Any previous miscarriage, pregnancy loss, or therapeutic abortions?"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "obsHisReceiveAntiDYes"},
+                "Yes ",
+                {"kind": "field", "item": "obsHisReceiveAntiDNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "items": ["Did you receive Anti-D during each of these pregnancies or following the pregnancy loss?"]
+                },
+                {"kind": "element", "tag": "br"}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Past Medical History"]},
+                {"kind": "field", "item": "pmHisBlClDisordersYes"},
+                "Yes ",
+                {"kind": "field", "item": "pmHisBlClDisordersNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "pmHisBlClDisordersComment",
+                  "items": ["Do you have any bleeding or clotting disorders?"]
+                },
+                " If yes, describe",
+                {"kind": "field", "item": "pmHisBlClDisordersComment"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "pmHisBlPlTransfusYes"},
+                "Yes ",
+                {"kind": "field", "item": "pmHisBlPlTransfusNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "pmHisBlPlTransfusComment",
+                  "items": ["Have you had any blood or platelet transfusions?"]
+                },
+                " If yes, when",
+                {"kind": "field", "item": "pmHisBlPlTransfusComment"}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Allergies"]},
+                {"kind": "field", "item": "allReactionsYes"},
+                "Yes ",
+                {"kind": "field", "item": "allReactionsNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "allReactionsComment",
+                  "items": ["Any adverse reactions to previous immune globulin or other blood products?"]
+                },
+                " If yes, describe",
+                {"kind": "field", "item": "allReactionsComment"},
+                {"kind": "element", "tag": "br"}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Current Pregnancy"]},
+                {"kind": "element", "tag": "label", "for": "fatherABO", "items": ["Father's ABO:"]},
+                " ",
+                {"kind": "field", "item": "fatherABO"},
+                " ",
+                {"kind": "element", "tag": "label", "for": "fatherRHtype", "items": ["Father's Rh type:"]},
+                " ",
+                {"kind": "field", "item": "fatherRHtype"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregDueDateChangeYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregDueDateChangeNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "curPregDueDateChangeComment",
+                  "items": ["Has your due date changed during this pregnancy?"]
+                },
+                " Comment",
+                {"kind": "field", "item": "curPregDueDateChangeComment"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregProceduresYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregProceduresNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "curPregProceduresComment",
+                  "items": [
+                    "Any procedures during this pregnancy such as amniocentesis, chorionic villous sampling, cordocentesis, or external cephalic version?"
+                  ]
+                },
+                " If yes, when",
+                {"kind": "field", "item": "curPregProceduresComment"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregBleedingYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregBleedingNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Any bleeding or threatened miscarriage during this pregnancy?"]},
+                {"kind": "element", "tag": "br"},
+                "If yes, when",
+                {"kind": "field", "item": "curPregBleedingComment"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregBleedingContYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregBleedingContNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Has the bleeding continued?"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregTraumaYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregTraumaNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Any abdominal trauma, serious fall or car accident?"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregAntiDYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregAntiDNo"},
+                "No ",
+                {
+                  "kind": "element",
+                  "tag": "label",
+                  "for": "curPregAntiDComment",
+                  "items": ["Have you received any Anti-D during this pregnancy?"]
+                },
+                " If yes, when",
+                {"kind": "field", "item": "curPregAntiDComment"},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregAntiDReactionYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregAntiDReactionNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Any adverse reaction?"]},
+                {"kind": "element", "tag": "br"},
+                {"kind": "field", "item": "curPregBloodDrawnYes"},
+                "Yes ",
+                {"kind": "field", "item": "curPregBloodDrawnNo"},
+                "No ",
+                {"kind": "element", "tag": "label", "items": ["Blood sample drawn?"]}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "fieldset",
+              "items": [
+                {"kind": "element", "tag": "legend", "items": ["Comments"]},
+                {"kind": "field", "item": "comments", "style": {"width": "45em", "box-sizing": "border-box", "vertical-align": "top"}}
+              ]
+            },
+            {"kind": "button", "command": "saveRecord", "label": {"text": "global.save"}},
+            {
+              "kind": "button",
+              "command": "addInjection",
+              "label": {"text": "addRhInjection.title"},
+              "when": {"answered": {"derived": "pregnancy"}}
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "items": [
+                {
+                  "kind": "each",
+                  "from": {"result": "injections"},
+                  "as": "injection",
+                  "items": [
+                    {
+                      "kind": "element",
+                      "tag": "fieldset",
+                      "items": [
+                        {
+                          "kind": "element",
+                          "tag": "legend",
+                          "items": [
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.legendTitle"}},
+                            " ",
+                            {
+                              "kind": "value",
+                              "value": {
+                                "text": {
+                                  "countRows": [
+                                    {"result": "injections"},
+                                    {
+                                      "or": [
+                                        {"lt": [{"var": "row", "field": "date"}, {"var": "injection", "field": "date"}]},
+                                        {
+                                          "and": [
+                                            {"answered": {"var": "row", "field": "date"}},
+                                            {"missing": {"var": "injection", "field": "date"}}
+                                          ]
+                                        },
+                                        {
+                                          "and": [
+                                            {
+                                              "or": [
+                                                {"eq": [{"var": "row", "field": "date"}, {"var": "injection", "field": "date"}]},
+                                                {
+                                                  "and": [
+                                                    {"missing": {"var": "row", "field": "date"}},
+                                                    {"missing": {"var": "injection", "field": "date"}}
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "le": [{"number": {"var": "row", "field": "id"}}, {"number": {"var": "injection", "field": "id"}}]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "      ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.date"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "dateText"}},
+                            "      ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.weeks"}},
+                            " ",
+                            {
+                              "kind": "value",
+                              "value": {
+                                "if": [
+                                  {
+                                    "ge": [
+                                      {
+                                        "days": [
+                                          {
+                                            "addDays": [
+                                              {
+                                                "if": [{"answered": {"derived": "pregnancy"}}, {"derived": "pregnancyDue"}, {"stored": "edd"}]
+                                              },
+                                              -280
+                                            ]
+                                          },
+                                          {"var": "injection", "field": "date"}
+                                        ]
+                                      },
+                                      0
+                                    ]
+                                  },
+                                  {
+                                    "text": {
+                                      "idiv": [
+                                        {
+                                          "days": [
+                                            {
+                                              "addDays": [
+                                                {
+                                                  "if": [{"answered": {"derived": "pregnancy"}}, {"derived": "pregnancyDue"}, {"stored": "edd"}]
+                                                },
+                                                -280
+                                              ]
+                                            },
+                                            {"var": "injection", "field": "date"}
+                                          ]
+                                        },
+                                        7
+                                      ]
+                                    }
+                                  },
+                                  null
+                                ]
+                              },
+                              "empty": "Unknown"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "when": {"eq": [{"var": "injection", "field": "status"}, "refused"]},
+                          "items": [
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.refused"}},
+                            " ",
+                            {
+                              "kind": "button",
+                              "command": {"name": "deleteInjection", "with": {"injection": {"var": "injection", "field": "id"}}},
+                              "label": {"text": "rhInjectionDisplay.delete"},
+                              "appearance": "link",
+                              "when": {"answered": {"derived": "pregnancy"}}
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "element",
+                          "tag": "div",
+                          "when": {"not": {"eq": [{"var": "injection", "field": "status"}, "refused"]}},
+                          "items": [
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.given"}},
+                            " ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.by"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "provider"}},
+                            " ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.location"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "extension.location"}},
+                            " ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.lotNumber"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "extension.lot"}},
+                            " ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.productNumber"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "extension.product"}},
+                            " ",
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.dosage"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "extension.dosage"}},
+                            " ",
+                            {
+                              "kind": "button",
+                              "command": {"name": "deleteInjection", "with": {"injection": {"var": "injection", "field": "id"}}},
+                              "label": {"text": "rhInjectionDisplay.delete"},
+                              "appearance": "link",
+                              "when": {"answered": {"derived": "pregnancy"}}
+                            },
+                            {"kind": "element", "tag": "br", "items": []},
+                            {"kind": "text", "text": {"text": "rhInjectionDisplay.reason"}},
+                            " ",
+                            {"kind": "value", "value": {"var": "injection", "field": "extension.reason"}}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {"margin-bottom": "1em"}
+        },
+        {"kind": "field", "item": "workflowId"}
+      ]
+    }
+  ]
+}

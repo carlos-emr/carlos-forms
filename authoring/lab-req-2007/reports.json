@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Laboratory Requisition 2007",
+      "file": "laboratory-requisition",
+      "shows": "saved",
+      "origin": "top",
+      "font": {"family": "sans", "size": 8},
+      "checks": [
+        {
+          "refuseWhen": {"and": [{"item": "psa_insured"}, {"item": "psa_uninsured"}]},
+          "message": "PSA: only one payment option can be ordered. Review the order."
+        }
+      ],
+      "sheets": [
+        {
+          "id": "page1",
+          "size": [612, 792],
+          "background": {"asset": "assets/print/labReqForm07.pdf", "page": 1},
+          "marks": [
+            {"kind": "text", "value": {"item": "reqProvName"}, "x": 90, "y": 70, "width": 148.55, "minSize": 6, "font": {"size": 10}},
+            {
+              "kind": "text",
+              "value": {"if": [{"startsWith": [{"fact": "site.setting.clinic_no"}, "1022"]}, "Physician:", "Family Physician:"]},
+              "x": 23,
+              "y": 87,
+              "item": [],
+              "width": 66,
+              "minSize": 6
+            },
+            {"kind": "text", "value": {"item": "provName"}, "x": 90, "y": 87, "width": 148.55, "minSize": 6, "font": {"size": 10}},
+            {"kind": "text", "value": {"item": "clinicName"}, "x": 55, "y": 104, "width": 183.55, "minSize": 6, "font": {"size": 10}},
+            {"kind": "text", "value": {"item": "clinicAddress"}, "x": 55, "y": 115, "width": 183.55, "minSize": 6, "font": {"size": 10}},
+            {"kind": "text", "value": {"item": "clinicCity"}, "x": 55, "y": 126, "width": 183.55, "minSize": 6, "font": {"size": 10}},
+            {"kind": "text", "value": {"item": "clinicPC"}, "x": 55, "y": 137, "width": 183.55, "minSize": 6, "font": {"size": 10}},
+            {
+              "kind": "text",
+              "value": {"item": "practitionerNo"},
+              "x": 82.5,
+              "y": 162,
+              "align": "center",
+              "width": 127.1,
+              "leading": 5,
+              "wrap": true,
+              "height": 31.74,
+              "minSize": 6,
+              "font": {"size": 10}
+            },
+            {"kind": "mark", "symbol": "check", "when": {"item": "ohip"}, "x": 23, "y": 187, "size": 10},
+            {"kind": "mark", "symbol": "check", "when": {"item": "thirdParty"}, "x": 94, "y": 187, "size": 10},
+            {"kind": "mark", "symbol": "check", "when": {"item": "wcb"}, "x": 204, "y": 187, "size": 10},
+            {
+              "kind": "text",
+              "value": {"concat": ["Client Reference No.:", {"record": "id"}]},
+              "x": 22,
+              "y": 240,
+              "item": [],
+              "width": 216,
+              "minSize": 6,
+              "when": {
+                "and": [
+                  {"in": [{"lower": [{"trim": {"fact": "site.setting.use_lab_clientreference"}}]}, ["true", "yes", "on"]]},
+                  {"answered": {"record": "id"}}
+                ]
+              }
+            },
+            {
+              "kind": "text",
+              "value": {"item": "aci"},
+              "x": 22,
+              "y": 210,
+              "width": 216.55,
+              "leading": 10,
+              "wrap": true,
+              "height": 29.41,
+              "minSize": 6
+            },
+            {"kind": "mark", "symbol": "check", "when": {"item": "copy2clinician"}, "x": 22, "y": 253, "size": 10},
+            {"kind": "text", "value": {"item": "copyLname"}, "x": 22, "y": 271, "width": 107, "minSize": 6},
+            {"kind": "text", "value": {"item": "copyFname"}, "x": 135, "y": 271, "width": 103.55, "minSize": 6},
+            {
+              "kind": "text",
+              "value": {"item": "copyAddress"},
+              "x": 22,
+              "y": 293,
+              "width": 216.55,
+              "leading": 10,
+              "wrap": true,
+              "height": 29.41,
+              "minSize": 6
+            },
+            {
+              "kind": "text",
+              "value": {"item": "clinicianContactUrgent"},
+              "x": 247,
+              "y": 136,
+              "width": 208.55,
+              "minSize": 6,
+              "font": {"size": 10}
+            },
+            {"kind": "text", "value": {"item": "healthNumber"}, "x": 242, "y": 165, "width": 143.55, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "sex"}, "x": 438, "y": 165, "width": 20.9, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "version"}, "x": 393, "y": 165, "width": 21.8, "minSize": 6, "font": {"size": 12}},
+            {
+              "kind": "text",
+              "value": {"first": [{"trim": {"item": "patientBirthYear"}}, {"format": [{"item": "birthDate"}, "yyyy"]}]},
+              "x": 489,
+              "y": 165,
+              "width": 43.3,
+              "minSize": 6,
+              "font": {"size": 12}
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"trim": {"item": "patientBirthMth"}}, {"format": [{"item": "birthDate"}, "MM"]}]},
+              "x": 541,
+              "y": 165,
+              "width": 21.05,
+              "minSize": 6,
+              "font": {"size": 12}
+            },
+            {
+              "kind": "text",
+              "value": {"first": [{"trim": {"item": "patientBirthDay"}}, {"format": [{"item": "birthDate"}, "dd"]}]},
+              "x": 571,
+              "y": 165,
+              "width": 21.05,
+              "minSize": 6,
+              "font": {"size": 12}
+            },
+            {"kind": "text", "value": {"item": "province"}, "x": 245, "y": 191, "width": 22.8, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "oprn"}, "x": 273, "y": 191, "width": 171.3, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "phoneNumber"}, "x": 451, "y": 191, "width": 141.05, "minSize": 6, "font": {"size": 12}},
+            {
+              "kind": "text",
+              "value": {"first": [{"item": "patientLastName"}, {"trim": {"at": [{"split": [{"item": "patientName"}, ","]}, 0]}}]},
+              "x": 244,
+              "y": 217,
+              "width": 348.05,
+              "minSize": 6,
+              "font": {"size": 12}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "first": [
+                  {"item": "patientFirstName"},
+                  {
+                    "trim": {"slice": [{"item": "patientName"}, {"add": [{"length": [{"at": [{"split": [{"item": "patientName"}, ","]}, 0]}]}, 1]}]}
+                  }
+                ]
+              },
+              "x": 243,
+              "y": 243,
+              "width": 349,
+              "minSize": 6,
+              "font": {"size": 12}
+            },
+            {"kind": "text", "value": {"item": "patientAddress"}, "x": 251, "y": 268, "width": 341.05, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "patientCity"}, "x": 251, "y": 280, "width": 341.05, "minSize": 6, "font": {"size": 12}},
+            {"kind": "text", "value": {"item": "patientPC"}, "x": 251, "y": 294, "width": 341.05, "minSize": 6, "font": {"size": 12}},
+            {
+              "kind": "text",
+              "value": {"concat": ["Chart No.:", {"trim": {"replace": [{"item": "patientChartNo"}, "Chart No.:", ""]}}]},
+              "x": 591,
+              "y": 306,
+              "align": "right",
+              "item": [],
+              "width": 340,
+              "minSize": 6,
+              "when": {
+                "and": [
+                  {"eq": [{"fact": "site.setting.lab_req_include_chartno"}, "true"]},
+                  {"answered": {"trim": {"replace": [{"item": "patientChartNo"}, "Chart No.:", ""]}}}
+                ]
+              },
+              "font": {"size": 12}
+            },
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_glucose"}, "x": 22, "y": 357, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_glucose_random"}, "x": 118, "y": 358, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_glucose_fasting"}, "x": 179, "y": 358, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_hba1c"}, "x": 22, "y": 370, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_tsh"}, "x": 22, "y": 382, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_creatinine"}, "x": 22, "y": 395, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_uricAcid"}, "x": 22, "y": 407, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_sodium"}, "x": 22, "y": 419, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_potassium"}, "x": 22, "y": 431, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_chloride"}, "x": 22, "y": 443, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_ck"}, "x": 22, "y": 455, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_alt"}, "x": 22, "y": 467, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_alkPhosphatase"}, "x": 22, "y": 479, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_bilirubin"}, "x": 22, "y": 491, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_albumin"}, "x": 22, "y": 503, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_lipidAssessment"}, "x": 22, "y": 515, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_vitaminB12"}, "x": 22, "y": 541, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_ferritin"}, "x": 22, "y": 553, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_acRatioUrine"}, "x": 22, "y": 565, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_urinalysis"}, "x": 22, "y": 577, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_neonatalBilirubin"}, "x": 22, "y": 590, "size": 8},
+            {"kind": "text", "value": {"item": "b_childsAgeDays"}, "x": 114, "y": 603, "width": 22.94, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_childsAgeHours"}, "x": 184, "y": 603, "width": 23.5, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_cliniciansTelNo"}, "x": 141, "y": 615, "width": 97.55, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_patientsTelNo"}, "x": 141, "y": 627, "width": 97.55, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "b_therapeuticDrugMonitoring"}, "x": 22, "y": 639, "size": 8},
+            {"kind": "text", "value": {"item": "b_nameDrug1"}, "x": 110, "y": 652, "width": 128.55, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_nameDrug2"}, "x": 110, "y": 664, "width": 128.55, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeCollected1"}, "x": 112, "y": 677, "width": 38.5, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeCollected2"}, "x": 185, "y": 677, "width": 39.66, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeLastDose1"}, "x": 112, "y": 689, "width": 38.5, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeLastDose2"}, "x": 185, "y": 689, "width": 39.66, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeNextDose1"}, "x": 112, "y": 701, "width": 38.5, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_timeNextDose2"}, "x": 185, "y": 701, "width": 39.66, "minSize": 6},
+            {"kind": "text", "value": {"item": "b_dateSigned"}, "x": 178, "y": 752, "width": 60.55, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_cbc"}, "x": 244, "y": 357, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "h_prothrombinTime"}, "x": 244, "y": 369, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_pregnancyTest"}, "x": 244, "y": 394, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_mononucleosisScreen"}, "x": 244, "y": 406, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_rubella"}, "x": 244, "y": 419, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_prenatal"}, "x": 244, "y": 431, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "i_repeatPrenatalAntibodies"}, "x": 244, "y": 455, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_cervical"}, "x": 244, "y": 492, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_vaginal"}, "x": 244, "y": 504, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_vaginalRectal"}, "x": 244, "y": 516, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_chlamydia"}, "x": 244, "y": 528, "size": 8},
+            {"kind": "text", "value": {"item": "m_chlamydiaSource"}, "x": 350, "y": 529, "width": 77.3, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_gc"}, "x": 244, "y": 541, "size": 8},
+            {"kind": "text", "value": {"item": "m_gcSource"}, "x": 328, "y": 541, "width": 99.3, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_sputum"}, "x": 244, "y": 553, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_throat"}, "x": 244, "y": 565, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_wound"}, "x": 244, "y": 577, "size": 8},
+            {"kind": "text", "value": {"item": "m_woundSource"}, "x": 340, "y": 578, "width": 87.3, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_urine"}, "x": 244, "y": 589, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_stoolCulture"}, "x": 244, "y": 602, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_stoolOvaParasites"}, "x": 244, "y": 614, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_otherSwabsPus"}, "x": 244, "y": 626, "size": 8},
+            {"kind": "text", "value": {"item": "m_otherSwabsSource"}, "x": 374, "y": 627, "width": 53.3, "minSize": 6, "font": {"size": 7}},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_blank"}, "x": 244, "y": 639, "size": 8},
+            {"kind": "text", "value": {"item": "m_blankText"}, "x": 262, "y": 639, "width": 165.3, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "m_fecalOccultBlood"}, "x": 244, "y": 651, "size": 8},
+            {"kind": "text", "value": {"item": "m_specimenCollectionTime"}, "x": 333, "y": 664, "width": 33.5, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_acuteHepatitis"}, "x": 433, "y": 358, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_chronicHepatitis"}, "x": 433, "y": 370, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_immuneStatus"}, "x": 433, "y": 382, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_immune_HepatitisA"}, "x": 486, "y": 392, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_immune_HepatitisB"}, "x": 486, "y": 401, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "v_immune_HepatitisC"}, "x": 486, "y": 412, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "psa_total"}, "x": 433, "y": 457, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "psa_free"}, "x": 511, "y": 457, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "psa_insured"}, "x": 441, "y": 484, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "psa_uninsured"}, "x": 441, "y": 495, "size": 8},
+            {"kind": "text", "value": {"item": "o_otherTests1"}, "x": 433, "y": 528, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests2"}, "x": 433, "y": 542, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests3"}, "x": 433, "y": 554, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests4"}, "x": 433, "y": 567, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests5"}, "x": 433, "y": 580, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests6"}, "x": 433, "y": 592, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests7"}, "x": 433, "y": 604, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests8"}, "x": 433, "y": 616, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests9"}, "x": 433, "y": 628, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_otherTests10"}, "x": 433, "y": 640, "width": 159.05, "minSize": 6},
+            {"kind": "text", "value": {"item": "o_specimenCollectionDate"}, "x": 499, "y": 664, "width": 93.05, "minSize": 6},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "fobt_nonCCC"}, "x": 245, "y": 688, "size": 8},
+            {"kind": "mark", "symbol": "cross", "when": {"item": "fobt_CCC"}, "x": 349, "y": 688, "size": 8}
+          ]
+        }
+      ],
+      "continuation": {"header": [{"label": "Patient", "value": {"item": "patientName"}}]},
+      "unplaced": [
+        {
+          "item": "patientChartNo",
+          "print": "omit",
+          "reason": "Printed with its caption, unless the clinic does not print chart numbers on requisitions."
+        },
+        {
+          "item": "patientName",
+          "print": "omit",
+          "reason": "Printed as last name and first name.",
+          "when": {
+            "eq": [
+              {"replace": [{"item": "patientName"}, " ", ""]},
+              {
+                "replace": [
+                  {
+                    "concat": [
+                      {"first": [{"item": "patientLastName"}, {"trim": {"at": [{"split": [{"item": "patientName"}, ","]}, 0]}}]},
+                      ",",
+                      {
+                        "first": [
+                          {"item": "patientFirstName"},
+                          {
+                            "trim": {
+                              "slice": [{"item": "patientName"}, {"add": [{"length": [{"at": [{"split": [{"item": "patientName"}, ","]}, 0]}]}, 1]}]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  " ",
+                  ""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "item": "birthDate",
+          "print": "omit",
+          "reason": "Printed as year, month and day.",
+          "when": {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "patientBirthYear"}}},
+                  {"eq": [{"number": {"trim": {"item": "patientBirthYear"}}}, {"number": {"format": [{"item": "birthDate"}, "yyyy"]}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "patientBirthMth"}}},
+                  {"eq": [{"number": {"trim": {"item": "patientBirthMth"}}}, {"number": {"format": [{"item": "birthDate"}, "MM"]}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"trim": {"item": "patientBirthDay"}}},
+                  {"eq": [{"number": {"trim": {"item": "patientBirthDay"}}}, {"number": {"format": [{"item": "birthDate"}, "dd"]}}]}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

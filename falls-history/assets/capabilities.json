@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "form": "falls-history",
+  "edition": "legacy",
+  "scope": "candidate",
+  "requires": [
+    "action-completion",
+    "browser-print",
+    "choice-group",
+    "completion-prompt",
+    "exclusive-choice",
+    "shared-grid",
+    "study-enrolment"
+  ],
+  "checks": [
+    {
+      "feature": "exclusive-choice",
+      "event": "change",
+      "fields": [
+        "fallenLast12MY",
+        "fallenLast12MN",
+        "fallenLast12MNotRemember"
+      ],
+      "when": "Choose the cannot-recall option and then switch to Yes.",
+      "expect": "The three options refer to the displayed six-month interval. Keep the original column names and allow a single selected answer."
+    },
+    {
+      "feature": "action-completion",
+      "event": "save",
+      "fields": [
+        "fallenLast12MNotRemember",
+        "injuredN"
+      ],
+      "when": "Leave the follow-ups blank after one answer. Compare Save with Save and Exit.",
+      "expect": "Only Save and Exit asks for incomplete-response acknowledgement. Cancelling creates no revision."
+    },
+    {
+      "feature": "choice-group",
+      "event": "reopen",
+      "fields": [
+        "injuredY",
+        "medAttnN",
+        "hospitalizedN",
+        "limitActY",
+        "limitActN"
+      ],
+      "when": "Edit only the activity-limitation answer and reopen both versions.",
+      "expect": "Retain each independent injury, care and admission flag, including any untouched nulls."
+    },
+    {
+      "feature": "choice-group",
+      "event": "open",
+      "fields": [
+        "fallenLast12MY",
+        "fallenLast12MN"
+      ],
+      "when": "Read the two responses to the six-month falls question with assistive technology.",
+      "expect": "Both accessible names include the visible six-month prompt and their respective response. Preserve the legacy field names."
+    }
+  ],
+  "gaps": []
+}
