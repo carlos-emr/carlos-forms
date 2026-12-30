@@ -12,6 +12,27 @@ const {test} = require('node:test');
 const source = process.env.FORMS || path.join(__dirname, '../../authoring');
 const read = name => JSON.parse(readFileSync(path.join(source, name, 'layout.json'), 'utf8'));
 
+test('BC-AR 2007 keeps the alternate phone caption clear of both answers on all three record pages', () => {
+    const {reports: {print}} = JSON.parse(readFileSync(path.join(source, 'bc-ar-2007', 'reports.json'), 'utf8'));
+    const pages = print.sheets.filter(sheet => sheet.marks.some(mark => mark.value?.item === 'c_phoneAlt1'));
+    assert.deepEqual(pages.map(sheet => sheet.id), ['page1', 'page2', 'page3']);
+    // The caption in the engine's DejaVu Sans has 13,927 advance units per 1,000 units of type size.
+    const captionWidth = 13927 / 1000;
+    for (const {id, marks} of pages) {
+        const label = marks.find(m => m.kind === 'caption' && m.text === 'Alternate phone number(s):');
+        const first = marks.find(m => m.value?.item === 'c_phoneAlt1');
+        const second = marks.find(m => m.value?.item === 'c_phoneAlt2');
+        assert.equal(label.y, first.y, id);
+        assert.equal(first.y, second.y, id);
+        const font = {...print.font, ...label.font};
+        assert.equal(font.family, 'sans', id);
+        assert.ok(!font.bold && !font.italic, id);
+        const end = label.x + captionWidth * font.size;
+        assert.ok(end + 1 <= first.x, `${id} needs space after the alternate phone caption`);
+        assert.ok(first.x + first.width < second.x, id);
+    }
+});
+
 test('the walk assessment reserves viewport space on screen only in both presentations', () => {
     for (const form of ['2minwalk', '2minwalk/alternates/unmarked']) {
         const {sheet, styles} = read(form);

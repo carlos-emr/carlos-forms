@@ -415,6 +415,10 @@ class Antenatal2003(AntenatalRecord):
 class Antenatal2007(AntenatalRecord):
     PERFORMED = 'pg1_eddByUsPerf'
 
+    def after_translation(self, form, texts):
+        super().after_translation(form, texts)
+        form['release'] = '3.0.2'
+
     def rules(self, questions):
         super().rules(questions)
         questions[self.PERFORMED].pop('readOnly', None)

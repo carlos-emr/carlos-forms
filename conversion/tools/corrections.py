@@ -97,4 +97,10 @@ class Corrections:
             if 'after' in entry or 'before' in entry or entry.get('done'):
                 continue
             reports = self.replaced(index, entry, reports)
+        if self.form == 'bc-ar-2007':
+            # At eight points the caption runs into the first answer on all three record pages.
+            for sheet in reports['reports']['print']['sheets']:
+                for mark in sheet['marks']:
+                    if mark['kind'] == 'caption' and mark['text'] == 'Alternate phone number(s):':
+                        mark['font']['size'] = 7
         return reports
